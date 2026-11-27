@@ -1,9 +1,9 @@
 {
-  "start_utc": "2026-11-27T12:56:18.336339+00:00",
-  "einde_utc": "2026-11-27T12:56:37.827064+00:00",
+  "start_utc": "2026-11-27T14:26:51.775259+00:00",
+  "einde_utc": "2026-11-27T14:27:24.335333+00:00",
   "totaal": 133,
-  "direct_geprobeerd": 114,
-  "eigen_sites": 90,
+  "direct_geprobeerd": 124,
+  "eigen_sites": 98,
   "kansen_nader_verifieren": [],
   "winkels": [
     {
@@ -36,12 +36,13 @@
     {
       "id": 3,
       "winkel": "Spellenrijk",
-      "url": "https://spellenrijk.nl/disney-lorcana/into-the-inklands",
+      "url": "https://www.spellenrijk.nl/disney-lorcana/into-the-inklands",
       "poging": true,
       "eigen_site": false,
       "status": "technische_fout",
       "prijs": null,
       "fouten": [
+        "HTTP Error 403: Forbidden",
         "HTTP Error 403: Forbidden",
         "HTTP Error 403: Forbidden"
       ]
@@ -58,10 +59,10 @@
     {
       "id": 5,
       "winkel": "Tabletop Kingdom",
-      "url": "",
-      "poging": false,
-      "eigen_site": false,
-      "status": "geen_route",
+      "url": "https://tabletopkingdom.nl/",
+      "poging": true,
+      "eigen_site": true,
+      "status": "onbekend",
       "prijs": null
     },
     {
@@ -107,10 +108,10 @@
     {
       "id": 13,
       "winkel": "Amsterdam Toys",
-      "url": "",
-      "poging": false,
-      "eigen_site": false,
-      "status": "geen_route",
+      "url": "https://amsterdam-toys.com/",
+      "poging": true,
+      "eigen_site": true,
+      "status": "onbekend",
       "prijs": null
     },
     {
@@ -173,7 +174,7 @@
     {
       "id": 19,
       "winkel": "Bonfire Collectibles",
-      "url": "https://bonfirecollectibles.com/",
+      "url": "https://www.bonfirecollectibles.com/",
       "poging": true,
       "eigen_site": true,
       "status": "onbekend",
@@ -191,10 +192,10 @@
     {
       "id": 21,
       "winkel": "Bumblebeez",
-      "url": "",
-      "poging": false,
-      "eigen_site": false,
-      "status": "geen_route",
+      "url": "https://bumblebeez.nl/",
+      "poging": true,
+      "eigen_site": true,
+      "status": "onbekend",
       "prijs": null
     },
     {
@@ -276,10 +277,10 @@
     {
       "id": 30,
       "winkel": "De Spellenhoorn",
-      "url": "",
-      "poging": false,
-      "eigen_site": false,
-      "status": "geen_route",
+      "url": "https://www.despellenhoorn.nl/product/boosterbox-into-the-inklands/",
+      "poging": true,
+      "eigen_site": true,
+      "status": "onbekend",
       "prijs": null
     },
     {
@@ -365,12 +366,9 @@
       "winkel": "Hoge Ogen",
       "url": "https://hogeogen-alphen.nl/",
       "poging": true,
-      "eigen_site": false,
-      "status": "technische_fout",
-      "prijs": null,
-      "fouten": [
-        "The read operation timed out"
-      ]
+      "eigen_site": true,
+      "status": "onbekend",
+      "prijs": null
     },
     {
       "id": 40,
@@ -438,10 +436,10 @@
     {
       "id": 47,
       "winkel": "SpelSpul",
-      "url": "",
-      "poging": false,
-      "eigen_site": false,
-      "status": "geen_route",
+      "url": "https://www.spelspul.nl/nl/",
+      "poging": true,
+      "eigen_site": true,
+      "status": "onbekend",
       "prijs": null
     },
     {
@@ -492,11 +490,14 @@
     {
       "id": 53,
       "winkel": "The Joker",
-      "url": "",
-      "poging": false,
-      "eigen_site": false,
-      "status": "geen_route",
-      "prijs": null
+      "url": "https://spelmagazijn.nl/",
+      "poging": true,
+      "eigen_site": true,
+      "status": "onbekend",
+      "prijs": null,
+      "fouten": [
+        "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.spelmagazijn.nl'. (_ssl.c:1081)>"
+      ]
     },
     {
       "id": 54,
@@ -853,12 +854,13 @@
     {
       "id": 134,
       "winkel": "Bruna",
-      "url": "https://bruna.nl/",
+      "url": "https://www.bruna.nl/",
       "poging": true,
       "eigen_site": false,
       "status": "technische_fout",
       "prijs": null,
       "fouten": [
+        "HTTP Error 403: Forbidden",
         "HTTP Error 403: Forbidden"
       ]
     },
@@ -960,9 +962,12 @@
       "winkel": "Orks & Dorks",
       "url": "https://orksendorks.nl/",
       "poging": true,
-      "eigen_site": true,
-      "status": "onbekend",
-      "prijs": null
+      "eigen_site": false,
+      "status": "technische_fout",
+      "prijs": null,
+      "fouten": [
+        "The read operation timed out"
+      ]
     },
     {
       "id": 146,
@@ -1016,10 +1021,10 @@
     {
       "id": 151,
       "winkel": "Purperen Draak",
-      "url": "",
-      "poging": false,
-      "eigen_site": false,
-      "status": "geen_route",
+      "url": "https://www.purperendraak.nl/",
+      "poging": true,
+      "eigen_site": true,
+      "status": "onbekend",
       "prijs": null
     },
     {
@@ -1052,10 +1057,10 @@
     {
       "id": 155,
       "winkel": "Speedytoys",
-      "url": "",
-      "poging": false,
-      "eigen_site": false,
-      "status": "geen_route",
+      "url": "https://www.speedytoys.nl/",
+      "poging": true,
+      "eigen_site": true,
+      "status": "onbekend",
       "prijs": null
     },
     {
@@ -1097,19 +1102,23 @@
     {
       "id": 160,
       "winkel": "Trading Card Games Center",
-      "url": "",
-      "poging": false,
+      "url": "https://tcgcenter.nl/",
+      "poging": true,
       "eigen_site": false,
-      "status": "geen_route",
-      "prijs": null
+      "status": "technische_fout",
+      "prijs": null,
+      "fouten": [
+        "HTTP Error 403: Forbidden",
+        "HTTP Error 403: Forbidden"
+      ]
     },
     {
       "id": 161,
       "winkel": "Trading Card Genie",
-      "url": "",
-      "poging": false,
-      "eigen_site": false,
-      "status": "geen_route",
+      "url": "https://www.tradingcardgenie.com/",
+      "poging": true,
+      "eigen_site": true,
+      "status": "onbekend",
       "prijs": null
     },
     {
@@ -1173,11 +1182,15 @@
     {
       "id": 173,
       "winkel": "TCG GEEK",
-      "url": "https://tcggeek.nl/",
+      "url": "https://tcggeek.nl/product-categorie/lorcana-producten/into-the-inkdark/",
       "poging": true,
-      "eigen_site": true,
-      "status": "onbekend",
-      "prijs": null
+      "eigen_site": false,
+      "status": "technische_fout",
+      "prijs": null,
+      "fouten": [
+        "<urlopen error [Errno 101] Network is unreachable>",
+        "<urlopen error [Errno 101] Network is unreachable>"
+      ]
     },
     {
       "id": 174,
