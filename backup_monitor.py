@@ -11,6 +11,7 @@ lock = threading.Lock()
 def cycle():
     global state
     while True:
+        started = datetime.now(timezone.utc)
         try:
             # Refresh the public database without writing back to GitHub.
             with urlopen("https://raw.githubusercontent.com/OrangeHootie/lorcana-monitor/main/lorcana_winkeldatabase.csv", timeout=15) as response:
@@ -29,12 +30,16 @@ def cycle():
             with ThreadPoolExecutor(max_workers=4) as pool:
                 rows=list(pool.map(check,stores))
             with lock:
-                state={"status":"ok" if stores else "no_routes","einde_utc":datetime.now(timezone.utc).isoformat(),"totaal":len(stores),"winkels":rows}
+                state={"status":"ok" if stores else "no_routes","start_utc":started.isoformat(),"einde_utc":datetime.now(timezone.utc).isoformat(),"totaal":len(stores),"winkels":rows}
         except Exception as e:
             with lock:
                 state={"status":"error","error":type(e).__name__,"winkels":[]}
-        time.sleep(300)
+        print(json.dumps({"cycle":state.get("einde_utc"),"status":state["status"],"total":state.get("totaal",0)}),flush=True)
+        time.sleep(max(0,300-(datetime.now(timezone.utc)-started).total_seconds()))
 class Handler(BaseHTTPRequestHandler):
+    def do_HEAD(self):
+        self.send_response(200 if self.path in ("/","/health") else 404)
+        self.end_headers()
     def do_GET(self):
         if self.path not in ("/","/health"):
             self.send_error(404); return
