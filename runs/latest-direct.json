@@ -1,11 +1,11 @@
 {
-  "productstatus_bekend": 2,
-  "onbeslist": 174,
-  "start_utc": "2026-11-27T22:18:03.109060+00:00",
-  "einde_utc": "2026-11-27T22:18:55.763555+00:00",
+  "productstatus_bekend": 3,
+  "onbeslist": 173,
+  "start_utc": "2026-11-27T22:19:26.157787+00:00",
+  "einde_utc": "2026-11-27T22:20:14.290139+00:00",
   "totaal": 176,
   "direct_geprobeerd": 176,
-  "eigen_sites": 112,
+  "eigen_sites": 113,
   "kansen_nader_verifieren": [],
   "winkels": [
     {
@@ -16,7 +16,8 @@
       "poging": true,
       "eigen_site": true,
       "status": "uitverkocht",
-      "prijs": null
+      "prijs": null,
+      "betrouwbaarheid": 2
     },
     {
       "id": 8,
@@ -30,14 +31,15 @@
       "fouten": [
         "HTTP Error 403: Forbidden",
         "HTTP Error 403: Forbidden",
-        "TinyFish: HTTPError"
+        "TinyFetch: HTTPError"
       ],
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Atbhstore.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
       "browser_poging": true,
-      "actieve_bestelknop": false
+      "actieve_bestelknop": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 9,
@@ -47,7 +49,8 @@
       "poging": true,
       "eigen_site": true,
       "status": "uitverkocht",
-      "prijs": null
+      "prijs": null,
+      "betrouwbaarheid": 2
     },
     {
       "id": 173,
@@ -55,19 +58,16 @@
       "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
       "land": "NL",
       "poging": true,
-      "eigen_site": false,
-      "status": "onbekend",
+      "eigen_site": true,
+      "status": "binnenkort",
       "prijs": null,
-      "fouten": [
-        "<urlopen error [Errno 101] Network is unreachable>",
-        "<urlopen error [Errno 101] Network is unreachable>",
-        "<urlopen error [Errno 101] Network is unreachable>",
-        "Browser: TimeoutError"
-      ],
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Atcggeek.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "browser_poging": true,
+      "actieve_bestelknop": false,
+      "betrouwbaarheid": 2
     },
     {
       "id": 0,
@@ -81,12 +81,13 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Ashopfriendsfoes.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 1,
       "winkel": "De Dondersteen",
-      "url": "https://de-dondersteen.nl/",
+      "url": "https://de-dondersteen.nl/collections/disney-lorcana",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -95,7 +96,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Ade-dondersteen.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 2,
@@ -109,7 +111,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Agameforce.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 3,
@@ -124,12 +127,13 @@
         "Conflicting or unsafe product URL",
         "Conflicting or unsafe product URL",
         "HTTP Error 403: Forbidden",
-        "TinyFetch: HTTPError"
+        "TinyFish: HTTPError"
       ],
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Aspellenrijk.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 4,
@@ -143,12 +147,13 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Acomicasa.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 5,
       "winkel": "Tabletop Kingdom",
-      "url": "https://tabletopkingdom.nl/",
+      "url": "https://www.tabletopkingdom.nl/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -157,7 +162,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Atabletopkingdom.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 6,
@@ -171,12 +177,13 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Aspellenhuis.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 11,
       "winkel": "Brothers in Cards",
-      "url": "https://brothersincards.nl/",
+      "url": "https://brothersincards.nl/collections/all",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -185,7 +192,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Abrothersincards.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 12,
@@ -199,12 +207,13 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Athegreatilluminary.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 13,
       "winkel": "Amsterdam Toys",
-      "url": "https://amsterdam-toys.com/",
+      "url": "https://amsterdam-toys.com/page-sitemap.xml",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -213,7 +222,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Aamsterdam-toys.com+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 14,
@@ -231,7 +241,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3A4yourgames.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 15,
@@ -245,7 +256,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Aakumacgc.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 16,
@@ -259,7 +271,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Aanimerch.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 17,
@@ -277,7 +290,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Aarlytrading.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 18,
@@ -295,7 +309,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Aboardgameshop.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 19,
@@ -309,7 +324,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Abonfirecollectibles.com+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 20,
@@ -322,12 +338,13 @@
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=%22Bordspelers%22+Nederland+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 21,
       "winkel": "Bumblebeez",
-      "url": "https://bumblebeez.nl/",
+      "url": "https://bumblebeez.nl/shop/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -336,7 +353,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Abumblebeez.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 22,
@@ -350,7 +368,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Acard-invest.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 23,
@@ -368,7 +387,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Acollectorstore.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 24,
@@ -385,7 +405,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Adaansshop.com+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 25,
@@ -398,12 +419,13 @@
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=%22Dave+%26+Adam%E2%80%99s+Europe%22+Nederland+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 26,
       "winkel": "De Dobbelsteen",
-      "url": "https://dedobbelsteen.com/",
+      "url": "https://dedobbelsteen.com/agenda/lorcana-winterspell-set-championship/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -412,7 +434,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Adedobbelsteen.com+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 27,
@@ -426,12 +449,13 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Adedwalendedwerg.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 28,
       "winkel": "De Fantasievaarder",
-      "url": "https://defantasievaarder.nl/",
+      "url": "https://defantasievaarder.nl/disney-lorcana/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -440,7 +464,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Adefantasievaarder.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 29,
@@ -454,7 +479,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Adeschildknaap.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 30,
@@ -468,7 +494,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Adespellenhoorn.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 31,
@@ -482,7 +509,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Adespellentoren.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 32,
@@ -496,7 +524,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Adezilverenvos.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 33,
@@ -510,7 +539,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Adobbelendwars.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 34,
@@ -527,7 +557,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Adracoon.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 35,
@@ -541,12 +572,13 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Agamerzparadize.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 36,
       "winkel": "Games & Greetings",
-      "url": "https://games-greetings.nl/",
+      "url": "https://games-greetings.nl/product-categorie/disney-lorcana/into-the-inkdark/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -555,7 +587,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Agames-greetings.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 37,
@@ -569,7 +602,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Ahalte13.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 38,
@@ -583,7 +617,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Ahetbeeldverhaal.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 39,
@@ -597,12 +632,13 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Ahogeogen-alphen.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 40,
       "winkel": "It’s all Fun and Games",
-      "url": "https://itsallfunandgames.nl/",
+      "url": "https://itsallfunandgames.nl/evenementen/disney-lorcana-whispers-in-the-well-prerelease/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -611,12 +647,13 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Aitsallfunandgames.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 41,
       "winkel": "Kai of Cards",
-      "url": "https://kaiofcards.com/",
+      "url": "https://kaiofcards.com/products/disney-lorcana-the-great-hunny-rescue-illumineers-quest",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -625,7 +662,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Akaiofcards.com+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 42,
@@ -639,7 +677,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Alabyrinth.shop+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 43,
@@ -653,7 +692,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Aspellcast.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 44,
@@ -667,7 +707,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Aspellekijn.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 45,
@@ -680,7 +721,8 @@
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=%22Spellenpoort%22+Nederland+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 46,
@@ -693,7 +735,8 @@
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=%22Spellenwinkel+Delft%22+Nederland+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 47,
@@ -707,7 +750,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Aspelspul.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 48,
@@ -721,7 +765,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Atcgfanz.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 49,
@@ -735,7 +780,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Atcg-ground.com+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 50,
@@ -749,7 +795,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Atcgfamily.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 51,
@@ -762,7 +809,8 @@
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=%22The+Game-Inn%22+Nederland+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 52,
@@ -776,7 +824,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Athehappyhalfling.com+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 53,
@@ -793,7 +842,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Aspelmagazijn.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 54,
@@ -807,7 +857,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Apbcards.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 55,
@@ -824,7 +875,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Afeenturm.de+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 56,
@@ -837,7 +889,8 @@
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=%22Battle+Bear+Trading+Cards+%26+Games%22+Deutschland+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 57,
@@ -850,7 +903,8 @@
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=%22White+Rabbit+Community+Game+Store%22+Deutschland+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 58,
@@ -863,7 +917,8 @@
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=%22%E2%80%99t+Speelkot%22+Belgi%C3%AB+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 59,
@@ -876,7 +931,8 @@
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=%22%E2%80%99t+Spelgeweld%22+Belgi%C3%AB+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 60,
@@ -889,7 +945,8 @@
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=%222k+Company+TCG%22+Belgi%C3%AB+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 61,
@@ -902,7 +959,8 @@
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=%22Albion%22+Belgi%C3%AB+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 62,
@@ -915,7 +973,8 @@
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=%22Card%26Crunch%22+Belgi%C3%AB+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 63,
@@ -928,7 +987,8 @@
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=%22Conflux%22+Belgi%C3%AB+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 64,
@@ -941,7 +1001,8 @@
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=%22De+Kolonisten%22+Belgi%C3%AB+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 65,
@@ -954,7 +1015,8 @@
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=%22De+Spelarena%22+Belgi%C3%AB+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 66,
@@ -967,7 +1029,8 @@
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=%22De+Spelfanaat%22+Belgi%C3%AB+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 67,
@@ -980,7 +1043,8 @@
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=%22Demo-Spel%22+Belgi%C3%AB+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 68,
@@ -993,7 +1057,8 @@
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=%22flash-cards%22+Belgi%C3%AB+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 69,
@@ -1006,7 +1071,8 @@
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=%22Game+Vault%22+Belgi%C3%AB+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 70,
@@ -1019,7 +1085,8 @@
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=%22Gamelink%22+Belgi%C3%AB+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 71,
@@ -1032,7 +1099,8 @@
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=%22Hobby+Neverland%22+Belgi%C3%AB+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 72,
@@ -1045,7 +1113,8 @@
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=%22Spelshop.be%22+Belgi%C3%AB+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 73,
@@ -1058,7 +1127,8 @@
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=%22Stacks+Brugge%22+Belgi%C3%AB+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 74,
@@ -1071,7 +1141,8 @@
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=%22StartSpeler%22+Belgi%C3%AB+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 75,
@@ -1084,7 +1155,8 @@
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=%22Super+TCG%22+Belgi%C3%AB+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 76,
@@ -1097,7 +1169,8 @@
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=%22TCGshop.eu%22+Belgi%C3%AB+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 77,
@@ -1110,7 +1183,8 @@
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=%22TCGStore%22+Belgi%C3%AB+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 82,
@@ -1127,7 +1201,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Alorcards.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 83,
@@ -1141,7 +1216,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Amagictraders.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 84,
@@ -1155,7 +1231,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Alotana.be+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 85,
@@ -1169,7 +1246,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Acardgameshop.be+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 86,
@@ -1183,7 +1261,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Agate-to-the-games.de+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 87,
@@ -1197,7 +1276,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Aelbenwald.de+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 88,
@@ -1214,12 +1294,13 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Afantasywelt.de+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 89,
       "winkel": "Pokeca",
-      "url": "https://pokeca.nl/",
+      "url": "https://pokeca.nl/collections/disney-lorcana-tcg",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -1228,7 +1309,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Apokeca.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 90,
@@ -1242,7 +1324,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Aspeldorado.com+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 91,
@@ -1259,12 +1342,13 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Atote-mo.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 92,
       "winkel": "Mandruas Magic Corner",
-      "url": "https://mandruasmagiccorner.eu/",
+      "url": "https://mandruasmagiccorner.eu/store/Disney-Lorcana-D100-Mass-giftable-p713630249/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -1273,7 +1357,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Amandruasmagiccorner.eu+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 93,
@@ -1286,7 +1371,8 @@
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=%22Hiveworld+%2B+Spieldurst%22+Deutschland+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 94,
@@ -1299,7 +1385,8 @@
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=%22Steinefuchs%22+Deutschland+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 95,
@@ -1312,7 +1399,8 @@
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=%22Nanis+Kinderparadies%22+Deutschland+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 96,
@@ -1325,7 +1413,8 @@
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=%22Carl+Otto+Spiel+und+Freizeit%22+Deutschland+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 97,
@@ -1339,7 +1428,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Ashoguntcg.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 98,
@@ -1353,7 +1443,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Ay3cardpulls.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 99,
@@ -1367,7 +1458,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Atcgworld.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 100,
@@ -1381,7 +1473,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Acishop.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 101,
@@ -1395,7 +1488,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Afigure-itout.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 102,
@@ -1409,7 +1503,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Ageeksheaven.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 103,
@@ -1423,7 +1518,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Adeichcards.de+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 104,
@@ -1437,7 +1533,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Acardport.de+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 105,
@@ -1455,7 +1552,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Agalaxus.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 106,
@@ -1472,7 +1570,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Aspellenvariant.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 107,
@@ -1486,12 +1585,13 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Atcgshoppers.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 108,
       "winkel": "Rarecards",
-      "url": "https://rarecards.nl/",
+      "url": "https://rarecards.nl/en",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -1500,7 +1600,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Ararecards.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 109,
@@ -1514,7 +1615,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Atawagold.store+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 110,
@@ -1528,7 +1630,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Atcglegends.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 111,
@@ -1542,12 +1645,13 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Aspeelkaartenwinkel.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 112,
       "winkel": "VividNerd",
-      "url": "https://vividnerd.nl/",
+      "url": "https://vividnerd.nl/blogs/news/aangekondigd-disney-lorcana-set-15-into-the-inkdark",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -1556,7 +1660,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Avividnerd.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 113,
@@ -1570,7 +1675,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Aplayingcardshop.eu+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 114,
@@ -1584,7 +1690,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Ajunksplayground.de+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 115,
@@ -1601,7 +1708,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Aspiele-riese.de+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 118,
@@ -1615,7 +1723,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Antradingcards.com+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 119,
@@ -1629,7 +1738,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Aspeelgoedbezorgd.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 120,
@@ -1646,7 +1756,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Afusionforce.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 121,
@@ -1660,7 +1771,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Amojocards.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 122,
@@ -1674,7 +1786,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Aintertoys.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 123,
@@ -1691,7 +1804,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Atoychamp.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 124,
@@ -1708,7 +1822,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Adreamland.be+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 125,
@@ -1725,7 +1840,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Abol.com+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 126,
@@ -1739,7 +1855,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Amassamarkt.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 127,
@@ -1753,7 +1870,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Asmythstoys.com+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 128,
@@ -1767,7 +1885,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Atop1toys.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 129,
@@ -1781,7 +1900,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Alobbes.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 130,
@@ -1798,7 +1918,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Aplanethappy.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 131,
@@ -1812,7 +1933,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Adegrotespeelgoedwinkel.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 132,
@@ -1826,7 +1948,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Aamazon.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 133,
@@ -1843,7 +1966,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Awehkamp.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 134,
@@ -1861,7 +1985,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Abruna.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 135,
@@ -1875,7 +2000,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Aprimera.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 136,
@@ -1892,7 +2018,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Amediamarkt.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 137,
@@ -1906,7 +2033,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Aboekhandelbroekhuis.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 138,
@@ -1920,7 +2048,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Acraf10.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 139,
@@ -1934,7 +2063,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Adutchopenseries.com+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 140,
@@ -1948,7 +2078,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Akoningbordspel.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 141,
@@ -1961,7 +2092,8 @@
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=%22Magus+Games%22+Nederland+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 142,
@@ -1974,7 +2106,8 @@
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=%22MiniHobby%22+Nederland+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 143,
@@ -1988,7 +2121,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Amoxspellen.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 144,
@@ -2001,7 +2135,8 @@
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=%22Near+Mint+Gaming%22+Nederland+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 145,
@@ -2015,7 +2150,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Aorksendorks.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 146,
@@ -2029,7 +2165,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Apaaprika.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 147,
@@ -2043,7 +2180,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Aparadisecardstcg.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 148,
@@ -2061,7 +2199,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Aplayourgames.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 149,
@@ -2075,12 +2214,13 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Apoke-maat.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 150,
       "winkel": "PokéFamily",
-      "url": "https://pokefamily.nl/",
+      "url": "https://pokefamily.nl/products/disney-lorcana-archazias-island-booster-box",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -2089,7 +2229,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Apokefamily.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 151,
@@ -2103,7 +2244,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Apurperendraak.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 152,
@@ -2117,12 +2259,13 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Arenexx.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 153,
       "winkel": "ShibeTCG",
-      "url": "https://shibetcg.com/",
+      "url": "https://shibetcg.com/lorcana/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -2131,12 +2274,13 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Ashibetcg.com+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 154,
       "winkel": "Side7",
-      "url": "https://side7.nl/",
+      "url": "https://side7.nl/collections/disney-lorcana",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -2145,7 +2289,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Aside7.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 155,
@@ -2159,7 +2304,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Aspeedytoys.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 156,
@@ -2173,12 +2319,13 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Amijnspeeleiland.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 157,
       "winkel": "Spel en Meer",
-      "url": "https://spelenmeer.nl/",
+      "url": "https://spelenmeer.nl/tradingcardgames-lorcana/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -2187,7 +2334,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Aspelenmeer.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 158,
@@ -2201,7 +2349,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Aspelkwartier.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 159,
@@ -2215,7 +2364,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Atitanhobbygames.com+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 160,
@@ -2233,7 +2383,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Atcgcenter.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 161,
@@ -2247,7 +2398,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Atradingcardgenie.com+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 162,
@@ -2261,7 +2413,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Aurbancardhouse.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 163,
@@ -2275,7 +2428,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Avalhallaboardgames.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 164,
@@ -2289,12 +2443,13 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Avendettaspellencentrum.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 165,
       "winkel": "Welpie Toys",
-      "url": "https://welpietoys.nl/",
+      "url": "https://welpietoys.nl/pc/disney-lorcana/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -2303,7 +2458,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Awelpietoys.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 166,
@@ -2317,7 +2473,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Ayu-gi-wang.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 168,
@@ -2334,7 +2491,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Acardknights.de+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 170,
@@ -2351,7 +2509,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Agoosegames.de+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 171,
@@ -2368,7 +2527,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Aholotablehub.de+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 172,
@@ -2386,7 +2546,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Aspellen-direct.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 174,
@@ -2400,7 +2561,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Aspelschuur.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 175,
@@ -2414,7 +2576,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Adespelletjesvrienden.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 176,
@@ -2428,7 +2591,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Agame-shock.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 177,
@@ -2445,7 +2609,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Ameeplesbordspellen.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 178,
@@ -2459,7 +2624,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Acultofthenew.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 179,
@@ -2473,7 +2639,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Accgwinkel.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 180,
@@ -2487,7 +2654,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Atabletopkingdom.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 181,
@@ -2501,7 +2669,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Atabletopkingdom.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 182,
@@ -2515,7 +2684,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Aspellenhuis.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 183,
@@ -2528,7 +2698,8 @@
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=%22MP+Trade+-+Maximus%22+Nederland+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     },
     {
       "id": 184,
@@ -2545,7 +2716,8 @@
       "firecrawl_poging": true,
       "zoekroute": "https://www.google.com/search?q=site%3Aprizecards.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
-      "zoeksignaal": false
+      "zoeksignaal": false,
+      "betrouwbaarheid": 0
     }
   ]
 }
