@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, urlencode, parse_qsl, urlunsplit
-from urllib.request import Request, urlopen
+from urllib.request import Request, urlopen, HTTPRedirectHandler, build_opener
 
 DATABASE = Path("lorcana_winkeldatabase.csv")
 TRIAL = Path("runs/2026-11-27-eenmalige-preorderproef.csv")
@@ -29,12 +29,15 @@ class ShopPage(HTMLParser):
         self.links = []
         self.structured = []
         self.visible = []
+        self.title = ''
+        self.in_title = False
         self.script = False
         self.json_script = False
         self.style = False
 
     def handle_starttag(self, tag, attrs):
         fields = dict(attrs)
+        if tag == 'title': self.in_title = True
         if tag == "a" and fields.get("href"):
             self.links.append(fields["href"])
         if tag == "script":
@@ -44,12 +47,14 @@ class ShopPage(HTMLParser):
             self.style = True
 
     def handle_endtag(self, tag):
+        if tag == 'title': self.in_title = False
         if tag == "script":
             self.script = self.json_script = False
         if tag == "style":
             self.style = False
 
     def handle_data(self, data):
+        if self.in_title: self.title += data
         if self.json_script:
             try:
                 self.structured.append(json.loads(data))
@@ -106,11 +111,17 @@ def product_url_allowed(url):
     except (ValueError, TypeError):
         return False
 
+class SafeRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not product_url_allowed(newurl) or not same_site(host(req.full_url),host(newurl)):
+            raise ValueError("Unsafe redirect blocked before request")
+        return super().redirect_request(req,fp,code,msg,headers,newurl)
+
 def read_page(url):
     if not product_url_allowed(url):
         raise ValueError("Conflicting or unsafe product URL")
     request = Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; LorcanaAvailabilityCheck/1.0)"})
-    with urlopen(request, timeout=8) as response:
+    with build_opener(SafeRedirect()).open(request, timeout=8) as response:
         encoding = response.headers.get_content_charset() or "utf-8"
         body = response.read(1_500_000).decode(encoding, errors="replace")
         final_url = response.geturl()
@@ -216,7 +227,7 @@ def inspect_store(store):
         if routes:
             checked = inspect_store(store | {"url":routes[0],"fallback":routes[1:],"platform_checked":True})
             if evidence and checked["status"] in {"onbekend","technische_fout","geen_route","uitverkocht"}:
-                return checked | evidence[0] | {"poging":True,"eigen_site":True}
+                return checked | evidence[0] | {"poging":True,"eigen_site":True,"bewijs_conflict":checked["status"]=="uitverkocht"}
             return checked
     return search_fallback(store, result) if result["status"] in {"onbekend", "technische_fout"} else result
 
@@ -437,7 +448,7 @@ def search_fallback(store, result):
             try:
                 final, product = read_page(candidate)
                 result.update(url=final,eigen_site=True)
-                result = apply_fetch(store,result,[{"url":final,"title":candidate.replace("-"," "),"text":" ".join(product.visible)}])
+                result = apply_fetch(store,result,[{"url":final,"title":product.title,"text":" ".join(product.visible)}])
                 result.pop("tinyfish_fetch",None)
                 if result["status"].startswith("kans_") or result["status"] in {"binnenkort","uitverkocht"}:
                     return result
@@ -452,7 +463,7 @@ def search_fallback(store, result):
 def browser_candidate(store, result):
     if os.environ.get("ENABLE_BROWSER") != "1":
         return result
-    candidate = result.get("kandidaat_url") or store["url"]
+    candidate = next((u for u in (result.get("kandidaat_url"),result.get("url"),store["url"]) if u and product_url_allowed(u) and EXACT.search(u) and COLLECTOR.search(u)), "")
     if not candidate or not product_url_allowed(candidate) or not EXACT.search(candidate) or not COLLECTOR.search(candidate):
         return result
     try:
