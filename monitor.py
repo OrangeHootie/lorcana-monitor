@@ -403,7 +403,7 @@ def search_fallback(store, result):
         except Exception as error:
             result.setdefault("fouten", []).append("Firecrawl: " + type(error).__name__)
     if os.environ.get("ENABLE_PAID_FALLBACK") == "1" and not fire_stopped:
-        candidate = result.get("kandidaat_url") or store["url"]
+        candidate = next((u for u in (result.get("kandidaat_url"),result.get("url"),store["url"]) if u and product_url_allowed(u) and EXACT.search(u) and COLLECTOR.search(u)), "")
         if candidate and product_url_allowed(candidate) and store["domein"] and same_site(store["domein"],host(candidate)) and EXACT.search(candidate):
             try:
                 hits = firecrawl_scrape(candidate)
@@ -466,6 +466,8 @@ def browser_candidate(store, result):
             def guard(route):
                 try:
                     safe_read_url(route.request.url)
+                    if route.request.is_navigation_request() and not same_site(store["domein"],host(route.request.url)):
+                        raise ValueError("Cross-site navigation")
                     if route.request.method not in {"GET","HEAD"}:
                         raise ValueError("Non-read request")
                     route.continue_()
@@ -480,6 +482,10 @@ def browser_candidate(store, result):
             result=apply_fetch(store,result,[{"url":page.url,"title":title,"text":body}])
             result.pop("tinyfish_fetch",None)
             result["browser_poging"]=True
+            buttons=page.get_by_role("button",name=re.compile(r"add to cart|in winkelwagen|in den warenkorb|ajouter au panier|pre.?order|vorbestellen|bestellen",re.I))
+            result["actieve_bestelknop"]=any(buttons.nth(i).is_visible() and buttons.nth(i).is_enabled() for i in range(min(buttons.count(),30)))
+            if result["actieve_bestelknop"] and result["status"]=="kans_onvolledig":
+                result["browser_positief"]=True
             browser.close()
     except Exception as e:
         result.setdefault("fouten",[]).append("Browser: "+type(e).__name__)
@@ -526,7 +532,7 @@ def main():
     def safe_inspect(store):
         try:
             result=inspect_store(store)
-            if result["status"] in {"onbekend","technische_fout","kans_onvolledig"}:
+            if result["status"] in {"onbekend","technische_fout","kans_onvolledig","kans_open"}:
                 result=browser_candidate(store,result)
             return result
         except Exception as error:
