@@ -131,6 +131,21 @@ class MonitorTests(unittest.TestCase):
     def test_german_related_purchase_not_evidence(self):
         hit={"url":"https://example.com/product","title":"Into the Inkdark Collector Booster Box","text":"12 Collector Boosters Englisch. Vorbestellbar.\n## KUNDEN KAUFTEN AUCH\nIn den Warenkorb"}
         self.assertEqual(m.apply_fetch({"domein":"example.com"},{"status":"onbekend"},[hit])["status"],"onbekend")
+    def test_render_merge_and_freshness(self):
+        from combine_report import merge
+        from datetime import datetime, timezone, timedelta
+        url="https://example.com/into-the-inkdark-collector-booster-box"
+        def direct():
+            return {"totaal":1,"direct_geprobeerd":1,"winkels":[{"id":1,"winkel":"Example","land":"NL","url":url,"eigen_site":True,"status":"uitverkocht"}]}
+        evidence={"id":1,"winkel":"Example","land":"NL","url":url,"status":"kans_onvolledig"}
+        render={"status":"ok","einde_utc":datetime.now(timezone.utc).isoformat(),"winkels":[evidence]}
+        result=merge(direct(),{},"test",render)
+        self.assertEqual(result["render_bewijzen"],1)
+        self.assertTrue(result["kansen_nader_verifieren"][0]["bewijs_conflict"])
+        self.assertEqual(merge(direct(),{},"test",render | {"einde_utc":(datetime.now(timezone.utc)-timedelta(hours=1)).isoformat()})["render_bewijzen"],0)
+        self.assertEqual(merge(direct(),{},"test",render | {"winkels":[evidence | {"url":"https://other.com/into-the-inkdark-collector-booster-box"}]})["render_bewijzen"],0)
+        self.assertEqual(merge(direct(),{},"test",render | {"winkels":[evidence | {"wachtlijst":True}]})["kansen_nader_verifieren"],[])
+
     def test_foreign_domain(self):
         self.assertFalse(m.same_site("example.com","example.com.evil.org"))
 
