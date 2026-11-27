@@ -2,8 +2,26 @@ import json, os
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
+from urllib.request import build_opener, Request, HTTPRedirectHandler
+from monitor import product_url_allowed, EXACT, COLLECTOR
 
-def merge(direct, vercel, run_id):
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self,*args,**kwargs): return None
+
+def fetch_render():
+    try:
+        with build_opener(NoRedirect()).open(Request('https://lorcana-monitor-backup.onrender.com/health',headers={'Accept':'application/json'}),timeout=12) as response:
+            return json.loads(response.read(200000))
+    except Exception as exc:
+        return {'status':'error','error':type(exc).__name__}
+
+def fresh_render(data, now):
+    try:
+        age=(now-datetime.fromisoformat(data['einde_utc'])).total_seconds()
+        return data.get('status')=='ok' and 0<=age<=900 and isinstance(data.get('winkels'),list)
+    except (KeyError,ValueError,TypeError): return False
+
+def merge(direct, vercel, run_id, render=None):
     shops=direct["winkels"]
     assert len(shops)==direct["totaal"]==direct["direct_geprobeerd"]
     assert len({s["id"] for s in shops})==len(shops)
@@ -28,11 +46,27 @@ def merge(direct, vercel, run_id):
         shop["vercel_bewijs"]=evidence
         if any(s.rsplit("/",1)[-1].lower() in {"instock","preorder"} for s in evidence.get("signals",[])):
             candidates.append({"winkel":shop["winkel"],"url":evidence["url"],"status":"kans_onvolledig","bron":"vercel","bewijs_conflict":shop.get("status")=="uitverkocht"})
-    return dict(direct,winkelprofielen=profiles,github_run_id=run_id,github_run_attempt=os.getenv("GITHUB_RUN_ATTEMPT",""),vercel_status=vercel.get("status"),kansen_nader_verifieren=candidates,rapport_utc=datetime.now(timezone.utc).isoformat())
+    render=render or {"status":"not_checked"}
+    render_count=0
+    if fresh_render(render,now):
+        by_id={s["id"]:s for s in shops}
+        for evidence in render["winkels"]:
+            shop=by_id.get(evidence.get("id"))
+            if not shop or shop["winkel"]!=evidence.get("winkel") or shop.get("land")!=evidence.get("land"): continue
+            url=evidence.get("url","")
+            if not product_url_allowed(url) or not EXACT.search(url) or not COLLECTOR.search(url): continue
+            if urlsplit(url).hostname!=urlsplit(shop.get("url","")).hostname: continue
+            shop["render_bewijs"]=evidence
+            render_count+=1
+            if evidence.get("status","").startswith("kans_") and not evidence.get("wachtlijst") and not shop.get("wachtlijst"):
+                candidates.append({"winkel":shop["winkel"],"url":url,"status":"kans_onvolledig","bron":"render","bewijs_conflict":shop.get("status") in {"uitverkocht","binnenkort"}})
+    elif render.get("status")=="ok":
+        render={"status":"stale_or_invalid"}
+    return dict(direct,render_status=render.get("status"),render_bewijzen=render_count,winkelprofielen=profiles,github_run_id=run_id,github_run_attempt=os.getenv("GITHUB_RUN_ATTEMPT",""),vercel_status=vercel.get("status"),kansen_nader_verifieren=candidates,rapport_utc=datetime.now(timezone.utc).isoformat())
 
 if __name__=="__main__":
     p=Path("runs")
-    result=merge(json.loads((p/"latest-direct.json").read_text()),json.loads((p/"latest-vercel.json").read_text()),os.environ["GITHUB_RUN_ID"])
+    result=merge(json.loads((p/"latest-direct.json").read_text()),json.loads((p/"latest-vercel.json").read_text()),os.environ["GITHUB_RUN_ID"],fetch_render())
     tmp=p/"latest-report.tmp"
     tmp.write_text(json.dumps(result,ensure_ascii=False,indent=2))
     tmp.replace(p/"latest-report.json")
