@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 from urllib.request import build_opener, Request, HTTPRedirectHandler
-from monitor import product_url_allowed, EXACT, COLLECTOR
+from monitor import product_url_allowed, candidate_route, same_site, host
 
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs): return None
@@ -54,15 +54,21 @@ def merge(direct, vercel, run_id, render=None):
             shop=by_id.get(evidence.get("id"))
             if not shop or shop["winkel"]!=evidence.get("winkel") or shop.get("land")!=evidence.get("land"): continue
             url=evidence.get("url","")
-            if not product_url_allowed(url) or not EXACT.search(url) or not COLLECTOR.search(url): continue
-            if urlsplit(url).hostname!=urlsplit(shop.get("url","")).hostname: continue
+            if not candidate_route(url): continue
+            if not same_site(host(url),host(shop.get("url",""))): continue
             shop["render_bewijs"]=evidence
             render_count+=1
+            if shop.get("status") in {"onbekend","technische_fout","geen_route"} and evidence.get("eigen_site") and evidence.get("status") in {"uitverkocht","binnenkort"}:
+                shop.update(status=evidence["status"], url=url, status_bron="render", betrouwbaarheid=2)
+                if evidence.get("wachtlijst"): shop.update(wachtlijst=True,actieve_bestelknop=False)
             if evidence.get("status","").startswith("kans_") and not evidence.get("wachtlijst") and not shop.get("wachtlijst"):
                 candidates.append({"winkel":shop["winkel"],"url":url,"status":"kans_onvolledig","bron":"render","bewijs_conflict":shop.get("status") in {"uitverkocht","binnenkort"}})
     elif render.get("status")=="ok":
         render={"status":"stale_or_invalid"}
-    return dict(direct,render_status=render.get("status"),render_bewijzen=render_count,winkelprofielen=profiles,github_run_id=run_id,github_run_attempt=os.getenv("GITHUB_RUN_ATTEMPT",""),vercel_status=vercel.get("status"),kansen_nader_verifieren=candidates,rapport_utc=datetime.now(timezone.utc).isoformat())
+    known=sum(s.get("status") in {"uitverkocht","binnenkort","kans_open"} for s in shops)
+    for profile,shop in zip(profiles,shops):
+        profile["status"]=shop.get("status")
+    return dict(direct,productstatus_bekend=known,onbeslist=len(shops)-known,render_status=render.get("status"),render_bewijzen=render_count,winkelprofielen=profiles,github_run_id=run_id,github_run_attempt=os.getenv("GITHUB_RUN_ATTEMPT",""),vercel_status=vercel.get("status"),kansen_nader_verifieren=candidates,rapport_utc=datetime.now(timezone.utc).isoformat())
 
 if __name__=="__main__":
     p=Path("runs")
