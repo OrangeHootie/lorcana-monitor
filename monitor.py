@@ -256,10 +256,12 @@ def apply_fetch(store, result, hits):
         if not visible:
             continue
         result.update(eigen_site=True, poging=True, tinyfish_fetch=True)
-        if EXACT.search(title) and COLLECTOR.search(title) and PACKS.search(visible) and ENGLISH.search(visible):
+        primary = re.split(r"(?im)^#{1,3} .*?(?:gerelateerde|related|ähnliche|produits associés)",visible)[0]
+        if re.search(r"inklands|24[-_ ](?:boosters?|packs)",urlsplit(url).path,re.I):
+            continue
+        if EXACT.search(title) and COLLECTOR.search(title) and PACKS.search(primary) and ENGLISH.search(primary):
             result["url"] = url
             result["status"] = "kans_onvolledig"
-            primary = re.split(r"(?im)^#{1,3} .*?(?:gerelateerde|related|ähnliche|produits associés)",visible)[0]
             if re.search(r"uitverkocht|sold out|ausverkauft|épuisé",primary,re.I) and not re.search(r"add to cart|in winkelwagen|in den warenkorb",primary,re.I):
                 result["status"] = "uitverkocht"
             if re.search(r"prijs en voorraad volgen|coming soon|binnenkort beschikbaar",primary,re.I):
