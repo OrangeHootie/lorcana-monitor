@@ -39,7 +39,7 @@ class MonitorTests(unittest.TestCase):
         from unittest.mock import patch, MagicMock
         import json
         responses=[]
-        for data in [{"resources":{"results":{"products":[{"title":"Into the Inkdark Collector Booster Box","url":"/products/inkdark"},{"title":"Into the Inkdark single booster","url":"/single"}]}}},[{"name":"Into the Inkdark Collector Display","permalink":"https://example.com/display"}]]:
+        for data in [{"resources":{"results":{"products":[{"title":"Into the Inkdark Collector Booster Box","url":"/products/inkdark"},{"title":"Into the Inkdark single booster","url":"/single"}]}}},{"title":"Into the Inkdark Collector Booster Box","description":"12 Collector Boosters English","variants":[{"title":"English","available":False}]},[{"name":"Into the Inkdark Collector Display","permalink":"https://example.com/display"}]]:
             response=MagicMock()
             response.__enter__.return_value=response
             response.geturl.return_value="https://example.com/"
