@@ -184,6 +184,47 @@ def tinyfish_search(query, land):
                 tiny_stopped = True
             raise
 
+fetch_lock = threading.Lock()
+fetch_stopped = False
+
+def tinyfish_fetch(urls):
+    global fetch_stopped
+    key = os.environ.get("TINYFISH_API_KEY")
+    if not key or fetch_stopped:
+        return []
+    with fetch_lock:
+        if fetch_stopped:
+            return []
+        req = Request("https://api.fetch.tinyfish.ai", data=json.dumps({"urls":urls[:10],"format":"markdown","links":True,"ttl":0}).encode(), headers={"X-API-Key":key,"Content-Type":"application/json"})
+        try:
+            with urlopen(req, timeout=40) as response:
+                return json.load(response).get("results", [])
+        except HTTPError as error:
+            if error.code in {401,403,429}:
+                fetch_stopped = True
+            raise
+
+def apply_fetch(store, result, hits):
+    for hit in hits:
+        url = hit.get("final_url") or hit.get("url","")
+        if not store["domein"] or not same_site(store["domein"], host(url)):
+            continue
+        title = hit.get("title","")
+        visible = hit.get("text","")
+        if not visible:
+            continue
+        result.update(eigen_site=True, poging=True, tinyfish_fetch=True)
+        if EXACT.search(title) and COLLECTOR.search(title) and PACKS.search(visible) and ENGLISH.search(visible):
+            result["url"] = url
+            result["status"] = "kans_onvolledig"
+            primary = re.split(r"(?im)^#{1,3} .*?(?:gerelateerde|related|ähnliche|produits associés)",visible)[0]
+            if re.search(r"uitverkocht|sold out|ausverkauft|épuisé",primary,re.I) and not re.search(r"add to cart|in winkelwagen|in den warenkorb",primary,re.I):
+                result["status"] = "uitverkocht"
+            if re.search(r"prijs en voorraad volgen|coming soon|binnenkort beschikbaar",primary,re.I):
+                result["status"] = "binnenkort"
+            return result
+    return result
+
 def firecrawl_search(query):
     key = os.environ.get("FIRECRAWL_API_KEY")
     if not key:
@@ -222,6 +263,15 @@ def search_fallback(store, result):
                     result.setdefault("fouten", []).append(type(error).__name__)
     except Exception as error:
         result.setdefault("fouten", []).append("TinyFish: " + type(error).__name__)
+    try:
+        urls = list(dict.fromkeys(u for u in [result.get("kandidaat_url"),store["url"],*store["fallback"]] if u))
+        if urls:
+            hits = tinyfish_fetch(urls)
+            result = apply_fetch(store,result,hits)
+            if result["status"] not in {"onbekend","technische_fout","geen_route"}:
+                return result
+    except Exception as error:
+        result.setdefault("fouten", []).append("TinyFetch: " + type(error).__name__)
     # Search index is discovery only; never infer stock from snippets.
     if store["domein"] and os.environ.get("FIRECRAWL_API_KEY") and os.environ.get("ENABLE_PAID_FALLBACK") == "1":
         try:
