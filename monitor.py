@@ -17,7 +17,7 @@ TRIAL = Path("runs/2026-11-27-eenmalige-preorderproef.csv")
 LATEST = Path("runs/latest-direct.json")
 EXACT = re.compile(r"inkdark|donkere[\s_-]+inkt|dunkeltinte|encre[\s_-]+sombre", re.I)
 COLLECTOR = re.compile(r"collector[\s_-]+(?:boosters?[\s_-]+)?(?:box|display)|(?:display|présentoir|bo[iî]te)[\s_-]+(?:de[\s_-]+)?(?:boosters?[\s_-]+)?collector", re.I)
-PACKS = re.compile(r"\b12\s*(?:x\s*)?(?:collector[\s-]+boosters?|boosters?[\s-]+collector)\b", re.I)
+PACKS = re.compile(r"\b12\s*(?:x\s*)?(?:collector[\s-]+boosters?|boosters?[\s-]+collector|sammler[\s-]*boosters?)\b", re.I)
 ENGLISH = re.compile(r"\b(?:engels(?:talig)?|english|englisch|anglais|EN)\b", re.I)
 OPEN = {"instock", "preorder", "limitedavailability", "onlineonly"}
 CLOSED = {"outofstock", "soldout", "discontinued"}
@@ -249,7 +249,7 @@ def inspect_store(store):
             price = offer.get("price")
             currency = offer.get("priceCurrency")
             if availability in OPEN:
-                status = "kans_open" if PACKS.search(visible) and ENGLISH.search(visible) and price else "kans_onvolledig"
+                status = "kans_onvolledig"
                 return result | {"status": status, "prijs": price, "valuta": currency}
         if offers and PACKS.search(visible) and ENGLISH.search(visible) and all(str(item["availability"]).split("/")[-1].lower() in CLOSED for item in offers):
             return result | {"status": "uitverkocht"}
