@@ -99,14 +99,22 @@ def safe_read_url(url):
         raise ValueError("Mutating query blocked")
     return url
 
+def product_url_allowed(url):
+    try:
+        safe_read_url(url)
+        return not bool(re.search(r"inklands|24[-_ ](?:boosters?|packs)",urlsplit(url).path,re.I))
+    except (ValueError, TypeError):
+        return False
+
 def read_page(url):
-    url = safe_read_url(url)
+    if not product_url_allowed(url):
+        raise ValueError("Conflicting or unsafe product URL")
     request = Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; LorcanaAvailabilityCheck/1.0)"})
     with urlopen(request, timeout=8) as response:
         encoding = response.headers.get_content_charset() or "utf-8"
         body = response.read(1_500_000).decode(encoding, errors="replace")
         final_url = response.geturl()
-    if not same_site(host(url), host(final_url)):
+    if not product_url_allowed(final_url) or not same_site(host(url), host(final_url)):
         raise ValueError("Omleiding naar ander domein")
     page = ShopPage()
     page.feed(body)
@@ -135,7 +143,8 @@ def platform_routes(store):
                 title=item.get("title") or item.get("name","")
                 url=urljoin(base,item.get("url") or item.get("permalink",""))
                 if EXACT.search(title) and COLLECTOR.search(title) and same_site(domain,host(url)):
-                    routes.append(safe_read_url(url))
+                    if product_url_allowed(url):
+                        routes.append(url)
         except Exception:
             continue
     return list(dict.fromkeys(routes))
@@ -188,7 +197,7 @@ def inspect_store(store):
         ]
         queue = [
             candidate for candidate in dict.fromkeys(candidates + queue)
-            if urlsplit(candidate).scheme == "https"
+            if product_url_allowed(candidate)
             and same_site(host(final_url), host(candidate))
             and candidate not in seen
         ]
@@ -257,7 +266,7 @@ def apply_fetch(store, result, hits):
             continue
         result.update(eigen_site=True, poging=True, tinyfish_fetch=True)
         primary = re.split(r"(?im)^#{1,3} .*?(?:gerelateerde|related|ähnliche|produits associés)",visible)[0]
-        if re.search(r"inklands|24[-_ ](?:boosters?|packs)",urlsplit(url).path,re.I):
+        if not product_url_allowed(url):
             continue
         if EXACT.search(title) and COLLECTOR.search(title) and PACKS.search(primary) and ENGLISH.search(primary):
             result["url"] = url
@@ -326,7 +335,7 @@ def search_fallback(store, result):
             result["tinyfish_hits"] = len(hits)
             for hit in hits:
                 candidate = hit.get("url", "")
-                if not store["domein"] or not candidate.startswith("https://") or not same_site(store["domein"], host(candidate)):
+                if not store["domein"] or not product_url_allowed(candidate) or not same_site(store["domein"], host(candidate)):
                     continue
                 if not EXACT.search(candidate + " " + hit.get("title", "")) or not COLLECTOR.search(candidate + " " + hit.get("title", "")):
                     continue
@@ -346,7 +355,7 @@ def search_fallback(store, result):
     except Exception as error:
         result.setdefault("fouten", []).append("TinyFish: " + type(error).__name__)
     try:
-        urls = list(dict.fromkeys(u for u in [result.get("kandidaat_url"),store["url"],*store["fallback"]] if u))
+        urls = list(dict.fromkeys(u for u in [result.get("kandidaat_url"),store["url"],*store["fallback"]] if u and product_url_allowed(u)))
         if urls:
             hits = tinyfish_fetch(urls)
             result = apply_fetch(store,result,hits)
@@ -361,7 +370,7 @@ def search_fallback(store, result):
             result["firecrawl_poging"] = True
             for hit in hits:
                 candidate = hit.get("url", "")
-                if not candidate.startswith("https://") or not same_site(store["domein"], host(candidate)):
+                if not product_url_allowed(candidate) or not same_site(store["domein"], host(candidate)):
                     continue
                 if not EXACT.search(candidate + " " + hit.get("title", "")) or not COLLECTOR.search(candidate + " " + hit.get("title", "")):
                     continue
@@ -381,7 +390,7 @@ def search_fallback(store, result):
             result.setdefault("fouten", []).append("Firecrawl: " + type(error).__name__)
     if os.environ.get("ENABLE_PAID_FALLBACK") == "1" and not fire_stopped:
         candidate = result.get("kandidaat_url") or store["url"]
-        if candidate and store["domein"] and same_site(store["domein"],host(candidate)) and EXACT.search(candidate):
+        if candidate and product_url_allowed(candidate) and store["domein"] and same_site(store["domein"],host(candidate)) and EXACT.search(candidate):
             try:
                 hits = firecrawl_scrape(candidate)
                 if hits:
@@ -403,7 +412,7 @@ def search_fallback(store, result):
         from urllib.parse import parse_qs
         for href in page.links:
             candidate = parse_qs(urlsplit(href).query).get("q",[href])[0] if href.startswith("/url?") else href
-            if not candidate.startswith("https://") or not EXACT.search(candidate) or not COLLECTOR.search(candidate):
+            if not product_url_allowed(candidate) or not EXACT.search(candidate) or not COLLECTOR.search(candidate):
                 continue
             if not store["domein"]:
                 result.setdefault("onbevestigde_domeinkandidaten",[]).append(candidate)
@@ -430,7 +439,7 @@ def browser_candidate(store, result):
     if os.environ.get("ENABLE_BROWSER") != "1":
         return result
     candidate = result.get("kandidaat_url") or store["url"]
-    if not candidate or not EXACT.search(candidate) or not COLLECTOR.search(candidate):
+    if not candidate or not product_url_allowed(candidate) or not EXACT.search(candidate) or not COLLECTOR.search(candidate):
         return result
     try:
         safe_read_url(candidate)
@@ -439,7 +448,7 @@ def browser_candidate(store, result):
         from playwright.sync_api import sync_playwright
         with sync_playwright() as p:
             browser=p.chromium.launch(headless=True)
-            page=browser.new_page()
+            page=browser.new_page(service_workers="block")
             def guard(route):
                 try:
                     safe_read_url(route.request.url)
@@ -450,7 +459,7 @@ def browser_candidate(store, result):
                     route.abort()
             page.route("**/*",guard)
             page.goto(candidate,wait_until="domcontentloaded",timeout=12000)
-            if not same_site(store["domein"],host(page.url)):
+            if not product_url_allowed(page.url) or not same_site(store["domein"],host(page.url)):
                 return result
             title=page.title()
             body=page.locator("body").inner_text(timeout=5000)
