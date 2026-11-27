@@ -10,6 +10,7 @@ on:
       - .github/workflows/lorcana-preorder.yml
       - monitor.py
       - test_monitor.py
+      - monitoring_integrations.py
 
 permissions:
   contents: write
@@ -29,7 +30,7 @@ jobs:
           fetch-depth: 0
       - name: Install browser fallback
         run: |
-          python3 -m pip install playwright
+          python3 -m pip install playwright 'posthog>=8,<9'
           python3 -m playwright install --with-deps chromium
       - name: Controleer winkels
         env:
@@ -38,12 +39,20 @@ jobs:
           ENABLE_PAID_FALLBACK: '1'
           FIRECRAWL_MAX_CALLS: '0'
           ENABLE_BROWSER: '1'
+          ENABLE_POSTHOG: ${{ vars.ENABLE_POSTHOG }}
+          POSTHOG_PROJECT_API_KEY: ${{ secrets.POSTHOG_PROJECT_API_KEY }}
+          POSTHOG_HOST: ${{ vars.POSTHOG_HOST }}
+          ENABLE_GMAIL_ALERTS: ${{ vars.ENABLE_GMAIL_ALERTS }}
+          GMAIL_SENDER: ${{ secrets.GMAIL_SENDER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          GMAIL_RECIPIENT: ${{ secrets.GMAIL_RECIPIENT }}
         shell: bash
         run: |
           set -o pipefail
           python3 -m py_compile monitor.py
           python3 -m unittest -v test_monitor
           python3 monitor.py | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 -c 'import json, monitoring_integrations as i; print(i.publish(json.load(open("runs/latest-direct.json"))))'
       - name: Bewaar laatste meting
         if: always()
         run: |
