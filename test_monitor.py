@@ -88,6 +88,16 @@ class MonitorTests(unittest.TestCase):
         self.assertEqual(m.confidence_level({"status":"kans_open","actieve_bestelknop":True,"bewijs_conflict":True}),3)
         self.assertEqual(m.confidence_level({"status":"uitverkocht"}),2)
         self.assertEqual(m.confidence_level({"status":"onbekend"}),0)
+    def test_redirect_guard(self):
+        from urllib.request import Request
+        handler=m.SafeRedirect()
+        for target in ["https://example.com/product?add-to-cart=123","https://evil.org/product","http://example.com/product"]:
+            with self.assertRaises(ValueError):
+                handler.redirect_request(Request("https://example.com/product"),None,302,"",{},target)
+    def test_real_title(self):
+        page=m.ShopPage()
+        page.feed("<html><title>Actual product title</title><body>Other text</body></html>")
+        self.assertEqual(page.title,"Actual product title")
     def test_foreign_domain(self):
         self.assertFalse(m.same_site("example.com","example.com.evil.org"))
 
