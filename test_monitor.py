@@ -98,6 +98,16 @@ class MonitorTests(unittest.TestCase):
         page=m.ShopPage()
         page.feed("<html><title>Actual product title</title><body>Other text</body></html>")
         self.assertEqual(page.title,"Actual product title")
+    def test_shopify_variants(self):
+        product={"title":"Into the Inkdark Collector Booster Box","description":"12 Collector Boosters","variants":[{"title":"German","available":True},{"title":"English","available":False}]}
+        self.assertEqual(m.shopify_variant_evidence(product,"https://example.com/products/inkdark"),[])
+        product["variants"][1].update(available=True,sku="TEST-EN",barcode="TEST")
+        evidence=m.shopify_variant_evidence(product,"https://example.com/products/inkdark")
+        self.assertEqual(len(evidence),1)
+        self.assertEqual(evidence[0]["sku"],"TEST-EN")
+    def test_confidence_extended(self):
+        self.assertEqual(m.confidence_level({"status":"niet_gevonden"}),1)
+        self.assertEqual(m.confidence_level({"status":"kans_open","actieve_bestelknop":True,"verzending_nederland_bevestigd":True,"onafhankelijk_bevestigd":True,"prijs":400}),5)
     def test_foreign_domain(self):
         self.assertFalse(m.same_site("example.com","example.com.evil.org"))
 
