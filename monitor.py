@@ -186,7 +186,7 @@ def platform_routes(store):
     ]
     for path, kind in endpoints:
         try:
-            with urlopen(Request(base+path,headers={"Accept":"application/json","User-Agent":"LorcanaAvailabilityCheck/1.0"}),timeout=5) as response:
+            with build_opener(SafeRedirect()).open(Request(base+path,headers={"Accept":"application/json","User-Agent":"LorcanaAvailabilityCheck/1.0"}),timeout=5) as response:
                 if not same_site(domain,host(response.geturl())):
                     continue
                 data=json.loads(response.read(500000))
@@ -400,7 +400,7 @@ def firecrawl_search(query):
 
 
 def search_fallback(store, result):
-    query = (("site:" + store["domein"]) if store["domein"] else ('"' + store["winkel"] + '" ' + {"NL":"Nederland","DE":"Deutschland","BE":"België"}[store["land"]])) + ' Lorcana "Into the Inkdark" collector'
+    query = (("site:" + store["domein"]) if store["domein"] else ('"' + store["winkel"] + '" ' + {"NL":"Nederland","DE":"Deutschland","BE":"België"}[store["land"]])) + ' Lorcana ("Into the Inkdark" OR "In die Dunkeltinte" OR "donkere inkt" OR "encre sombre") collector'
     try:
         hits = tinyfish_search(query, store["land"])
         if hits is not None:
