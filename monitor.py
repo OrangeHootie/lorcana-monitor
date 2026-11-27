@@ -227,11 +227,21 @@ def apply_fetch(store, result, hits):
 
 fire_stopped = False
 fire_lock = threading.Lock()
+fire_budget = int(os.environ.get('FIRECRAWL_MAX_CALLS','0'))
+budget_lock = threading.Lock()
+
+def take_fire_budget():
+    global fire_budget
+    with budget_lock:
+        if fire_stopped or fire_budget <= 0:
+            return False
+        fire_budget -= 1
+        return True
 
 def firecrawl_scrape(url):
     global fire_stopped
     key = os.environ.get("FIRECRAWL_API_KEY", "").strip()
-    if not key or fire_stopped:
+    if not key or not take_fire_budget():
         return []
     with fire_lock:
         if fire_stopped:
@@ -248,12 +258,18 @@ def firecrawl_scrape(url):
             raise
 
 def firecrawl_search(query):
+    global fire_stopped
     key = os.environ.get("FIRECRAWL_API_KEY", "").strip()
-    if not key:
+    if not key or not take_fire_budget():
         return []
     req = Request("https://api.firecrawl.dev/v2/search", data=json.dumps({"query":query,"limit":3}).encode(), headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"})
-    with urlopen(req, timeout=15) as response:
-        return json.load(response).get("data", {}).get("web", [])
+    try:
+        with urlopen(req, timeout=15) as response:
+            return json.load(response).get("data", {}).get("web", [])
+    except HTTPError as error:
+        if error.code in {401,402,403,429}:
+            fire_stopped = True
+        raise
 
 
 def search_fallback(store, result):
@@ -270,6 +286,7 @@ def search_fallback(store, result):
                     continue
                 if not EXACT.search(candidate + " " + hit.get("title", "")) or not COLLECTOR.search(candidate + " " + hit.get("title", "")):
                     continue
+                result["kandidaat_url"] = candidate
                 result["kandidaat_url"] = candidate
                 try:
                     final, page = read_page(candidate)
