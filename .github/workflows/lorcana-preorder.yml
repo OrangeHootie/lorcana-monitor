@@ -31,7 +31,8 @@ jobs:
         env:
           TINYFISH_API_KEY: ${{ secrets.TINYFISH_API_KEY }}
           FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
-          ENABLE_PAID_FALLBACK: '0'
+          ENABLE_PAID_FALLBACK: '1'
+          FIRECRAWL_MAX_CALLS: '0'
         shell: bash
         run: |
           set -o pipefail
