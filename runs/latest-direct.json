@@ -1,9 +1,9 @@
 {
-  "start_utc": "2026-11-27T20:47:59.230029+00:00",
-  "einde_utc": "2026-11-27T20:48:25.403528+00:00",
+  "start_utc": "2026-11-27T20:49:39.648919+00:00",
+  "einde_utc": "2026-11-27T20:50:05.142660+00:00",
   "totaal": 176,
   "direct_geprobeerd": 176,
-  "eigen_sites": 112,
+  "eigen_sites": 113,
   "kansen_nader_verifieren": [],
   "winkels": [
     {
@@ -453,12 +453,9 @@
       "url": "https://dobbelendwars.nl/",
       "land": "NL",
       "poging": true,
-      "eigen_site": false,
+      "eigen_site": true,
       "status": "onbekend",
       "prijs": null,
-      "fouten": [
-        "The read operation timed out"
-      ],
       "zoekroute": "https://www.google.com/search?q=site%3Adobbelendwars.nl+Lorcana+%22Into+the+Inkdark%22+collector",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false
@@ -2237,7 +2234,7 @@
     {
       "id": 173,
       "winkel": "TCG GEEK",
-      "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/?add-to-cart=2204",
+      "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/?add-to-cart=2206",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
