@@ -1,0 +1,70 @@
+{
+  "source": "TinyFish connector and user observation",
+  "date": "2026-11-27",
+  "product": "Into the Inkdark Collector Booster Box English 12 boosters",
+  "products": [
+    {
+      "winkel": "TBHstore",
+      "url": "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/",
+      "sku": "281026-1",
+      "status": "binnenkort"
+    },
+    {
+      "winkel": "TCG Geek",
+      "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+      "sku": "LOR-INKDARK-COLLECTOR-BOX",
+      "status": "uitverkocht"
+    },
+    {
+      "winkel": "Keepseven",
+      "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+      "status": "wachtlijst",
+      "status_source": "user observation",
+      "shipping_nl": true,
+      "shipping_eur": 14.99,
+      "shipping_source": "https://keepseven.de/versand-lieferung/"
+    }
+  ],
+  "technical_checks": [
+    {
+      "id": 8,
+      "status": "reached_title_conflict"
+    },
+    {
+      "id": 3,
+      "status": "reached_no_product_on_page"
+    },
+    {
+      "id": 18,
+      "status": "reached_no_product_on_page"
+    },
+    {
+      "id": 34,
+      "status": "reached_no_product_on_page"
+    },
+    {
+      "id": 14,
+      "status": "bot_blocked"
+    },
+    {
+      "id": 17,
+      "status": "bot_blocked"
+    },
+    {
+      "id": 23,
+      "status": "bot_blocked"
+    },
+    {
+      "id": 82,
+      "status": "target_unreachable"
+    },
+    {
+      "id": 88,
+      "status": "bot_blocked"
+    },
+    {
+      "id": 91,
+      "status": "invalid_url"
+    }
+  ]
+}
