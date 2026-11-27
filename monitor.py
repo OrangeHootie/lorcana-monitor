@@ -5,7 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import urljoin, urlsplit, urlencode
 from urllib.request import Request, urlopen
 
 DATABASE = Path("lorcana_winkeldatabase.csv")
@@ -99,10 +99,10 @@ def read_page(url):
 
 
 def inspect_store(store):
-    result = {key: store[key] for key in ("id", "winkel", "url")}
+    result = {key: store[key] for key in ("id", "winkel", "url", "land")}
     result |= {"poging": False, "eigen_site": False, "status": "geen_route", "prijs": None}
     if not store["url"]:
-        return result
+        return search_fallback(store, result)
 
     result["poging"] = True
     queue = list(dict.fromkeys([store["url"], *store["fallback"]]))
@@ -154,6 +154,22 @@ def inspect_store(store):
         result["fouten"] = errors
         if not result["eigen_site"]:
             result["status"] = "technische_fout"
+    return search_fallback(store, result) if result["status"] in {"onbekend", "technische_fout"} else result
+
+
+def search_fallback(store, result):
+    query = (("site:" + store["domein"]) if store["domein"] else ('"' + store["winkel"] + '" ' + {"NL":"Nederland","DE":"Deutschland","BE":"België"}[store["land"]])) + ' Lorcana "Into the Inkdark" collector'
+    url = "https://www.google.com/search?" + urlencode({"q": query})
+    result["zoekroute"] = url
+    result["poging"] = True
+    try:
+        _, page = read_page(url)
+        result["zoekresultaat_bereikt"] = True
+        result["status"] = "onbekend"
+        result["zoeksignaal"] = bool(EXACT.search(" ".join(page.visible)) and COLLECTOR.search(" ".join(page.visible)))
+    except Exception as error:
+        result.setdefault("fouten", []).append(str(error))
+        result["status"] = "technische_fout" if not result["eigen_site"] else "onbekend"
     return result
 
 
@@ -167,7 +183,7 @@ def make_stores():
     for position, row in enumerate(read_csv(DATABASE)):
         if row["land"] not in {"NL", "DE", "BE"}:
             continue
-        index = int(row.get("winkel_id") or position)
+        index = int(row["winkel_id"])
         previous = trial.get(index, {})
         if previous.get("winkel") != row["winkel"]:
             previous = {}
@@ -186,7 +202,7 @@ def make_stores():
             route for route in dict.fromkeys(options)
             if known and route.startswith("https://") and same_site(known, host(route))
         ]
-        yield {"id": index, "winkel": row["winkel"], "url": routes[0] if routes else "", "fallback": routes[1:]}
+        yield {"id": index, "land": row["land"], "domein": known, "winkel": row["winkel"], "url": routes[0] if routes else "", "fallback": routes[1:]}
 
 
 def main():
@@ -203,7 +219,15 @@ def main():
         "kansen_nader_verifieren": [row for row in results if row["status"].startswith("kans_")],
         "winkels": results,
     }
+    assert len({row["id"] for row in results}) == len(stores), "Dubbele winkel-ID"
+    stamp = started.strftime("%Y-%m-%dT%H%M%SZ")
+    with (LATEST.parent / (stamp + "-uurlijkse-preordercheck.csv")).open("w", encoding="utf-8", newline="") as handle:
+        fields = sorted(set().union(*(row.keys() for row in results)))
+        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(results)
     LATEST.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    assert all(row["poging"] for row in results), "Onvolledige pogingdekking"
     print(f"Directe pogingen: {summary['direct_geprobeerd']}/{summary['totaal']}; eigen sites: {summary['eigen_sites']}; signalen: {len(summary['kansen_nader_verifieren'])}")
 
 
