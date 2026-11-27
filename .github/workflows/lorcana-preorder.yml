@@ -41,7 +41,6 @@ jobs:
           python3 -m py_compile monitor.py
           python3 -m unittest -v test_monitor
           python3 monitor.py | tee -a "$GITHUB_STEP_SUMMARY"
-          python3 -c 'import json, monitoring_integrations as i; print(i.publish(json.load(open("runs/latest-direct.json"))))'
       - name: Vercel onafhankelijke controle
         if: always()
         env:
@@ -50,6 +49,12 @@ jobs:
         run: python3 vercel_fallback.py
       - name: Combineer rapportage
         run: python3 combine_report.py
+      - name: Publiceer gecombineerde kwaliteitsmeting
+        env:
+          ENABLE_POSTHOG: ${{ vars.ENABLE_POSTHOG }}
+          POSTHOG_PROJECT_API_KEY: ${{ secrets.POSTHOG_PROJECT_API_KEY }}
+          POSTHOG_HOST: ${{ vars.POSTHOG_HOST }}
+        run: python3 -c 'import json, monitoring_integrations as i; print(i.publish(json.load(open("runs/latest-report.json"))))'
       - name: Bewaar laatste meting
         if: success()
         run: |
