@@ -1,9 +1,9 @@
 {
-  "start_utc": "2026-11-27T14:26:51.775259+00:00",
-  "einde_utc": "2026-11-27T14:27:24.335333+00:00",
+  "start_utc": "2026-11-27T16:17:55.740950+00:00",
+  "einde_utc": "2026-11-27T16:18:19.434540+00:00",
   "totaal": 133,
   "direct_geprobeerd": 124,
-  "eigen_sites": 98,
+  "eigen_sites": 101,
   "kansen_nader_verifieren": [],
   "winkels": [
     {
@@ -306,12 +306,9 @@
       "winkel": "Dobbel & Dwars",
       "url": "https://dobbelendwars.nl/",
       "poging": true,
-      "eigen_site": false,
-      "status": "technische_fout",
-      "prijs": null,
-      "fouten": [
-        "The read operation timed out"
-      ]
+      "eigen_site": true,
+      "status": "onbekend",
+      "prijs": null
     },
     {
       "id": 34,
@@ -962,12 +959,9 @@
       "winkel": "Orks & Dorks",
       "url": "https://orksendorks.nl/",
       "poging": true,
-      "eigen_site": false,
-      "status": "technische_fout",
-      "prijs": null,
-      "fouten": [
-        "The read operation timed out"
-      ]
+      "eigen_site": true,
+      "status": "onbekend",
+      "prijs": null
     },
     {
       "id": 146,
@@ -1182,15 +1176,11 @@
     {
       "id": 173,
       "winkel": "TCG GEEK",
-      "url": "https://tcggeek.nl/product-categorie/lorcana-producten/into-the-inkdark/",
+      "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/#respond",
       "poging": true,
-      "eigen_site": false,
-      "status": "technische_fout",
-      "prijs": null,
-      "fouten": [
-        "<urlopen error [Errno 101] Network is unreachable>",
-        "<urlopen error [Errno 101] Network is unreachable>"
-      ]
+      "eigen_site": true,
+      "status": "onbekend",
+      "prijs": null
     },
     {
       "id": 174,
