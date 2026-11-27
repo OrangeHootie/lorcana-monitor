@@ -113,6 +113,33 @@ def read_page(url):
     return final_url, page
 
 
+def platform_routes(store):
+    """Read-only product discovery; API failures never imply no stock."""
+    domain = store["domein"]
+    if not domain:
+        return []
+    base = "https://" + domain
+    routes = []
+    endpoints = [
+        ("/search/suggest.json?" + urlencode({"q":"Into the Inkdark","resources[type]":"product","resources[limit]":10}), "shopify"),
+        ("/wp-json/wc/store/v1/products?" + urlencode({"search":"Into the Inkdark","per_page":20}), "woo"),
+    ]
+    for path, kind in endpoints:
+        try:
+            with urlopen(Request(base+path,headers={"Accept":"application/json","User-Agent":"LorcanaAvailabilityCheck/1.0"}),timeout=5) as response:
+                if not same_site(domain,host(response.geturl())):
+                    continue
+                data=json.loads(response.read(500000))
+            items=data.get("resources",{}).get("results",{}).get("products",[]) if kind=="shopify" else data
+            for item in items:
+                title=item.get("title") or item.get("name","")
+                url=urljoin(base,item.get("url") or item.get("permalink",""))
+                if EXACT.search(title) and COLLECTOR.search(title) and same_site(domain,host(url)):
+                    routes.append(safe_read_url(url))
+        except Exception:
+            continue
+    return list(dict.fromkeys(routes))
+
 def inspect_store(store):
     result = {key: store[key] for key in ("id", "winkel", "url", "land")}
     result |= {"poging": False, "eigen_site": False, "status": "geen_route", "prijs": None}
@@ -169,6 +196,10 @@ def inspect_store(store):
         result["fouten"] = errors
         if not result["eigen_site"]:
             result["status"] = "technische_fout"
+    if result["status"] in {"onbekend","technische_fout"} and not store.get("platform_checked"):
+        routes = platform_routes(store)
+        if routes:
+            return inspect_store(store | {"url":routes[0],"fallback":routes[1:],"platform_checked":True})
     return search_fallback(store, result) if result["status"] in {"onbekend", "technische_fout"} else result
 
 
