@@ -221,13 +221,15 @@ def inspect_store(store):
 
     result["poging"] = True
     # Prioritize known exact product routes with one independent read when configured.
-    if not store.get("platform_checked") and candidate_route(store["url"]) and os.environ.get("TINYFISH_API_KEY","").strip():
+    if not store.get("platform_checked") and candidate_route(store["url"]) and os.environ.get("ENABLE_PRIORITY_TINYFISH") == "1" and os.environ.get("TINYFISH_API_KEY","").strip():
         try:
             hits = tinyfish_fetch([store["url"]])
             independent = apply_fetch(store, result.copy(), hits)
             if independent.get("status") in {"binnenkort","uitverkocht","kans_onvolledig"}:
                 independent["status_bron"]="tinyfish_fetch"
-                return independent
+                if independent["status"] == "kans_onvolledig":
+                    return independent
+                result["priority_evidence"] = independent
         except Exception as error:
             result.setdefault("fouten", []).append("TinyFetch priority: "+str(error))
     queue = list(dict.fromkeys([store["url"], *store["fallback"]]))
@@ -290,6 +292,8 @@ def inspect_store(store):
             if evidence and not checked.get("wachtlijst") and checked["status"] in {"onbekend","technische_fout","geen_route","uitverkocht"}:
                 return checked | evidence[0] | {"poging":True,"eigen_site":True,"bewijs_conflict":checked["status"]=="uitverkocht"}
             return checked
+    if result["status"] in {"onbekend","technische_fout"} and result.get("priority_evidence"):
+        return result["priority_evidence"]
     return search_fallback(store, result) if result["status"] in {"onbekend", "technische_fout"} else result
 
 
