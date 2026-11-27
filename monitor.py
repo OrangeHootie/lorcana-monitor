@@ -515,8 +515,9 @@ def browser_candidate(store, result):
             result=apply_fetch(store,result,[{"url":page.url,"title":title,"text":body}])
             result.pop("tinyfish_fetch",None)
             result["browser_poging"]=True
-            buttons=page.get_by_role("button",name=re.compile(r"add to cart|in winkelwagen|in den warenkorb|ajouter au panier|pre.?order|vorbestellen|bestellen",re.I))
-            result["actieve_bestelknop"]=any(buttons.nth(i).is_visible() and buttons.nth(i).is_enabled() for i in range(min(buttons.count(),30)))
+            forms=page.locator("form[action*='/cart/add'], form.cart, form[action*='add-to-cart']")
+            buttons=forms.get_by_role("button",name=re.compile(r"add to cart|in winkelwagen|in den warenkorb|ajouter au panier|pre.?order|vorbestellen|bestellen",re.I))
+            result["actieve_bestelknop"]=bool(EXACT.search(title) and COLLECTOR.search(title) and PACKS.search(body) and ENGLISH.search(body)) and any(buttons.nth(i).is_visible() and buttons.nth(i).is_enabled() for i in range(min(buttons.count(),30)))
             if result["actieve_bestelknop"] and result["status"]=="kans_onvolledig":
                 result["browser_positief"]=True
             browser.close()
