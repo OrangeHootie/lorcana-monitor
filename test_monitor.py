@@ -146,6 +146,19 @@ class MonitorTests(unittest.TestCase):
         self.assertEqual(merge(direct(),{},"test",render | {"winkels":[evidence | {"url":"https://other.com/into-the-inkdark-collector-booster-box"}]})["render_bewijzen"],0)
         self.assertEqual(merge(direct(),{},"test",render | {"winkels":[evidence | {"wachtlijst":True}]})["kansen_nader_verifieren"],[])
 
+    def test_google_shared_backoff(self):
+        from unittest.mock import patch
+        from urllib.error import HTTPError
+        store={"id":1,"winkel":"Example","land":"NL","domein":"example.com","url":"","fallback":[]}
+        def result():
+            return {"status":"onbekend","poging":True,"eigen_site":False}
+        with patch.object(m,"google_blocked_until",0), patch.object(m,"tinyfish_search",return_value=None), patch.object(m,"tinyfish_fetch",return_value=[]), patch.dict("os.environ",{"ENABLE_PAID_FALLBACK":"0"}), patch.object(m,"read_page",side_effect=HTTPError("https://www.google.com",429,"limit",{},None)) as read:
+            first=m.search_fallback(store,result())
+            second=m.search_fallback(store,result())
+            self.assertEqual(read.call_count,1)
+            self.assertIn("Google:",first["fouten"][0])
+            self.assertIn("Google: backoff active",second["fouten"])
+
     def test_foreign_domain(self):
         self.assertFalse(m.same_site("example.com","example.com.evil.org"))
 
