@@ -404,7 +404,11 @@ def firecrawl_search(query):
         raise
 
 
+google_lock = threading.Lock()
+google_blocked_until = 0.0
+
 def search_fallback(store, result):
+    global google_blocked_until
     query = (("site:" + store["domein"]) if store["domein"] else ('"' + store["winkel"] + '" ' + {"NL":"Nederland","DE":"Deutschland","BE":"België"}[store["land"]])) + ' Lorcana ("Into the Inkdark" OR "In die Dunkeltinte" OR "donkere inkt" OR "encre sombre") collector'
     try:
         hits = tinyfish_search(query, store["land"])
@@ -484,7 +488,16 @@ def search_fallback(store, result):
     result["zoekroute"] = url
     result["poging"] = True
     try:
-        _, page = read_page(url)
+        with google_lock:
+            if time.monotonic() < google_blocked_until:
+                result.setdefault("fouten", []).append("Google: backoff active")
+                return result
+            try:
+                _, page = read_page(url)
+            except HTTPError as error:
+                if error.code in {403,429}:
+                    google_blocked_until = time.monotonic() + 3600
+                raise
         result["zoekresultaat_bereikt"] = True
         result["status"] = "onbekend"
         result["zoeksignaal"] = bool(EXACT.search(" ".join(page.visible)) and COLLECTOR.search(" ".join(page.visible)))
@@ -509,7 +522,7 @@ def search_fallback(store, result):
             except Exception as error:
                 result.setdefault("fouten",[]).append(type(error).__name__)
     except Exception as error:
-        result.setdefault("fouten", []).append(str(error))
+        result.setdefault("fouten", []).append("Google: " + str(error))
         result["status"] = "technische_fout" if not result["eigen_site"] else "onbekend"
     return result
 
