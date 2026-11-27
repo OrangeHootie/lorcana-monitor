@@ -125,9 +125,10 @@ def platform_routes(store):
     """Read-only product discovery; API failures never imply no stock."""
     domain = store["domein"]
     if not domain:
-        return []
+        return [], []
     base = "https://" + domain
     routes = []
+    evidence = []
     endpoints = [
         ("/search/suggest.json?" + urlencode({"q":"Into the Inkdark","resources[type]":"product","resources[limit]":10}), "shopify"),
         ("/wp-json/wc/store/v1/products?" + urlencode({"search":"Into the Inkdark","per_page":20}), "woo"),
@@ -145,9 +146,14 @@ def platform_routes(store):
                 if EXACT.search(title) and COLLECTOR.search(title) and same_site(domain,host(url)):
                     if product_url_allowed(url):
                         routes.append(url)
+                        description = " ".join(str(item.get(k,"")) for k in ("name","title","description","short_description","body"))
+                        if PACKS.search(description) and ENGLISH.search(description):
+                            available = item.get("available") if kind=="shopify" else item.get("is_in_stock")
+                            if available is True:
+                                evidence.append({"url":url,"status":"kans_onvolledig","prijs":None,"bron":kind+"_api"})
         except Exception:
             continue
-    return list(dict.fromkeys(routes))
+    return list(dict.fromkeys(routes)), evidence
 
 def inspect_store(store):
     result = {key: store[key] for key in ("id", "winkel", "url", "land")}
@@ -206,9 +212,12 @@ def inspect_store(store):
         if not result["eigen_site"]:
             result["status"] = "technische_fout"
     if result["status"] in {"onbekend","technische_fout"} and not store.get("platform_checked"):
-        routes = platform_routes(store)
+        routes, evidence = platform_routes(store)
         if routes:
-            return inspect_store(store | {"url":routes[0],"fallback":routes[1:],"platform_checked":True})
+            checked = inspect_store(store | {"url":routes[0],"fallback":routes[1:],"platform_checked":True})
+            if evidence and checked["status"] in {"onbekend","technische_fout","geen_route","uitverkocht"}:
+                return checked | evidence[0] | {"poging":True,"eigen_site":True}
+            return checked
     return search_fallback(store, result) if result["status"] in {"onbekend", "technische_fout"} else result
 
 
