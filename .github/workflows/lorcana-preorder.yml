@@ -4,15 +4,6 @@ on:
   schedule:
     - cron: '17 * * * *'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - .github/workflows/lorcana-preorder.yml
-      - monitor.py
-      - test_monitor.py
-      - monitoring_integrations.py
-      - vercel_fallback.py
-      - combine_report.py
 
 permissions:
   contents: write
@@ -60,7 +51,7 @@ jobs:
       - name: Combineer rapportage
         run: python3 combine_report.py
       - name: Bewaar laatste meting
-        if: always()
+        if: success()
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
