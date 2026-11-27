@@ -53,6 +53,10 @@ class MonitorTests(unittest.TestCase):
         import monitoring_integrations as i
         with patch.dict(os.environ,{},clear=True):
             self.assertEqual(i.publish({"totaal":176,"direct_geprobeerd":176,"eigen_sites":112,"productstatus_bekend":3,"onbeslist":173,"kansen_nader_verifieren":[]}), {"posthog":"disabled","gmail":"disabled"})
+    def test_conflicting_product_routes(self):
+        for url in ["https://example.com/into-the-inklands-collector-box","https://example.com/inkdark-booster-display-24-booster-en"]:
+            self.assertFalse(m.product_url_allowed(url))
+        self.assertTrue(m.product_url_allowed("https://example.com/inkdark-collector-display-12-boosters"))
     def test_foreign_domain(self):
         self.assertFalse(m.same_site("example.com","example.com.evil.org"))
 
