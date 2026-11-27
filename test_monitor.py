@@ -72,10 +72,15 @@ class MonitorTests(unittest.TestCase):
         store={"domein":"example.com"}
         hit={"url":"https://example.com/product","title":"Into the Inkdark Collector Booster Box","text":"English product.\n## Related products\n12 Collector Boosters English sold out"}
         self.assertEqual(m.apply_fetch(store,{"status":"onbekend"},[hit])["status"],"onbekend")
-    def test_foreign_set_url(self):
+    def test_mislabeled_url_verified_by_product_title(self):
         store={"domein":"example.com"}
         hit={"url":"https://example.com/into-the-inklands-collector-booster-box","title":"Into the Inkdark Collector Booster Box","text":"12 Collector Boosters English sold out"}
+        self.assertEqual(m.apply_fetch(store,{"status":"onbekend"},[hit])["status"],"uitverkocht")
+        hit["title"]="Into the Inklands Collector Booster Box"
         self.assertEqual(m.apply_fetch(store,{"status":"onbekend"},[hit])["status"],"onbekend")
+        hit["title"]="Into the Inkdark Collector Booster Box"
+        hit["text"]="12 Collector Boosters English. Pre-order now! Bald verfügbar – Preis folgt. Preis und Verfügbarkeit stehen noch nicht fest."
+        self.assertEqual(m.apply_fetch(store,{"status":"onbekend"},[hit])["status"],"binnenkort")
     def test_telemetry_and_alerts_disabled_without_config(self):
         from unittest.mock import patch
         import os
@@ -83,7 +88,8 @@ class MonitorTests(unittest.TestCase):
         with patch.dict(os.environ,{},clear=True):
             self.assertEqual(i.publish({"totaal":176,"direct_geprobeerd":176,"eigen_sites":112,"productstatus_bekend":3,"onbeslist":173,"kansen_nader_verifieren":[]}), {"posthog":"disabled","gmail":"disabled"})
     def test_conflicting_product_routes(self):
-        for url in ["https://example.com/into-the-inklands-collector-box","https://example.com/inkdark-booster-display-24-booster-en"]:
+        self.assertTrue(m.product_url_allowed("https://example.com/into-the-inklands-collector-box"))
+        for url in ["https://example.com/inkdark-booster-display-24-booster-en"]:
             self.assertFalse(m.product_url_allowed(url))
         self.assertTrue(m.product_url_allowed("https://example.com/inkdark-collector-display-12-boosters"))
     def test_confidence_levels(self):
