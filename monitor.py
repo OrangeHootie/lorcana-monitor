@@ -164,9 +164,10 @@ def read_csv(path):
 
 def make_stores():
     trial = {int(row["winkel_id"]): row for row in read_csv(TRIAL)}
-    for index, row in enumerate(read_csv(DATABASE)):
-        if row["land"] != "NL":
+    for position, row in enumerate(read_csv(DATABASE)):
+        if row["land"] not in {"NL", "DE", "BE"}:
             continue
+        index = int(row.get("winkel_id") or position)
         previous = trial.get(index, {})
         if previous.get("winkel") != row["winkel"]:
             previous = {}
