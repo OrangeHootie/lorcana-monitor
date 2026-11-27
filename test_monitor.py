@@ -50,7 +50,7 @@ class MonitorTests(unittest.TestCase):
     def test_platform_stock_signal(self):
         from unittest.mock import patch, MagicMock
         import json
-        items=[{"name":"Into the Inkdark Collector Display","permalink":"https://example.com/display","description":"12 Collector Boosters English","is_in_stock":True},{"name":"Into the Inkdark Collector Display","permalink":"https://example.com/other","description":"12 Collector Boosters German","is_in_stock":True}]
+        items=[{"name":"Into the Inkdark Collector Display","permalink":"https://example.com/display","description":"12 Collector Boosters English","is_in_stock":True,"is_purchasable":True},{"name":"Into the Inkdark Collector Display","permalink":"https://example.com/other","description":"12 Collector Boosters German","is_in_stock":True}]
         responses=[]
         for data in [{"resources":{"results":{"products":[]}}},items]:
             response=MagicMock()
@@ -82,6 +82,12 @@ class MonitorTests(unittest.TestCase):
         for url in ["https://example.com/into-the-inklands-collector-box","https://example.com/inkdark-booster-display-24-booster-en"]:
             self.assertFalse(m.product_url_allowed(url))
         self.assertTrue(m.product_url_allowed("https://example.com/inkdark-collector-display-12-boosters"))
+    def test_confidence_levels(self):
+        self.assertEqual(m.confidence_level({"status":"kans_open"}),3)
+        self.assertEqual(m.confidence_level({"status":"kans_onvolledig","actieve_bestelknop":True}),4)
+        self.assertEqual(m.confidence_level({"status":"kans_open","actieve_bestelknop":True,"bewijs_conflict":True}),3)
+        self.assertEqual(m.confidence_level({"status":"uitverkocht"}),2)
+        self.assertEqual(m.confidence_level({"status":"onbekend"}),0)
     def test_foreign_domain(self):
         self.assertFalse(m.same_site("example.com","example.com.evil.org"))
 
