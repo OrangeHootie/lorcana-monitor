@@ -1,0 +1,18 @@
+name: Lorcana regressietests
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '**.py'
+      - '.github/workflows/regression.yml'
+      - '.github/workflows/lorcana-preorder.yml'
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest -v test_monitor
