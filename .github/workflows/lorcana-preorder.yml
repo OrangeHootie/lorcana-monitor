@@ -42,10 +42,6 @@ jobs:
           ENABLE_POSTHOG: ${{ vars.ENABLE_POSTHOG }}
           POSTHOG_PROJECT_API_KEY: ${{ secrets.POSTHOG_PROJECT_API_KEY }}
           POSTHOG_HOST: ${{ vars.POSTHOG_HOST }}
-          ENABLE_GMAIL_ALERTS: ${{ vars.ENABLE_GMAIL_ALERTS }}
-          GMAIL_SENDER: ${{ secrets.GMAIL_SENDER }}
-          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
-          GMAIL_RECIPIENT: ${{ secrets.GMAIL_RECIPIENT }}
         shell: bash
         run: |
           set -o pipefail
@@ -53,6 +49,12 @@ jobs:
           python3 -m unittest -v test_monitor
           python3 monitor.py | tee -a "$GITHUB_STEP_SUMMARY"
           python3 -c 'import json, monitoring_integrations as i; print(i.publish(json.load(open("runs/latest-direct.json"))))'
+      - name: Vercel onafhankelijke controle
+        if: always()
+        env:
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+          VERCEL_FALLBACK_URL: ${{ vars.VERCEL_FALLBACK_URL }}
+        run: python3 vercel_fallback.py
       - name: Bewaar laatste meting
         if: always()
         run: |
@@ -77,6 +79,7 @@ jobs:
           name: shop-audit-${{ github.run_id }}
           path: |
             runs/latest-direct.json
+            runs/latest-vercel.json
             runs/*-uurlijkse-preordercheck.csv
           retention-days: 7
 
