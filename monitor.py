@@ -15,10 +15,10 @@ from urllib.request import Request, urlopen
 DATABASE = Path("lorcana_winkeldatabase.csv")
 TRIAL = Path("runs/2026-11-27-eenmalige-preorderproef.csv")
 LATEST = Path("runs/latest-direct.json")
-EXACT = re.compile(r"inkdark|donkere[\s_-]+inkt", re.I)
-COLLECTOR = re.compile(r"collector[\s_-]+boosters?[\s_-]+(?:box|display)", re.I)
-PACKS = re.compile(r"\b12\s+(?:x\s*)?collector\s+boosters?\b", re.I)
-ENGLISH = re.compile(r"\b(?:engels(?:talig)?|english|EN)\b", re.I)
+EXACT = re.compile(r"inkdark|donkere[\s_-]+inkt|dunkeltinte|encre[\s_-]+sombre", re.I)
+COLLECTOR = re.compile(r"collector[\s_-]+(?:boosters?[\s_-]+)?(?:box|display)|(?:display|présentoir|bo[iî]te)[\s_-]+(?:de[\s_-]+)?(?:boosters?[\s_-]+)?collector", re.I)
+PACKS = re.compile(r"\b12\s*(?:x\s*)?(?:collector[\s-]+boosters?|boosters?[\s-]+collector)\b", re.I)
+ENGLISH = re.compile(r"\b(?:engels(?:talig)?|english|englisch|anglais|EN)\b", re.I)
 OPEN = {"instock", "preorder", "limitedavailability", "onlineonly"}
 CLOSED = {"outofstock", "soldout", "discontinued"}
 
@@ -112,7 +112,7 @@ def inspect_store(store):
     queue = list(dict.fromkeys([store["url"], *store["fallback"]]))
     seen = set()
     errors = []
-    for _ in range(3):
+    for _ in range(7):
         if not queue:
             break
         url = queue.pop(0)
@@ -340,6 +340,26 @@ def search_fallback(store, result):
         result["zoekresultaat_bereikt"] = True
         result["status"] = "onbekend"
         result["zoeksignaal"] = bool(EXACT.search(" ".join(page.visible)) and COLLECTOR.search(" ".join(page.visible)))
+        from urllib.parse import parse_qs
+        for href in page.links:
+            candidate = parse_qs(urlsplit(href).query).get("q",[href])[0] if href.startswith("/url?") else href
+            if not candidate.startswith("https://") or not EXACT.search(candidate) or not COLLECTOR.search(candidate):
+                continue
+            if not store["domein"]:
+                result.setdefault("onbevestigde_domeinkandidaten",[]).append(candidate)
+                continue
+            if not same_site(store["domein"],host(candidate)):
+                continue
+            result["kandidaat_url"] = candidate
+            try:
+                final, product = read_page(candidate)
+                result.update(url=final,eigen_site=True)
+                result = apply_fetch(store,result,[{"url":final,"title":candidate.replace("-"," "),"text":" ".join(product.visible)}])
+                result.pop("tinyfish_fetch",None)
+                if result["status"].startswith("kans_") or result["status"] in {"binnenkort","uitverkocht"}:
+                    return result
+            except Exception as error:
+                result.setdefault("fouten",[]).append(type(error).__name__)
     except Exception as error:
         result.setdefault("fouten", []).append(str(error))
         result["status"] = "technische_fout" if not result["eigen_site"] else "onbekend"
@@ -368,6 +388,7 @@ def make_stores():
             row["zoekroute_product"],
             row["productcontrole_url"],
             row["zoekroute_webshop"],
+            row["zoekroute_sitemap"],
             evidence,
             "https://" + known + "/" if known else "",
         ]
@@ -375,15 +396,24 @@ def make_stores():
             route for route in dict.fromkeys(options)
             if known and route.startswith("https://") and same_site(known, host(route))
         ]
+        routes.sort(key=lambda u: not bool(EXACT.search(u) and COLLECTOR.search(u)))
         yield {"id": index, "land": row["land"], "domein": known, "winkel": row["winkel"], "url": routes[0] if routes else "", "fallback": routes[1:]}
 
 
 def main():
     started = datetime.now(timezone.utc)
     stores = list(make_stores())
+    stores.sort(key=lambda s: not bool(EXACT.search(s["url"]) and COLLECTOR.search(s["url"])))
+    def safe_inspect(store):
+        try:
+            return inspect_store(store)
+        except Exception as error:
+            return {k:store[k] for k in ("id","winkel","land","url")} | {"poging":False,"eigen_site":False,"status":"technische_fout","fouten":[type(error).__name__]}
     with ThreadPoolExecutor(max_workers=12) as executor:
-        results = list(executor.map(inspect_store, stores))
+        results = list(executor.map(safe_inspect, stores))
     summary = {
+        "productstatus_bekend": sum(row["status"] in {"uitverkocht","binnenkort","kans_open"} for row in results),
+        "onbeslist": sum(row["status"] in {"onbekend","technische_fout","geen_route","kans_onvolledig"} for row in results),
         "start_utc": started.isoformat(),
         "einde_utc": datetime.now(timezone.utc).isoformat(),
         "totaal": len(results),
@@ -410,7 +440,7 @@ def main():
             row["productcontrole_resultaat"] = result["status"]
             if result.get("url"):
                 row["productcontrole_url"] = result["url"]
-        if result["status"] == "uitverkocht":
+        if result["status"] in {"uitverkocht","binnenkort"}:
             row["laatste_succesvolle_productcontrole"] = started.isoformat()
     with DATABASE.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
