@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - .github/workflows/lorcana-preorder.yml
+      - monitor.py
 
 permissions:
   contents: write
@@ -19,17 +20,20 @@ concurrency:
 jobs:
   shop-check:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - name: Controleer winkels
         shell: bash
-        run: python3 monitor.py | tee -a "$GITHUB_STEP_SUMMARY"
+        run: |
+          set -o pipefail
+          python3 -m py_compile monitor.py
+          python3 monitor.py | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Bewaar laatste meting
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add runs/latest-direct.json
+          git add runs/latest-direct.json runs/*-uurlijkse-preordercheck.csv
           git commit -m 'Record latest direct Lorcana shop check'
           if ! git push; then
             git pull --rebase
