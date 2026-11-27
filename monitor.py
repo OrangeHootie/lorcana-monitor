@@ -1,5 +1,6 @@
 import csv
 import json
+import os
 import re
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
@@ -134,7 +135,7 @@ def inspect_store(store):
             if availability in OPEN:
                 status = "kans_open" if PACKS.search(visible) and ENGLISH.search(visible) and price else "kans_onvolledig"
                 return result | {"status": status, "prijs": price, "valuta": currency}
-        if offers and all(str(item["availability"]).split("/")[-1].lower() in CLOSED for item in offers):
+        if offers and PACKS.search(visible) and ENGLISH.search(visible) and all(str(item["availability"]).split("/")[-1].lower() in CLOSED for item in offers):
             return result | {"status": "uitverkocht"}
         if EXACT.search(visible) and COLLECTOR.search(visible) and PACKS.search(visible):
             if EXACT.search(url) and COLLECTOR.search(url) and re.search(r"coming soon|binnenkort beschikbaar", visible, re.I):
@@ -157,8 +158,42 @@ def inspect_store(store):
     return search_fallback(store, result) if result["status"] in {"onbekend", "technische_fout"} else result
 
 
+def firecrawl_search(query):
+    key = os.environ.get("FIRECRAWL_API_KEY")
+    if not key:
+        return []
+    req = Request("https://api.firecrawl.dev/v2/search", data=json.dumps({"query":query,"limit":3}).encode(), headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"})
+    with urlopen(req, timeout=15) as response:
+        return json.load(response).get("data", {}).get("web", [])
+
+
 def search_fallback(store, result):
     query = (("site:" + store["domein"]) if store["domein"] else ('"' + store["winkel"] + '" ' + {"NL":"Nederland","DE":"Deutschland","BE":"België"}[store["land"]])) + ' Lorcana "Into the Inkdark" collector'
+    # Search index is discovery only; never infer stock from snippets.
+    if store["domein"] and os.environ.get("FIRECRAWL_API_KEY") and os.environ.get("ENABLE_PAID_FALLBACK") == "1":
+        try:
+            hits = firecrawl_search(query)
+            result["firecrawl_poging"] = True
+            for hit in hits:
+                candidate = hit.get("url", "")
+                if not candidate.startswith("https://") or not same_site(store["domein"], host(candidate)):
+                    continue
+                if not EXACT.search(candidate + " " + hit.get("title", "")) or not COLLECTOR.search(candidate + " " + hit.get("title", "")):
+                    continue
+                try:
+                    final, page = read_page(candidate)
+                    result.update(url=final, eigen_site=True)
+                    visible = " ".join(page.visible)
+                    for offer in offers_for(page):
+                        availability = str(offer["availability"]).split("/")[-1].lower()
+                        if availability in OPEN:
+                            return result | {"status":"kans_onvolledig","prijs":offer.get("price"),"poging":True}
+                        if availability in CLOSED and PACKS.search(visible) and ENGLISH.search(visible):
+                            return result | {"status":"uitverkocht","poging":True}
+                except Exception as error:
+                    result.setdefault("fouten", []).append(type(error).__name__)
+        except Exception as error:
+            result.setdefault("fouten", []).append("Firecrawl: " + type(error).__name__)
     url = "https://www.google.com/search?" + urlencode({"q": query})
     result["zoekroute"] = url
     result["poging"] = True
@@ -226,6 +261,23 @@ def main():
         writer = csv.DictWriter(handle, fieldnames=fields)
         writer.writeheader()
         writer.writerows(results)
+    rows = read_csv(DATABASE)
+    by_id = {str(row["id"]): row for row in results}
+    for row in rows:
+        result = by_id.get(row["winkel_id"])
+        if not result or result["winkel"] != row["winkel"] or not result["poging"]:
+            continue
+        row["laatste_poging_productcontrole"] = started.isoformat()
+        if result["status"] in {"uitverkocht", "binnenkort", "kans_open", "kans_onvolledig"} or not row["laatste_succesvolle_productcontrole"]:
+            row["productcontrole_resultaat"] = result["status"]
+            if result.get("url"):
+                row["productcontrole_url"] = result["url"]
+        if result["status"] == "uitverkocht":
+            row["laatste_succesvolle_productcontrole"] = started.isoformat()
+    with DATABASE.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
     LATEST.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     assert all(row["poging"] for row in results), "Onvolledige pogingdekking"
     print(f"Directe pogingen: {summary['direct_geprobeerd']}/{summary['totaal']}; eigen sites: {summary['eigen_sites']}; signalen: {len(summary['kansen_nader_verifieren'])}")
