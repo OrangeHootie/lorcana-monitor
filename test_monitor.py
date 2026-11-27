@@ -152,6 +152,20 @@ class MonitorTests(unittest.TestCase):
         self.assertEqual(merge(direct(),{},"test",render | {"winkels":[evidence | {"url":"https://other.com/into-the-inkdark-collector-booster-box"}]})["render_bewijzen"],0)
         self.assertEqual(merge(direct(),{},"test",render | {"winkels":[evidence | {"wachtlijst":True}]})["kansen_nader_verifieren"],[])
 
+    def test_render_resolves_unknown_without_overwriting_positive(self):
+        from combine_report import merge
+        from datetime import datetime, timezone
+        url="https://example.com/into-the-inklands-collector-booster-box"
+        def direct(status):
+            return {"totaal":1,"direct_geprobeerd":1,"winkels":[{"id":1,"winkel":"Example","land":"NL","url":url,"eigen_site":False,"status":status}]}
+        evidence={"id":1,"winkel":"Example","land":"NL","url":url,"status":"binnenkort","eigen_site":True,"wachtlijst":True}
+        render={"status":"ok","einde_utc":datetime.now(timezone.utc).isoformat(),"winkels":[evidence]}
+        result=merge(direct("technische_fout"),{},"test",render)
+        self.assertEqual(result["productstatus_bekend"],1)
+        self.assertEqual(result["onbeslist"],0)
+        self.assertTrue(result["winkels"][0]["wachtlijst"])
+        self.assertEqual(merge(direct("kans_open"),{},"test",render)["winkels"][0]["status"],"kans_open")
+
     def test_google_shared_backoff(self):
         from unittest.mock import patch
         from urllib.error import HTTPError
