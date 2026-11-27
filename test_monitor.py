@@ -21,6 +21,14 @@ class MonitorTests(unittest.TestCase):
         self.assertEqual(m.apply_fetch(store,result.copy(),[hit])["status"],"binnenkort")
         hit["text"]="12 cards English"
         self.assertEqual(m.apply_fetch(store,result.copy(),[hit])["status"],"onbekend")
+    def test_purchase_evidence(self):
+        store={"domein":"example.com"}
+        hit={"url":"https://example.com/product","title":"Into the Inkdark Collector Booster Box","text":"12 Collector Boosters English. Product information."}
+        self.assertEqual(m.apply_fetch(store,{"status":"onbekend"},[hit])["status"],"onbekend")
+        hit["text"]="12 Collector Boosters English. Sold out. Pre-order now."
+        result=m.apply_fetch(store,{"status":"onbekend"},[hit])
+        self.assertEqual(result["status"],"kans_onvolledig")
+        self.assertTrue(result["bewijs_conflict"])
     def test_read_only(self):
         for url in ["https://example.com/product?add-to-cart=123","https://example.com/checkout/","http://example.com/product"]:
             with self.assertRaises(ValueError):
