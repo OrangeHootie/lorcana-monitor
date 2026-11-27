@@ -121,6 +121,16 @@ class MonitorTests(unittest.TestCase):
         opener.open.return_value=response
         with patch.object(m,"build_opener",return_value=opener):
             self.assertEqual(m.sitemap_routes("example.com"),["https://example.com/inkdark-collector-booster-box"])
+    def test_waitlist_overrides_positive_text(self):
+        for label in ["Join waiting list","Join the waiting list","Join waitlist","Warteliste","Wachtlijst"]:
+            hit={"url":"https://example.com/product","title":"Into the Inkdark Collector Booster Box","text":"12 Collector Boosters English. Pre-order now. "+label}
+            result=m.apply_fetch({"domein":"example.com"},{"status":"onbekend"},[hit])
+            self.assertEqual(result["status"],"binnenkort")
+            self.assertTrue(result["wachtlijst"])
+            self.assertFalse(result["actieve_bestelknop"])
+    def test_german_related_purchase_not_evidence(self):
+        hit={"url":"https://example.com/product","title":"Into the Inkdark Collector Booster Box","text":"12 Collector Boosters Englisch. Vorbestellbar.\n## KUNDEN KAUFTEN AUCH\nIn den Warenkorb"}
+        self.assertEqual(m.apply_fetch({"domein":"example.com"},{"status":"onbekend"},[hit])["status"],"onbekend")
     def test_foreign_domain(self):
         self.assertFalse(m.same_site("example.com","example.com.evil.org"))
 
