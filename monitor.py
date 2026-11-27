@@ -132,6 +132,21 @@ def read_page(url):
     return final_url, page
 
 
+def shopify_variant_evidence(product, url):
+    title=str(product.get("title",""))
+    description=" ".join(str(product.get(k,"")) for k in ("title","description","body_html"))
+    if not (EXACT.search(title) and COLLECTOR.search(title) and PACKS.search(description)):
+        return []
+    variants=product.get("variants",[])
+    result=[]
+    for v in variants:
+        label=" ".join(str(v.get(k,"")) for k in ("title","option1","option2","option3"))
+        if v.get("available") is not True: continue
+        if re.search(r"\b(?:german|deutsch|french|français|japanese|japanisch)\b",label,re.I): continue
+        if not (ENGLISH.search(label) or (len(variants)==1 and ENGLISH.search(description))): continue
+        result.append({"url":url,"status":"kans_onvolledig","prijs":v.get("price"),"bron":"shopify_variant","sku":v.get("sku"),"barcode":v.get("barcode"),"variant_id":v.get("id")})
+    return result
+
 def platform_routes(store):
     """Read-only product discovery; API failures never imply no stock."""
     domain = store["domein"]
@@ -157,9 +172,16 @@ def platform_routes(store):
                 if EXACT.search(title) and COLLECTOR.search(title) and same_site(domain,host(url)):
                     if product_url_allowed(url):
                         routes.append(url)
+                        if kind=="shopify" and "/products/" in urlsplit(url).path:
+                            try:
+                                detail=urlunsplit(("https",urlsplit(url).netloc,urlsplit(url).path.rstrip("/")+".js","",""))
+                                with build_opener(SafeRedirect()).open(Request(detail,headers={"Accept":"application/json"}),timeout=5) as response:
+                                    evidence.extend(shopify_variant_evidence(json.loads(response.read(500000)),url))
+                            except Exception:
+                                pass
                         description = " ".join(str(item.get(k,"")) for k in ("name","title","description","short_description","body"))
                         if PACKS.search(description) and ENGLISH.search(description):
-                            available = item.get("available") if kind=="shopify" else (item.get("is_purchasable") is True and (item.get("is_in_stock") is True or item.get("backorders_allowed") is True))
+                            available = False if kind=="shopify" else (item.get("is_purchasable") is True and (item.get("is_in_stock") is True or item.get("backorders_allowed") is True))
                             if available is True:
                                 evidence.append({"url":url,"status":"kans_onvolledig","prijs":None,"bron":kind+"_api"})
         except Exception:
@@ -539,10 +561,10 @@ def make_stores():
 def confidence_level(result):
     status=result.get("status")
     if status in {"kans_open","kans_onvolledig"}:
-        return 4 if result.get("actieve_bestelknop") and not result.get("bewijs_conflict") else 3
+        return 5 if all(result.get(k) for k in ("actieve_bestelknop","verzending_nederland_bevestigd","onafhankelijk_bevestigd","prijs")) and not result.get("bewijs_conflict") else (4 if result.get("actieve_bestelknop") and not result.get("bewijs_conflict") else 3)
     if status in {"uitverkocht","binnenkort"}:
         return 2
-    return 0
+    return 1 if status=="niet_gevonden" else 0
 
 
 def main():
