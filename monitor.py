@@ -147,6 +147,31 @@ def shopify_variant_evidence(product, url):
         result.append({"url":url,"status":"kans_onvolledig","prijs":v.get("price"),"bron":"shopify_variant","sku":v.get("sku"),"barcode":v.get("barcode"),"variant_id":v.get("id")})
     return result
 
+def sitemap_routes(domain):
+    from xml.etree import ElementTree as ET
+    base="https://"+domain
+    pending=[base+"/sitemap.xml",base+"/sitemap_index.xml"]
+    seen=set()
+    found=[]
+    while pending and len(seen)<5:
+        url=pending.pop(0)
+        if url in seen or not product_url_allowed(url) or not same_site(domain,host(url)): continue
+        seen.add(url)
+        try:
+            with build_opener(SafeRedirect()).open(Request(url,headers={"User-Agent":"LorcanaAvailabilityCheck/1.0"}),timeout=4) as response:
+                raw=response.read(1500000)
+            if b"<!DOCTYPE" in raw.upper(): continue
+            root=ET.fromstring(raw)
+            for loc in root.iter():
+                if loc.tag.split("}")[-1]!="loc" or not loc.text: continue
+                target=loc.text.strip()
+                if not product_url_allowed(target) or not same_site(domain,host(target)): continue
+                if EXACT.search(target) and COLLECTOR.search(target): found.append(target)
+                elif "sitemap" in target.lower() and "product" in target.lower(): pending.append(target)
+        except Exception:
+            continue
+    return list(dict.fromkeys(found))[:8]
+
 def platform_routes(store):
     """Read-only product discovery; API failures never imply no stock."""
     domain = store["domein"]
@@ -246,6 +271,8 @@ def inspect_store(store):
             result["status"] = "technische_fout"
     if result["status"] in {"onbekend","technische_fout"} and not store.get("platform_checked"):
         routes, evidence = platform_routes(store)
+        if not routes and store["domein"]:
+            routes=sitemap_routes(store["domein"])
         if routes:
             checked = inspect_store(store | {"url":routes[0],"fallback":routes[1:],"platform_checked":True})
             if evidence and checked["status"] in {"onbekend","technische_fout","geen_route","uitverkocht"}:
@@ -553,7 +580,7 @@ def make_stores():
         ]
         routes = [
             route for route in dict.fromkeys(options)
-            if known and route.startswith("https://") and same_site(known, host(route)) and not re.search(r"add.to.cart|wc.ajax|remove.item", route, re.I)
+            if known and route.startswith("https://") and same_site(known, host(route)) and product_url_allowed(route)
         ]
         routes.sort(key=lambda u: not bool(EXACT.search(u) and COLLECTOR.search(u)))
         yield {"id": index, "land": row["land"], "domein": known, "winkel": row["winkel"], "url": routes[0] if routes else "", "fallback": routes[1:]}
@@ -611,7 +638,7 @@ def main():
         if not result or result["winkel"] != row["winkel"] or not result["poging"]:
             continue
         row["laatste_poging_productcontrole"] = started.isoformat()
-        if result["status"] in {"uitverkocht", "binnenkort", "kans_open", "kans_onvolledig"} or not row["laatste_succesvolle_productcontrole"]:
+        if result["status"] in {"uitverkocht", "binnenkort", "kans_open"} or not row["laatste_succesvolle_productcontrole"]:
             row["productcontrole_resultaat"] = result["status"]
             if result.get("url"):
                 row["productcontrole_url"] = result["url"]
