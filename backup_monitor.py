@@ -1,5 +1,7 @@
 """Read-only independent monitor. No API credits or repository writes."""
 import json, os, threading, time
+from urllib.request import urlopen
+from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor
@@ -10,6 +12,14 @@ def cycle():
     global state
     while True:
         try:
+            # Refresh the public database without writing back to GitHub.
+            with urlopen("https://raw.githubusercontent.com/OrangeHootie/lorcana-monitor/main/lorcana_winkeldatabase.csv", timeout=15) as response:
+                data = response.read(2_000_000)
+            if not data or b"winkel_id" not in data.splitlines()[0]:
+                raise ValueError("Invalid database")
+            temp = Path("backup-database.tmp")
+            temp.write_bytes(data)
+            temp.replace(monitor.DATABASE)
             stores = [s for s in monitor.make_stores() if any(monitor.EXACT.search(u) and monitor.COLLECTOR.search(u) for u in [s["url"],*s["fallback"]])]
             def check(s):
                 try:
@@ -19,7 +29,7 @@ def cycle():
             with ThreadPoolExecutor(max_workers=4) as pool:
                 rows=list(pool.map(check,stores))
             with lock:
-                state={"status":"ok","einde_utc":datetime.now(timezone.utc).isoformat(),"totaal":len(stores),"winkels":rows}
+                state={"status":"ok" if stores else "no_routes","einde_utc":datetime.now(timezone.utc).isoformat(),"totaal":len(stores),"winkels":rows}
         except Exception as e:
             with lock:
                 state={"status":"error","error":type(e).__name__,"winkels":[]}
