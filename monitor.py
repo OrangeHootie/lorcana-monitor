@@ -424,6 +424,42 @@ def search_fallback(store, result):
     return result
 
 
+def browser_candidate(store, result):
+    if os.environ.get("ENABLE_BROWSER") != "1":
+        return result
+    candidate = result.get("kandidaat_url") or store["url"]
+    if not candidate or not EXACT.search(candidate) or not COLLECTOR.search(candidate):
+        return result
+    try:
+        safe_read_url(candidate)
+        if not same_site(store["domein"],host(candidate)):
+            return result
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as p:
+            browser=p.chromium.launch(headless=True)
+            page=browser.new_page()
+            def guard(route):
+                try:
+                    safe_read_url(route.request.url)
+                    if route.request.method not in {"GET","HEAD"}:
+                        raise ValueError("Non-read request")
+                    route.continue_()
+                except Exception:
+                    route.abort()
+            page.route("**/*",guard)
+            page.goto(candidate,wait_until="domcontentloaded",timeout=12000)
+            if not same_site(store["domein"],host(page.url)):
+                return result
+            title=page.title()
+            body=page.locator("body").inner_text(timeout=5000)
+            result=apply_fetch(store,result,[{"url":page.url,"title":title,"text":body}])
+            result.pop("tinyfish_fetch",None)
+            result["browser_poging"]=True
+            browser.close()
+    except Exception as e:
+        result.setdefault("fouten",[]).append("Browser: "+type(e).__name__)
+    return result
+
 def read_csv(path):
     with path.open(encoding="utf-8-sig", newline="") as handle:
         return list(csv.DictReader(handle))
@@ -464,7 +500,10 @@ def main():
     stores.sort(key=lambda s: not bool(EXACT.search(s["url"]) and COLLECTOR.search(s["url"])))
     def safe_inspect(store):
         try:
-            return inspect_store(store)
+            result=inspect_store(store)
+            if result["status"] in {"onbekend","technische_fout","kans_onvolledig"}:
+                result=browser_candidate(store,result)
+            return result
         except Exception as error:
             return {k:store[k] for k in ("id","winkel","land","url")} | {"poging":False,"eigen_site":False,"status":"technische_fout","fouten":[type(error).__name__]}
     with ThreadPoolExecutor(max_workers=12) as executor:
