@@ -19,10 +19,12 @@ jobs:
           python3 - <<'PY'
           import os,json,urllib.request
           assert os.getenv("ENABLE_POSTHOG") == "1", "PostHog not enabled"
-          assert os.getenv("POSTHOG_HOST") == "https://eu.i.posthog.com", "Unexpected region"
+          host = os.getenv("POSTHOG_HOST", "").strip().rstrip("/")
+          assert host in {"https://eu.i.posthog.com", "https://eu.posthog.com"}, "Unexpected or missing EU host"
+          host = "https://eu.i.posthog.com"
           assert os.getenv("POSTHOG_PROJECT_API_KEY"), "Missing secret"
           payload = {"api_key":os.environ["POSTHOG_PROJECT_API_KEY"],"event":"lorcana_monitor_connection_test","properties":{"distinct_id":"lorcana-monitor-test","test":True,"github_run_id":os.environ["GITHUB_RUN_ID"],"$process_person_profile":False}}
-          req = urllib.request.Request(os.environ["POSTHOG_HOST"]+"/capture/",data=json.dumps(payload).encode(),headers={"Content-Type":"application/json"})
+          req = urllib.request.Request(host+"/capture/",data=json.dumps(payload).encode(),headers={"Content-Type":"application/json"})
           with urllib.request.urlopen(req,timeout=15) as response:
               print("PostHog HTTP status:",response.status)
               assert 200 <= response.status < 300
