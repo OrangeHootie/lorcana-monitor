@@ -1,9 +1,9 @@
 {
-  "start_utc": "2026-11-27T16:17:55.740950+00:00",
-  "einde_utc": "2026-11-27T16:18:19.434540+00:00",
+  "start_utc": "2026-11-27T18:01:31.765992+00:00",
+  "einde_utc": "2026-11-27T18:01:53.060640+00:00",
   "totaal": 133,
   "direct_geprobeerd": 124,
-  "eigen_sites": 101,
+  "eigen_sites": 99,
   "kansen_nader_verifieren": [],
   "winkels": [
     {
@@ -174,7 +174,7 @@
     {
       "id": 19,
       "winkel": "Bonfire Collectibles",
-      "url": "https://www.bonfirecollectibles.com/",
+      "url": "https://bonfirecollectibles.com/",
       "poging": true,
       "eigen_site": true,
       "status": "onbekend",
@@ -306,9 +306,12 @@
       "winkel": "Dobbel & Dwars",
       "url": "https://dobbelendwars.nl/",
       "poging": true,
-      "eigen_site": true,
-      "status": "onbekend",
-      "prijs": null
+      "eigen_site": false,
+      "status": "technische_fout",
+      "prijs": null,
+      "fouten": [
+        "The read operation timed out"
+      ]
     },
     {
       "id": 34,
@@ -390,9 +393,12 @@
       "winkel": "Labyrinth",
       "url": "https://labyrinth.shop/",
       "poging": true,
-      "eigen_site": true,
-      "status": "onbekend",
-      "prijs": null
+      "eigen_site": false,
+      "status": "technische_fout",
+      "prijs": null,
+      "fouten": [
+        "The read operation timed out"
+      ]
     },
     {
       "id": 43,
@@ -1051,7 +1057,7 @@
     {
       "id": 155,
       "winkel": "Speedytoys",
-      "url": "https://www.speedytoys.nl/",
+      "url": "https://speedytoys.nl/",
       "poging": true,
       "eigen_site": true,
       "status": "onbekend",
@@ -1176,7 +1182,7 @@
     {
       "id": 173,
       "winkel": "TCG GEEK",
-      "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/#respond",
+      "url": "https://tcggeek.nl/",
       "poging": true,
       "eigen_site": true,
       "status": "onbekend",
