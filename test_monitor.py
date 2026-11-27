@@ -38,7 +38,24 @@ class MonitorTests(unittest.TestCase):
             response.read.return_value=json.dumps(data).encode()
             responses.append(response)
         with patch.object(m,"urlopen",side_effect=responses):
-            self.assertEqual(m.platform_routes({"domein":"example.com"}),["https://example.com/products/inkdark","https://example.com/display"])
+            self.assertEqual(m.platform_routes({"domein":"example.com"}),(["https://example.com/products/inkdark","https://example.com/display"],[]))
+    def test_platform_stock_signal(self):
+        from unittest.mock import patch, MagicMock
+        import json
+        items=[{"name":"Into the Inkdark Collector Display","permalink":"https://example.com/display","description":"12 Collector Boosters English","is_in_stock":True},{"name":"Into the Inkdark Collector Display","permalink":"https://example.com/other","description":"12 Collector Boosters German","is_in_stock":True}]
+        responses=[]
+        for data in [{"resources":{"results":{"products":[]}}},items]:
+            response=MagicMock()
+            response.__enter__.return_value=response
+            response.geturl.return_value="https://example.com/"
+            response.read.return_value=json.dumps(data).encode()
+            responses.append(response)
+        with patch.object(m,"urlopen",side_effect=responses):
+            routes,evidence=m.platform_routes({"domein":"example.com"})
+        self.assertEqual(len(routes),2)
+        self.assertEqual(len(evidence),1)
+        self.assertEqual(evidence[0]["status"],"kans_onvolledig")
+        self.assertEqual(evidence[0]["url"],"https://example.com/display")
     def test_related_product_is_not_stock_evidence(self):
         store={"domein":"example.com"}
         hit={"url":"https://example.com/product","title":"Into the Inkdark Collector Booster Box","text":"English product.\n## Related products\n12 Collector Boosters English sold out"}
