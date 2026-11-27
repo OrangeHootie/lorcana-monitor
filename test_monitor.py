@@ -45,7 +45,9 @@ class MonitorTests(unittest.TestCase):
             response.geturl.return_value="https://example.com/"
             response.read.return_value=json.dumps(data).encode()
             responses.append(response)
-        with patch.object(m,"urlopen",side_effect=responses):
+        opener=MagicMock()
+        opener.open.side_effect=responses
+        with patch.object(m,"build_opener",return_value=opener):
             self.assertEqual(m.platform_routes({"domein":"example.com"}),(["https://example.com/products/inkdark","https://example.com/display"],[]))
     def test_platform_stock_signal(self):
         from unittest.mock import patch, MagicMock
@@ -58,7 +60,9 @@ class MonitorTests(unittest.TestCase):
             response.geturl.return_value="https://example.com/"
             response.read.return_value=json.dumps(data).encode()
             responses.append(response)
-        with patch.object(m,"urlopen",side_effect=responses):
+        opener=MagicMock()
+        opener.open.side_effect=responses
+        with patch.object(m,"build_opener",return_value=opener):
             routes,evidence=m.platform_routes({"domein":"example.com"})
         self.assertEqual(len(routes),2)
         self.assertEqual(len(evidence),1)
