@@ -1,6 +1,9 @@
 import csv
 import json
 import os
+import time
+import threading
+from urllib.error import HTTPError
 import re
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
@@ -158,6 +161,29 @@ def inspect_store(store):
     return search_fallback(store, result) if result["status"] in {"onbekend", "technische_fout"} else result
 
 
+tiny_lock = threading.Lock()
+tiny_next = 0
+tiny_stopped = False
+
+def tinyfish_search(query, land):
+    global tiny_next, tiny_stopped
+    key = os.environ.get("TINYFISH_API_KEY")
+    if not key:
+        return None
+    with tiny_lock:
+        if tiny_stopped:
+            return None
+        time.sleep(max(0, tiny_next - time.monotonic()))
+        tiny_next = time.monotonic() + 2.2
+        req = Request("https://api.search.tinyfish.ai?" + urlencode({"query":query,"location":land}), headers={"X-API-Key":key})
+        try:
+            with urlopen(req, timeout=15) as response:
+                return json.load(response).get("results", [])
+        except HTTPError as error:
+            if error.code in {401,403,429}:
+                tiny_stopped = True
+            raise
+
 def firecrawl_search(query):
     key = os.environ.get("FIRECRAWL_API_KEY")
     if not key:
@@ -169,6 +195,33 @@ def firecrawl_search(query):
 
 def search_fallback(store, result):
     query = (("site:" + store["domein"]) if store["domein"] else ('"' + store["winkel"] + '" ' + {"NL":"Nederland","DE":"Deutschland","BE":"België"}[store["land"]])) + ' Lorcana "Into the Inkdark" collector'
+    try:
+        hits = tinyfish_search(query, store["land"])
+        if hits is not None:
+            result["tinyfish_poging"] = True
+            result["poging"] = True
+            result["tinyfish_hits"] = len(hits)
+            for hit in hits:
+                candidate = hit.get("url", "")
+                if not store["domein"] or not candidate.startswith("https://") or not same_site(store["domein"], host(candidate)):
+                    continue
+                if not EXACT.search(candidate + " " + hit.get("title", "")) or not COLLECTOR.search(candidate + " " + hit.get("title", "")):
+                    continue
+                result["kandidaat_url"] = candidate
+                try:
+                    final, page = read_page(candidate)
+                    result.update(url=final, eigen_site=True)
+                    visible = " ".join(page.visible)
+                    for offer in offers_for(page):
+                        availability = str(offer["availability"]).split("/")[-1].lower()
+                        if availability in OPEN:
+                            return result | {"status":"kans_onvolledig","prijs":offer.get("price")}
+                        if availability in CLOSED and PACKS.search(visible) and ENGLISH.search(visible):
+                            return result | {"status":"uitverkocht"}
+                except Exception as error:
+                    result.setdefault("fouten", []).append(type(error).__name__)
+    except Exception as error:
+        result.setdefault("fouten", []).append("TinyFish: " + type(error).__name__)
     # Search index is discovery only; never infer stock from snippets.
     if store["domein"] and os.environ.get("FIRECRAWL_API_KEY") and os.environ.get("ENABLE_PAID_FALLBACK") == "1":
         try:
