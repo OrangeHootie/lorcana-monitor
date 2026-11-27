@@ -9,7 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit, urlencode
+from urllib.parse import urljoin, urlsplit, urlencode, parse_qsl, urlunsplit
 from urllib.request import Request, urlopen
 
 DATABASE = Path("lorcana_winkeldatabase.csv")
@@ -64,7 +64,7 @@ def host(url):
 
 
 def same_site(first, second):
-    return first == second or first.endswith("." + second) or second.endswith("." + first)
+    return bool(first and second) and (first == second or first.endswith("." + second) or second.endswith("." + first))
 
 
 def records(value):
@@ -89,7 +89,18 @@ def offers_for(page):
                     yield offer
 
 
+def safe_read_url(url):
+    parts = urlsplit(url)
+    if parts.scheme != "https" or not parts.hostname or parts.username or parts.password:
+        raise ValueError("Unsafe URL")
+    if re.search(r"/(?:cart|checkout|basket|warenkorb|winkelwagen|panier)(?:/|$)", parts.path, re.I):
+        raise ValueError("Cart route blocked")
+    if any(re.search(r"add.to.cart|add.to.basket|remove.item|wc.ajax|checkout", key, re.I) for key, _ in parse_qsl(parts.query)):
+        raise ValueError("Mutating query blocked")
+    return url
+
 def read_page(url):
+    url = safe_read_url(url)
     request = Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; LorcanaAvailabilityCheck/1.0)"})
     with urlopen(request, timeout=8) as response:
         encoding = response.headers.get_content_charset() or "utf-8"
@@ -287,7 +298,6 @@ def search_fallback(store, result):
                 if not EXACT.search(candidate + " " + hit.get("title", "")) or not COLLECTOR.search(candidate + " " + hit.get("title", "")):
                     continue
                 result["kandidaat_url"] = candidate
-                result["kandidaat_url"] = candidate
                 try:
                     final, page = read_page(candidate)
                     result.update(url=final, eigen_site=True)
@@ -411,7 +421,7 @@ def make_stores():
         ]
         routes = [
             route for route in dict.fromkeys(options)
-            if known and route.startswith("https://") and same_site(known, host(route))
+            if known and route.startswith("https://") and same_site(known, host(route)) and not re.search(r"add.to.cart|wc.ajax|remove.item", route, re.I)
         ]
         routes.sort(key=lambda u: not bool(EXACT.search(u) and COLLECTOR.search(u)))
         yield {"id": index, "land": row["land"], "domein": known, "winkel": row["winkel"], "url": routes[0] if routes else "", "fallback": routes[1:]}
