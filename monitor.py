@@ -241,6 +241,8 @@ def inspect_store(store):
             errors.append("Browsercontrole")
             continue
         result |= {"eigen_site": True, "status": "onbekend", "url": final_url}
+        if EXACT.search(page.title) and COLLECTOR.search(page.title) and re.search(r"join (?:the )?waiting list|join waitlist|warteliste|wachtlijst",visible,re.I):
+            return result | {"status":"binnenkort","wachtlijst":True,"actieve_bestelknop":False}
         offers = list(offers_for(page))
         for offer in offers:
             availability = str(offer["availability"]).split("/")[-1].lower()
@@ -275,7 +277,7 @@ def inspect_store(store):
             routes=sitemap_routes(store["domein"])
         if routes:
             checked = inspect_store(store | {"url":routes[0],"fallback":routes[1:],"platform_checked":True})
-            if evidence and checked["status"] in {"onbekend","technische_fout","geen_route","uitverkocht"}:
+            if evidence and not checked.get("wachtlijst") and checked["status"] in {"onbekend","technische_fout","geen_route","uitverkocht"}:
                 return checked | evidence[0] | {"poging":True,"eigen_site":True,"bewijs_conflict":checked["status"]=="uitverkocht"}
             return checked
     return search_fallback(store, result) if result["status"] in {"onbekend", "technische_fout"} else result
@@ -548,6 +550,8 @@ def browser_candidate(store, result):
             forms=page.locator("form[action*='/cart/add'], form.cart, form[action*='add-to-cart']")
             buttons=forms.get_by_role("button",name=re.compile(r"add to cart|in winkelwagen|in den warenkorb|ajouter au panier|pre.?order|vorbestellen|bestellen",re.I))
             result["actieve_bestelknop"]=bool(EXACT.search(title) and COLLECTOR.search(title) and PACKS.search(body) and ENGLISH.search(body)) and any(buttons.nth(i).is_visible() and buttons.nth(i).is_enabled() for i in range(min(buttons.count(),30)))
+            if result.get("wachtlijst"):
+                result["actieve_bestelknop"]=False
             if result["actieve_bestelknop"] and result["status"]=="kans_onvolledig":
                 result["browser_positief"]=True
             browser.close()
@@ -608,7 +612,7 @@ def main():
             if result["status"] in {"onbekend","technische_fout","kans_onvolledig","kans_open"}:
                 original=result.copy()
                 result=browser_candidate(store,result)
-                if original["status"].startswith("kans_") and not result["status"].startswith("kans_"):
+                if original["status"].startswith("kans_") and not result["status"].startswith("kans_") and not result.get("wachtlijst"):
                     result.update(status="kans_onvolledig",bewijs_conflict=True,api_status=original["status"])
             result["betrouwbaarheid"]=confidence_level(result)
             return result
