@@ -167,7 +167,7 @@ tiny_stopped = False
 
 def tinyfish_search(query, land):
     global tiny_next, tiny_stopped
-    key = os.environ.get("TINYFISH_API_KEY")
+    key = os.environ.get("TINYFISH_API_KEY", "").strip()
     if not key:
         return None
     with tiny_lock:
@@ -189,7 +189,7 @@ fetch_stopped = False
 
 def tinyfish_fetch(urls):
     global fetch_stopped
-    key = os.environ.get("TINYFISH_API_KEY")
+    key = os.environ.get("TINYFISH_API_KEY", "").strip()
     if not key or fetch_stopped:
         return []
     with fetch_lock:
@@ -225,8 +225,30 @@ def apply_fetch(store, result, hits):
             return result
     return result
 
+fire_stopped = False
+fire_lock = threading.Lock()
+
+def firecrawl_scrape(url):
+    global fire_stopped
+    key = os.environ.get("FIRECRAWL_API_KEY", "").strip()
+    if not key or fire_stopped:
+        return []
+    with fire_lock:
+        if fire_stopped:
+            return []
+        req = Request("https://api.firecrawl.dev/v2/scrape", data=json.dumps({"url":url,"formats":["markdown"],"maxAge":0}).encode(), headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"})
+        try:
+            with urlopen(req, timeout=40) as response:
+                data = json.load(response).get("data",{})
+                meta = data.get("metadata",{})
+                return [{"url":url,"final_url":meta.get("sourceURL") or url,"title":meta.get("title",""),"text":data.get("markdown","")}]
+        except HTTPError as error:
+            if error.code in {401,402,403,429}:
+                fire_stopped = True
+            raise
+
 def firecrawl_search(query):
-    key = os.environ.get("FIRECRAWL_API_KEY")
+    key = os.environ.get("FIRECRAWL_API_KEY", "").strip()
     if not key:
         return []
     req = Request("https://api.firecrawl.dev/v2/search", data=json.dumps({"query":query,"limit":3}).encode(), headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"})
@@ -273,7 +295,7 @@ def search_fallback(store, result):
     except Exception as error:
         result.setdefault("fouten", []).append("TinyFetch: " + type(error).__name__)
     # Search index is discovery only; never infer stock from snippets.
-    if store["domein"] and os.environ.get("FIRECRAWL_API_KEY") and os.environ.get("ENABLE_PAID_FALLBACK") == "1":
+    if store["domein"] and os.environ.get("FIRECRAWL_API_KEY", "").strip() and os.environ.get("ENABLE_PAID_FALLBACK") == "1":
         try:
             hits = firecrawl_search(query)
             result["firecrawl_poging"] = True
@@ -297,6 +319,19 @@ def search_fallback(store, result):
                     result.setdefault("fouten", []).append(type(error).__name__)
         except Exception as error:
             result.setdefault("fouten", []).append("Firecrawl: " + type(error).__name__)
+    if os.environ.get("ENABLE_PAID_FALLBACK") == "1" and not fire_stopped:
+        candidate = result.get("kandidaat_url") or store["url"]
+        if candidate and store["domein"] and same_site(store["domein"],host(candidate)) and EXACT.search(candidate):
+            try:
+                hits = firecrawl_scrape(candidate)
+                if hits:
+                    result = apply_fetch(store,result,hits)
+                    result.pop("tinyfish_fetch",None)
+                    result["firecrawl_scrape"] = True
+                    if result["status"] not in {"onbekend","technische_fout","geen_route"}:
+                        return result
+            except Exception as error:
+                result.setdefault("fouten", []).append("Firecrawl Scrape: "+type(error).__name__)
     url = "https://www.google.com/search?" + urlencode({"q": query})
     result["zoekroute"] = url
     result["poging"] = True
