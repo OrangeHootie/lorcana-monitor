@@ -220,6 +220,16 @@ def inspect_store(store):
         return search_fallback(store, result)
 
     result["poging"] = True
+    # Prioritize known exact product routes with one independent read when configured.
+    if not store.get("platform_checked") and candidate_route(store["url"]) and os.environ.get("TINYFISH_API_KEY","").strip():
+        try:
+            hits = tinyfish_fetch([store["url"]])
+            independent = apply_fetch(store, result.copy(), hits)
+            if independent.get("status") in {"binnenkort","uitverkocht","kans_onvolledig"}:
+                independent["status_bron"]="tinyfish_fetch"
+                return independent
+        except Exception as error:
+            result.setdefault("fouten", []).append("TinyFetch priority: "+str(error))
     queue = list(dict.fromkeys([store["url"], *store["fallback"]]))
     seen = set()
     errors = []
