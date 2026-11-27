@@ -39,6 +39,14 @@ class MonitorTests(unittest.TestCase):
             responses.append(response)
         with patch.object(m,"urlopen",side_effect=responses):
             self.assertEqual(m.platform_routes({"domein":"example.com"}),["https://example.com/products/inkdark","https://example.com/display"])
+    def test_related_product_is_not_stock_evidence(self):
+        store={"domein":"example.com"}
+        hit={"url":"https://example.com/product","title":"Into the Inkdark Collector Booster Box","text":"English product.\n## Related products\n12 Collector Boosters English sold out"}
+        self.assertEqual(m.apply_fetch(store,{"status":"onbekend"},[hit])["status"],"onbekend")
+    def test_foreign_set_url(self):
+        store={"domein":"example.com"}
+        hit={"url":"https://example.com/into-the-inklands-collector-booster-box","title":"Into the Inkdark Collector Booster Box","text":"12 Collector Boosters English sold out"}
+        self.assertEqual(m.apply_fetch(store,{"status":"onbekend"},[hit])["status"],"onbekend")
     def test_foreign_domain(self):
         self.assertFalse(m.same_site("example.com","example.com.evil.org"))
 
