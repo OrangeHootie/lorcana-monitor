@@ -21,7 +21,7 @@ def cycle():
             temp = Path("backup-database.tmp")
             temp.write_bytes(data)
             temp.replace(monitor.DATABASE)
-            stores = [s for s in monitor.make_stores() if any(monitor.EXACT.search(u) and monitor.COLLECTOR.search(u) for u in [s["url"],*s["fallback"]])]
+            stores = [s for s in monitor.make_stores() if any(monitor.candidate_route(u) for u in [s["url"],*s["fallback"]])]
             def check(s):
                 try:
                     return monitor.inspect_store(s)
