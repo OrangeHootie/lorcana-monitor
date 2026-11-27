@@ -21,6 +21,24 @@ class MonitorTests(unittest.TestCase):
         self.assertEqual(m.apply_fetch(store,result.copy(),[hit])["status"],"binnenkort")
         hit["text"]="12 cards English"
         self.assertEqual(m.apply_fetch(store,result.copy(),[hit])["status"],"onbekend")
+    def test_read_only(self):
+        for url in ["https://example.com/product?add-to-cart=123","https://example.com/checkout/","http://example.com/product"]:
+            with self.assertRaises(ValueError):
+                m.safe_read_url(url)
+        self.assertEqual(m.safe_read_url("https://example.com/product"),"https://example.com/product")
+        self.assertFalse(m.same_site("","example.com"))
+    def test_platform_discovery(self):
+        from unittest.mock import patch, MagicMock
+        import json
+        responses=[]
+        for data in [{"resources":{"results":{"products":[{"title":"Into the Inkdark Collector Booster Box","url":"/products/inkdark"},{"title":"Into the Inkdark single booster","url":"/single"}]}}},[{"name":"Into the Inkdark Collector Display","permalink":"https://example.com/display"}]]:
+            response=MagicMock()
+            response.__enter__.return_value=response
+            response.geturl.return_value="https://example.com/"
+            response.read.return_value=json.dumps(data).encode()
+            responses.append(response)
+        with patch.object(m,"urlopen",side_effect=responses):
+            self.assertEqual(m.platform_routes({"domein":"example.com"}),["https://example.com/products/inkdark","https://example.com/display"])
     def test_foreign_domain(self):
         self.assertFalse(m.same_site("example.com","example.com.evil.org"))
 
