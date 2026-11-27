@@ -47,6 +47,12 @@ class MonitorTests(unittest.TestCase):
         store={"domein":"example.com"}
         hit={"url":"https://example.com/into-the-inklands-collector-booster-box","title":"Into the Inkdark Collector Booster Box","text":"12 Collector Boosters English sold out"}
         self.assertEqual(m.apply_fetch(store,{"status":"onbekend"},[hit])["status"],"onbekend")
+    def test_telemetry_and_alerts_disabled_without_config(self):
+        from unittest.mock import patch
+        import os
+        import monitoring_integrations as i
+        with patch.dict(os.environ,{},clear=True):
+            self.assertEqual(i.publish({"totaal":176,"direct_geprobeerd":176,"eigen_sites":112,"productstatus_bekend":3,"onbeslist":173,"kansen_nader_verifieren":[]}), {"posthog":"disabled","gmail":"disabled"})
     def test_foreign_domain(self):
         self.assertFalse(m.same_site("example.com","example.com.evil.org"))
 
