@@ -334,19 +334,22 @@ def apply_fetch(store, result, hits):
         if not visible:
             continue
         result.update(eigen_site=True, poging=True, tinyfish_fetch=True)
-        primary = re.split(r"(?im)^#{1,3} .*?(?:gerelateerde|related|ähnliche|produits associés)",visible)[0]
+        primary = re.split(r"(?im)^#{1,3} .*?(?:gerelateerde|related|ähnliche|kunden kauften auch|produits associés)",visible)[0]
         if not product_url_allowed(url):
             continue
         if EXACT.search(title) and COLLECTOR.search(title) and PACKS.search(primary) and ENGLISH.search(primary):
             result["url"] = url
             positive = re.search(r"add to cart|in winkelwagen|in den warenkorb|ajouter au panier|pre.?order now|jetzt vorbestellen|nu bestellen",primary,re.I)
             negative = re.search(r"uitverkocht|sold out|ausverkauft|épuisé|out of stock|nicht verfügbar",primary,re.I)
-            soon = re.search(r"prijs en voorraad volgen|coming soon|binnenkort beschikbaar|notify me|benachrichtigen",primary,re.I)
+            soon = re.search(r"prijs en voorraad volgen|coming soon|binnenkort beschikbaar|notify me|benachrichtigen|join (?:the )?waiting list|join waitlist|warteliste|wachtlijst",primary,re.I)
             result["status"] = "kans_onvolledig" if positive else "onbekend"
             if negative and not positive:
                 result["status"] = "uitverkocht"
             if soon and not positive:
                 result["status"] = "binnenkort"
+            if re.search(r"join (?:the )?waiting list|join waitlist|warteliste|wachtlijst",primary,re.I):
+                result.update(status="binnenkort", wachtlijst=True, actieve_bestelknop=False)
+                return result
             if positive and (negative or soon):
                 result["bewijs_conflict"] = True
             return result
