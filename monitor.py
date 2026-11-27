@@ -233,7 +233,7 @@ def inspect_store(store):
         try:
             final_url, page = read_page(url)
         except (OSError, ValueError, LookupError) as error:
-            errors.append(str(error))
+            errors.append("Webshop "+host(url)+": "+str(error))
             continue
 
         visible = " ".join(page.visible)
@@ -254,7 +254,7 @@ def inspect_store(store):
         if offers and PACKS.search(visible) and ENGLISH.search(visible) and all(str(item["availability"]).split("/")[-1].lower() in CLOSED for item in offers):
             return result | {"status": "uitverkocht"}
         if EXACT.search(visible) and COLLECTOR.search(visible) and PACKS.search(visible):
-            if EXACT.search(url) and COLLECTOR.search(url) and re.search(r"coming soon|binnenkort beschikbaar", visible, re.I):
+            if EXACT.search(page.title) and COLLECTOR.search(page.title) and ENGLISH.search(visible) and re.search(r"coming soon|binnenkort beschikbaar|preis und verfügbarkeit stehen noch nicht fest|bald verfügbar", visible, re.I):
                 return result | {"status": "binnenkort"}
         candidates = [
             urljoin(final_url, href)
@@ -472,7 +472,7 @@ def search_fallback(store, result):
         except Exception as error:
             result.setdefault("fouten", []).append("Firecrawl: " + type(error).__name__)
     if os.environ.get("ENABLE_PAID_FALLBACK") == "1" and not fire_stopped:
-        candidate = next((u for u in (result.get("kandidaat_url"),result.get("url"),store["url"]) if u and product_url_allowed(u) and EXACT.search(u) and COLLECTOR.search(u)), "")
+        candidate = next((u for u in (result.get("kandidaat_url"),result.get("url"),store["url"]) if u and candidate_route(u)), "")
         if candidate and product_url_allowed(candidate) and store["domein"] and same_site(store["domein"],host(candidate)) and EXACT.search(candidate):
             try:
                 hits = firecrawl_scrape(candidate)
@@ -504,7 +504,7 @@ def search_fallback(store, result):
         from urllib.parse import parse_qs
         for href in page.links:
             candidate = parse_qs(urlsplit(href).query).get("q",[href])[0] if href.startswith("/url?") else href
-            if not product_url_allowed(candidate) or not EXACT.search(candidate) or not COLLECTOR.search(candidate):
+            if not candidate_route(candidate):
                 continue
             if not store["domein"]:
                 result.setdefault("onbevestigde_domeinkandidaten",[]).append(candidate)
@@ -527,11 +527,14 @@ def search_fallback(store, result):
     return result
 
 
+def candidate_route(url):
+    return bool(url and product_url_allowed(url) and COLLECTOR.search(url) and (EXACT.search(url) or "inklands" in url.lower()))
+
 def browser_candidate(store, result):
     if os.environ.get("ENABLE_BROWSER") != "1":
         return result
-    candidate = next((u for u in (result.get("kandidaat_url"),result.get("url"),store["url"]) if u and product_url_allowed(u) and EXACT.search(u) and COLLECTOR.search(u)), "")
-    if not candidate or not product_url_allowed(candidate) or not EXACT.search(candidate) or not COLLECTOR.search(candidate):
+    candidate = next((u for u in (result.get("kandidaat_url"),result.get("url"),store["url"]) if u and candidate_route(u)), "")
+    if not candidate or not candidate_route(candidate):
         return result
     try:
         safe_read_url(candidate)
@@ -602,7 +605,7 @@ def make_stores():
             route for route in dict.fromkeys(options)
             if known and route.startswith("https://") and same_site(known, host(route)) and product_url_allowed(route)
         ]
-        routes.sort(key=lambda u: not bool(EXACT.search(u) and COLLECTOR.search(u)))
+        routes.sort(key=lambda u: not bool(candidate_route(u)))
         yield {"id": index, "land": row["land"], "domein": known, "winkel": row["winkel"], "url": routes[0] if routes else "", "fallback": routes[1:]}
 
 
@@ -618,7 +621,7 @@ def confidence_level(result):
 def main():
     started = datetime.now(timezone.utc)
     stores = list(make_stores())
-    stores.sort(key=lambda s: not bool(EXACT.search(s["url"]) and COLLECTOR.search(s["url"])))
+    stores.sort(key=lambda s: not bool(candidate_route(s["url"])))
     def safe_inspect(store):
         try:
             result=inspect_store(store)
