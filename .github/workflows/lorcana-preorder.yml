@@ -9,6 +9,7 @@ on:
     paths:
       - .github/workflows/lorcana-preorder.yml
       - monitor.py
+      - test_monitor.py
 
 permissions:
   contents: write
@@ -32,6 +33,7 @@ jobs:
         run: |
           set -o pipefail
           python3 -m py_compile monitor.py
+          python3 -m unittest -v test_monitor
           python3 monitor.py | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Bewaar laatste meting
         if: always()
@@ -39,9 +41,24 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add lorcana_winkeldatabase.csv runs/latest-direct.json runs/*-uurlijkse-preordercheck.csv
+          git diff --cached --quiet && exit 0
           git commit -m 'Record latest direct Lorcana shop check'
-          if ! git push; then
-            git pull --rebase --autostash
-            git push
-          fi
+          for attempt in 1 2 3; do
+            if git push; then exit 0; fi
+            if ! git pull --rebase --autostash; then
+              git rebase --abort || true
+              echo '::error::Concurrent database change; refusing to overwrite newer data'
+              exit 1
+            fi
+          done
+          exit 1
+      - name: Preserve audit artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shop-audit-${{ github.run_id }}
+          path: |
+            runs/latest-direct.json
+            runs/*-uurlijkse-preordercheck.csv
+          retention-days: 7
 
