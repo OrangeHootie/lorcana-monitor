@@ -148,7 +148,7 @@ def platform_routes(store):
                         routes.append(url)
                         description = " ".join(str(item.get(k,"")) for k in ("name","title","description","short_description","body"))
                         if PACKS.search(description) and ENGLISH.search(description):
-                            available = item.get("available") if kind=="shopify" else item.get("is_in_stock")
+                            available = item.get("available") if kind=="shopify" else (item.get("is_purchasable") is True and (item.get("is_in_stock") is True or item.get("backorders_allowed") is True))
                             if available is True:
                                 evidence.append({"url":url,"status":"kans_onvolledig","prijs":None,"bron":kind+"_api"})
         except Exception:
@@ -525,6 +525,15 @@ def make_stores():
         yield {"id": index, "land": row["land"], "domein": known, "winkel": row["winkel"], "url": routes[0] if routes else "", "fallback": routes[1:]}
 
 
+def confidence_level(result):
+    status=result.get("status")
+    if status in {"kans_open","kans_onvolledig"}:
+        return 4 if result.get("actieve_bestelknop") and not result.get("bewijs_conflict") else 3
+    if status in {"uitverkocht","binnenkort"}:
+        return 2
+    return 0
+
+
 def main():
     started = datetime.now(timezone.utc)
     stores = list(make_stores())
@@ -533,7 +542,11 @@ def main():
         try:
             result=inspect_store(store)
             if result["status"] in {"onbekend","technische_fout","kans_onvolledig","kans_open"}:
+                original=result.copy()
                 result=browser_candidate(store,result)
+                if original["status"].startswith("kans_") and not result["status"].startswith("kans_"):
+                    result.update(status="kans_onvolledig",bewijs_conflict=True,api_status=original["status"])
+            result["betrouwbaarheid"]=confidence_level(result)
             return result
         except Exception as error:
             return {k:store[k] for k in ("id","winkel","land","url")} | {"poging":False,"eigen_site":False,"status":"technische_fout","fouten":[type(error).__name__]}
