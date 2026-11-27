@@ -1,9 +1,9 @@
 {
-  "start_utc": "2026-11-27T18:01:31.765992+00:00",
-  "einde_utc": "2026-11-27T18:01:53.060640+00:00",
-  "totaal": 133,
-  "direct_geprobeerd": 124,
-  "eigen_sites": 99,
+  "start_utc": "2026-11-27T19:12:46.329087+00:00",
+  "einde_utc": "2026-11-27T19:13:11.763333+00:00",
+  "totaal": 176,
+  "direct_geprobeerd": 141,
+  "eigen_sites": 113,
   "kansen_nader_verifieren": [],
   "winkels": [
     {
@@ -75,6 +75,18 @@
       "prijs": null
     },
     {
+      "id": 7,
+      "winkel": "Keepseven",
+      "url": "https://keepseven.de/",
+      "poging": true,
+      "eigen_site": true,
+      "status": "onbekend",
+      "prijs": null,
+      "fouten": [
+        "HTTP Error 403: Forbidden"
+      ]
+    },
+    {
       "id": 8,
       "winkel": "TBHstore",
       "url": "https://www.tbhstore.nl/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/",
@@ -86,6 +98,15 @@
         "HTTP Error 403: Forbidden",
         "HTTP Error 403: Forbidden"
       ]
+    },
+    {
+      "id": 9,
+      "winkel": "CardCosmos",
+      "url": "https://cardcosmos.de/en-eu/products/disney-lorcana-into-the-inklands-collector-booster-box-english",
+      "poging": true,
+      "eigen_site": true,
+      "status": "uitverkocht",
+      "prijs": null
     },
     {
       "id": 11,
@@ -174,7 +195,7 @@
     {
       "id": 19,
       "winkel": "Bonfire Collectibles",
-      "url": "https://bonfirecollectibles.com/",
+      "url": "https://www.bonfirecollectibles.com/",
       "poging": true,
       "eigen_site": true,
       "status": "onbekend",
@@ -306,12 +327,9 @@
       "winkel": "Dobbel & Dwars",
       "url": "https://dobbelendwars.nl/",
       "poging": true,
-      "eigen_site": false,
-      "status": "technische_fout",
-      "prijs": null,
-      "fouten": [
-        "The read operation timed out"
-      ]
+      "eigen_site": true,
+      "status": "onbekend",
+      "prijs": null
     },
     {
       "id": 34,
@@ -393,12 +411,9 @@
       "winkel": "Labyrinth",
       "url": "https://labyrinth.shop/",
       "poging": true,
-      "eigen_site": false,
-      "status": "technische_fout",
-      "prijs": null,
-      "fouten": [
-        "The read operation timed out"
-      ]
+      "eigen_site": true,
+      "status": "onbekend",
+      "prijs": null
     },
     {
       "id": 43,
@@ -512,6 +527,213 @@
       "prijs": null
     },
     {
+      "id": 55,
+      "winkel": "Feenturm",
+      "url": "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1",
+      "poging": true,
+      "eigen_site": true,
+      "status": "uitverkocht",
+      "prijs": null
+    },
+    {
+      "id": 56,
+      "winkel": "Battle Bear Trading Cards & Games",
+      "url": "",
+      "poging": false,
+      "eigen_site": false,
+      "status": "geen_route",
+      "prijs": null
+    },
+    {
+      "id": 57,
+      "winkel": "White Rabbit Community Game Store",
+      "url": "",
+      "poging": false,
+      "eigen_site": false,
+      "status": "geen_route",
+      "prijs": null
+    },
+    {
+      "id": 58,
+      "winkel": "’t Speelkot",
+      "url": "",
+      "poging": false,
+      "eigen_site": false,
+      "status": "geen_route",
+      "prijs": null
+    },
+    {
+      "id": 59,
+      "winkel": "’t Spelgeweld",
+      "url": "",
+      "poging": false,
+      "eigen_site": false,
+      "status": "geen_route",
+      "prijs": null
+    },
+    {
+      "id": 60,
+      "winkel": "2k Company TCG",
+      "url": "",
+      "poging": false,
+      "eigen_site": false,
+      "status": "geen_route",
+      "prijs": null
+    },
+    {
+      "id": 61,
+      "winkel": "Albion",
+      "url": "",
+      "poging": false,
+      "eigen_site": false,
+      "status": "geen_route",
+      "prijs": null
+    },
+    {
+      "id": 62,
+      "winkel": "Card&Crunch",
+      "url": "",
+      "poging": false,
+      "eigen_site": false,
+      "status": "geen_route",
+      "prijs": null
+    },
+    {
+      "id": 63,
+      "winkel": "Conflux",
+      "url": "",
+      "poging": false,
+      "eigen_site": false,
+      "status": "geen_route",
+      "prijs": null
+    },
+    {
+      "id": 64,
+      "winkel": "De Kolonisten",
+      "url": "",
+      "poging": false,
+      "eigen_site": false,
+      "status": "geen_route",
+      "prijs": null
+    },
+    {
+      "id": 65,
+      "winkel": "De Spelarena",
+      "url": "",
+      "poging": false,
+      "eigen_site": false,
+      "status": "geen_route",
+      "prijs": null
+    },
+    {
+      "id": 66,
+      "winkel": "De Spelfanaat",
+      "url": "",
+      "poging": false,
+      "eigen_site": false,
+      "status": "geen_route",
+      "prijs": null
+    },
+    {
+      "id": 67,
+      "winkel": "Demo-Spel",
+      "url": "",
+      "poging": false,
+      "eigen_site": false,
+      "status": "geen_route",
+      "prijs": null
+    },
+    {
+      "id": 68,
+      "winkel": "flash-cards",
+      "url": "",
+      "poging": false,
+      "eigen_site": false,
+      "status": "geen_route",
+      "prijs": null
+    },
+    {
+      "id": 69,
+      "winkel": "Game Vault",
+      "url": "",
+      "poging": false,
+      "eigen_site": false,
+      "status": "geen_route",
+      "prijs": null
+    },
+    {
+      "id": 70,
+      "winkel": "Gamelink",
+      "url": "",
+      "poging": false,
+      "eigen_site": false,
+      "status": "geen_route",
+      "prijs": null
+    },
+    {
+      "id": 71,
+      "winkel": "Hobby Neverland",
+      "url": "",
+      "poging": false,
+      "eigen_site": false,
+      "status": "geen_route",
+      "prijs": null
+    },
+    {
+      "id": 72,
+      "winkel": "Spelshop.be",
+      "url": "",
+      "poging": false,
+      "eigen_site": false,
+      "status": "geen_route",
+      "prijs": null
+    },
+    {
+      "id": 73,
+      "winkel": "Stacks Brugge",
+      "url": "",
+      "poging": false,
+      "eigen_site": false,
+      "status": "geen_route",
+      "prijs": null
+    },
+    {
+      "id": 74,
+      "winkel": "StartSpeler",
+      "url": "",
+      "poging": false,
+      "eigen_site": false,
+      "status": "geen_route",
+      "prijs": null
+    },
+    {
+      "id": 75,
+      "winkel": "Super TCG",
+      "url": "",
+      "poging": false,
+      "eigen_site": false,
+      "status": "geen_route",
+      "prijs": null
+    },
+    {
+      "id": 76,
+      "winkel": "TCGshop.eu",
+      "url": "",
+      "poging": false,
+      "eigen_site": false,
+      "status": "geen_route",
+      "prijs": null
+    },
+    {
+      "id": 77,
+      "winkel": "TCGStore",
+      "url": "",
+      "poging": false,
+      "eigen_site": false,
+      "status": "geen_route",
+      "prijs": null
+    },
+    {
       "id": 82,
       "winkel": "Lorcards",
       "url": "https://lorcards.nl/",
@@ -531,6 +753,54 @@
       "eigen_site": true,
       "status": "onbekend",
       "prijs": null
+    },
+    {
+      "id": 84,
+      "winkel": "Lotana",
+      "url": "https://www.lotana.be/nl/",
+      "poging": true,
+      "eigen_site": true,
+      "status": "onbekend",
+      "prijs": null
+    },
+    {
+      "id": 85,
+      "winkel": "Cardgameshop",
+      "url": "https://www.cardgameshop.be/nl",
+      "poging": true,
+      "eigen_site": true,
+      "status": "onbekend",
+      "prijs": null
+    },
+    {
+      "id": 86,
+      "winkel": "Gate to the Games",
+      "url": "https://www.gate-to-the-games.de/",
+      "poging": true,
+      "eigen_site": true,
+      "status": "onbekend",
+      "prijs": null
+    },
+    {
+      "id": 87,
+      "winkel": "Elbenwald",
+      "url": "https://elbenwald.de/",
+      "poging": true,
+      "eigen_site": true,
+      "status": "onbekend",
+      "prijs": null
+    },
+    {
+      "id": 88,
+      "winkel": "FantasyWelt",
+      "url": "https://fantasywelt.de/",
+      "poging": true,
+      "eigen_site": false,
+      "status": "technische_fout",
+      "prijs": null,
+      "fouten": [
+        "HTTP Error 403: Forbidden"
+      ]
     },
     {
       "id": 89,
@@ -569,6 +839,42 @@
       "poging": true,
       "eigen_site": true,
       "status": "onbekend",
+      "prijs": null
+    },
+    {
+      "id": 93,
+      "winkel": "Hiveworld + Spieldurst",
+      "url": "",
+      "poging": false,
+      "eigen_site": false,
+      "status": "geen_route",
+      "prijs": null
+    },
+    {
+      "id": 94,
+      "winkel": "Steinefuchs",
+      "url": "",
+      "poging": false,
+      "eigen_site": false,
+      "status": "geen_route",
+      "prijs": null
+    },
+    {
+      "id": 95,
+      "winkel": "Nanis Kinderparadies",
+      "url": "",
+      "poging": false,
+      "eigen_site": false,
+      "status": "geen_route",
+      "prijs": null
+    },
+    {
+      "id": 96,
+      "winkel": "Carl Otto Spiel und Freizeit",
+      "url": "",
+      "poging": false,
+      "eigen_site": false,
+      "status": "geen_route",
       "prijs": null
     },
     {
@@ -626,6 +932,24 @@
       "prijs": null
     },
     {
+      "id": 103,
+      "winkel": "Deichcards",
+      "url": "https://deichcards.de/",
+      "poging": true,
+      "eigen_site": true,
+      "status": "onbekend",
+      "prijs": null
+    },
+    {
+      "id": 104,
+      "winkel": "Cardport",
+      "url": "https://www.cardport.de/",
+      "poging": true,
+      "eigen_site": true,
+      "status": "onbekend",
+      "prijs": null
+    },
+    {
       "id": 105,
       "winkel": "Galaxus Nederland",
       "url": "https://www.galaxus.nl/",
@@ -669,6 +993,15 @@
       "prijs": null
     },
     {
+      "id": 109,
+      "winkel": "Tawa Gold",
+      "url": "https://tawagold.store/",
+      "poging": true,
+      "eigen_site": true,
+      "status": "onbekend",
+      "prijs": null
+    },
+    {
       "id": 110,
       "winkel": "TCG Legends",
       "url": "https://tcglegends.nl/",
@@ -703,6 +1036,27 @@
       "eigen_site": true,
       "status": "onbekend",
       "prijs": null
+    },
+    {
+      "id": 114,
+      "winkel": "Junks Playground",
+      "url": "https://junksplayground.de/",
+      "poging": true,
+      "eigen_site": true,
+      "status": "onbekend",
+      "prijs": null
+    },
+    {
+      "id": 115,
+      "winkel": "Spiele-Riese",
+      "url": "https://spiele-riese.de/",
+      "poging": true,
+      "eigen_site": false,
+      "status": "technische_fout",
+      "prijs": null,
+      "fouten": [
+        "HTTP Error 403: Forbidden"
+      ]
     },
     {
       "id": 118,
@@ -756,6 +1110,18 @@
       "id": 123,
       "winkel": "ToyChamp",
       "url": "https://toychamp.nl/",
+      "poging": true,
+      "eigen_site": false,
+      "status": "technische_fout",
+      "prijs": null,
+      "fouten": [
+        "HTTP Error 403: Forbidden"
+      ]
+    },
+    {
+      "id": 124,
+      "winkel": "DreamLand",
+      "url": "https://dreamland.be/",
       "poging": true,
       "eigen_site": false,
       "status": "technische_fout",
@@ -879,10 +1245,10 @@
     {
       "id": 136,
       "winkel": "MediaMarkt",
-      "url": "https://mediamarkt.nl/",
+      "url": "https://www.mediamarkt.nl/nl/",
       "poging": true,
-      "eigen_site": false,
-      "status": "technische_fout",
+      "eigen_site": true,
+      "status": "onbekend",
       "prijs": null,
       "fouten": [
         "HTTP Error 403: Forbidden"
@@ -1057,7 +1423,7 @@
     {
       "id": 155,
       "winkel": "Speedytoys",
-      "url": "https://speedytoys.nl/",
+      "url": "https://www.speedytoys.nl/",
       "poging": true,
       "eigen_site": true,
       "status": "onbekend",
@@ -1167,6 +1533,42 @@
       "prijs": null
     },
     {
+      "id": 168,
+      "winkel": "Cardknights",
+      "url": "https://cardknights.de/",
+      "poging": true,
+      "eigen_site": false,
+      "status": "technische_fout",
+      "prijs": null,
+      "fouten": [
+        "Omleiding naar ander domein"
+      ]
+    },
+    {
+      "id": 170,
+      "winkel": "Goose Games",
+      "url": "https://goosegames.de/",
+      "poging": true,
+      "eigen_site": false,
+      "status": "technische_fout",
+      "prijs": null,
+      "fouten": [
+        "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'goosegames.de'. (_ssl.c:1081)>"
+      ]
+    },
+    {
+      "id": 171,
+      "winkel": "HoloTableHub",
+      "url": "https://holotablehub.de/",
+      "poging": true,
+      "eigen_site": false,
+      "status": "technische_fout",
+      "prijs": null,
+      "fouten": [
+        "<urlopen error [Errno -2] Name or service not known>"
+      ]
+    },
+    {
       "id": 172,
       "winkel": "Spellen Direct",
       "url": "https://spellen-direct.nl/into-the-inkdark/",
@@ -1182,7 +1584,7 @@
     {
       "id": 173,
       "winkel": "TCG GEEK",
-      "url": "https://tcggeek.nl/",
+      "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/?add-to-cart=2204",
       "poging": true,
       "eigen_site": true,
       "status": "onbekend",
