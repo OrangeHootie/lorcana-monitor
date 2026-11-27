@@ -108,6 +108,15 @@ class MonitorTests(unittest.TestCase):
     def test_confidence_extended(self):
         self.assertEqual(m.confidence_level({"status":"niet_gevonden"}),1)
         self.assertEqual(m.confidence_level({"status":"kans_open","actieve_bestelknop":True,"verzending_nederland_bevestigd":True,"onafhankelijk_bevestigd":True,"prijs":400}),5)
+    def test_sitemap_discovery(self):
+        from unittest.mock import patch, MagicMock
+        response=MagicMock()
+        response.__enter__.return_value=response
+        response.read.return_value=b'<urlset><url><loc>https://example.com/inkdark-collector-booster-box</loc></url><url><loc>https://evil.org/inkdark-collector-box</loc></url><url><loc>https://example.com/inkdark-collector-box?add-to-cart=1</loc></url></urlset>'
+        opener=MagicMock()
+        opener.open.return_value=response
+        with patch.object(m,"build_opener",return_value=opener):
+            self.assertEqual(m.sitemap_routes("example.com"),["https://example.com/inkdark-collector-booster-box"])
     def test_foreign_domain(self):
         self.assertFalse(m.same_site("example.com","example.com.evil.org"))
 
