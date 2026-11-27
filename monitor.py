@@ -107,7 +107,7 @@ def safe_read_url(url):
 def product_url_allowed(url):
     try:
         safe_read_url(url)
-        return not bool(re.search(r"inklands|24[-_ ](?:boosters?|packs)",urlsplit(url).path,re.I))
+        return not bool(re.search(r"24[-_ ](?:boosters?|packs)",urlsplit(url).path,re.I))
     except (ValueError, TypeError):
         return False
 
@@ -349,7 +349,7 @@ def apply_fetch(store, result, hits):
                 result["status"] = "uitverkocht"
             if soon and not positive:
                 result["status"] = "binnenkort"
-            if re.search(r"join (?:the )?waiting list|join waitlist|warteliste|wachtlijst",primary,re.I):
+            if re.search(r"join (?:the )?waiting list|join waitlist|warteliste|wachtlijst|preis und verfügbarkeit stehen noch nicht fest|bald verfügbar\s*[–-]\s*preis folgt",primary,re.I):
                 result.update(status="binnenkort", wachtlijst=True, actieve_bestelknop=False)
                 return result
             if positive and (negative or soon):
