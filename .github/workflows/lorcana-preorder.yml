@@ -11,6 +11,7 @@ on:
       - monitor.py
       - test_monitor.py
       - monitoring_integrations.py
+      - vercel_fallback.py
 
 permissions:
   contents: write
@@ -36,7 +37,7 @@ jobs:
         env:
           TINYFISH_API_KEY: ${{ secrets.TINYFISH_API_KEY }}
           FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
-          ENABLE_PAID_FALLBACK: '1'
+          ENABLE_PAID_FALLBACK: '0'
           FIRECRAWL_MAX_CALLS: '0'
           ENABLE_BROWSER: '1'
           ENABLE_POSTHOG: ${{ vars.ENABLE_POSTHOG }}
@@ -61,6 +62,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add lorcana_winkeldatabase.csv runs/latest-direct.json runs/*-uurlijkse-preordercheck.csv
+          if [ -f runs/latest-vercel.json ]; then git add runs/latest-vercel.json; fi
           git diff --cached --quiet && exit 0
           git commit -m 'Record latest direct Lorcana shop check'
           for attempt in 1 2 3; do
