@@ -279,11 +279,16 @@ def apply_fetch(store, result, hits):
             continue
         if EXACT.search(title) and COLLECTOR.search(title) and PACKS.search(primary) and ENGLISH.search(primary):
             result["url"] = url
-            result["status"] = "kans_onvolledig"
-            if re.search(r"uitverkocht|sold out|ausverkauft|épuisé",primary,re.I) and not re.search(r"add to cart|in winkelwagen|in den warenkorb",primary,re.I):
+            positive = re.search(r"add to cart|in winkelwagen|in den warenkorb|ajouter au panier|pre.?order now|jetzt vorbestellen|nu bestellen",primary,re.I)
+            negative = re.search(r"uitverkocht|sold out|ausverkauft|épuisé|out of stock|nicht verfügbar",primary,re.I)
+            soon = re.search(r"prijs en voorraad volgen|coming soon|binnenkort beschikbaar|notify me|benachrichtigen",primary,re.I)
+            result["status"] = "kans_onvolledig" if positive else "onbekend"
+            if negative and not positive:
                 result["status"] = "uitverkocht"
-            if re.search(r"prijs en voorraad volgen|coming soon|binnenkort beschikbaar",primary,re.I):
+            if soon and not positive:
                 result["status"] = "binnenkort"
+            if positive and (negative or soon):
+                result["bewijs_conflict"] = True
             return result
     return result
 
