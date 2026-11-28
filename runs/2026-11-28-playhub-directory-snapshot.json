@@ -1,0 +1,1223 @@
+{
+  "source": "https://lorcanaspelen.nl/shops",
+  "event_source": "https://lorcanaspelen.nl/rph-events?type=championships",
+  "stores": [
+    {
+      "name": "'t speelkot",
+      "city": "Oostende"
+    },
+    {
+      "name": "'t Spelgeweld",
+      "city": "Roeselare"
+    },
+    {
+      "name": "2k Company TCG",
+      "city": "Mons"
+    },
+    {
+      "name": "4 Your Games",
+      "city": "Dordrecht"
+    },
+    {
+      "name": "Akuma C.G.C.",
+      "city": "Haarlem"
+    },
+    {
+      "name": "Albion",
+      "city": "Kortrijk"
+    },
+    {
+      "name": "Amsterdam Toys",
+      "city": "Amsterdam"
+    },
+    {
+      "name": "Animerch",
+      "city": "Almere"
+    },
+    {
+      "name": "ArlyToys Speelgoed en TCG",
+      "city": "Lelystad"
+    },
+    {
+      "name": "Au Bazar de Yiruld",
+      "city": "Charleroi"
+    },
+    {
+      "name": "BoardgameShop",
+      "city": "Papendrecht"
+    },
+    {
+      "name": "Boekhandel Broekhuis",
+      "city": "Hengelo"
+    },
+    {
+      "name": "Bonfire Collectibles",
+      "city": "Alkmaar"
+    },
+    {
+      "name": "Boom's BD",
+      "city": "Visé"
+    },
+    {
+      "name": "Bordspelers",
+      "city": "Gouda"
+    },
+    {
+      "name": "Brood en Spelen",
+      "city": "St Nicolas"
+    },
+    {
+      "name": "Bumblebeez Spellenwinkel",
+      "city": "Bergen op Zoom"
+    },
+    {
+      "name": "Card&Crunch",
+      "city": "Brasschaat"
+    },
+    {
+      "name": "Card-invest",
+      "city": "Hengelo"
+    },
+    {
+      "name": "Case Depart",
+      "city": "Wavre"
+    },
+    {
+      "name": "CITY CASH - CODE GEEK",
+      "city": "Tournai"
+    },
+    {
+      "name": "CollectorStore",
+      "city": "Breda"
+    },
+    {
+      "name": "Comicasa",
+      "city": "Enschede"
+    },
+    {
+      "name": "Conflux",
+      "city": "Dendermonde"
+    },
+    {
+      "name": "Crach Card Club",
+      "city": "Kessel-Lo"
+    },
+    {
+      "name": "Craf10",
+      "city": "Tiel"
+    },
+    {
+      "name": "CTRL HUB",
+      "city": "Zottegem"
+    },
+    {
+      "name": "DaansShop",
+      "city": "Berkel en Rodenrijs"
+    },
+    {
+      "name": "Dave & Adam's Europe",
+      "city": "Roermond"
+    },
+    {
+      "name": "Dave & Adam's Netherlands",
+      "city": "Roermond"
+    },
+    {
+      "name": "De Dobbelkelder",
+      "city": "Stokkem"
+    },
+    {
+      "name": "De Dobbelsteen",
+      "city": "Den Bosch"
+    },
+    {
+      "name": "De Dondersteen",
+      "city": "Hengelo"
+    },
+    {
+      "name": "De Dwalende Dwerg",
+      "city": "Beek"
+    },
+    {
+      "name": "De Fantasievaarder",
+      "city": "Nunspeet"
+    },
+    {
+      "name": "De Kolonisten",
+      "city": "Turnhout"
+    },
+    {
+      "name": "De Schildknaap",
+      "city": "Oss"
+    },
+    {
+      "name": "De Spelarena",
+      "city": "Kontich"
+    },
+    {
+      "name": "De Spelfanaat",
+      "city": "Mechelen"
+    },
+    {
+      "name": "De Spellenhoorn",
+      "city": "Hoorn"
+    },
+    {
+      "name": "De Spellentoren",
+      "city": "Alkmaar"
+    },
+    {
+      "name": "De Zilveren Vos",
+      "city": "Den Bosch"
+    },
+    {
+      "name": "Dedale Bailli",
+      "city": "Grimbergen"
+    },
+    {
+      "name": "Demo-Spel",
+      "city": "Leuven"
+    },
+    {
+      "name": "Dés Tour",
+      "city": "Soignies"
+    },
+    {
+      "name": "Dobbel & Dwars",
+      "city": "Harderwijk"
+    },
+    {
+      "name": "Dracoon",
+      "city": "Zaltbommel"
+    },
+    {
+      "name": "Dutch Open Series",
+      "city": "Oisterwijk"
+    },
+    {
+      "name": "flash-cards",
+      "city": "Hoogstraten"
+    },
+    {
+      "name": "Friends & Foes",
+      "city": "Amsterdam"
+    },
+    {
+      "name": "FunChi",
+      "city": "Campagne"
+    },
+    {
+      "name": "Game Vault",
+      "city": "Oudegem"
+    },
+    {
+      "name": "GameForce",
+      "city": "Eindhoven"
+    },
+    {
+      "name": "Gamelink bv",
+      "city": "Antwerp"
+    },
+    {
+      "name": "GamerzParadize",
+      "city": "Arnhem"
+    },
+    {
+      "name": "Games & greetings",
+      "city": "Bladel"
+    },
+    {
+      "name": "Games Trotters",
+      "city": "BAELEN"
+    },
+    {
+      "name": "Halte 13",
+      "city": "Dordrecht"
+    },
+    {
+      "name": "Hasard Ludique",
+      "city": "Mons"
+    },
+    {
+      "name": "Hasard Ludique Namur",
+      "city": "Namur"
+    },
+    {
+      "name": "Hasard Ludique Tournai",
+      "city": "Tournai"
+    },
+    {
+      "name": "Hermelijn",
+      "city": "aalst"
+    },
+    {
+      "name": "Het Beeldverhaal",
+      "city": "Almere"
+    },
+    {
+      "name": "HiroShop Heusden",
+      "city": "Destelbergen"
+    },
+    {
+      "name": "Hobby Neverland BV",
+      "city": "Bruges"
+    },
+    {
+      "name": "Hoge Ogen",
+      "city": "Alphen aan den rijn"
+    },
+    {
+      "name": "It's all Fun and Games",
+      "city": "Hoogeveen"
+    },
+    {
+      "name": "Kai of Cards",
+      "city": "Ederveen"
+    },
+    {
+      "name": "Koffie & Spel",
+      "city": "Tienen"
+    },
+    {
+      "name": "Koning Bordspel",
+      "city": "Kattenbroek"
+    },
+    {
+      "name": "L'Autre Monde SRL",
+      "city": "Liège"
+    },
+    {
+      "name": "La Guilde",
+      "city": "Bastogne"
+    },
+    {
+      "name": "La Parenthèse (BB Books)",
+      "city": "Liège"
+    },
+    {
+      "name": "La Toupie",
+      "city": "Tamines"
+    },
+    {
+      "name": "Labyrinth",
+      "city": "Tilburg"
+    },
+    {
+      "name": "le Nexus",
+      "city": "Marche-en-Famenne"
+    },
+    {
+      "name": "London Parc",
+      "city": "Tournai"
+    },
+    {
+      "name": "Lorcana Outpost Brussels",
+      "city": "Bruxelles"
+    },
+    {
+      "name": "LorcanaSpelen.nl",
+      "city": "Amsterdam"
+    },
+    {
+      "name": "Ludi Corner",
+      "city": "Jembloux"
+    },
+    {
+      "name": "Ludicolor",
+      "city": "Flémalle"
+    },
+    {
+      "name": "Ludotrotter Bruxelles",
+      "city": "Brussel"
+    },
+    {
+      "name": "Ludotrotter Charleroi",
+      "city": "Charleroi"
+    },
+    {
+      "name": "Ludotrotter Ixelles",
+      "city": "Ixelles"
+    },
+    {
+      "name": "Ludotrotter Namur",
+      "city": "Namur"
+    },
+    {
+      "name": "Ludotrotter Nivelles",
+      "city": "Nivelles"
+    },
+    {
+      "name": "MAGICFRANCO",
+      "city": "La Louvière"
+    },
+    {
+      "name": "Magicvortex",
+      "city": "Bret"
+    },
+    {
+      "name": "Magus Games",
+      "city": "Elsloo (Meers)"
+    },
+    {
+      "name": "Mandrua's",
+      "city": "Roeselare"
+    },
+    {
+      "name": "MiniHobby",
+      "city": "Capelle aan den IJssel"
+    },
+    {
+      "name": "Mojocards",
+      "city": "Enschede"
+    },
+    {
+      "name": "Monsieur Sapin",
+      "city": "Verviers"
+    },
+    {
+      "name": "Mox Spellen",
+      "city": "Heerhugowaard"
+    },
+    {
+      "name": "MP Trade - Maximus",
+      "city": "Brakel"
+    },
+    {
+      "name": "Near Mint Gaming",
+      "city": "Steenwijk"
+    },
+    {
+      "name": "Nerdgeek",
+      "city": "Erembodegem"
+    },
+    {
+      "name": "Nexus Games",
+      "city": "Herentals"
+    },
+    {
+      "name": "Njoy Games",
+      "city": "Mons"
+    },
+    {
+      "name": "Oberonn",
+      "city": "Hasselt"
+    },
+    {
+      "name": "Olleke",
+      "city": "Bruges"
+    },
+    {
+      "name": "Orks & Dorks",
+      "city": "Middelburg"
+    },
+    {
+      "name": "Outpost Ghent",
+      "city": "Ghent"
+    },
+    {
+      "name": "Paaprika",
+      "city": "Zutphen"
+    },
+    {
+      "name": "Panterland",
+      "city": "Mol"
+    },
+    {
+      "name": "Paradisecards TCG",
+      "city": "Groningen"
+    },
+    {
+      "name": "Pawntheon",
+      "city": "Ieper"
+    },
+    {
+      "name": "PlayOurGames",
+      "city": "Uden"
+    },
+    {
+      "name": "Poke-Maat",
+      "city": "Wolvega"
+    },
+    {
+      "name": "PokéFamily",
+      "city": "Utrecht"
+    },
+    {
+      "name": "Purperen Draak",
+      "city": "Groningen"
+    },
+    {
+      "name": "Renexx",
+      "city": "Herwijnen"
+    },
+    {
+      "name": "Retro Game Collector",
+      "city": "Affligem"
+    },
+    {
+      "name": "ShibeTCG",
+      "city": "Almere"
+    },
+    {
+      "name": "Side7",
+      "city": "Alphen aan den Rijn"
+    },
+    {
+      "name": "Smartoys",
+      "city": "Liège"
+    },
+    {
+      "name": "Sod Games",
+      "city": "Fleurus"
+    },
+    {
+      "name": "Sod Games Andenne",
+      "city": "Andenne"
+    },
+    {
+      "name": "Sod Games Bois-de-Villers",
+      "city": "Profondeville"
+    },
+    {
+      "name": "SOD GAMES Ciney",
+      "city": "Ciney"
+    },
+    {
+      "name": "Sod Games Gerpinnes",
+      "city": "Ham-sur-Heure-Nalinnes"
+    },
+    {
+      "name": "Speedytoys",
+      "city": "Zwolle"
+    },
+    {
+      "name": "Speelgoed en Treinen",
+      "city": "Den Helder"
+    },
+    {
+      "name": "Spel en Meer",
+      "city": "Zoetermeer"
+    },
+    {
+      "name": "Speldorado",
+      "city": "Delft"
+    },
+    {
+      "name": "Spelfanaat",
+      "city": "Mechelen"
+    },
+    {
+      "name": "Spelkwartier",
+      "city": "Arnhem"
+    },
+    {
+      "name": "Spellcast",
+      "city": "Lisse"
+    },
+    {
+      "name": "Spellcasters",
+      "city": "Blankenberge"
+    },
+    {
+      "name": "Spellekijn",
+      "city": "Leeuwarden"
+    },
+    {
+      "name": "Spellenhuis Den Haag",
+      "city": "Den Haag"
+    },
+    {
+      "name": "Spellenhuis Haarlem",
+      "city": "Haarlem"
+    },
+    {
+      "name": "Spellenpoort",
+      "city": "Amersfoort"
+    },
+    {
+      "name": "Spellenwinkel",
+      "city": "Delft"
+    },
+    {
+      "name": "Spelonk",
+      "city": "Voorde"
+    },
+    {
+      "name": "Spelshop.be",
+      "city": "Westmeerbeek"
+    },
+    {
+      "name": "SpelSpul",
+      "city": "De Lier"
+    },
+    {
+      "name": "Stacks Brugge",
+      "city": "Brugge"
+    },
+    {
+      "name": "StartSpeler",
+      "city": "Lommel"
+    },
+    {
+      "name": "Station 11",
+      "city": "Ans"
+    },
+    {
+      "name": "Super TCG Leuven",
+      "city": "Leuven"
+    },
+    {
+      "name": "Super Tcg Mechelen",
+      "city": "Mechelen"
+    },
+    {
+      "name": "Tabletop Kingdom Den Haag",
+      "city": "Den Haag"
+    },
+    {
+      "name": "Tabletop Kingdom Haarlem",
+      "city": "Haarlem"
+    },
+    {
+      "name": "Tabletop Kingdom Rotterdam",
+      "city": "Rotterdam"
+    },
+    {
+      "name": "TCG Fanz",
+      "city": "Waalwijk"
+    },
+    {
+      "name": "TCG-Ground",
+      "city": "Rotterdam"
+    },
+    {
+      "name": "TCGFamily",
+      "city": "Ulicoten"
+    },
+    {
+      "name": "TCGshop.eu",
+      "city": "Antwerp"
+    },
+    {
+      "name": "TCGStore",
+      "city": "Geel"
+    },
+    {
+      "name": "The Game-Inn",
+      "city": "Nieuwerkerk aan den IJssel"
+    },
+    {
+      "name": "The Happy Halfling",
+      "city": "Eindhoven"
+    },
+    {
+      "name": "The Joker",
+      "city": "Utrecht"
+    },
+    {
+      "name": "The Wonder World",
+      "city": "Beauraing"
+    },
+    {
+      "name": "Titan Games",
+      "city": "Boxtel"
+    },
+    {
+      "name": "Trading Card Games Center",
+      "city": "Kampen"
+    },
+    {
+      "name": "Trading Card Genie",
+      "city": "Papendrecht"
+    },
+    {
+      "name": "Urban Cardhouse",
+      "city": "Deventer"
+    },
+    {
+      "name": "Valhalla Boardgames",
+      "city": "Veghel"
+    },
+    {
+      "name": "Vendetta spellencentrum hilversum",
+      "city": "Hilversum"
+    },
+    {
+      "name": "VintiCards",
+      "city": "Genk"
+    },
+    {
+      "name": "WASD - Gaming Café",
+      "city": "Turnhout"
+    },
+    {
+      "name": "Welpie Toys 1",
+      "city": "Heerlen"
+    },
+    {
+      "name": "Welpie Toys 2",
+      "city": "Heerlen"
+    },
+    {
+      "name": "Yu-Gi-Wang",
+      "city": "Spijkenisse"
+    }
+  ],
+  "events": [
+    [
+      "Saturday Morning Hyperia City Set Championship",
+      "za 02-01-2027 10:00",
+      "Poke-Maat",
+      "Wolvega",
+      "16"
+    ],
+    [
+      "Hyperia City Set Championship @ SPEEL!",
+      "za 02-01-2027 10:30",
+      "SpelSpul",
+      "De Lier",
+      "0"
+    ],
+    [
+      "Saturday morning Hyperia City Set Championship",
+      "za 02-01-2027 11:00",
+      "Halte 13",
+      "Dordrecht",
+      "3"
+    ],
+    [
+      "Happy Halflings Hyperia City Set Championships",
+      "za 02-01-2027 11:00",
+      "The Happy Halfling",
+      "Eindhoven",
+      "16"
+    ],
+    [
+      "Saturday - Hyperia City Set Championship",
+      "za 02-01-2027 12:30",
+      "GameForce",
+      "Eindhoven",
+      "31"
+    ],
+    [
+      "za 02-01-2027 13:30",
+      "Spelfanaat",
+      "Mechelen",
+      "16"
+    ],
+    [
+      "Gamevault's Hyperia City Set Championship",
+      "zo 03-01-2027 10:00",
+      "Game Vault",
+      "Oudegem",
+      "14"
+    ],
+    [
+      "Hyperia City Set Championship @ Spellcasters",
+      "zo 03-01-2027 11:00",
+      "Spellcasters",
+      "Blankenberge",
+      "7"
+    ],
+    [
+      "Sunday Afternoon Hyperia City Set Championship",
+      "zo 03-01-2027 13:00",
+      "De Spellentoren",
+      "Alkmaar",
+      "8"
+    ],
+    [
+      "Friday Evening Hyperia City Set Championship",
+      "vr 08-01-2027 19:00",
+      "Spelshop.be",
+      "Westmeerbeek",
+      "0"
+    ],
+    [
+      "Hyperia City Set Championship",
+      "za 09-01-2027 10:00",
+      "Speldorado",
+      "Delft",
+      "27"
+    ],
+    [
+      "za 09-01-2027 10:00",
+      "Oberonn",
+      "Hasselt",
+      "5"
+    ],
+    [
+      "TCGshop 9/1 Hyperia City Set Championship",
+      "za 09-01-2027 10:00",
+      "TCGshop.eu",
+      "Antwerp",
+      "0"
+    ],
+    [
+      "Hyperia City Set Championship",
+      "za 09-01-2027 10:00",
+      "Bumblebeez Spellenwinkel",
+      "Bergen op Zoom",
+      "8"
+    ],
+    [
+      "Dracoon Set Championship event Hyperia City",
+      "za 09-01-2027 10:00",
+      "Dracoon",
+      "Zaltbommel",
+      "0"
+    ],
+    [
+      "Saturday Morning Hyperia City Set Championship",
+      "za 09-01-2027 10:15",
+      "Nerdgeek",
+      "Erembodegem",
+      "0"
+    ],
+    [
+      "Mandrua's Hyperia City Set Championship",
+      "za 09-01-2027 10:30",
+      "Mandrua's",
+      "Roeselare",
+      "14"
+    ],
+    [
+      "Disney Lorcana Hyperia City Set Championship",
+      "za 09-01-2027 11:00",
+      "De Schildknaap",
+      "Oss",
+      "9"
+    ],
+    [
+      "Kai of Cards Hyperia City Set Championship",
+      "za 09-01-2027 11:00",
+      "Kai of Cards",
+      "Ederveen",
+      "2"
+    ],
+    [
+      "Saturday Morning Hyperia City Set Championship",
+      "za 09-01-2027 11:00",
+      "Magicvortex",
+      "Bret",
+      "5"
+    ],
+    [
+      "Set Championship Hyperia City",
+      "za 09-01-2027 11:00",
+      "Spellekijn",
+      "Leeuwarden",
+      "18"
+    ],
+    [
+      "Hyperia City Set Championship",
+      "za 09-01-2027 12:00",
+      "Orks & Dorks",
+      "Middelburg",
+      "6"
+    ],
+    [
+      "Hyperia City Set Championship",
+      "za 09-01-2027 12:00",
+      "Outpost Ghent",
+      "Ghent",
+      "14"
+    ],
+    [
+      "za 09-01-2027 12:30",
+      "Side7",
+      "Alphen aan den Rijn",
+      "18"
+    ],
+    [
+      "za 09-01-2027 13:30",
+      "Crach Card Club",
+      "Kessel-Lo",
+      "6"
+    ],
+    [
+      "za 09-01-2027 14:00",
+      "flash-cards",
+      "Hoogstraten",
+      "7"
+    ],
+    [
+      "Spellcast Hyperia City Set Championship",
+      "za 09-01-2027 19:00",
+      "Spellcast",
+      "Lisse",
+      "0"
+    ],
+    [
+      "Hyperia City Set Championship",
+      "za 09-01-2027 22:00",
+      "Albion",
+      "Kortrijk",
+      "18"
+    ],
+    [
+      "Sunday Morning Hyperia City Set Championship",
+      "zo 10-01-2027 10:00",
+      "Paradisecards TCG",
+      "Groningen",
+      "0"
+    ],
+    [
+      "zo 10-01-2027 10:00",
+      "Welpie Toys 2",
+      "Heerlen",
+      "2"
+    ],
+    [
+      "Sunday Morning Hyperia City Set Championship",
+      "zo 10-01-2027 10:00",
+      "Welpie Toys 1",
+      "Heerlen",
+      "0"
+    ],
+    [
+      "Hyperia City Set Championship",
+      "zo 10-01-2027 10:00",
+      "Pawntheon",
+      "Ieper",
+      "26"
+    ],
+    [
+      "zo 10-01-2027 10:00",
+      "PlayOurGames",
+      "Uden",
+      "26"
+    ],
+    [
+      "Sunday Hyperia City Set Championship",
+      "zo 10-01-2027 10:30",
+      "Het Beeldverhaal",
+      "Almere",
+      "6"
+    ],
+    [
+      "Sunday Morning Hyperia City Set Championship",
+      "zo 10-01-2027 11:00",
+      "Hermelijn",
+      "aalst",
+      "4"
+    ],
+    [
+      "SET CHAMPIONSHIP - HYPERIA CITY @TCGFAMILY",
+      "zo 10-01-2027 20:00",
+      "TCGFamily",
+      "Ulicoten",
+      "36"
+    ],
+    [
+      "Store Set Championship - Hyperia City",
+      "za 16-01-2027 10:00",
+      "De Fantasievaarder",
+      "Nunspeet",
+      "14"
+    ],
+    [
+      "Saturday Morning Hyperia City Set Championship",
+      "za 16-01-2027 10:30",
+      "De Spellenhoorn",
+      "Hoorn",
+      "7"
+    ],
+    [
+      "Hyperia City Set Championship",
+      "za 16-01-2027 10:30",
+      "De Dobbelsteen",
+      "Den Bosch",
+      "12"
+    ],
+    [
+      "Hyperia City Set Championship",
+      "za 16-01-2027 10:30",
+      "'t Spelgeweld",
+      "Roeselare",
+      "0"
+    ],
+    [
+      "4 Your Games Hyperia City Set Championship",
+      "za 16-01-2027 10:30",
+      "4 Your Games",
+      "Dordrecht",
+      "1"
+    ],
+    [
+      "Hyperia City Set Championship",
+      "za 16-01-2027 11:00",
+      "Brood en Spelen",
+      "St Nicolas",
+      "0"
+    ],
+    [
+      "za 16-01-2027 12:00",
+      "Animerch",
+      "Almere",
+      "1"
+    ],
+    [
+      "za 16-01-2027 13:00",
+      "De Spelarena",
+      "Kontich",
+      "5"
+    ],
+    [
+      "Saturday Hyperia City Set Championship",
+      "za 16-01-2027 23:00",
+      "Purperen Draak",
+      "Groningen",
+      "16"
+    ],
+    [
+      "[ShibeTCG] Hyperia City Set Championship",
+      "zo 17-01-2027 10:00",
+      "ShibeTCG",
+      "Almere",
+      "16"
+    ],
+    [
+      "Comicasa's Hyperia City Set Championship",
+      "zo 17-01-2027 10:00",
+      "Comicasa",
+      "Enschede",
+      "22"
+    ],
+    [
+      "Set Champs @De Zilveren Vos",
+      "zo 17-01-2027 10:30",
+      "De Zilveren Vos",
+      "Den Bosch",
+      "20"
+    ],
+    [
+      "Bazaar of Magic Hyperia City Set Championship",
+      "zo 17-01-2027 10:30",
+      "Spellenwinkel",
+      "Delft",
+      "0"
+    ],
+    [
+      "Sunday Morning Hyperia City Set Championship",
+      "zo 17-01-2027 11:00",
+      "Neverland Toys & Trinkets",
+      "Eeklo",
+      "0"
+    ],
+    [
+      "zo 17-01-2027 13:30",
+      "Panterland",
+      "Mol",
+      "2"
+    ],
+    [
+      "Sunday Night Hyperia City Set Championship",
+      "zo 17-01-2027 23:00",
+      "Retro Game Collector",
+      "Affligem",
+      "0"
+    ],
+    [
+      "Hyperia City Set Championship",
+      "zo 17-01-2027 23:00",
+      "Card&Crunch",
+      "Brasschaat",
+      "5"
+    ],
+    [
+      "Hyperia City Set Championship",
+      "za 23-01-2027 00:00",
+      "Friends & Foes",
+      "Amsterdam",
+      "15"
+    ],
+    [
+      "Valhalla Hyperia City Set Championship",
+      "za 23-01-2027 10:30",
+      "Valhalla Boardgames",
+      "Veghel",
+      "9"
+    ],
+    [
+      "Hyperia City Set Championship",
+      "za 23-01-2027 11:00",
+      "It's all Fun and Games",
+      "Hoogeveen",
+      "16"
+    ],
+    [
+      "Hyperia City Set Championship",
+      "za 23-01-2027 13:00",
+      "Gamelink bv",
+      "Antwerp",
+      "6"
+    ],
+    [
+      "zo 24-01-2027 10:30",
+      "Games & greetings",
+      "Bladel",
+      "47"
+    ],
+    [
+      "Set Championship Hyperia City",
+      "zo 24-01-2027 11:00",
+      "DaansShop",
+      "Berkel en Rodenrijs",
+      "11"
+    ],
+    [
+      "Sunday Morning Hyperia City Set Championship",
+      "zo 24-01-2027 11:00",
+      "Koning Bordspel",
+      "Kattenbroek",
+      "9"
+    ],
+    [
+      "Hyperia City Set Championship",
+      "zo 24-01-2027 12:30",
+      "Magus Games",
+      "Elsloo (Meers)",
+      "16"
+    ]
+  ],
+  "matched": 131,
+  "unmatched": [
+    {
+      "name": "ArlyToys Speelgoed en TCG",
+      "city": "Lelystad"
+    },
+    {
+      "name": "Bumblebeez Spellenwinkel",
+      "city": "Bergen op Zoom"
+    },
+    {
+      "name": "Dave & Adam's Netherlands",
+      "city": "Roermond"
+    },
+    {
+      "name": "FunChi",
+      "city": "Campagne"
+    },
+    {
+      "name": "Gamelink bv",
+      "city": "Antwerp"
+    },
+    {
+      "name": "Hobby Neverland BV",
+      "city": "Bruges"
+    },
+    {
+      "name": "Lorcana Outpost Brussels",
+      "city": "Bruxelles"
+    },
+    {
+      "name": "LorcanaSpelen.nl",
+      "city": "Amsterdam"
+    },
+    {
+      "name": "Magicvortex",
+      "city": "Bret"
+    },
+    {
+      "name": "Mandrua's",
+      "city": "Roeselare"
+    },
+    {
+      "name": "Panterland",
+      "city": "Mol"
+    },
+    {
+      "name": "Pawntheon",
+      "city": "Ieper"
+    },
+    {
+      "name": "Retro Game Collector",
+      "city": "Affligem"
+    },
+    {
+      "name": "Smartoys",
+      "city": "Liège"
+    },
+    {
+      "name": "Sod Games",
+      "city": "Fleurus"
+    },
+    {
+      "name": "Sod Games Andenne",
+      "city": "Andenne"
+    },
+    {
+      "name": "Sod Games Bois-de-Villers",
+      "city": "Profondeville"
+    },
+    {
+      "name": "SOD GAMES Ciney",
+      "city": "Ciney"
+    },
+    {
+      "name": "Sod Games Gerpinnes",
+      "city": "Ham-sur-Heure-Nalinnes"
+    },
+    {
+      "name": "Spelfanaat",
+      "city": "Mechelen"
+    },
+    {
+      "name": "Spellcasters",
+      "city": "Blankenberge"
+    },
+    {
+      "name": "Spellenhuis Den Haag",
+      "city": "Den Haag"
+    },
+    {
+      "name": "Spellenwinkel",
+      "city": "Delft"
+    },
+    {
+      "name": "Spelonk",
+      "city": "Voorde"
+    },
+    {
+      "name": "Station 11",
+      "city": "Ans"
+    },
+    {
+      "name": "Super TCG Leuven",
+      "city": "Leuven"
+    },
+    {
+      "name": "Super Tcg Mechelen",
+      "city": "Mechelen"
+    },
+    {
+      "name": "Tabletop Kingdom Den Haag",
+      "city": "Den Haag"
+    },
+    {
+      "name": "The Wonder World",
+      "city": "Beauraing"
+    },
+    {
+      "name": "Vendetta spellencentrum hilversum",
+      "city": "Hilversum"
+    },
+    {
+      "name": "VintiCards",
+      "city": "Genk"
+    },
+    {
+      "name": "WASD - Gaming Café",
+      "city": "Turnhout"
+    },
+    {
+      "name": "Welpie Toys 1",
+      "city": "Heerlen"
+    },
+    {
+      "name": "Welpie Toys 2",
+      "city": "Heerlen"
+    }
+  ]
+}
