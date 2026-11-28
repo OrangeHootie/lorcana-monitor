@@ -1,0 +1,30 @@
+name: Organized Play isolated regression
+on:
+  push:
+    branches: [intelligence-3-public-signals]
+    paths:
+      - '.github/workflows/organized-play-regression.yml'
+      - 'monitor.py'
+      - 'organized_play*.py'
+      - 'test_organized_play*.py'
+      - 'organized_play_evidence.json'
+      - 'lorcana_winkeldatabase.csv'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline-tests:
+    if: github.event.repository.private == false && github.ref == 'refs/heads/intelligence-3-public-signals'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify revision and run offline regression
+        run: |
+          set -eu
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -m py_compile monitor.py organized_play.py
+          python3 -m unittest -v test_organized_play test_organized_play_integration
