@@ -51,3 +51,26 @@ class CoverageTests(unittest.TestCase):
         p0 = sum(s["prioriteit"] == "P0" for s in new)
         self.assertTrue(all(s["prioriteit"] == "P0" for s in new[:p0]))
         print("ORDER_METRIC", len(new), p0, "changed_positions", sum(a["id"] != b["id"] for a,b in zip(old,new)))
+
+    def test_platform_parallel_and_false_positives(self):
+        import monitor
+        import threading
+        from unittest.mock import patch
+        barrier = threading.Barrier(2)
+        class Response:
+            def __init__(self, url): self.url = url
+            def __enter__(self): return self
+            def __exit__(self, *args): pass
+            def geturl(self): return self.url
+            def read(self, size):
+                barrier.wait(timeout=2)
+                data = [{"name":"Unrelated booster", "permalink":"https://example.org/wrong", "is_purchasable":True, "is_in_stock":True}]
+                if "suggest.json" in self.url:
+                    data = {"resources":{"results":{"products":data}}}
+                return json.dumps(data).encode()
+        class Opener:
+            def open(self, request, timeout): return Response(request.full_url)
+        with patch.object(monitor, "build_opener", return_value=Opener()):
+            self.assertEqual(monitor.platform_routes({"domein":"example.org"}), ([], []))
+        self.assertEqual(barrier.n_waiting, 0)
+        self.assertFalse(barrier.broken)
