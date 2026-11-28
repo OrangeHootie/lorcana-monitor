@@ -1,5 +1,5 @@
 {
-  "version": 53,
+  "version": 54,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -1160,6 +1160,14 @@
       "evidence": {
         "run": 46187529897,
         "test": "test_comparator_followup ... ok"
+      }
+    },
+    {
+      "id": "QA-COMPARATOR-HTTP-DIAGNOSTICS",
+      "title": "Live HTTP comparator rejection diagnostics",
+      "status": "completed",
+      "evidence": {
+        "run": 46187835423
       }
     }
   ],
@@ -2482,6 +2490,40 @@
       },
       "csvExact": true,
       "limitations": "No new external shop web calls or notification tests in this batch. Earlier unsupported physical claims require revalidation. Source config run not found. Heartbeat pending."
+    },
+    {
+      "batch": "005N",
+      "commits": [
+        "d7661d69a0703f62589e83ed912eee1804faaacd",
+        "f05cbeb06bab07f72e56de20b15847be25df311f",
+        "c96edf5a0770bfb6b4ae7dcac2a2064ddecb5429",
+        "e7fa44745531188c36e19e9940cc6c07888737f2"
+      ],
+      "ci": {
+        "run": 46187835423,
+        "offline": 44,
+        "diagnostics": {
+          "restockhero": 35,
+          "tcgping": 36,
+          "lorcanacompare": 64,
+          "accepted": 0
+        }
+      },
+      "sources": [
+        {
+          "shop": "GameForce",
+          "url": "https://www.gameforce.nl/category/winkel/"
+        },
+        {
+          "shop": "Bordspelers",
+          "url": "https://www.magicers.nl/info/bedrijfsgegevens"
+        },
+        {
+          "shop": "ArlyToys",
+          "url": "https://arlytrading.nl/winkel/tcg/pokemontcg/pokemon-series/chaos-rising/pokemon-chaos-rising-boosterbox/"
+        }
+      ],
+      "limitations": "Ten actual web queries returned official evidence for three shops. Prior batch 005L four physical claims lack returned web evidence in transcript and require quarantine. Comparator Playwright and notification chain not implemented; heartbeat pending."
     }
   ]
 }
