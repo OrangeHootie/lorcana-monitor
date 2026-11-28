@@ -361,5 +361,13 @@ class DiscoveryIsolationTests(unittest.TestCase):
         base = dict(prioriteit="P0",url="",fallback=[],verzendclassificatie="NL_bevestigd")
         self.assertLess(m.store_priority(dict(base,championship_gehouden_datum="2026-09-19")),m.store_priority(base))
 
+class AllocationScoreTests(unittest.TestCase):
+    def test_tiers_and_p0(self):
+        base = dict(url="",fallback=[],prioriteit="P0")
+        self.assertEqual(m.allocation_score(base),0)
+        self.assertEqual(m.allocation_score(dict(base,play_hub_niveau="Legendary")),40)
+        self.assertEqual(m.allocation_score(dict(base,play_hub_niveau="Standard")),30)
+        self.assertLess(m.store_priority(base),m.store_priority(dict(base,prioriteit="verificatie",play_hub_niveau="Legendary")))
+
 if __name__=="__main__":
     unittest.main()
