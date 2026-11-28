@@ -25,5 +25,26 @@
       "first_collector_release": true
     }
   ],
-  "eu_allocation_date": null
+  "eu_allocation_date": null,
+  "release_dates": {
+    "prerelease": "2027-02-05",
+    "general": "2027-02-12",
+    "source": "https://www.ravensburger.us/en-US/discover/into-the-inkdark"
+  },
+  "official_channels": {
+    "source": "https://disneyparksblog.com/products/reveals-and-announcements-from-the-disney-lorcana-panel-at-d23-2026/",
+    "channels": [
+      "Play Hub",
+      "Ravensburger Online Store",
+      "Selected Disney locations"
+    ]
+  },
+  "negative_evidence": [
+    {
+      "store": "Spellen-Direct",
+      "url": "https://spellen-direct.nl/en/into-the-inkdark/",
+      "status": "merchant_explicitly_does_not_sell_collectors",
+      "checked": "2026-11-28"
+    }
+  ]
 }
