@@ -344,3 +344,21 @@ class CoverageTests(unittest.TestCase):
             with patch.object(monitor,"SIGNAL_JOURNAL",journal), patch("supabase_storage.persist"):
                 monitor.record_signal(monitor.finalize_order_status(row.copy(),store),datetime.now(timezone.utc))
             self.assertEqual(json.loads(journal.read_text())["status"],"kans_open")
+
+    def test_offer_shipping_evidence(self):
+        import monitor
+        url = "https://example.org/products/inkdark"
+        detail = {"shippingDestination":{"addressCountry":"NL"},"shippingRate":{"currency":"EUR","value":"5.95"}}
+        def check(details):
+            return monitor.offer_shipping_evidence({"shippingDetails":details},url)
+        self.assertTrue(check(detail)["verzending_nederland_bevestigd"])
+        self.assertEqual(check(detail)["shipping_evidence_url"],url)
+        self.assertEqual(check(detail)["shipping_evidence_scope"],"product_offer")
+        for destination in ({}, {"addressCountry":"DE"}):
+            self.assertFalse(check(detail|{"shippingDestination":destination})["verzending_nederland_bevestigd"])
+        for value in ("NaN","Infinity","-1","invalid",None):
+            self.assertFalse(check(detail|{"shippingRate":{"currency":"EUR","value":value}})["verzending_nederland_bevestigd"])
+        conflict=check([detail,detail|{"doesNotShip":True}])
+        self.assertTrue(conflict["shipping_conflict"])
+        self.assertFalse(conflict["verzending_nederland_bevestigd"])
+        self.assertFalse(check([])["verzending_nederland_bevestigd"])
