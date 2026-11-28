@@ -149,28 +149,44 @@ def shopify_variant_evidence(product, url):
 
 def sitemap_routes(domain):
     from xml.etree import ElementTree as ET
+    if not domain:
+        return []
     base="https://"+domain
     pending=[base+"/sitemap.xml",base+"/sitemap_index.xml"]
     seen=set()
     found=[]
-    while pending and len(seen)<5:
-        url=pending.pop(0)
-        if url in seen or not product_url_allowed(url) or not same_site(domain,host(url)): continue
-        seen.add(url)
+    def fetch(url):
+        products, children = [], []
         try:
             with build_opener(SafeRedirect()).open(Request(url,headers={"User-Agent":"LorcanaAvailabilityCheck/1.0"}),timeout=4) as response:
+                if not same_site(domain,host(response.geturl())):
+                    return products, children
                 raw=response.read(1500000)
-            if b"<!DOCTYPE" in raw.upper(): continue
+            if b"<!DOCTYPE" in raw.upper():
+                return products, children
             root=ET.fromstring(raw)
             for loc in root.iter():
                 if loc.tag.split("}")[-1]!="loc" or not loc.text: continue
                 target=loc.text.strip()
                 if not product_url_allowed(target) or not same_site(domain,host(target)): continue
-                if EXACT.search(target) and COLLECTOR.search(target): found.append(target)
-                elif "sitemap" in target.lower() and "product" in target.lower(): pending.append(target)
+                if EXACT.search(target) and COLLECTOR.search(target): products.append(target)
+                elif "sitemap" in target.lower() and "product" in target.lower(): children.append(target)
         except Exception:
-            continue
+            pass
+        return products, children
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        while pending and len(seen)<5:
+            batch=[]
+            while pending and len(batch)<2 and len(seen)<5:
+                url=pending.pop(0)
+                if url in seen or not product_url_allowed(url) or not same_site(domain,host(url)): continue
+                seen.add(url)
+                batch.append(url)
+            for products, children in executor.map(fetch,batch):
+                found.extend(products)
+                pending.extend(children)
     return list(dict.fromkeys(found))[:8]
+
 
 def platform_routes(store):
     """Read-only product discovery; API failures never imply no stock."""
