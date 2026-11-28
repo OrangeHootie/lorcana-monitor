@@ -1,5 +1,5 @@
 {
-  "version": 13,
+  "version": 14,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -768,12 +768,6 @@
       "title": "Calibrate announced versus held championship scheduling weights against actual allocation observations",
       "priority": "P1",
       "status": "open"
-    },
-    {
-      "id": "QA-19",
-      "priority": "P1",
-      "title": "Integrate legacy audit events into verified announcement evidence and test complete store ID preservation against baseline",
-      "status": "open"
     }
   ],
   "completed": [
@@ -970,6 +964,23 @@
           }
         ],
         "scope": "Four legacy fields audited; listed adversarial regression cases"
+      }
+    },
+    {
+      "id": "QA-19",
+      "priority": "P1",
+      "title": "Integrate legacy audit events into verified announcement evidence and test complete store ID preservation against baseline",
+      "status": "completed",
+      "evidence": {
+        "run": 46182796370,
+        "job": 141095931772,
+        "lines": [
+          "2026-11-28T19:45:14.5903988Z Ran 16 tests in 0.067s",
+          "2026-11-28T19:45:14.6440899Z test_exact_baseline_and_offline_score (test_organized_play_coverage.CoverageTests.test_exact_baseline_and_offline_score) ... ok",
+          "2026-11-28T19:45:14.6467422Z test_persistent_unresolved (test_organized_play_coverage.CoverageTests.test_persistent_unresolved) ... ok",
+          "2026-11-28T19:45:14.6469688Z Ran 4 tests in 0.007s",
+          "2026-11-28T19:45:14.6470623Z OFFLINE_COVERAGE 220 59 score_changed 20 old_total 60 new_total 100 unresolved 0"
+        ]
       }
     }
   ],
@@ -1241,6 +1252,18 @@
       "baseline": 220,
       "p0": 59,
       "limitations": "Atomic snapshot helper not wired into runtime; no checkout verified; source search inconclusive; no deployment."
+    },
+    {
+      "batch": "003H-CI",
+      "run": 46182796370,
+      "job": 141095931772,
+      "lines": [
+        "2026-11-28T19:45:14.5903988Z Ran 16 tests in 0.067s",
+        "2026-11-28T19:45:14.6440899Z test_exact_baseline_and_offline_score (test_organized_play_coverage.CoverageTests.test_exact_baseline_and_offline_score) ... ok",
+        "2026-11-28T19:45:14.6467422Z test_persistent_unresolved (test_organized_play_coverage.CoverageTests.test_persistent_unresolved) ... ok",
+        "2026-11-28T19:45:14.6469688Z Ran 4 tests in 0.007s",
+        "2026-11-28T19:45:14.6470623Z OFFLINE_COVERAGE 220 59 score_changed 20 old_total 60 new_total 100 unresolved 0"
+      ]
     }
   ]
 }
