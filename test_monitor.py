@@ -327,5 +327,20 @@ class PartialScanTests(unittest.TestCase):
         self.assertTrue(report["scan_onvolledig"])
         self.assertEqual(len(report["kansen_nader_verifieren"]),1)
 
+class SignalJournalTests(unittest.TestCase):
+    def test_positive_survives_later_failure(self):
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        from datetime import datetime, timezone
+        import json
+        with TemporaryDirectory() as directory, patch.object(m, "SIGNAL_JOURNAL", Path(directory)/"signals.jsonl"):
+            now = datetime.now(timezone.utc)
+            m.record_signal(dict(id=1,status="kans_onvolledig",url="https://example.com/product"), now)
+            m.record_signal(dict(id=2,status="technische_fout"), now)
+            events = [json.loads(line) for line in m.SIGNAL_JOURNAL.read_text().splitlines()]
+            self.assertEqual(len(events), 1)
+            self.assertEqual(events[0]["id"], 1)
+            self.assertIn("detected_utc", events[0])
+
 if __name__=="__main__":
     unittest.main()
