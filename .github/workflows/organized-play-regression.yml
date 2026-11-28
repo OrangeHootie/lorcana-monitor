@@ -63,7 +63,7 @@ jobs:
           fi
           python3 -c 'from organized_play import write_unresolved; write_unresolved("runs/integrity.json",[{"fixture":"cross-run-integrity","id":11}])'
           (cd runs && sha256sum integrity.json > integrity.sha256)
-          if test -f recovered-snapshot/integrity.json; then cmp runs/integrity.json recovered-snapshot/integrity.json; fi
+          if test -f recovered-snapshot/integrity.json; then cmp runs/integrity.json recovered-snapshot/integrity.json; echo BYTE_COMPARISON_OK; fi
       - uses: actions/upload-artifact@v4
         with:
           name: scanner-snapshot
