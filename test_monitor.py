@@ -254,5 +254,22 @@ class RouteCacheTests(unittest.TestCase):
             self.assertEqual(len(result["kansen_nader_verifieren"]),1)
             self.assertEqual(result["kansen_nader_verifieren"][0]["url"],url)
 
+class CardCosmosAliasTests(unittest.TestCase):
+    def test_alias_scope(self):
+        from unittest.mock import patch
+        row=dict(land="DE",domein="cardcosmos.de",zoekroute_product="",productcontrole_url="",zoekroute_webshop="",zoekroute_sitemap="",winkel_id="9",winkel="CardCosmos",fysieke_lgs_status="ja")
+        with patch.object(m,"read_csv",side_effect=[[],[row]]), patch.object(m.Path,"read_text",side_effect=OSError):
+            store=list(m.make_stores())[0]
+        self.assertTrue(any("inklands" in u for u in [store["url"],*store["fallback"]]))
+    def test_direct_identity(self):
+        from unittest.mock import patch
+        url="https://cardcosmos.de/en-eu/products/disney-lorcana-into-the-inklands-collector-booster-box-english"
+        store=dict(id=9,winkel="CardCosmos",land="DE",domein="cardcosmos.de",url=url,fallback=[],platform_checked=True)
+        for title,body,expected in [("Into the Inkdark Collector Booster Box","12 Collector Boosters English","kans_onvolledig"),("Into the Inklands Collector Booster Box","12 Collector Boosters English","onbekend"),("Into the Inkdark Collector Booster Box","12 Collector Boosters German","onbekend"),("Into the Inkdark Collector Booster Box","24 Collector Boosters English","onbekend")]:
+            page=m.ShopPage()
+            page.feed("<title>"+title+"</title><body>"+body+"</body>")
+            with patch.object(m,"read_page",return_value=(url,page)), patch.object(m,"offers_for",return_value=[{"availability":"https://schema.org/InStock"}]), patch.object(m,"search_fallback",side_effect=lambda s,r:r):
+                self.assertEqual(m.inspect_store(store)["status"],expected)
+
 if __name__=="__main__":
     unittest.main()
