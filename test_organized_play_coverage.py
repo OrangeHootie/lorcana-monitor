@@ -274,3 +274,21 @@ class CoverageTests(unittest.TestCase):
         stores=list(monitor.make_stores(snapshot=path))
         self.assertEqual(len(stores),219)
         self.assertTrue(isinstance(json.loads(path.read_text())["records"],list))
+
+    def test_recovered_candidate_and_corrupt_source(self):
+        import monitor, tempfile
+        from organized_play import write_unresolved
+        with tempfile.TemporaryDirectory() as d:
+            source=Path(d)/"source.json"
+            snapshot=Path(d)/"snapshot.json"
+            candidate={"name":"Unmatched fixture","country":"NL","event_date":"2026-09-01","evidence_url":"https://tcg.ravensburgerplay.com/events/999999","official_event_verified":True}
+            write_unresolved(snapshot,[candidate])
+            source.write_text('{"stores":[]}')
+            self.assertEqual(monitor.load_organized_play_rows([],source,snapshot),[])
+            records=json.loads(snapshot.read_text())["records"]
+            self.assertEqual(len(records),1)
+            self.assertFalse(records[0]["official_event_verified"])
+            previous=snapshot.read_bytes()
+            source.write_text("invalid json")
+            self.assertEqual(monitor.load_organized_play_rows([],source,snapshot),[])
+            self.assertEqual(snapshot.read_bytes(),previous)
