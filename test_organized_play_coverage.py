@@ -134,3 +134,25 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(len(new[1]), 1)
         self.assertEqual(new[1][0]["status"], "kans_onvolledig")
         print("API_BENCHMARK", round(sequential,3), round(parallel,3), "positive",len(new[1]),"false_positive",0)
+
+    def test_sitemap_budget_and_domain(self):
+        import monitor
+        import threading
+        from unittest.mock import patch
+        calls = []
+        lock = threading.Lock()
+        class Response:
+            def __init__(self,url): self.url=url
+            def __enter__(self): return self
+            def __exit__(self,*args): pass
+            def geturl(self): return self.url
+            def read(self,size):
+                return ("<urlset><url><loc>https://evil.org/into-the-inkdark-collector-booster-box</loc></url><url><loc>https://example.org/into-the-inkdark-collector-booster-box</loc></url>" + "".join("<url><loc>https://example.org/product-sitemap-%s.xml</loc></url>" % i for i in range(10))+"</urlset>").encode()
+        class Opener:
+            def open(self,request,timeout):
+                with lock: calls.append(request.full_url)
+                return Response(request.full_url)
+        with patch.object(monitor,"build_opener",return_value=Opener()):
+            self.assertEqual(monitor.sitemap_routes("example.org"),["https://example.org/into-the-inkdark-collector-booster-box"])
+        self.assertEqual(len(calls),5)
+        self.assertEqual(len(set(calls)),5)
