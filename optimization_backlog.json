@@ -1,5 +1,5 @@
 {
-  "version": 42,
+  "version": 43,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -768,6 +768,37 @@
       "title": "Calibrate announced versus held championship scheduling weights against actual allocation observations",
       "priority": "P1",
       "status": "open"
+    },
+    {
+      "id": "QA-16-event-pages",
+      "title": "Reverify historical event pages using actual retrieved sources",
+      "status": "open",
+      "evidence": {
+        "date": "2026-11-28",
+        "event_ids": [
+          "867160",
+          "843371",
+          "754691",
+          "777758",
+          "772478",
+          "778419",
+          "796238",
+          "848018",
+          "742328",
+          "775378",
+          "775178",
+          "760716",
+          "856707",
+          "772543",
+          "735933",
+          "729684",
+          "749253",
+          "775545",
+          "857240",
+          "807225"
+        ],
+        "scope": "Listing only; held results and allocation unknown"
+      }
     }
   ],
   "completed": [
@@ -1030,37 +1061,6 @@
       }
     },
     {
-      "id": "QA-16-event-pages",
-      "title": "Independently verify 20 official event listings, dates and displayed player counts",
-      "status": "completed",
-      "evidence": {
-        "date": "2026-11-28",
-        "event_ids": [
-          "867160",
-          "843371",
-          "754691",
-          "777758",
-          "772478",
-          "778419",
-          "796238",
-          "848018",
-          "742328",
-          "775378",
-          "775178",
-          "760716",
-          "856707",
-          "772543",
-          "735933",
-          "729684",
-          "749253",
-          "775545",
-          "857240",
-          "807225"
-        ],
-        "scope": "Listing only; held results and allocation unknown"
-      }
-    },
-    {
       "id": "QA-16-PHYSICAL-COHORT",
       "title": "Separate operational P0 cohort from physical verification and quarantine unsupported physical statuses",
       "status": "completed",
@@ -1091,6 +1091,15 @@
         "run": 46185117766,
         "test": "test_final_positive_gate ... ok",
         "commit": "c0b86f1c60804536caa773fa1657685c3688a663"
+      }
+    },
+    {
+      "id": "QA-OFFER-SHIPPING-FIXTURE",
+      "status": "completed",
+      "title": "Product offer shipping extraction fixture",
+      "evidence": {
+        "run": 46185531170,
+        "commit": "999279834610449b9214d3ba9c88bf8685535ac4"
       }
     }
   ],
@@ -2070,6 +2079,21 @@
         181
       ],
       "limitations": "Historical event and shipping claims elsewhere still require quarantine. Automatic shipping acquisition and full HTTP fixture not implemented."
+    },
+    {
+      "batch": "004Z",
+      "tests": 40,
+      "run": 46185531170,
+      "physical_ids": [
+        0,
+        2,
+        5,
+        27,
+        180,
+        181
+      ],
+      "event_quarantine_commit": "b386424223d4f24ee80064a6422df1db30e0d6b6",
+      "limitations": "Full HTTP pipeline, mismatch test and other historical files pending; event quarantine CI not yet verified."
     }
   ]
 }
