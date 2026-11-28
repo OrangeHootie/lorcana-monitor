@@ -282,5 +282,23 @@ class ShippingTests(unittest.TestCase):
         self.assertEqual(result["status"],"kans_onvolledig")
         self.assertNotIn("verzending_nederland_bevestigd",result)
 
+class ShippingMergeTests(unittest.TestCase):
+    def test_external_signals_preserve_shipping_restriction(self):
+        from combine_report import merge
+        from datetime import datetime, timezone
+        url="https://example.com/into-the-inkdark-collector-booster-box"
+        for classification in ("NL_geen_verzending","NL_bevestigd","NL_te_verifieren"):
+            shop=dict(id=1,winkel="Example",land="BE",url=url,status="onbekend",verzendclassificatie=classification)
+            direct=dict(totaal=1,direct_geprobeerd=1,winkels=[shop])
+            now=datetime.now(timezone.utc).isoformat()
+            vercel=dict(status="ok",data=dict(checked_at=now,results=[dict(url=url,identity=True,signals=["InStock"])]))
+            render=dict(status="ok",einde_utc=now,winkels=[dict(shop,status="kans_open",eigen_site=True)])
+            candidates=merge(direct,vercel,"test",render)["kansen_nader_verifieren"]
+            self.assertEqual(len(candidates),2)
+            for candidate in candidates:
+                self.assertEqual(candidate["verzendclassificatie"],classification)
+                self.assertEqual(candidate["status"],"kans_onvolledig")
+                self.assertEqual(bool(candidate.get("verzendbeperking")),classification=="NL_geen_verzending")
+
 if __name__=="__main__":
     unittest.main()
