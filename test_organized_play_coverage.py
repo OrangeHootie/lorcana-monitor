@@ -373,9 +373,13 @@ class CoverageTests(unittest.TestCase):
         body="English 12 Collector Boosters add to cart"
         offer={"@type":"Offer","availability":"https://schema.org/InStock","price":"99.95","priceCurrency":"EUR","shippingDetails":{"shippingDestination":{"addressCountry":"NL"},"shippingRate":{"currency":"EUR","value":"5.95"}}}
         store={"id":999,"winkel":"Fixture","land":"NL","url":url,"domein":"example.org","fallback":[],"platform_checked":True,"fysieke_lgs_status":"ja","verzendclassificatie":"NL_bevestigd"}
-        for variant in ("positive","conflict","url_mismatch"):
+        for variant in ("positive","conflict","url_mismatch","disabled_button","missing_shipping","shipping_conflict"):
             with self.subTest(variant=variant), tempfile.TemporaryDirectory() as d:
                 offers=[offer] if variant!="conflict" else [offer,offer|{"availability":"https://schema.org/OutOfStock"}]
+                if variant == "missing_shipping":
+                    offers=[{k:v for k,v in offer.items() if k!="shippingDetails"}]
+                if variant == "shipping_conflict":
+                    offers=[offer|{"shippingDetails":[offer["shippingDetails"],offer["shippingDetails"]|{"doesNotShip":True}]}]
                 html=('<html><head><title>'+title+'</title><script type="application/ld+json">'+json.dumps({"@type":"Product","name":title,"offers":offers})+'</script></head><body>'+body+'</body></html>').encode()
                 response=MagicMock()
                 response.__enter__.return_value=response
@@ -392,7 +396,7 @@ class CoverageTests(unittest.TestCase):
                 buttons=page.locator.return_value.get_by_role.return_value
                 buttons.count.return_value=1
                 buttons.nth.return_value.is_visible.return_value=True
-                buttons.nth.return_value.is_enabled.return_value=True
+                buttons.nth.return_value.is_enabled.return_value=variant!="disabled_button"
                 playwright=MagicMock()
                 playwright.return_value.__enter__.return_value.chromium.launch.return_value.new_page.return_value=page
                 module=types.ModuleType("playwright.sync_api")
