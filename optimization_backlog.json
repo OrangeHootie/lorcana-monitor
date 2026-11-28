@@ -1,5 +1,5 @@
 {
-  "version": 38,
+  "version": 39,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -1072,6 +1072,16 @@
         "p0": 59,
         "commit": "131c19e288b14cedbcae4ed5495f8ede4a5a95d3"
       }
+    },
+    {
+      "id": "QA-ORDER-READONLY-FIXTURE",
+      "title": "Read-only order evidence and journal fixture",
+      "status": "completed",
+      "evidence": {
+        "run": 46184922277,
+        "commit": "36ac0a7a8650362ac5a27093b12af4556b7219e1",
+        "test": "test_order_signal_pipeline_readonly ... ok"
+      }
     }
   ],
   "next_batch": [
@@ -1956,6 +1966,13 @@
         ]
       },
       "limitations": "Four newly substantiated physical locations; previous seven not independently revalidated here. Fixture does not prove live checkout or generation of kans_open. Scheduled heartbeat pending."
+    },
+    {
+      "batch": "004U",
+      "run": 46184922277,
+      "tests": 38,
+      "finding": "No explicit kans_open assignment in monitor.py; promotion not implemented pending proof provenance. Historical external source claims in prior batches not independently evidenced by available tool results; do not treat as verified.",
+      "limitations": "No new external verification or positive pipeline implementation."
     }
   ]
 }
