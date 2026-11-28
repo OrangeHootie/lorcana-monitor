@@ -1,0 +1,39 @@
+{
+  "observed_date": "2026-11-28",
+  "records": [
+    {
+      "name": "ShibeTCG",
+      "event_id": "749253",
+      "registered_players": 16,
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/749253",
+      "event_held_status": "unknown"
+    },
+    {
+      "name": "Side7",
+      "event_id": "775545",
+      "registered_players": 15,
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/775545",
+      "event_held_status": "unknown"
+    },
+    {
+      "name": "Spel en Meer",
+      "event_id": "857240",
+      "registered_players": 18,
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/857240",
+      "event_held_status": "unknown"
+    },
+    {
+      "name": "Welpie Toys",
+      "event_id": "807225",
+      "registered_players": 0,
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/807225",
+      "event_held_status": "unknown"
+    }
+  ],
+  "shipping": {
+    "Dragon_Comics": {
+      "status": "on_request",
+      "source": "https://www.toysplanets.be/delivery-and-returns"
+    }
+  }
+}
