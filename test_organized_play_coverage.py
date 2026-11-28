@@ -417,3 +417,12 @@ class CoverageTests(unittest.TestCase):
                 self.assertEqual(json.loads(journal.read_text())["status"],row["status"])
                 self.assertEqual(page.goto.call_count,1)
                 page.click.assert_not_called()
+
+    def test_encoded_mutating_get(self):
+        import monitor
+        base = "https://example.org"
+        for suffix in ("/%63art/add", "/%2563art/add", "/cart.js", "/checkout;session=x", "/products/x?%2561dd-to-cart=1", "/products/x?action=remove_item", "/products/x?wc%2Dajax=add_to_cart", "/products/x?action=update_cart", "/products/x?empty_cart=1"):
+            with self.subTest(suffix=suffix), self.assertRaises(ValueError):
+                monitor.safe_read_url(base+suffix)
+        for suffix in ("/products/collector-box?variant=123", "/search?q=lorcana", "/sitemap.xml", "/products/collector-box.js"):
+            self.assertEqual(monitor.safe_read_url(base+suffix),base+suffix)
