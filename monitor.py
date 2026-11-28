@@ -682,7 +682,7 @@ def load_organized_play_rows(rows, path=Path("organized_play_evidence.json"), sn
         return rows
 
 
-def make_stores(snapshot=None):
+def make_stores(snapshot=None, online_only=False):
     trial = {int(row["winkel_id"]): row for row in read_csv(TRIAL)}
     # Reuse observed product routes without modifying curated database.
     try:
@@ -693,7 +693,7 @@ def make_stores(snapshot=None):
     for position, row in enumerate((load_organized_play_rows(read_csv(DATABASE), snapshot=snapshot) if snapshot is not None else load_organized_play_rows(read_csv(DATABASE)))):
         if row["land"] not in {"NL", "DE", "BE"}:
             continue
-        if row.get("fysieke_lgs_status") == "nee" or row["winkel"].casefold() == "cardjinx":
+        if (row.get("fysieke_lgs_status") == "nee") != online_only or row["winkel"].casefold() == "cardjinx":
             continue
         index = int(row["winkel_id"])
         previous = trial.get(index, {})
@@ -721,7 +721,7 @@ def make_stores(snapshot=None):
             if known and route.startswith("https://") and same_site(known, host(route)) and product_url_allowed(route)
         ]
         routes.sort(key=lambda u: (u not in aliases, not bool(candidate_route(u))))
-        yield {"id": index, "land": row["land"], "domein": known, "winkel": row["winkel"], "url": routes[0] if routes else "", "fallback": routes[1:], "prioriteit": "P0" if row.get("fysieke_lgs_status") == "ja" else "verificatie", "fysieke_lgs_status": row.get("fysieke_lgs_status", "ongeverifieerd"), "webshop_id": row.get("webshop_id", ""), "verzendclassificatie": row.get("verzendclassificatie", ""), "championship_gehouden_datum": row.get("championship_gehouden_datum", ""), "play_hub_niveau": row.get("play_hub_niveau", ""), "organized_play_evidence": row.get("organized_play_evidence", [])}
+        yield {"id": index, "land": row["land"], "domein": known, "winkel": row["winkel"], "url": routes[0] if routes else "", "fallback": routes[1:], "prioriteit": "P2" if online_only else ("P0" if row.get("fysieke_lgs_status") == "ja" else "verificatie"), "fysieke_lgs_status": row.get("fysieke_lgs_status", "ongeverifieerd"), "webshop_id": row.get("webshop_id", ""), "verzendclassificatie": row.get("verzendclassificatie", ""), "championship_gehouden_datum": row.get("championship_gehouden_datum", ""), "play_hub_niveau": row.get("play_hub_niveau", ""), "organized_play_evidence": row.get("organized_play_evidence", [])}
 
 
 def apply_shipping(result, classification):
@@ -831,6 +831,23 @@ def attach_discovered_routes(stores, discovery):
             store["url"], store["fallback"] = routes[0], routes[1:]
             count += 1
     return count
+
+
+def scan_online_only():
+    """Separate read-only channel; never consumes primary executor capacity."""
+    results = []
+    for store in make_stores(online_only=True):
+        try:
+            row = inspect_store(store)
+            if row["status"] == "kans_open":
+                row["status"] = "kans_onvolledig"
+            apply_shipping(row, store.get("verzendclassificatie"))
+            results.append(row | {"id": store["id"], "prioriteit": "P2"})
+        except Exception as error:
+            results.append({"id": store["id"], "winkel": store["winkel"], "status": "technische_fout", "fouten": [type(error).__name__]})
+    from organized_play import write_unresolved
+    write_unresolved(Path("runs/online-only.json"), results)
+    return results
 
 
 def main():
