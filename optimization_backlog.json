@@ -1,5 +1,5 @@
 {
-  "version": 30,
+  "version": 31,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -1705,6 +1705,22 @@
         "BYTE_COMPARISON_OK"
       ],
       "scope": "Nonempty deterministic fixture only; historical external audit remains open."
+    },
+    {
+      "batch": "004M",
+      "heartbeat_commit": "3cd9b2da41f7c1df21e1483d1c7aca5d1ba3e5ee",
+      "workflow_commit": "ddda5989c70f093eeaa5c747c480c666cb957cd0",
+      "heartbeat_run": 46184227348,
+      "heartbeat_success": true,
+      "offline_jobs_skipped": true,
+      "automation_updated": true,
+      "external_event_pages_checked": 20,
+      "shipping_policy_confirmed": [
+        "Cardinvestor",
+        "Spieletastisch"
+      ],
+      "outpost_shipping": "403 unknown",
+      "limitations": "First scheduled heartbeat pending; broader CSV evidence audit remains open; event listings do not establish held results or allocation. No production deployment."
     }
   ]
 }
