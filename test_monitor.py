@@ -342,5 +342,13 @@ class SignalJournalTests(unittest.TestCase):
             self.assertEqual(events[0]["id"], 1)
             self.assertIn("detected_utc", events[0])
 
+class FastRouteTests(unittest.TestCase):
+    def test_select_and_priority(self):
+        from fast_monitor import select_routes
+        known = dict(id=1,url="https://example.com/into-the-inkdark-collector-booster-box",fallback=[],prioriteit="verificatie")
+        p0 = dict(id=2,url="https://example.org/",fallback=[],prioriteit="P0")
+        self.assertEqual(select_routes([known,p0]),[known])
+        self.assertLess(m.store_priority(p0),m.store_priority(known))
+
 if __name__=="__main__":
     unittest.main()
