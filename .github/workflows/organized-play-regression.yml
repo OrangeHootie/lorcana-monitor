@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/organized-play-regression.yml'
       - 'monitor.py'
+      - 'p2-heartbeat.json'
       - 'organized_play*.py'
       - 'test_organized_play*.py'
       - 'organized_play*.json'
@@ -15,7 +16,7 @@ permissions:
   actions: read
 jobs:
   offline-tests:
-    if: github.event.repository.private == false && github.ref == 'refs/heads/intelligence-3-public-signals'
+    if: github.event.repository.private == false && github.ref == 'refs/heads/intelligence-3-public-signals' && !startsWith(github.event.head_commit.message, 'P2 heartbeat:')
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
@@ -74,7 +75,7 @@ jobs:
           if-no-files-found: error
           retention-days: 1
   p2-offline:
-    if: github.event.repository.private == false && github.ref == 'refs/heads/intelligence-3-public-signals'
+    if: github.event.repository.private == false && github.ref == 'refs/heads/intelligence-3-public-signals' && !startsWith(github.event.head_commit.message, 'P2 heartbeat:')
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
