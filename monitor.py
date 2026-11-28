@@ -862,7 +862,7 @@ def scan_discovery_sources():
         return []
     def check(entry):
         url = entry["url"]
-        result = {"url": url, "checked_at": datetime.now(timezone.utc).isoformat(), "status": "onbekend"}
+        result = {"url": url, "source_url": url, "evidence_class": "discovery_only", "onafhankelijk_bevestigd": False, "checked_at": datetime.now(timezone.utc).isoformat(), "status": "onbekend"}
         try:
             final, page = read_page(url)
             result.update(url=final, title=page.title, status="bereikt")
@@ -1010,7 +1010,7 @@ def main():
         "kansen_nader_verifieren": [row for row in results if row["status"].startswith("kans_")],
         "winkels": results,
     }
-    summary["kansen_nader_verifieren"].extend({"url": r["url"], "winkel": host(r["url"]), "status": "kans_onvolledig", "bron": "onafhankelijke_productbron", "voorraadsignalen": r["voorraadsignalen"]} for r in summary["onafhankelijke_productbronnen"] if r.get("nader_verifieren"))
+    summary["kansen_nader_verifieren"].extend({"url": r["url"], "winkel": host(r["url"]), "status": "kans_onvolledig", "bron": "productontdekking", "evidence_class": "discovery_only", "onafhankelijk_bevestigd": False, "voorraadsignalen": r["voorraadsignalen"]} for r in summary["onafhankelijke_productbronnen"] if r.get("nader_verifieren"))
     assert len({row["id"] for row in results}) == len(stores), "Dubbele winkel-ID"
     stamp = started.strftime("%Y-%m-%dT%H%M%SZ")
     with (LATEST.parent / (stamp + "-uurlijkse-preordercheck.csv")).open("w", encoding="utf-8", newline="") as handle:
