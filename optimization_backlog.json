@@ -1,5 +1,5 @@
 {
-  "version": 40,
+  "version": 41,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -1082,6 +1082,16 @@
         "commit": "36ac0a7a8650362ac5a27093b12af4556b7219e1",
         "test": "test_order_signal_pipeline_readonly ... ok"
       }
+    },
+    {
+      "id": "QA-ORDER-STATUS-GATE",
+      "title": "Simulated positive status gate and negative evidence variants",
+      "status": "completed",
+      "evidence": {
+        "run": 46185117766,
+        "test": "test_final_positive_gate ... ok",
+        "commit": "c0b86f1c60804536caa773fa1657685c3688a663"
+      }
     }
   ],
   "next_batch": [
@@ -2026,6 +2036,17 @@
         }
       ],
       "limitations": "Gate relies on supplied evidence flags; live acquisition not implemented. Other historical claims remain unverified. CSV unchanged."
+    },
+    {
+      "batch": "004W",
+      "commit": "a90f9d8e8fef08bec146d86bfb2eae9576b33399",
+      "ci": {
+        "id": 46185227973,
+        "status": "in_progress",
+        "conclusion": null,
+        "logs": []
+      },
+      "limitations": "Same-site browser and HTTP corroboration only; shipping evidence acquisition and end-to-end fixture pending. No external sources retrieved in this batch; earlier external claims not independently established. CSV unchanged."
     }
   ]
 }
