@@ -28,4 +28,4 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           python3 -m py_compile monitor.py organized_play.py
           python3 -m unittest -v test_organized_play test_organized_play_integration
-          python3 -m unittest -v test_organized_play_sources
+          python3 -m unittest -v test_organized_play_sources test_organized_play_coverage
