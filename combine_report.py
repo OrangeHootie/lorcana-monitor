@@ -4,7 +4,7 @@ from pathlib import Path
 import subprocess
 from urllib.parse import urlsplit
 from urllib.request import build_opener, Request, HTTPRedirectHandler
-from monitor import product_url_allowed, candidate_route, same_site, host, EXACT, COLLECTOR, PACKS, ENGLISH
+from monitor import product_url_allowed, candidate_route, same_site, host, EXACT, COLLECTOR, PACKS, ENGLISH, apply_shipping
 
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs): return None
@@ -70,6 +70,10 @@ def merge(direct, vercel, run_id, render=None):
                 candidates.append({"winkel":shop["winkel"],"url":url,"status":"kans_onvolledig","bron":"render","bewijs_conflict":shop.get("status") in {"uitverkocht","binnenkort"}})
     elif render.get("status")=="ok":
         render={"status":"stale_or_invalid"}
+    by_name = {s["winkel"]: s for s in shops}
+    for candidate in candidates:
+        shop = by_name.get(candidate.get("winkel"), {})
+        apply_shipping(candidate, shop.get("verzendclassificatie"))
     known=sum(s.get("status") in {"uitverkocht","binnenkort","kans_open"} for s in shops)
     for profile,shop in zip(profiles,shops):
         profile["status"]=shop.get("status")
