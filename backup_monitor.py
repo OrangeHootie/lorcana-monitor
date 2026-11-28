@@ -34,10 +34,13 @@ def cycle():
                     tmp.replace(monitor.ROUTE_CACHE)
             except Exception:
                 pass  # Keep last local routes when upstream is unavailable.
-            stores = fast_monitor.select_routes(monitor.make_stores())
+            all_stores = list(monitor.make_stores())
+            discovery = monitor.scan_discovery_sources()
+            linked = monitor.attach_discovered_routes(all_stores, discovery)
+            stores = fast_monitor.select_routes(all_stores)
             rows = fast_monitor.scan(stores)["winkels"]
             with lock:
-                state={"status":"ok" if stores else "no_routes","start_utc":started.isoformat(),"einde_utc":datetime.now(timezone.utc).isoformat(),"totaal":len(stores),"winkels":rows,"gap_since_success_seconds":gap}
+                state={"status":"ok" if stores else "no_routes","start_utc":started.isoformat(),"einde_utc":datetime.now(timezone.utc).isoformat(),"totaal":len(stores),"winkels":rows,"gap_since_success_seconds":gap,"winkels_met_nieuwe_zoekroute":linked}
                 if stores: last_success = datetime.now(timezone.utc)
         except Exception as e:
             with lock:
