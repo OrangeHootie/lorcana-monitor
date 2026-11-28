@@ -292,3 +292,29 @@ class CoverageTests(unittest.TestCase):
             source.write_text("invalid json")
             self.assertEqual(monitor.load_organized_play_rows([],source,snapshot),[])
             self.assertEqual(snapshot.read_bytes(),previous)
+
+    def test_order_signal_pipeline_readonly(self):
+        import monitor, tempfile
+        from unittest.mock import patch
+        from datetime import datetime, timezone
+        store={"id":999,"domein":"example.org"}
+        url="https://example.org/products/inkdark-collector-booster-box"
+        title="Into the Inkdark Collector Booster Box"
+        with tempfile.TemporaryDirectory() as d:
+            journal=Path(d)/"signals.jsonl"
+            with patch.object(monitor,"SIGNAL_JOURNAL",journal), patch("supabase_storage.persist") as persist:
+                for suffix,status,conflict in (("add to cart","kans_onvolledig",False),("add to cart sold out","kans_onvolledig",True),("join waiting list","binnenkort",False)):
+                    row=monitor.apply_fetch(store,{"id":999,"status":"onbekend"},[{"url":url,"title":title,"text":"English 12 Collector Boosters "+suffix}])
+                    self.assertEqual(row["status"],status)
+                    self.assertEqual(bool(row.get("bewijs_conflict")),conflict)
+                    monitor.record_signal(row,datetime.now(timezone.utc))
+                self.assertEqual(persist.call_count,2)
+                self.assertEqual(len(journal.read_text().splitlines()),2)
+        for route in ("/cart","/checkout","/basket","/products/x?add-to-cart=1","/products/x?wc-ajax=checkout"):
+            with self.subTest(route=route), self.assertRaises(ValueError):
+                monitor.safe_read_url("https://example.org"+route)
+        self.assertEqual(monitor.safe_read_url(url),url)
+        positive={"status":"kans_open","actieve_bestelknop":True,"verzending_nederland_bevestigd":True,"onafhankelijk_bevestigd":True,"prijs":99}
+        self.assertEqual(monitor.confidence_level(positive),5)
+        self.assertLess(monitor.confidence_level(positive|{"bewijs_conflict":True}),5)
+        self.assertEqual(monitor.apply_shipping(positive.copy(),"NL_geen_verzending")["status"],"kans_onvolledig")
