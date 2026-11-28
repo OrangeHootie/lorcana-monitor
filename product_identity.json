@@ -1,0 +1,31 @@
+{
+  "product": "Into the Inkdark Collector Booster Box",
+  "language": "English",
+  "packs": 12,
+  "gtin": "4005555051169",
+  "distributor_codes": [
+    "RAV12005116",
+    "RAVS1505116"
+  ],
+  "source": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng",
+  "allocation_signal": {
+    "distributor": "Southern Hobby",
+    "date": "2026-12-14",
+    "region": "North America",
+    "europe_confirmed": false
+  },
+  "excluded": [
+    {
+      "name": "Bangerpack",
+      "country": "SE",
+      "url": "https://bangerpack.com/nl/trading-card-games/disney-lorcana/disney-lorcana-into-the-inkdark-collector-booster-display",
+      "reason": "Outside NL DE BE scope"
+    }
+  ],
+  "risk_candidates": [
+    {
+      "domain": "cardjinx.com",
+      "reason": "Seller reliability and pack count unverified; do not treat as confirmed safe preorder"
+    }
+  ]
+}
