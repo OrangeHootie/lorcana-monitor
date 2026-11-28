@@ -381,3 +381,15 @@ class DiscoveryRouteLinkTests(unittest.TestCase):
 
 if __name__=="__main__":
     unittest.main()
+
+
+class EvidenceAgeTests(unittest.TestCase):
+    def test_conflict_never_upgrades_to_confirmed(self):
+        from combine_report import classify_conflict, evidence_age
+        from datetime import datetime, timezone
+        now = datetime(2026,11,28,12,0,tzinfo=timezone.utc)
+        for timestamp, expected in [("2026-11-28T11:59:00Z","nieuw_extern_signaal"),("2026-11-28T11:50:00Z","direct_bewijs_nieuwer_of_onbeslist")]:
+            row=classify_conflict({"bron":"render"},{"status":"uitverkocht"},now,"2026-11-28T11:55:00Z",timestamp)
+            self.assertEqual(row["conflict_classificatie"],expected)
+            self.assertEqual(row["status"],"kans_onvolledig")
+        self.assertIsNone(evidence_age("2026-11-28T11:00:00Z",now))
