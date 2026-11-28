@@ -455,10 +455,11 @@ class CoverageTests(unittest.TestCase):
         internal = "https://tcgping.com/product/into-the-inkdark-collector-booster-box"
         merchant = "https://example.org/products/into-the-inkdark-collector-booster-box"
         bad = merchant+"?add-to-cart=1"
-        pages = {internal: SimpleNamespace(links=[merchant, merchant, bad, "https://unknown.org/products/into-the-inkdark-collector-booster-box"]), merchant: SimpleNamespace(title="Into the Inkdark Collector Booster Box", visible=["English 12 Collector Boosters"])}
+        pages = {internal: SimpleNamespace(links=[bad, "https://unknown.org/products/into-the-inkdark-collector-booster-box"]), merchant: SimpleNamespace(title="Into the Inkdark Collector Booster Box", visible=["English 12 Collector Boosters"])}
         with patch.object(monitor,"read_page",side_effect=lambda u:(u,pages[u])) as read:
             diagnostics = {}
-            rows=monitor.follow_comparator_leads([{"domein":"example.org"}],[{"source_url":source,"kandidaat_urls":[internal,internal]}], diagnostics)
+            rows=monitor.follow_comparator_leads([{"domein":"example.org"}],[{"source_url":source,"kandidaat_urls":[internal,internal]}], diagnostics, rendered_links={internal:[merchant, merchant, "mailto:shop@example.org"]})
+        self.assertEqual(diagnostics[source]["new_rendered_links"],1)
         self.assertEqual(diagnostics[source]["unique_links"],3)
         self.assertEqual(diagnostics[source]["unknown_or_indirect_domain"],1)
         self.assertEqual(len(rows),1)

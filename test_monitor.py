@@ -123,6 +123,7 @@ class MonitorTests(unittest.TestCase):
         from unittest.mock import patch, MagicMock
         response=MagicMock()
         response.__enter__.return_value=response
+        response.geturl.return_value="https://example.com/sitemap.xml"
         response.read.return_value=b'<urlset><url><loc>https://example.com/inkdark-collector-booster-box</loc></url><url><loc>https://evil.org/inkdark-collector-box</loc></url><url><loc>https://example.com/inkdark-collector-box?add-to-cart=1</loc></url></urlset>'
         opener=MagicMock()
         opener.open.return_value=response
@@ -192,7 +193,11 @@ class LGSScopeTests(unittest.TestCase):
     def test_scope(self):
         from unittest.mock import patch
         base = dict(land="NL", domein="example.com", zoekroute_product="", productcontrole_url="", zoekroute_webshop="", zoekroute_sitemap="", controleprioriteit="P0", webshop_id="WEB-example.com")
-        rows = [dict(base, winkel_id=str(i), winkel=status, fysieke_lgs_status=status) for i,status in enumerate(("ja","nee","ongeverifieerd"),1)]
+        rows = [
+            dict(base, winkel_id="1", winkel="Verified", fysieke_lgs_status="ja"),
+            dict(base, winkel_id="2", winkel="Excluded", fysieke_lgs_status="nee", controleprioriteit="uitgesloten"),
+            dict(base, winkel_id="3", winkel="Pending", fysieke_lgs_status="ongeverifieerd", controleprioriteit="verificatie"),
+        ]
         with patch.object(m,"read_csv",side_effect=[[],rows]):
             stores = list(m.make_stores())
         self.assertEqual([s["id"] for s in stores],[1,3])
@@ -359,7 +364,10 @@ class DiscoveryIsolationTests(unittest.TestCase):
 
     def test_organized_play_priority(self):
         base = dict(prioriteit="P0",url="",fallback=[],verzendclassificatie="NL_bevestigd")
-        self.assertLess(m.store_priority(dict(base,championship_gehouden_datum="2026-09-19")),m.store_priority(base))
+        legacy = dict(base, championship_gehouden_datum="2026-09-19")
+        self.assertEqual(m.store_priority(legacy), m.store_priority(base))
+        event = {"event_id": "123", "evidence_url": "https://tcg.ravensburgerplay.com/events/123", "official_event_verified": True}
+        self.assertLess(m.store_priority(dict(base, organized_play_evidence=[event])), m.store_priority(base))
 
 class AllocationScoreTests(unittest.TestCase):
     def test_tiers_and_p0(self):

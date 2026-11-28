@@ -915,9 +915,10 @@ def store_priority(store):
     return (store.get("prioriteit") != "P0", -allocation_score(store))
 
 
-def follow_comparator_leads(stores, discovery, diagnostics=None):
+def follow_comparator_leads(stores, discovery, diagnostics=None, rendered_links=None):
     """Bounded read-only discovery; only known merchant domains, never stock proof."""
     comparator_hosts = {"restockhero.eu", "tcgping.com", "lorcanacompare.com"}
+    rendered_links = rendered_links or {}
     known = {s["domein"] for s in stores if s.get("domein")}
     seen = set()
     leads = []
@@ -939,6 +940,14 @@ def follow_comparator_leads(stores, discovery, diagnostics=None):
             try:
                 final, page = read(url)
                 links = list(dict.fromkeys(urljoin(final, x) for x in page.links))
+                if same_site(host(source), host(final)):
+                    dynamic = [
+                        link for link in rendered_links.get(final, ())
+                        if link.startswith("https://") and product_url_allowed(link)
+                    ]
+                    merged = list(dict.fromkeys(dynamic + links))
+                    note(source, 'new_rendered_links', len(merged) - len(links))
+                    links = merged
                 note(source, 'unique_links', len(links))
                 for link in links[:100]:
                     if len(leads) >= 12:

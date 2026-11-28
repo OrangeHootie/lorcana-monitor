@@ -29,6 +29,7 @@ jobs:
           git rev-parse HEAD
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           python3 -m py_compile monitor.py organized_play.py
+          python3 -m unittest discover -v
           python3 -m unittest -v test_organized_play test_organized_play_integration
           python3 -m unittest -v test_organized_play_sources test_organized_play_coverage
       - name: Locate previous successful development snapshot
@@ -187,6 +188,8 @@ jobs:
           import monitor, json
           from playwright.sync_api import sync_playwright
           urls = ["https://restockhero.eu/preisvergleich/disney-lorcana/into-the-inkdark-collector-display-922981", "https://tcgping.com/product/lorcana-disney-lorcana-into-the-inkdark-collector-booster-display", "https://lorcanacompare.com/card/disney-lorcana-into-the-inkdark-collector-booster-display"]
+          discoveries = []
+          rendered_links = {}
           with sync_playwright() as p:
               browser = p.chromium.launch(headless=True)
               for url in urls:
@@ -206,9 +209,20 @@ jobs:
                       page.goto(url, wait_until="domcontentloaded", timeout=15000)
                       page.wait_for_timeout(1500)
                       after = set(page.locator("a[href]").evaluate_all("(els) => els.map(e => e.href)"))
+                      if monitor.same_site(monitor.host(final), monitor.host(page.url)):
+                          discoveries.append({"source_url": url, "kandidaat_urls": [url]})
+                          rendered_links[final] = sorted(after - before)
                       print("COMPARATOR_BROWSER", json.dumps({"url":url,"static":len(before),"rendered":len(after),"new":len(after-before),"external_hosts":sorted({monitor.host(x) for x in after if not monitor.same_site(monitor.host(url),monitor.host(x))})}))
                       page.close()
                   except Exception as e:
                       print("COMPARATOR_BROWSER_ERROR", url, type(e).__name__)
               browser.close()
+          diagnostics = {}
+          leads = monitor.follow_comparator_leads(
+              list(monitor.make_stores()), discoveries, diagnostics, rendered_links=rendered_links
+          )
+          print("COMPARATOR_RENDERED_DIAGNOSTICS", json.dumps(diagnostics))
+          print("COMPARATOR_RENDERED_FOLLOWUP", json.dumps(leads))
+          assert len(discoveries) == len(urls)
+          assert all(row["evidence_class"] == "discovery_only" and not row["onafhankelijk_bevestigd"] for row in leads)
           PY
