@@ -1,5 +1,5 @@
 {
-  "version": 11,
+  "version": 12,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -764,21 +764,15 @@
       "status": "open"
     },
     {
-      "id": "QA-17",
-      "title": "Validate legacy held dates with independent result evidence; never infer completion from registration",
-      "priority": "P1",
-      "status": "open"
-    },
-    {
-      "id": "QA-18",
-      "title": "Reject malformed or mismatched official event IDs and conflicting evidence classifications",
-      "priority": "P1",
-      "status": "open"
-    },
-    {
       "id": "AL-08",
       "title": "Calibrate announced versus held championship scheduling weights against actual allocation observations",
       "priority": "P1",
+      "status": "open"
+    },
+    {
+      "id": "QA-19",
+      "priority": "P1",
+      "title": "Integrate legacy audit events into verified announcement evidence and test complete store ID preservation against baseline",
       "status": "open"
     }
   ],
@@ -931,12 +925,58 @@
           }
         ]
       }
+    },
+    {
+      "id": "QA-17",
+      "title": "Validate legacy held dates with independent result evidence; never infer completion from registration",
+      "priority": "P1",
+      "status": "completed",
+      "evidence": {
+        "run": 46182690405,
+        "logs": [
+          {
+            "job": 141095591653,
+            "conclusion": "success",
+            "lines": [
+              "2026-11-28T19:44:03.0454266Z test_bad_official_claims (test_organized_play.OrganizedPlayTests.test_bad_official_claims) ... ok",
+              "2026-11-28T19:44:03.0457781Z test_legacy_date_not_result (test_organized_play.OrganizedPlayTests.test_legacy_date_not_result) ... ok",
+              "2026-11-28T19:44:03.0458702Z test_mismatch_and_classification_conflict (test_organized_play.OrganizedPlayTests.test_mismatch_and_classification_conflict) ... ok",
+              "2026-11-28T19:44:03.1214736Z Ran 16 tests in 0.077s",
+              "2026-11-28T19:44:03.1761045Z Ran 2 tests in 0.002s"
+            ]
+          }
+        ],
+        "scope": "Four legacy fields audited; listed adversarial regression cases"
+      }
+    },
+    {
+      "id": "QA-18",
+      "title": "Reject malformed or mismatched official event IDs and conflicting evidence classifications",
+      "priority": "P1",
+      "status": "completed",
+      "evidence": {
+        "run": 46182690405,
+        "logs": [
+          {
+            "job": 141095591653,
+            "conclusion": "success",
+            "lines": [
+              "2026-11-28T19:44:03.0454266Z test_bad_official_claims (test_organized_play.OrganizedPlayTests.test_bad_official_claims) ... ok",
+              "2026-11-28T19:44:03.0457781Z test_legacy_date_not_result (test_organized_play.OrganizedPlayTests.test_legacy_date_not_result) ... ok",
+              "2026-11-28T19:44:03.0458702Z test_mismatch_and_classification_conflict (test_organized_play.OrganizedPlayTests.test_mismatch_and_classification_conflict) ... ok",
+              "2026-11-28T19:44:03.1214736Z Ran 16 tests in 0.077s",
+              "2026-11-28T19:44:03.1761045Z Ran 2 tests in 0.002s"
+            ]
+          }
+        ],
+        "scope": "Four legacy fields audited; listed adversarial regression cases"
+      }
     }
   ],
   "next_batch": [
-    "QA-18",
-    "QA-17",
-    "DB-09"
+    "QA-19",
+    "DB-09",
+    "OP-17"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -1158,6 +1198,35 @@
         }
       ],
       "limitations": "Official policy checked; individual source records not independently reopened. Legacy held dates retain prior weight. No CSV changes or deployment."
+    },
+    {
+      "batch": "003G",
+      "commits": [
+        "6b3347eead08245e6e38ddff4fdaa4280b5663e8",
+        "7ce5a3935b293de6800ebae2e1a5bdf670081499",
+        "0a8ea292ff261930584f206021347ca48516ed7c"
+      ],
+      "run": {
+        "id": 46182690405,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      "logs": [
+        {
+          "job": 141095591653,
+          "conclusion": "success",
+          "lines": [
+            "2026-11-28T19:44:03.0454266Z test_bad_official_claims (test_organized_play.OrganizedPlayTests.test_bad_official_claims) ... ok",
+            "2026-11-28T19:44:03.0457781Z test_legacy_date_not_result (test_organized_play.OrganizedPlayTests.test_legacy_date_not_result) ... ok",
+            "2026-11-28T19:44:03.0458702Z test_mismatch_and_classification_conflict (test_organized_play.OrganizedPlayTests.test_mismatch_and_classification_conflict) ... ok",
+            "2026-11-28T19:44:03.1214736Z Ran 16 tests in 0.077s",
+            "2026-11-28T19:44:03.1761045Z Ran 2 tests in 0.002s"
+          ]
+        }
+      ],
+      "legacy_fields_checked": 4,
+      "shipping": "Dragon Comics other countries on request; NL unconfirmed for all four",
+      "limitations": "Audit not yet integrated into runtime; CSV unchanged; no deployment."
     }
   ]
 }
