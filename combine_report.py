@@ -47,7 +47,7 @@ def merge(direct, vercel, run_id, render=None):
         if shop is None or evidence.get("identity") is not True or shop.get("wachtlijst"): continue
         shop["vercel_bewijs"]=evidence
         if any(s.rsplit("/",1)[-1].lower() in {"instock","preorder"} for s in evidence.get("signals",[])):
-            candidates.append({"winkel":shop["winkel"],"url":evidence["url"],"status":"kans_onvolledig","bron":"vercel","bewijs_conflict":shop.get("status")=="uitverkocht"})
+            candidates.append({"id":shop["id"],"winkel":shop["winkel"],"land":shop["land"],"url":evidence["url"],"status":"kans_onvolledig","bron":"vercel","bewijs_conflict":shop.get("status")=="uitverkocht"})
     render=render or {"status":"not_checked"}
     render_count=0
     if fresh_render(render,now):
@@ -68,12 +68,15 @@ def merge(direct, vercel, run_id, render=None):
                 shop.update(status=evidence["status"], url=url, status_bron="render", betrouwbaarheid=2)
                 if evidence.get("wachtlijst"): shop.update(wachtlijst=True,actieve_bestelknop=False)
             if evidence.get("status","").startswith("kans_") and not evidence.get("wachtlijst") and not shop.get("wachtlijst"):
-                candidates.append({"winkel":shop["winkel"],"url":url,"status":"kans_onvolledig","bron":"render","bewijs_conflict":shop.get("status") in {"uitverkocht","binnenkort"}})
+                candidates.append({"id":shop["id"],"winkel":shop["winkel"],"land":shop["land"],"url":url,"status":"kans_onvolledig","bron":"render","bewijs_conflict":shop.get("status") in {"uitverkocht","binnenkort"}})
     elif render.get("status")=="ok":
         render={"status":"stale_or_invalid"}
-    by_name = {s["winkel"]: s for s in shops}
+    by_id = {s["id"]: s for s in shops}
     for candidate in candidates:
-        shop = by_name.get(candidate.get("winkel"), {})
+        shop = by_id.get(candidate.get("id"), {})
+        if not shop:
+            matches = [s for s in shops if s["winkel"] == candidate.get("winkel") and (not candidate.get("land") or s.get("land") == candidate["land"])]
+            shop = matches[0] if len(matches) == 1 else {}
         apply_shipping(candidate, shop.get("verzendclassificatie"))
     known=sum(s.get("status") in {"uitverkocht","binnenkort","kans_open"} for s in shops)
     for profile,shop in zip(profiles,shops):
