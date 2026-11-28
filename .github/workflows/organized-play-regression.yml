@@ -124,7 +124,7 @@ jobs:
           python3 - <<'PY'
           import monitor
           url = "https://cardcosmos.nl/products/disney-lorcana-into-the-inklands-collector-booster-box-engels"
-          store = next(s for s in monitor.make_stores() if s["domein"] == "cardcosmos.nl")
+          store = next(s for s in monitor.make_stores() if monitor.same_site(s["domein"], monitor.host(url)))
           store = dict(store, url=url, fallback=[], read_only_p2=True)
           row = monitor.inspect_store(store)
           print("LIVE_HTTP", row.get("status"), row.get("eigen_site"), row.get("fouten"))
