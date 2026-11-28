@@ -182,5 +182,19 @@ class MonitorTests(unittest.TestCase):
     def test_foreign_domain(self):
         self.assertFalse(m.same_site("example.com","example.com.evil.org"))
 
+class LGSScopeTests(unittest.TestCase):
+    def test_candidate_route(self):
+        self.assertFalse(m.candidate_route("https://example.com/into-the-inklands-collector-booster-box"))
+        self.assertTrue(m.candidate_route("https://example.com/into-the-inkdark-collector-booster-box"))
+
+    def test_scope(self):
+        from unittest.mock import patch
+        base = dict(land="NL", domein="example.com", zoekroute_product="", productcontrole_url="", zoekroute_webshop="", zoekroute_sitemap="", controleprioriteit="P0", webshop_id="WEB-example.com")
+        rows = [dict(base, winkel_id=str(i), winkel=status, fysieke_lgs_status=status) for i,status in enumerate(("ja","nee","ongeverifieerd"),1)]
+        with patch.object(m,"read_csv",side_effect=[[],rows]):
+            stores = list(m.make_stores())
+        self.assertEqual([s["id"] for s in stores],[1])
+        self.assertEqual(stores[0]["prioriteit"],"P0")
+
 if __name__=="__main__":
     unittest.main()
