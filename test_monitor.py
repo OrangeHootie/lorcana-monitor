@@ -318,5 +318,14 @@ class DurableRouteTests(unittest.TestCase):
             m.update_route_cache([dict(row,eigen_site=False,status="technische_fout",url="")])
             self.assertEqual(m.load_route_cache()[1]["url"],row["url"])
 
+class PartialScanTests(unittest.TestCase):
+    def test_partial_scan_keeps_positive_lead(self):
+        from combine_report import merge
+        shop = dict(id=1,winkel="Example",land="NL",url="https://example.com/into-the-inkdark-collector-booster-box",status="kans_onvolledig",verzendclassificatie="NL_bevestigd")
+        failed = dict(id=2,winkel="Other",land="NL",url="",status="technische_fout")
+        report = merge(dict(totaal=2,direct_geprobeerd=1,winkels=[shop,failed],kansen_nader_verifieren=[shop.copy()]),{},"test")
+        self.assertTrue(report["scan_onvolledig"])
+        self.assertEqual(len(report["kansen_nader_verifieren"]),1)
+
 if __name__=="__main__":
     unittest.main()
