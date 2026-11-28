@@ -198,5 +198,12 @@ class LGSScopeTests(unittest.TestCase):
         self.assertEqual(stores[1]["prioriteit"],"verificatie")
         self.assertEqual(stores[0]["prioriteit"],"P0")
 
+class WebshopGroupingTests(unittest.TestCase):
+    def test_identical_routes_only(self):
+        base=dict(land="NL", domein="example.com", url="https://example.com/product", fallback=[])
+        stores=[dict(base,id=1),dict(base,id=2),dict(base,id=3,land="BE"),dict(base,id=4,url=""),dict(base,id=5,url=""),dict(base,id=6,fallback=["https://example.com/other"])]
+        groups=m.group_webshops(stores)
+        self.assertEqual([[s["id"] for s in g] for g in groups.values()],[[1,2],[3],[4],[5],[6]])
+
 if __name__=="__main__":
     unittest.main()
