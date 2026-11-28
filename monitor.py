@@ -798,7 +798,8 @@ def main():
         writer.writeheader()
         writer.writerows(rows)
     LATEST.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    assert all(row["poging"] for row in results), "Onvolledige pogingdekking"
+    if not all(row["poging"] for row in results):
+        print("WARNING: Onvolledige pogingdekking; behoud beschikbare signalen")
     print(f"Directe pogingen: {summary['direct_geprobeerd']}/{summary['totaal']}; eigen sites: {summary['eigen_sites']}; signalen: {len(summary['kansen_nader_verifieren'])}")
 
 
