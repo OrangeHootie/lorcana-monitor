@@ -602,7 +602,7 @@ def make_stores():
     for position, row in enumerate(read_csv(DATABASE)):
         if row["land"] not in {"NL", "DE", "BE"}:
             continue
-        if row.get("fysieke_lgs_status") != "ja":
+        if row.get("fysieke_lgs_status") == "nee" or row["winkel"].casefold() == "cardjinx":
             continue
         index = int(row["winkel_id"])
         previous = trial.get(index, {})
@@ -625,7 +625,7 @@ def make_stores():
             if known and route.startswith("https://") and same_site(known, host(route)) and product_url_allowed(route)
         ]
         routes.sort(key=lambda u: not bool(candidate_route(u)))
-        yield {"id": index, "land": row["land"], "domein": known, "winkel": row["winkel"], "url": routes[0] if routes else "", "fallback": routes[1:], "prioriteit": row.get("controleprioriteit", ""), "webshop_id": row.get("webshop_id", "")}
+        yield {"id": index, "land": row["land"], "domein": known, "winkel": row["winkel"], "url": routes[0] if routes else "", "fallback": routes[1:], "prioriteit": "P0" if row.get("fysieke_lgs_status") == "ja" else "verificatie", "fysieke_lgs_status": row.get("fysieke_lgs_status", "ongeverifieerd"), "webshop_id": row.get("webshop_id", "")}
 
 
 def confidence_level(result):
@@ -649,6 +649,9 @@ def main():
                 result=browser_candidate(store,result)
                 if original["status"].startswith("kans_") and not result["status"].startswith("kans_") and not result.get("wachtlijst"):
                     result.update(status="kans_onvolledig",bewijs_conflict=True,api_status=original["status"])
+            result["fysieke_lgs_status"] = store.get("fysieke_lgs_status", "ongeverifieerd")
+            if result["fysieke_lgs_status"] != "ja" and result["status"] == "kans_open":
+                result["status"] = "kans_onvolledig"
             result["betrouwbaarheid"]=confidence_level(result)
             return result
         except Exception as error:
