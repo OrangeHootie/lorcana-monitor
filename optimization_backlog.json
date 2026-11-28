@@ -1,5 +1,5 @@
 {
-  "version": 39,
+  "version": 40,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -1973,6 +1973,59 @@
       "tests": 38,
       "finding": "No explicit kans_open assignment in monitor.py; promotion not implemented pending proof provenance. Historical external source claims in prior batches not independently evidenced by available tool results; do not treat as verified.",
       "limitations": "No new external verification or positive pipeline implementation."
+    },
+    {
+      "batch": "004V",
+      "commits": [
+        "e235237feb15e69b40e2bb48f33caf6d49a76f67",
+        "c0b86f1c60804536caa773fa1657685c3688a663"
+      ],
+      "ci": [
+        {
+          "id": 46185117766,
+          "head": "c0b86f1c60804536caa773fa1657685c3688a663",
+          "status": "completed",
+          "conclusion": "success",
+          "lines": [
+            "2026-11-28T20:12:02.1600484Z Ran 16 tests in 0.116s",
+            "2026-11-28T20:12:02.3041955Z test_final_positive_gate (test_organized_play_coverage.CoverageTests.test_final_positive_gate) ... ok",
+            "2026-11-28T20:12:03.4072658Z Ran 21 tests in 1.177s",
+            "2026-11-28T20:12:02.0388809Z Ran 2 tests in 0.096s"
+          ]
+        },
+        {
+          "id": 46185102366,
+          "head": "e235237feb15e69b40e2bb48f33caf6d49a76f67",
+          "status": "completed",
+          "conclusion": "success",
+          "lines": [
+            "2026-11-28T20:11:51.4894410Z Ran 2 tests in 0.065s",
+            "2026-11-28T20:11:53.3637968Z Ran 16 tests in 0.122s",
+            "2026-11-28T20:11:54.6028875Z Ran 20 tests in 1.162s"
+          ]
+        }
+      ],
+      "source_checks": [
+        {
+          "id": 17,
+          "url": "https://arlytrading.nl/over-ons/"
+        },
+        {
+          "id": 26,
+          "url": "https://dedobbelsteen.com/contact/"
+        },
+        {
+          "id": 27,
+          "url": "https://dedwalendedwerg.nl/pages/adres-en-openingstijden",
+          "shipping": "https://dedwalendedwerg.nl/policies/shipping-policy",
+          "note": "NL shipping confirmed; fee conflicts with homepage"
+        },
+        {
+          "id": 29,
+          "url": "https://deschildknaap.nl/winkel/"
+        }
+      ],
+      "limitations": "Gate relies on supplied evidence flags; live acquisition not implemented. Other historical claims remain unverified. CSV unchanged."
     }
   ]
 }
