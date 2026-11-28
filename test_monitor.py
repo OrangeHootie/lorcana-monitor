@@ -369,5 +369,15 @@ class AllocationScoreTests(unittest.TestCase):
         self.assertEqual(m.allocation_score(dict(base,play_hub_niveau="Standard")),30)
         self.assertLess(m.store_priority(base),m.store_priority(dict(base,prioriteit="verificatie",play_hub_niveau="Legendary")))
 
+class DiscoveryRouteLinkTests(unittest.TestCase):
+    def test_only_same_domain_exact_product(self):
+        shop = dict(domein="example.com",url="https://example.com/",fallback=[])
+        url = "https://example.com/into-the-inkdark-collector-booster-box"
+        leads = [{"url":"https://other.example/into-the-inkdark-collector-booster-box","kandidaat_urls":[url,"https://example.com/into-the-inklands-collector-booster-box"]}]
+        self.assertEqual(m.attach_discovered_routes([shop],leads),1)
+        self.assertEqual(shop["url"],url)
+        self.assertEqual(shop["fallback"],["https://example.com/"])
+        self.assertEqual(m.attach_discovered_routes([shop],leads),0)
+
 if __name__=="__main__":
     unittest.main()
