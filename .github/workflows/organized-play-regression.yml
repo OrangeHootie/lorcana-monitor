@@ -169,3 +169,46 @@ jobs:
           assert all(len(r.get("kandidaat_urls", [])) == len(set(r.get("kandidaat_urls", []))) for r in rows)
           assert all(r["status"] == "bereikt" for r in rows), "One or more sources unreachable"
           PY
+
+  comparator-browser-readonly:
+    if: github.event.repository.private == false && github.ref == 'refs/heads/intelligence-3-public-signals' && !startsWith(github.event.head_commit.message, 'P2 heartbeat:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps chromium
+      - name: Compare static and rendered product links
+        run: |
+          python3 - <<'PY'
+          import monitor, json
+          from playwright.sync_api import sync_playwright
+          urls = ["https://restockhero.eu/preisvergleich/disney-lorcana/into-the-inkdark-collector-display-922981", "https://tcgping.com/product/lorcana-disney-lorcana-into-the-inkdark-collector-booster-display", "https://lorcanacompare.com/card/disney-lorcana-into-the-inkdark-collector-booster-display"]
+          with sync_playwright() as p:
+              browser = p.chromium.launch(headless=True)
+              for url in urls:
+                  try:
+                      final, static = monitor.read_page(url)
+                      before = set(monitor.urljoin(final, x) for x in static.links)
+                      page = browser.new_page(service_workers="block")
+                      def guard(route):
+                          try:
+                              monitor.safe_read_url(route.request.url)
+                              if route.request.method not in {"GET","HEAD"} or not monitor.same_site(monitor.host(url), monitor.host(route.request.url)):
+                                  raise ValueError("Blocked")
+                              route.continue_()
+                          except Exception:
+                              route.abort()
+                      page.route("**/*", guard)
+                      page.goto(url, wait_until="domcontentloaded", timeout=15000)
+                      page.wait_for_timeout(1500)
+                      after = set(page.locator("a[href]").evaluate_all("(els) => els.map(e => e.href)"))
+                      print("COMPARATOR_BROWSER", json.dumps({"url":url,"static":len(before),"rendered":len(after),"new":len(after-before),"external_hosts":sorted({monitor.host(x) for x in after if not monitor.same_site(monitor.host(url),monitor.host(x))})}))
+                      page.close()
+                  except Exception as e:
+                      print("COMPARATOR_BROWSER_ERROR", url, type(e).__name__)
+              browser.close()
+          PY
