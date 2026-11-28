@@ -466,3 +466,28 @@ class CoverageTests(unittest.TestCase):
         self.assertFalse(rows[0]["onafhankelijk_bevestigd"])
         self.assertEqual(rows[0]["evidence_class"],"discovery_only")
         self.assertEqual(read.call_count,2)
+
+    def test_incomplete_signal_delivery(self):
+        import monitor, combine_report, telegram_alert, tempfile
+        from datetime import datetime, timezone
+        from unittest.mock import patch
+        row = {"id": 9, "winkel": "Fixture", "land": "DE", "url": "https://example.org/products/into-the-inkdark-collector-booster-box", "status": "kans_onvolledig", "eigen_site": True, "poging": True}
+        now = datetime.now(timezone.utc)
+        with tempfile.TemporaryDirectory() as tmp:
+            journal = Path(tmp)/"signals.jsonl"
+            with patch.object(monitor,"SIGNAL_JOURNAL",journal), patch("supabase_storage.persist"):
+                monitor.record_signal(row, now)
+            saved = json.loads(journal.read_text())
+        self.assertEqual(saved["status"],"kans_onvolledig")
+        direct = {"winkels":[row], "totaal":1, "direct_geprobeerd":1, "kansen_nader_verifieren":[saved]}
+        report = combine_report.merge(direct, {"status":"disabled"}, "fixture")
+        self.assertEqual(report["kansen_nader_verifieren"][0]["status"],"kans_onvolledig")
+        sent=set()
+        with patch.object(telegram_alert,"send_message",return_value={"status":"accepted"}) as receiver:
+            candidate=report["kansen_nader_verifieren"][0]
+            telegram_alert.alert_candidate(candidate,sent)
+            telegram_alert.alert_candidate(candidate,sent)
+            telegram_alert.alert_candidate(dict(candidate,wachtlijst=True),set())
+            telegram_alert.alert_candidate(dict(candidate,verzendclassificatie="NL_geen_verzending"),set())
+            receiver.assert_called_once()
+            self.assertIn("kans_onvolledig",receiver.call_args.args[0])
