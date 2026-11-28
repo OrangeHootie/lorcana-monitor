@@ -639,6 +639,15 @@ def confidence_level(result):
     return 1 if status=="niet_gevonden" else 0
 
 
+def group_webshops(stores):
+    # Deduplicate only identical nonempty webshop routes; preserve every branch ID.
+    groups = {}
+    for store in stores:
+        key = (store["land"], store["domein"], store["url"], tuple(store["fallback"])) if store["domein"] and store["url"] else ("id", store["id"])
+        groups.setdefault(key, []).append(store)
+    return groups
+
+
 def main():
     started = datetime.now(timezone.utc)
     stores = list(make_stores())
@@ -658,11 +667,7 @@ def main():
             return result
         except Exception as error:
             return {k:store[k] for k in ("id","winkel","land","url")} | {"poging":False,"eigen_site":False,"status":"technische_fout","fouten":[type(error).__name__]}
-    # Deduplicate only identical nonempty webshop routes; preserve every branch ID.
-    groups = {}
-    for store in stores:
-        key = (store["land"], store["domein"], store["url"], tuple(store["fallback"])) if store["domein"] and store["url"] else ("id", store["id"])
-        groups.setdefault(key, []).append(store)
+    groups = group_webshops(stores)
     with ThreadPoolExecutor(max_workers=12) as executor:
         primary = list(executor.map(safe_inspect, [g[0] for g in groups.values()]))
     results = []
