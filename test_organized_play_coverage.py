@@ -362,3 +362,48 @@ class CoverageTests(unittest.TestCase):
         self.assertTrue(conflict["shipping_conflict"])
         self.assertFalse(conflict["verzending_nederland_bevestigd"])
         self.assertFalse(check([])["verzending_nederland_bevestigd"])
+
+    def test_http_browser_journal_pipeline(self):
+        import monitor, tempfile, types, sys
+        from unittest.mock import patch, MagicMock
+        from email.message import Message
+        from datetime import datetime, timezone
+        url="https://example.org/products/into-the-inkdark-collector-booster-box"
+        title="Into the Inkdark Collector Booster Box"
+        body="English 12 Collector Boosters add to cart"
+        offer={"@type":"Offer","availability":"https://schema.org/InStock","price":"99.95","priceCurrency":"EUR","shippingDetails":{"shippingDestination":{"addressCountry":"NL"},"shippingRate":{"currency":"EUR","value":"5.95"}}}
+        store={"id":999,"winkel":"Fixture","land":"NL","url":url,"domein":"example.org","fallback":[],"platform_checked":True,"fysieke_lgs_status":"ja","verzendclassificatie":"NL_bevestigd"}
+        for variant in ("positive","conflict","url_mismatch"):
+            with self.subTest(variant=variant), tempfile.TemporaryDirectory() as d:
+                offers=[offer] if variant!="conflict" else [offer,offer|{"availability":"https://schema.org/OutOfStock"}]
+                html=('<html><head><title>'+title+'</title><script type="application/ld+json">'+json.dumps({"@type":"Product","name":title,"offers":offers})+'</script></head><body>'+body+'</body></html>').encode()
+                response=MagicMock()
+                response.__enter__.return_value=response
+                response.geturl.return_value=url
+                response.read.return_value=html
+                response.headers=Message()
+                response.headers["Content-Type"]="text/html; charset=utf-8"
+                opener=MagicMock()
+                opener.open.return_value=response
+                page=MagicMock()
+                page.url=url if variant!="url_mismatch" else url+"-other"
+                page.title.return_value=title
+                page.locator.return_value.inner_text.return_value=body
+                buttons=page.locator.return_value.get_by_role.return_value
+                buttons.count.return_value=1
+                buttons.nth.return_value.is_visible.return_value=True
+                buttons.nth.return_value.is_enabled.return_value=True
+                playwright=MagicMock()
+                playwright.return_value.__enter__.return_value.chromium.launch.return_value.new_page.return_value=page
+                module=types.ModuleType("playwright.sync_api")
+                module.sync_playwright=playwright
+                journal=Path(d)/"signals.jsonl"
+                with patch.object(monitor,"build_opener",return_value=opener), patch.dict(sys.modules,{"playwright.sync_api":module}), patch.dict("os.environ",{"ENABLE_BROWSER":"1","ENABLE_PRIORITY_TINYFISH":"0"}), patch.object(monitor,"SIGNAL_JOURNAL",journal), patch("supabase_storage.persist"):
+                    row=monitor.inspect_store(store)
+                    row=monitor.browser_candidate(store,row)
+                    row=monitor.finalize_scan_evidence(row,store)
+                    monitor.record_signal(row,datetime.now(timezone.utc))
+                self.assertEqual(row["status"],"kans_open" if variant=="positive" else "kans_onvolledig",row)
+                self.assertEqual(json.loads(journal.read_text())["status"],row["status"])
+                self.assertEqual(page.goto.call_count,1)
+                page.click.assert_not_called()
