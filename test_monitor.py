@@ -158,8 +158,9 @@ class MonitorTests(unittest.TestCase):
         url="https://example.com/into-the-inklands-collector-booster-box"
         def direct(status):
             return {"totaal":1,"direct_geprobeerd":1,"winkels":[{"id":1,"winkel":"Example","land":"NL","url":url,"eigen_site":False,"status":status}]}
-        evidence={"id":1,"winkel":"Example","land":"NL","url":url,"status":"binnenkort","eigen_site":True,"wachtlijst":True}
+        evidence={"id":1,"winkel":"Example","land":"NL","url":url,"status":"binnenkort","eigen_site":True,"wachtlijst":True,"product_title":"Into the Inkdark Collector Booster Box","product_identity_text":"12 Collector Boosters English"}
         render={"status":"ok","einde_utc":datetime.now(timezone.utc).isoformat(),"winkels":[evidence]}
+        self.assertEqual(merge(direct("technische_fout"),{},"test",render | {"winkels":[evidence | {"product_title":"Into the Inklands Collector Booster Box"}]})["render_bewijzen"],0)
         result=merge(direct("technische_fout"),{},"test",render)
         self.assertEqual(result["productstatus_bekend"],1)
         self.assertEqual(result["onbeslist"],0)
