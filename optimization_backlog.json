@@ -1,5 +1,5 @@
 {
-  "version": 24,
+  "version": 25,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -1475,6 +1475,15 @@
       },
       "lines": [],
       "limitations": "P2 not scheduled; actual artifact restore not yet verified; no production changes."
+    },
+    {
+      "batch": "004G",
+      "prior_run": 46183509380,
+      "prior_tests": 34,
+      "artifact_id": 15279095283,
+      "commit": "f776fccef04e4ce34c784b7548094f49e1bc8145",
+      "run": 46183579792,
+      "limitations": "Separate automatic offline P2 job only; live P2 not enabled; recovery confirmation pending."
     }
   ]
 }
