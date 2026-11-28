@@ -1,5 +1,5 @@
 {
-  "version": 35,
+  "version": 36,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -1847,6 +1847,18 @@
       "run": 46184667491,
       "logs": [],
       "limitations": "Only five source pages verified; no end-to-end checkout test; scheduled heartbeat pending."
+    },
+    {
+      "batch": "004R",
+      "prior_run": 46184667491,
+      "tests": 37,
+      "commit": "60c5782e658f7087e50eb32322d2ed10aadd0e73",
+      "verified_physical_ids": [
+        180,
+        181
+      ],
+      "source": "https://www.tabletopkingdom.nl/",
+      "limitations": "Prior five physical confirmations lack independently recoverable source evidence in current audit; 52 other remaining shops not verified; checkout test pending; heartbeat pending."
     }
   ]
 }
