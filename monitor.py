@@ -743,14 +743,18 @@ def record_signal(row, started):
         handle.write(json.dumps(event, ensure_ascii=False) + "\n")
 
 
-def store_priority(store):
-    # P0 always retained; prioritize known product routes within each tier.
+def allocation_score(store):
+    """Heuristic scheduling score, not a probability or confirmed allocation."""
+    tier = (store.get("play_hub_niveau") or "").strip().casefold()
     routes = [store.get("url", ""), *store.get("fallback", [])]
-    return (store.get("prioriteit") != "P0",
-            not any(candidate_route(u) for u in routes),
-            store.get("verzendclassificatie") != "NL_bevestigd",
-            not bool(store.get("championship_gehouden_datum")),
-            store.get("play_hub_niveau", "").casefold() not in {"legendary", "standard"})
+    return ({"legendary": 40, "standard": 30, "welcome": 0}.get(tier, 0)
+            + 25 * any(candidate_route(u) for u in routes)
+            + 15 * bool(store.get("championship_gehouden_datum"))
+            + 10 * (store.get("verzendclassificatie") == "NL_bevestigd"))
+
+
+def store_priority(store):
+    return (store.get("prioriteit") != "P0", -allocation_score(store))
 
 
 def main():
