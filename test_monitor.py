@@ -351,5 +351,15 @@ class FastRouteTests(unittest.TestCase):
         self.assertEqual(select_routes([known,p0]),[known])
         self.assertLess(m.store_priority(p0),m.store_priority(known))
 
+class DiscoveryIsolationTests(unittest.TestCase):
+    def test_bad_config_does_not_abort_scan(self):
+        for content in ("{", "{}", '{"sources":null}', '{"sources":[null,{}]}'):
+            with patch.object(m.Path, "read_text", return_value=content):
+                self.assertEqual(m.scan_discovery_sources(), [])
+
+    def test_organized_play_priority(self):
+        base = dict(prioriteit="P0",url="",fallback=[],verzendclassificatie="NL_bevestigd")
+        self.assertLess(m.store_priority(dict(base,championship_gehouden_datum="2026-09-19")),m.store_priority(base))
+
 if __name__=="__main__":
     unittest.main()
