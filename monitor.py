@@ -915,12 +915,16 @@ def store_priority(store):
     return (store.get("prioriteit") != "P0", -allocation_score(store))
 
 
-def follow_comparator_leads(stores, discovery):
+def follow_comparator_leads(stores, discovery, diagnostics=None):
     """Bounded read-only discovery; only known merchant domains, never stock proof."""
     comparator_hosts = {"restockhero.eu", "tcgping.com", "lorcanacompare.com"}
     known = {s["domein"] for s in stores if s.get("domein")}
     seen = set()
     leads = []
+    def note(source, reason, count=1):
+        if diagnostics is not None:
+            bucket = diagnostics.setdefault(source, {})
+            bucket[reason] = bucket.get(reason, 0) + count
     def read(url):
         safe_read_url(url)
         return read_page(url)
@@ -934,10 +938,19 @@ def follow_comparator_leads(stores, discovery):
             seen.add(url)
             try:
                 final, page = read(url)
-                for link in list(dict.fromkeys(urljoin(final, x) for x in page.links))[:100]:
+                links = list(dict.fromkeys(urljoin(final, x) for x in page.links))
+                note(source, 'unique_links', len(links))
+                for link in links[:100]:
                     if len(leads) >= 12:
                         return leads
-                    if link in seen or len(seen) >= 21 or not candidate_route(link) or not any(same_site(h, host(link)) for h in known):
+                    if link in seen or len(seen) >= 21:
+                        note(source, 'duplicate_or_budget')
+                        continue
+                    if not any(same_site(h, host(link)) for h in known):
+                        note(source, 'unknown_or_indirect_domain')
+                        continue
+                    if not candidate_route(link):
+                        note(source, 'not_product_route')
                         continue
                     if any(same_site(h, host(link)) for h in comparator_hosts):
                         continue
@@ -948,13 +961,16 @@ def follow_comparator_leads(stores, discovery):
                         if not any(same_site(h, host(target)) for h in known) or not same_site(host(link), host(target)):
                             continue
                         if not (EXACT.search(product.title) and COLLECTOR.search(product.title) and PACKS.search(visible) and ENGLISH.search(visible)):
+                            note(source, 'identity_rejected')
                             continue
                         if any(x["url"] == target for x in leads):
                             continue
                         leads.append({"url": target, "source_url": source, "comparator_url": final, "checked_at": datetime.now(timezone.utc).isoformat(), "productidentiteit": True, "evidence_class": "discovery_only", "onafhankelijk_bevestigd": False})
-                    except Exception:
+                    except Exception as error:
+                        note(source, 'merchant_error_' + type(error).__name__)
                         continue
-            except Exception:
+            except Exception as error:
+                note(source, 'comparator_error_' + type(error).__name__)
                 continue
     return leads
 
