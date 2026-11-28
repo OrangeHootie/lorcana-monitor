@@ -123,7 +123,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import monitor
-          url = "https://cardcosmos.nl/products/disney-lorcana-into-the-inklands-collector-booster-box-engels"
+          url = "https://cardcosmos.de/products/disney-lorcana-into-the-inkdark-collector-booster-box-englisch"
           store = next(s for s in monitor.make_stores() if monitor.same_site(s["domein"], monitor.host(url)))
           store = dict(store, url=url, fallback=[], read_only_p2=True)
           row = monitor.inspect_store(store)
