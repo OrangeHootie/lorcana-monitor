@@ -134,3 +134,34 @@ jobs:
           assert row.get("browser_poging") is True, "No successful browser observation"
           assert row.get("onafhankelijk_bevestigd") is False
           PY
+
+  comparator-live-readonly:
+    if: github.event.repository.private == false && github.ref == 'refs/heads/intelligence-3-public-signals' && !startsWith(github.event.head_commit.message, 'P2 heartbeat:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Observe comparator HTTP results
+        run: |
+          python3 - <<'PY'
+          import monitor, json
+          from unittest.mock import patch
+          original = monitor.Path.read_text
+          def selected(self, *args, **kwargs):
+              raw = original(self, *args, **kwargs)
+              if self.name == "2026-11-28-product-discovery-sources.json":
+                  data = json.loads(raw)
+                  data["sources"] = [s for s in data["sources"] if any(x in s["url"] for x in ("restockhero.eu/en/", "tcgping.com/", "lorcanacompare.com/"))]
+                  data["sources"] *= 2
+                  return json.dumps(data)
+              return raw
+          with patch.object(monitor.Path, "read_text", selected):
+              rows = monitor.scan_discovery_sources()
+          print("COMPARATOR_LIVE", json.dumps(rows, ensure_ascii=False))
+          assert len(rows) == 3
+          assert all(r["evidence_class"] == "discovery_only" and not r["onafhankelijk_bevestigd"] for r in rows)
+          assert all(len(r.get("kandidaat_urls", [])) == len(set(r.get("kandidaat_urls", []))) for r in rows)
+          assert all(r["status"] == "bereikt" for r in rows), "One or more sources unreachable"
+          PY
