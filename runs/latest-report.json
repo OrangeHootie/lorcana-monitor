@@ -2,7 +2,7 @@
   "onafhankelijke_productbronnen": [
     {
       "url": "https://www.tcgsniper.nl/product/357543-disney-lorcana-into-the-inkdark-collector-booster-display",
-      "checked_at": "2026-11-28T14:52:43.282783+00:00",
+      "checked_at": "2026-11-28T15:00:51.919697+00:00",
       "status": "bereikt",
       "title": "Disney Lorcana: Into the Inkdark Collector Booster Display kopen: prijzen vergelijken in NL en BE | TCGSniper",
       "kandidaat_urls": [],
@@ -12,7 +12,7 @@
     },
     {
       "url": "https://restockhero.eu/en/price-comparison/disney-lorcana/into-the-inkdark-collector-booster-box-922981",
-      "checked_at": "2026-11-28T14:52:43.283079+00:00",
+      "checked_at": "2026-11-28T15:00:51.920008+00:00",
       "status": "bereikt",
       "title": "Into the Inkdark Collector Booster Box – Price Comparison | RestockHero",
       "kandidaat_urls": [
@@ -26,7 +26,7 @@
     },
     {
       "url": "https://cardcosmos.de/en-eu/collections/disney-lorcana-set-15-into-the-inklands",
-      "checked_at": "2026-11-28T14:52:43.283383+00:00",
+      "checked_at": "2026-11-28T15:00:51.920409+00:00",
       "status": "bereikt",
       "title": "\n      Pre-order Disney Lorcana Set 15: In die Dunkeltinte for the Prerelease\n    American ExpressApple PayGoogle PayiDEAL WeroKlarnaMaestroMastercardMobilePayPayPalShop PayUnion PayVisa",
       "kandidaat_urls": [],
@@ -36,7 +36,7 @@
     },
     {
       "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
-      "checked_at": "2026-11-28T14:52:43.283654+00:00",
+      "checked_at": "2026-11-28T15:00:51.920760+00:00",
       "status": "bereikt",
       "title": "Into the Inkdark Collector Booster Display Englisch | Lorcana",
       "kandidaat_urls": [
@@ -47,15 +47,55 @@
         "outofstock"
       ],
       "nader_verifieren": false
+    },
+    {
+      "url": "https://card-pulse.org/en/blog/into-the-inkdark-preorder-prices-collector-booster/",
+      "checked_at": "2026-11-28T15:00:52.118572+00:00",
+      "status": "bereikt",
+      "title": "Into the Inkdark: Preorder Prices in PL, DE and the US",
+      "kandidaat_urls": [],
+      "productidentiteit": false,
+      "voorraadsignalen": [],
+      "nader_verifieren": false
+    },
+    {
+      "url": "https://restockhero.eu/preisvergleich/disney-lorcana/into-the-inkdark-collector-display-922981",
+      "checked_at": "2026-11-28T15:00:52.247846+00:00",
+      "status": "bereikt",
+      "title": "Into the Inkdark Collector Display (Into the Inkdark Collector Booster Box) – Preisvergleich | RestockHero",
+      "kandidaat_urls": [
+        "https://restockhero.eu/en/price-comparison/disney-lorcana/into-the-inkdark-collector-booster-box-922981"
+      ],
+      "productidentiteit": true,
+      "voorraadsignalen": [
+        "https://schema.org/OutOfStock"
+      ],
+      "nader_verifieren": false
+    },
+    {
+      "url": "https://keepseven.de/product-category/pre-order/",
+      "checked_at": "2026-11-28T15:00:52.679147+00:00",
+      "status": "technische_fout",
+      "error": "HTTPError"
+    },
+    {
+      "url": "https://cardcosmos.nl/collections/disney-lorcana-set-15-in-de-donkere-inkt",
+      "checked_at": "2026-11-28T15:00:52.721877+00:00",
+      "status": "bereikt",
+      "title": "\n      Preorder Disney Lorcana Set 15: In die Dunkeltinte voor de Prerelease\n    American ExpressApple PayGoogle PayiDEAL WeroKlarnaMaestroMastercardMobilePayPayPalShop PayUnion PayVisa",
+      "kandidaat_urls": [],
+      "productidentiteit": false,
+      "voorraadsignalen": [],
+      "nader_verifieren": false
     }
   ],
-  "productstatus_bekend": 5,
-  "onbeslist": 207,
-  "start_utc": "2026-11-28T14:50:59.571917+00:00",
-  "einde_utc": "2026-11-28T14:52:44.079643+00:00",
+  "productstatus_bekend": 4,
+  "onbeslist": 208,
+  "start_utc": "2026-11-28T14:59:18.859153+00:00",
+  "einde_utc": "2026-11-28T15:00:54.740274+00:00",
   "totaal": 212,
   "direct_geprobeerd": 212,
-  "eigen_sites": 145,
+  "eigen_sites": 143,
   "kansen_nader_verifieren": [],
   "winkels": [
     {
@@ -389,7 +429,7 @@
     {
       "id": 19,
       "winkel": "Bonfire Collectibles",
-      "url": "https://www.bonfirecollectibles.com/",
+      "url": "https://bonfirecollectibles.com/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -604,9 +644,12 @@
       "url": "https://despellentoren.nl/",
       "land": "NL",
       "poging": true,
-      "eigen_site": true,
+      "eigen_site": false,
       "status": "onbekend",
       "prijs": null,
+      "fouten": [
+        "Webshop despellentoren.nl: <urlopen error [Errno 104] Connection reset by peer>"
+      ],
       "zoekroute": "https://www.google.com/search?q=site%3Adespellentoren.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
@@ -638,9 +681,12 @@
       "url": "https://dobbelendwars.nl/",
       "land": "NL",
       "poging": true,
-      "eigen_site": true,
+      "eigen_site": false,
       "status": "onbekend",
       "prijs": null,
+      "fouten": [
+        "Webshop dobbelendwars.nl: The read operation timed out"
+      ],
       "zoekroute": "https://www.google.com/search?q=site%3Adobbelendwars.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
@@ -1086,17 +1132,15 @@
     {
       "id": 59,
       "winkel": "’t Spelgeweld",
-      "url": "https://www.tspelgeweld.be/nl/product/list/lorcana/46229",
+      "url": "https://www.tspelgeweld.be/nl",
       "land": "BE",
       "poging": true,
       "eigen_site": true,
       "status": "onbekend",
       "prijs": null,
-      "fouten": [
-        "Webshop tspelgeweld.be: The read operation timed out",
-        "Google: backoff active"
-      ],
       "zoekroute": "https://www.google.com/search?q=site%3Atspelgeweld.be+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
       "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 59,
@@ -2513,9 +2557,8 @@
       "status": "onbekend",
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=site%3Apoke-maat.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
-      "fouten": [
-        "Google: backoff active"
-      ],
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
       "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 149,
@@ -2610,16 +2653,15 @@
     {
       "id": 155,
       "winkel": "Speedytoys",
-      "url": "https://www.speedytoys.nl/",
+      "url": "https://speedytoys.nl/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
       "status": "onbekend",
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=site%3Aspeedytoys.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
-      "fouten": [
-        "Google: backoff active"
-      ],
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
       "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 155,
@@ -2726,7 +2768,7 @@
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=site%3Atradingcardgenie.com+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "fouten": [
-        "Google: backoff active"
+        "Google: HTTP Error 429: Too Many Requests"
       ],
       "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0,
@@ -2778,9 +2820,8 @@
       "status": "onbekend",
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=site%3Avendettaspellencentrum.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
-      "fouten": [
-        "Google: HTTP Error 429: Too Many Requests"
-      ],
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
       "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 164,
@@ -2813,9 +2854,8 @@
       "status": "onbekend",
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=site%3Ayu-gi-wang.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
-      "fouten": [
-        "Google: backoff active"
-      ],
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
       "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 166,
@@ -2857,13 +2897,14 @@
       "land": "DE",
       "poging": true,
       "eigen_site": false,
-      "status": "technische_fout",
+      "status": "onbekend",
       "prijs": null,
       "fouten": [
-        "Webshop goosegames.de: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'goosegames.de'. (_ssl.c:1081)>",
-        "Google: backoff active"
+        "Webshop goosegames.de: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'goosegames.de'. (_ssl.c:1081)>"
       ],
       "zoekroute": "https://www.google.com/search?q=site%3Agoosegames.de+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
       "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 170,
@@ -2876,13 +2917,14 @@
       "land": "DE",
       "poging": true,
       "eigen_site": false,
-      "status": "technische_fout",
+      "status": "onbekend",
       "prijs": null,
       "fouten": [
-        "Webshop holotablehub.de: <urlopen error [Errno -2] Name or service not known>",
-        "Google: backoff active"
+        "Webshop holotablehub.de: <urlopen error [Errno -2] Name or service not known>"
       ],
       "zoekroute": "https://www.google.com/search?q=site%3Aholotablehub.de+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
       "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 171,
@@ -2912,25 +2954,21 @@
     {
       "id": 173,
       "winkel": "TCG GEEK",
-      "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+      "url": "https://tcggeek.nl/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
-      "status": "binnenkort",
+      "status": "onbekend",
       "prijs": null,
+      "zoekroute": "https://www.google.com/search?q=site%3Atcggeek.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
+      "browser_poging": true,
       "actieve_bestelknop": false,
       "fysieke_lgs_status": "ongeverifieerd",
-      "betrouwbaarheid": 2,
+      "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 173,
-      "verzendclassificatie": "NL_te_verifieren",
-      "vercel_bewijs": {
-        "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
-        "http": 200,
-        "title": "Disney Lorcana Into the Inkdark Collector Booster Box kopen | TCG",
-        "identity": true,
-        "signals": [],
-        "status": "nader_verifieren"
-      }
+      "verzendclassificatie": "NL_te_verifieren"
     },
     {
       "id": 174,
@@ -2960,9 +2998,8 @@
       "status": "onbekend",
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=site%3Adespelletjesvrienden.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
-      "fouten": [
-        "Google: backoff active"
-      ],
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
       "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 175,
@@ -3015,9 +3052,8 @@
       "status": "onbekend",
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=site%3Acultofthenew.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
-      "fouten": [
-        "Google: backoff active"
-      ],
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
       "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 178,
@@ -3100,12 +3136,11 @@
       "land": "NL",
       "poging": true,
       "eigen_site": false,
-      "status": "geen_route",
+      "status": "onbekend",
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=%22MP+Trade+-+Maximus%22+Nederland+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
-      "fouten": [
-        "Google: backoff active"
-      ],
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
       "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 183,
@@ -4043,9 +4078,9 @@
       "winkel": "Bonfire Collectibles",
       "classification": "reached",
       "errors": [],
-      "manual_url": "https://www.bonfirecollectibles.com/",
+      "manual_url": "https://bonfirecollectibles.com/",
       "status": "onbekend",
-      "successful_route": "https://www.bonfirecollectibles.com/"
+      "successful_route": "https://bonfirecollectibles.com/"
     },
     {
       "id": 20,
@@ -4155,11 +4190,13 @@
     {
       "id": 31,
       "winkel": "De Spellentoren",
-      "classification": "reached",
-      "errors": [],
+      "classification": "other",
+      "errors": [
+        "Webshop despellentoren.nl: <urlopen error [Errno 104] Connection reset by peer>"
+      ],
       "manual_url": "https://despellentoren.nl/",
       "status": "onbekend",
-      "successful_route": "https://despellentoren.nl/"
+      "successful_route": null
     },
     {
       "id": 32,
@@ -4173,11 +4210,13 @@
     {
       "id": 33,
       "winkel": "Dobbel & Dwars",
-      "classification": "reached",
-      "errors": [],
+      "classification": "other",
+      "errors": [
+        "Webshop dobbelendwars.nl: The read operation timed out"
+      ],
       "manual_url": "https://dobbelendwars.nl/",
       "status": "onbekend",
-      "successful_route": "https://dobbelendwars.nl/"
+      "successful_route": null
     },
     {
       "id": 34,
@@ -4414,13 +4453,10 @@
       "id": 59,
       "winkel": "’t Spelgeweld",
       "classification": "reached",
-      "errors": [
-        "Webshop tspelgeweld.be: The read operation timed out",
-        "Google: backoff active"
-      ],
-      "manual_url": "https://www.tspelgeweld.be/nl/product/list/lorcana/46229",
+      "errors": [],
+      "manual_url": "https://www.tspelgeweld.be/nl",
       "status": "onbekend",
-      "successful_route": "https://www.tspelgeweld.be/nl/product/list/lorcana/46229"
+      "successful_route": "https://www.tspelgeweld.be/nl"
     },
     {
       "id": 60,
@@ -5179,9 +5215,7 @@
       "id": 149,
       "winkel": "Poke-Maat",
       "classification": "reached",
-      "errors": [
-        "Google: backoff active"
-      ],
+      "errors": [],
       "manual_url": "https://poke-maat.nl/",
       "status": "onbekend",
       "successful_route": "https://poke-maat.nl/"
@@ -5237,12 +5271,10 @@
       "id": 155,
       "winkel": "Speedytoys",
       "classification": "reached",
-      "errors": [
-        "Google: backoff active"
-      ],
-      "manual_url": "https://www.speedytoys.nl/",
+      "errors": [],
+      "manual_url": "https://speedytoys.nl/",
       "status": "onbekend",
-      "successful_route": "https://www.speedytoys.nl/"
+      "successful_route": "https://speedytoys.nl/"
     },
     {
       "id": 156,
@@ -5299,7 +5331,7 @@
       "winkel": "Trading Card Genie",
       "classification": "reached",
       "errors": [
-        "Google: backoff active"
+        "Google: HTTP Error 429: Too Many Requests"
       ],
       "manual_url": "https://www.tradingcardgenie.com/",
       "status": "onbekend",
@@ -5329,9 +5361,7 @@
       "id": 164,
       "winkel": "Vendetta spellencentrum",
       "classification": "reached",
-      "errors": [
-        "Google: HTTP Error 429: Too Many Requests"
-      ],
+      "errors": [],
       "manual_url": "https://vendettaspellencentrum.nl/",
       "status": "onbekend",
       "successful_route": "https://vendettaspellencentrum.nl/"
@@ -5349,9 +5379,7 @@
       "id": 166,
       "winkel": "Yu-Gi-Wang",
       "classification": "reached",
-      "errors": [
-        "Google: backoff active"
-      ],
+      "errors": [],
       "manual_url": "https://yu-gi-wang.nl/",
       "status": "onbekend",
       "successful_route": "https://yu-gi-wang.nl/"
@@ -5370,11 +5398,10 @@
       "winkel": "Goose Games",
       "classification": "other",
       "errors": [
-        "Webshop goosegames.de: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'goosegames.de'. (_ssl.c:1081)>",
-        "Google: backoff active"
+        "Webshop goosegames.de: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'goosegames.de'. (_ssl.c:1081)>"
       ],
       "manual_url": "https://goosegames.de/",
-      "status": "technische_fout",
+      "status": "onbekend",
       "successful_route": null
     },
     {
@@ -5382,11 +5409,10 @@
       "winkel": "HoloTableHub",
       "classification": "other",
       "errors": [
-        "Webshop holotablehub.de: <urlopen error [Errno -2] Name or service not known>",
-        "Google: backoff active"
+        "Webshop holotablehub.de: <urlopen error [Errno -2] Name or service not known>"
       ],
       "manual_url": "https://holotablehub.de/",
-      "status": "technische_fout",
+      "status": "onbekend",
       "successful_route": null
     },
     {
@@ -5406,9 +5432,9 @@
       "winkel": "TCG GEEK",
       "classification": "reached",
       "errors": [],
-      "manual_url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
-      "status": "binnenkort",
-      "successful_route": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/"
+      "manual_url": "https://tcggeek.nl/",
+      "status": "onbekend",
+      "successful_route": "https://tcggeek.nl/"
     },
     {
       "id": 174,
@@ -5425,9 +5451,7 @@
       "id": 175,
       "winkel": "De Spelletjesvrienden",
       "classification": "reached",
-      "errors": [
-        "Google: backoff active"
-      ],
+      "errors": [],
       "manual_url": "https://despelletjesvrienden.nl/",
       "status": "onbekend",
       "successful_route": "https://despelletjesvrienden.nl/"
@@ -5459,9 +5483,7 @@
       "id": 178,
       "winkel": "Cult of the New",
       "classification": "reached",
-      "errors": [
-        "Google: backoff active"
-      ],
+      "errors": [],
       "manual_url": "https://cultofthenew.nl/",
       "status": "onbekend",
       "successful_route": "https://cultofthenew.nl/"
@@ -5510,11 +5532,9 @@
       "id": 183,
       "winkel": "MP Trade - Maximus",
       "classification": "no_route",
-      "errors": [
-        "Google: backoff active"
-      ],
+      "errors": [],
       "manual_url": "https://www.google.com/search?q=%22MP+Trade+-+Maximus%22+Nederland+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
-      "status": "geen_route",
+      "status": "onbekend",
       "successful_route": null
     },
     {
@@ -5962,10 +5982,10 @@
     }
   ],
   "github_run_id": "46150939071",
-  "github_run_attempt": "9",
+  "github_run_attempt": "11",
   "vercel_status": "ok",
-  "rapport_utc": "2026-11-28T14:52:46.377497+00:00",
-  "code_commit": "563253e9398e55371bd47ec0245ed4f9adfbda34",
-  "productstatusdekking": 0.0236,
-  "bereikdekking": 0.684
+  "rapport_utc": "2026-11-28T15:00:57.259578+00:00",
+  "code_commit": "d2e9b0117bf30fc5449afd2bb54ae43c820b73d4",
+  "productstatusdekking": 0.0189,
+  "bereikdekking": 0.6745
 }
