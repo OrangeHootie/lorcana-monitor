@@ -1,5 +1,5 @@
 {
-  "version": 18,
+  "version": 19,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -1332,6 +1332,26 @@
       },
       "logs": [],
       "limitations": "No live timing or cross-run retention; no deployment; fixture benchmark only."
+    },
+    {
+      "batch": "004B-CI",
+      "run": 46183063375,
+      "job": 141096774332,
+      "conclusion": "failure",
+      "lines": [
+        "2026-11-28T19:48:25.7261660Z Ran 16 tests in 0.073s",
+        "2026-11-28T19:48:25.8118926Z test_explicit_exclusion (test_organized_play_coverage.CoverageTests.test_explicit_exclusion) ... ok",
+        "2026-11-28T19:48:25.8637624Z test_hard_process_crash_restart (test_organized_play_coverage.CoverageTests.test_hard_process_crash_restart) ... ok",
+        "2026-11-28T19:48:26.3273348Z test_platform_latency_fixture (test_organized_play_coverage.CoverageTests.test_platform_latency_fixture) ... FAIL",
+        "2026-11-28T19:48:26.3869087Z test_sitemap_budget_and_domain (test_organized_play_coverage.CoverageTests.test_sitemap_budget_and_domain) ... ok",
+        "2026-11-28T19:48:26.3892707Z FAIL: test_platform_latency_fixture (test_organized_play_coverage.CoverageTests.test_platform_latency_fixture)",
+        "2026-11-28T19:48:26.3896535Z   File \"/home/runner/work/lorcana-monitor/lorcana-monitor/test_organized_play_coverage.py\", line 134, in test_platform_latency_fixture",
+        "2026-11-28T19:48:26.3899315Z AssertionError: 0 != 1",
+        "2026-11-28T19:48:26.3900892Z Ran 11 tests in 0.608s",
+        "2026-11-28T19:48:26.3901853Z OFFLINE_COVERAGE 220 59 score_changed 20 old_total 60 new_total 100 unresolved 0",
+        "2026-11-28T19:48:26.3903100Z ORDER_METRIC 219 59 changed_positions 198",
+        "2026-11-28T19:48:26.3913607Z FAILED (failures=1)"
+      ]
     }
   ]
 }
