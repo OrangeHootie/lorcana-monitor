@@ -658,8 +658,21 @@ def main():
             return result
         except Exception as error:
             return {k:store[k] for k in ("id","winkel","land","url")} | {"poging":False,"eigen_site":False,"status":"technische_fout","fouten":[type(error).__name__]}
+    # Deduplicate only identical nonempty webshop routes; preserve every branch ID.
+    groups = {}
+    for store in stores:
+        key = (store["land"], store["domein"], store["url"], tuple(store["fallback"])) if store["domein"] and store["url"] else ("id", store["id"])
+        groups.setdefault(key, []).append(store)
     with ThreadPoolExecutor(max_workers=12) as executor:
-        results = list(executor.map(safe_inspect, stores))
+        primary = list(executor.map(safe_inspect, [g[0] for g in groups.values()]))
+    results = []
+    for group, evidence in zip(groups.values(), primary):
+        for store in group:
+            row = evidence.copy()
+            row.update(id=store["id"], winkel=store["winkel"], land=store["land"], fysieke_lgs_status=store["fysieke_lgs_status"], gedeeld_webshop_bewijs_van=group[0]["id"])
+            if row["fysieke_lgs_status"] != "ja" and row["status"] == "kans_open":
+                row["status"] = "kans_onvolledig"
+            results.append(row)
     summary = {
         "productstatus_bekend": sum(row["status"] in {"uitverkocht","binnenkort","kans_open"} for row in results),
         "onbeslist": sum(row["status"] in {"onbekend","technische_fout","geen_route","kans_onvolledig"} for row in results),
