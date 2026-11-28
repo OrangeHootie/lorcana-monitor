@@ -36,8 +36,6 @@ jobs:
           ENABLE_PAID_FALLBACK: '0'
           FIRECRAWL_MAX_CALLS: '0'
           ENABLE_BROWSER: '1'
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           ENABLE_POSTHOG: ${{ vars.ENABLE_POSTHOG }}
           POSTHOG_PROJECT_API_KEY: ${{ secrets.POSTHOG_PROJECT_API_KEY }}
           POSTHOG_HOST: ${{ vars.POSTHOG_HOST }}
