@@ -727,8 +727,9 @@ def scan_discovery_sources():
         except Exception as error:
             result.update(status="technische_fout", error=type(error).__name__)
         return result
-    with ThreadPoolExecutor(max_workers=4) as executor:
-        return list(executor.map(check, [e for e in entries if isinstance(e, dict) and isinstance(e.get("url"), str)]))
+    with ThreadPoolExecutor(max_workers=6) as executor:
+        unique = {e["url"]: e for e in entries if isinstance(e, dict) and isinstance(e.get("url"), str)}
+        return list(executor.map(check, unique.values()))
 
 
 SIGNAL_JOURNAL = Path("runs/positive-signals.jsonl")
@@ -741,6 +742,9 @@ def record_signal(row, started):
              "detected_utc": datetime.now(timezone.utc).isoformat()}
     with SIGNAL_JOURNAL.open("a", encoding="utf-8") as handle:
         handle.write(json.dumps(event, ensure_ascii=False) + "\n")
+        handle.flush()
+        import os
+        os.fsync(handle.fileno())
 
 
 def allocation_score(store):
