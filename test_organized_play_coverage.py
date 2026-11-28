@@ -199,3 +199,13 @@ class CoverageTests(unittest.TestCase):
             def open(self,request,timeout): return Response(request.full_url)
         with patch.object(monitor,"build_opener",return_value=Opener()):
             self.assertEqual(monitor.platform_routes({"domein":"example.org"})[1],[])
+
+    def test_p2_isolation(self):
+        import monitor
+        primary=list(monitor.make_stores())
+        secondary=list(monitor.make_stores(online_only=True))
+        self.assertEqual(len(primary),219)
+        self.assertEqual(sum(s["prioriteit"]=="P0" for s in primary),59)
+        self.assertEqual([s["id"] for s in secondary],[11])
+        self.assertTrue(all(s["prioriteit"]=="P2" for s in secondary))
+        self.assertFalse({s["id"] for s in primary}&{s["id"] for s in secondary})
