@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 from urllib.request import build_opener, Request, HTTPRedirectHandler
-from monitor import product_url_allowed, candidate_route, same_site, host
+from monitor import product_url_allowed, candidate_route, same_site, host, EXACT, COLLECTOR, PACKS, ENGLISH
 
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs): return None
@@ -54,7 +54,11 @@ def merge(direct, vercel, run_id, render=None):
             shop=by_id.get(evidence.get("id"))
             if not shop or shop["winkel"]!=evidence.get("winkel") or shop.get("land")!=evidence.get("land"): continue
             url=evidence.get("url","")
-            if not candidate_route(url): continue
+            if not candidate_route(url):
+                title = evidence.get("product_title", "")
+                detail = evidence.get("product_identity_text", "")
+                if not (product_url_allowed(url) and EXACT.search(title) and COLLECTOR.search(title) and PACKS.search(detail) and ENGLISH.search(detail)):
+                    continue
             if not same_site(host(url),host(shop.get("url",""))): continue
             shop["render_bewijs"]=evidence
             render_count+=1
