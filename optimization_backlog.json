@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -750,7 +750,7 @@
       "priority": "P1",
       "title": "Include Organized Play tests in GitHub regression workflow",
       "status": "in_progress",
-      "progress": "Integration and tests committed; full database execution pending. Existing CI only runs test_monitor on main."
+      "progress": "Isolated public-only branch CI committed and verified; execution logs pending."
     },
     {
       "id": "QA-14",
@@ -872,6 +872,21 @@
         "reason": "Nine source files retrieved via connector, but no connector-to-local file transfer available; local git ls-remote failed DNS resolution. No verified local blob hashes or Python integration results."
       },
       "limitations": "No deployment or paid sandbox. Prior unit test execution claims lack captured runner output and must be independently revalidated."
+    },
+    {
+      "batch": "002E",
+      "date": "2026-11-28",
+      "commits": [
+        "fd95ae94436845d872d8dc8f0a4198787c87fe91"
+      ],
+      "cost_basis": "Public repository confirmed via API; standard ubuntu-latest runner free per GitHub billing documentation",
+      "workflow_run": {
+        "id": 46182144120,
+        "status": "in_progress",
+        "conclusion": null
+      },
+      "logs": [],
+      "limitations": "No production deployment; tests not marked passed without logs."
     }
   ]
 }
