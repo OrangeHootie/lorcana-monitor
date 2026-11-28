@@ -1,13 +1,88 @@
 {
   "productstatus_bekend": 4,
-  "onbeslist": 168,
-  "start_utc": "2026-11-28T11:00:29.438497+00:00",
-  "einde_utc": "2026-11-28T11:01:52.162941+00:00",
-  "totaal": 172,
-  "direct_geprobeerd": 172,
-  "eigen_sites": 127,
+  "onbeslist": 207,
+  "start_utc": "2026-11-28T11:10:31.911407+00:00",
+  "einde_utc": "2026-11-28T11:11:58.423981+00:00",
+  "totaal": 211,
+  "direct_geprobeerd": 211,
+  "eigen_sites": 128,
   "kansen_nader_verifieren": [],
   "winkels": [
+    {
+      "id": 0,
+      "winkel": "Friends & Foes",
+      "url": "https://www.shopfriendsfoes.nl/",
+      "land": "NL",
+      "poging": true,
+      "eigen_site": true,
+      "status": "onbekend",
+      "prijs": null,
+      "zoekroute": "https://www.google.com/search?q=site%3Ashopfriendsfoes.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
+      "fysieke_lgs_status": "ja",
+      "betrouwbaarheid": 0
+    },
+    {
+      "id": 1,
+      "winkel": "De Dondersteen",
+      "url": "https://de-dondersteen.nl/collections/disney-lorcana",
+      "land": "NL",
+      "poging": true,
+      "eigen_site": true,
+      "status": "onbekend",
+      "prijs": null,
+      "zoekroute": "https://www.google.com/search?q=site%3Ade-dondersteen.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
+      "fysieke_lgs_status": "ja",
+      "betrouwbaarheid": 0
+    },
+    {
+      "id": 2,
+      "winkel": "GameForce",
+      "url": "https://www.gameforce.nl/",
+      "land": "NL",
+      "poging": true,
+      "eigen_site": true,
+      "status": "onbekend",
+      "prijs": null,
+      "zoekroute": "https://www.google.com/search?q=site%3Agameforce.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
+      "fysieke_lgs_status": "ja",
+      "betrouwbaarheid": 0
+    },
+    {
+      "id": 4,
+      "winkel": "Comicasa",
+      "url": "https://www.comicasa.nl/",
+      "land": "NL",
+      "poging": true,
+      "eigen_site": true,
+      "status": "onbekend",
+      "prijs": null,
+      "zoekroute": "https://www.google.com/search?q=site%3Acomicasa.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
+      "fysieke_lgs_status": "ja",
+      "betrouwbaarheid": 0
+    },
+    {
+      "id": 21,
+      "winkel": "Bumblebeez",
+      "url": "https://bumblebeez.nl/shop",
+      "land": "NL",
+      "poging": true,
+      "eigen_site": true,
+      "status": "onbekend",
+      "prijs": null,
+      "zoekroute": "https://www.google.com/search?q=site%3Abumblebeez.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
+      "fysieke_lgs_status": "ja",
+      "betrouwbaarheid": 0
+    },
     {
       "id": 7,
       "winkel": "Keepseven",
@@ -19,6 +94,7 @@
       "prijs": null,
       "wachtlijst": true,
       "actieve_bestelknop": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 2
     },
     {
@@ -30,29 +106,32 @@
       "eigen_site": true,
       "status": "binnenkort",
       "prijs": null,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 2
     },
     {
       "id": 9,
       "winkel": "CardCosmos",
-      "url": "https://cardcosmos.de/en-eu/products/disney-lorcana-into-the-inklands-collector-booster-box-english",
+      "url": "https://cardcosmos.de/products/disney-lorcana-into-the-inkdark-collector-booster-box-englisch",
       "land": "DE",
       "poging": true,
       "eigen_site": true,
       "status": "binnenkort",
       "prijs": null,
       "actieve_bestelknop": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 2
     },
     {
       "id": 168,
       "winkel": "Cardknights",
-      "url": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng",
+      "url": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng?_pos=2&_psq=Into+the+Inkdark&_psid=b693dffb8&_ss=e",
       "land": "DE",
       "poging": true,
       "eigen_site": true,
       "status": "uitverkocht",
       "prijs": null,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 2
     },
     {
@@ -69,48 +148,7 @@
       "zoeksignaal": false,
       "browser_poging": true,
       "actieve_bestelknop": false,
-      "betrouwbaarheid": 0
-    },
-    {
-      "id": 0,
-      "winkel": "Friends & Foes",
-      "url": "https://www.shopfriendsfoes.nl/",
-      "land": "NL",
-      "poging": true,
-      "eigen_site": true,
-      "status": "onbekend",
-      "prijs": null,
-      "zoekroute": "https://www.google.com/search?q=site%3Ashopfriendsfoes.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
-      "zoekresultaat_bereikt": true,
-      "zoeksignaal": false,
-      "betrouwbaarheid": 0
-    },
-    {
-      "id": 1,
-      "winkel": "De Dondersteen",
-      "url": "https://de-dondersteen.nl/",
-      "land": "NL",
-      "poging": true,
-      "eigen_site": true,
-      "status": "onbekend",
-      "prijs": null,
-      "zoekroute": "https://www.google.com/search?q=site%3Ade-dondersteen.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
-      "zoekresultaat_bereikt": true,
-      "zoeksignaal": false,
-      "betrouwbaarheid": 0
-    },
-    {
-      "id": 2,
-      "winkel": "GameForce",
-      "url": "https://www.gameforce.nl/",
-      "land": "NL",
-      "poging": true,
-      "eigen_site": true,
-      "status": "onbekend",
-      "prijs": null,
-      "zoekroute": "https://www.google.com/search?q=site%3Agameforce.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
-      "zoekresultaat_bereikt": true,
-      "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -131,26 +169,13 @@
       "zoekroute": "https://www.google.com/search?q=site%3Aspellenrijk.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
-      "betrouwbaarheid": 0
-    },
-    {
-      "id": 4,
-      "winkel": "Comicasa",
-      "url": "https://www.comicasa.nl/",
-      "land": "NL",
-      "poging": true,
-      "eigen_site": true,
-      "status": "onbekend",
-      "prijs": null,
-      "zoekroute": "https://www.google.com/search?q=site%3Acomicasa.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
-      "zoekresultaat_bereikt": true,
-      "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
       "id": 5,
       "winkel": "Tabletop Kingdom",
-      "url": "https://tabletopkingdom.nl/",
+      "url": "https://www.tabletopkingdom.nl/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -159,6 +184,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Atabletopkingdom.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -173,12 +199,13 @@
       "zoekroute": "https://www.google.com/search?q=site%3Aspellenhuis.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
       "id": 11,
       "winkel": "Brothers in Cards",
-      "url": "https://brothersincards.nl/",
+      "url": "https://brothersincards.nl/collections/all",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -187,6 +214,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Abrothersincards.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -201,12 +229,13 @@
       "zoekroute": "https://www.google.com/search?q=site%3Athegreatilluminary.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
       "id": 13,
       "winkel": "Amsterdam Toys",
-      "url": "https://amsterdam-toys.com/",
+      "url": "https://amsterdam-toys.com/page-sitemap.xml",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -215,6 +244,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Aamsterdam-toys.com+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -232,6 +262,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3A4yourgames.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -246,6 +277,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Aakumacgc.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -260,6 +292,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Aanimerch.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -278,6 +311,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Aarlytrading.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -296,12 +330,13 @@
       "zoekroute": "https://www.google.com/search?q=site%3Aboardgameshop.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
       "id": 19,
       "winkel": "Bonfire Collectibles",
-      "url": "https://www.bonfirecollectibles.com/lorcana-boosterbox/",
+      "url": "https://bonfirecollectibles.com/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -310,6 +345,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Abonfirecollectibles.com+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -324,20 +360,7 @@
       "zoekroute": "https://www.google.com/search?q=%22Bordspelers%22+Nederland+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
-      "betrouwbaarheid": 0
-    },
-    {
-      "id": 21,
-      "winkel": "Bumblebeez",
-      "url": "https://bumblebeez.nl/",
-      "land": "NL",
-      "poging": true,
-      "eigen_site": true,
-      "status": "onbekend",
-      "prijs": null,
-      "zoekroute": "https://www.google.com/search?q=site%3Abumblebeez.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
-      "zoekresultaat_bereikt": true,
-      "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -352,6 +375,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Acard-invest.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -370,6 +394,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Acollectorstore.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -384,6 +409,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Adaansshop.com+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -398,12 +424,13 @@
       "zoekroute": "https://www.google.com/search?q=%22Dave+%26+Adam%E2%80%99s+Europe%22+Nederland+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
       "id": 26,
       "winkel": "De Dobbelsteen",
-      "url": "https://dedobbelsteen.com/",
+      "url": "https://dedobbelsteen.com/agenda/lorcana-winterspell-set-championship/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -412,6 +439,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Adedobbelsteen.com+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -426,12 +454,13 @@
       "zoekroute": "https://www.google.com/search?q=site%3Adedwalendedwerg.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
       "id": 28,
       "winkel": "De Fantasievaarder",
-      "url": "https://defantasievaarder.nl/",
+      "url": "https://defantasievaarder.nl/disney-lorcana/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -440,6 +469,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Adefantasievaarder.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -454,6 +484,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Adeschildknaap.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -468,6 +499,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Adespellenhoorn.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -482,6 +514,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Adespellentoren.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -496,6 +529,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Adezilverenvos.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -504,15 +538,13 @@
       "url": "https://dobbelendwars.nl/",
       "land": "NL",
       "poging": true,
-      "eigen_site": false,
+      "eigen_site": true,
       "status": "onbekend",
       "prijs": null,
-      "fouten": [
-        "Webshop dobbelendwars.nl: The read operation timed out"
-      ],
       "zoekroute": "https://www.google.com/search?q=site%3Adobbelendwars.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -530,6 +562,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Adracoon.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -544,12 +577,13 @@
       "zoekroute": "https://www.google.com/search?q=site%3Agamerzparadize.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
       "id": 36,
       "winkel": "Games & Greetings",
-      "url": "https://games-greetings.nl/",
+      "url": "https://games-greetings.nl/product-categorie/disney-lorcana/into-the-inkdark/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -558,6 +592,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Agames-greetings.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -572,6 +607,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Ahalte13.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -586,6 +622,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Ahetbeeldverhaal.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -600,12 +637,13 @@
       "zoekroute": "https://www.google.com/search?q=site%3Ahogeogen-alphen.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
       "id": 40,
       "winkel": "It’s all Fun and Games",
-      "url": "https://itsallfunandgames.nl/",
+      "url": "https://itsallfunandgames.nl/evenementen/disney-lorcana-whispers-in-the-well-prerelease/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -614,12 +652,13 @@
       "zoekroute": "https://www.google.com/search?q=site%3Aitsallfunandgames.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
       "id": 41,
       "winkel": "Kai of Cards",
-      "url": "https://kaiofcards.com/products/disney-lorcana-the-great-hunny-rescue-illumineers-quest",
+      "url": "https://kaiofcards.com/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -628,6 +667,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Akaiofcards.com+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -642,6 +682,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Alabyrinth.shop+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -656,6 +697,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Aspellcast.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -670,6 +712,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Aspellekijn.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -684,6 +727,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Aspellenpoort.com+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -698,6 +742,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Aspellenwinkel.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -712,6 +757,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Aspelspul.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -726,6 +772,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Atcgfanz.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -740,6 +787,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Atcg-ground.com+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -754,6 +802,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Atcgfamily.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -768,6 +817,7 @@
       "zoekroute": "https://www.google.com/search?q=%22The+Game-Inn%22+Nederland+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -782,6 +832,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Athehappyhalfling.com+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -799,6 +850,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Aspelmagazijn.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -813,6 +865,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Apbcards.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -827,6 +880,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Afeenturm.de+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -841,6 +895,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Abattle-bear.de+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -855,6 +910,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Awhiterabbit-cgs.de+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -869,20 +925,25 @@
       "zoekroute": "https://www.google.com/search?q=site%3Atspeelkot.be+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
       "id": 59,
       "winkel": "’t Spelgeweld",
-      "url": "https://www.tspelgeweld.be/nl",
+      "url": "https://www.tspelgeweld.be/nl/product/list/lorcana/46229",
       "land": "BE",
       "poging": true,
       "eigen_site": true,
       "status": "onbekend",
       "prijs": null,
+      "fouten": [
+        "Webshop tspelgeweld.be: The read operation timed out"
+      ],
       "zoekroute": "https://www.google.com/search?q=site%3Atspelgeweld.be+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -897,6 +958,7 @@
       "zoekroute": "https://www.google.com/search?q=%222k+Company+TCG%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -911,12 +973,13 @@
       "zoekroute": "https://www.google.com/search?q=site%3Aalbiongames.com+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
       "id": 62,
       "winkel": "Card&Crunch",
-      "url": "https://cardandcrunch.be",
+      "url": "https://cardandcrunch.be/",
       "land": "BE",
       "poging": true,
       "eigen_site": true,
@@ -925,6 +988,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Acardandcrunch.be+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -939,12 +1003,13 @@
       "zoekroute": "https://www.google.com/search?q=%22Conflux%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
       "id": 64,
       "winkel": "De Kolonisten",
-      "url": "https://dekolonisten.be/",
+      "url": "https://dekolonisten.be/products",
       "land": "BE",
       "poging": true,
       "eigen_site": true,
@@ -953,12 +1018,13 @@
       "zoekroute": "https://www.google.com/search?q=site%3Adekolonisten.be+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
       "id": 65,
       "winkel": "De Spelarena",
-      "url": "https://despelarena.be/",
+      "url": "https://despelarena.be/shop/",
       "land": "BE",
       "poging": true,
       "eigen_site": true,
@@ -967,6 +1033,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Adespelarena.be+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -981,6 +1048,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Aspelfanaat.be+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -995,6 +1063,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Ademo-spel.be+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1009,6 +1078,7 @@
       "zoekroute": "https://www.google.com/search?q=%22flash-cards%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1023,6 +1093,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Agamevault.be+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1037,12 +1108,13 @@
       "zoekroute": "https://www.google.com/search?q=%22Gamelink%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
       "id": 71,
       "winkel": "Hobby Neverland",
-      "url": "https://neverland.be/home",
+      "url": "https://neverland.be/",
       "land": "BE",
       "poging": true,
       "eigen_site": true,
@@ -1051,6 +1123,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Aneverland.be+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1065,6 +1138,7 @@
       "zoekroute": "https://www.google.com/search?q=%22Spelshop.be%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1079,6 +1153,7 @@
       "zoekroute": "https://www.google.com/search?q=%22Stacks+Brugge%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1093,6 +1168,7 @@
       "zoekroute": "https://www.google.com/search?q=%22StartSpeler%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1107,6 +1183,7 @@
       "zoekroute": "https://www.google.com/search?q=%22Super+TCG%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1121,6 +1198,7 @@
       "zoekroute": "https://www.google.com/search?q=%22TCGshop.eu%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1135,6 +1213,7 @@
       "zoekroute": "https://www.google.com/search?q=%22TCGStore%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1152,6 +1231,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Alorcards.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1166,6 +1246,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Amagictraders.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1180,6 +1261,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Alotana.be+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1194,6 +1276,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Acardgameshop.be+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1211,6 +1294,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Agate-to-the-games.de+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1225,6 +1309,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Aelbenwald.de+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1242,12 +1327,13 @@
       "zoekroute": "https://www.google.com/search?q=site%3Afantasywelt.de+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
       "id": 89,
       "winkel": "Pokeca",
-      "url": "https://pokeca.nl/collections/disney-lorcana-tcg",
+      "url": "https://pokeca.nl/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -1256,6 +1342,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Apokeca.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1270,6 +1357,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Aspeldorado.com+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1287,12 +1375,13 @@
       "zoekroute": "https://www.google.com/search?q=site%3Atote-mo.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
       "id": 92,
       "winkel": "Mandruas Magic Corner",
-      "url": "https://mandruasmagiccorner.eu/",
+      "url": "https://mandruasmagiccorner.eu/store/Disney-Lorcana-D100-Mass-giftable-p713630249/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -1301,6 +1390,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Amandruasmagiccorner.eu+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1315,6 +1405,7 @@
       "zoekroute": "https://www.google.com/search?q=%22Hiveworld+%2B+Spieldurst%22+Deutschland+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1329,6 +1420,7 @@
       "zoekroute": "https://www.google.com/search?q=%22Steinefuchs%22+Deutschland+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1343,6 +1435,7 @@
       "zoekroute": "https://www.google.com/search?q=%22Nanis+Kinderparadies%22+Deutschland+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1357,6 +1450,7 @@
       "zoekroute": "https://www.google.com/search?q=%22Carl+Otto+Spiel+und+Freizeit%22+Deutschland+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1371,6 +1465,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Ashoguntcg.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1385,6 +1480,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Ay3cardpulls.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1399,6 +1495,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Atcgworld.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1413,6 +1510,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Acishop.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1427,6 +1525,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Afigure-itout.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1441,6 +1540,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Ageeksheaven.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1455,6 +1555,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Adeichcards.de+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1469,6 +1570,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Acardport.de+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1486,6 +1588,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Aspellenvariant.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1500,12 +1603,13 @@
       "zoekroute": "https://www.google.com/search?q=site%3Atcgshoppers.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
       "id": 108,
       "winkel": "Rarecards",
-      "url": "https://rarecards.nl/en",
+      "url": "https://rarecards.nl/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -1514,6 +1618,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Ararecards.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1528,6 +1633,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Atawagold.store+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1542,6 +1648,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Atcglegends.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1556,12 +1663,13 @@
       "zoekroute": "https://www.google.com/search?q=site%3Aspeelkaartenwinkel.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
       "id": 112,
       "winkel": "VividNerd",
-      "url": "https://vividnerd.nl/blogs/news/aangekondigd-disney-lorcana-set-15-into-the-inkdark",
+      "url": "https://vividnerd.nl/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -1570,6 +1678,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Avividnerd.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1584,6 +1693,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Aplayingcardshop.eu+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1598,6 +1708,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Ajunksplayground.de+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1615,6 +1726,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Aspiele-riese.de+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1629,6 +1741,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Antradingcards.com+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1643,6 +1756,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Aspeelgoedbezorgd.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1660,6 +1774,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Afusionforce.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1674,6 +1789,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Amojocards.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1688,6 +1804,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Aintertoys.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1705,6 +1822,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Atoychamp.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1722,6 +1840,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Adreamland.be+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1736,6 +1855,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Amassamarkt.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1750,6 +1870,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Asmythstoys.com+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1764,6 +1885,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Atop1toys.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1778,6 +1900,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Alobbes.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1795,6 +1918,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Aplanethappy.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1809,6 +1933,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Adegrotespeelgoedwinkel.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1827,6 +1952,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Abruna.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1841,6 +1967,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Aprimera.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1858,6 +1985,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Amediamarkt.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1872,6 +2000,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Aboekhandelbroekhuis.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1886,6 +2015,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Acraf10.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1900,6 +2030,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Adutchopenseries.com+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1914,6 +2045,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Akoningbordspel.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1928,6 +2060,7 @@
       "zoekroute": "https://www.google.com/search?q=%22Magus+Games%22+Nederland+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1942,6 +2075,7 @@
       "zoekroute": "https://www.google.com/search?q=%22MiniHobby%22+Nederland+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1956,6 +2090,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Amoxspellen.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1970,6 +2105,7 @@
       "zoekroute": "https://www.google.com/search?q=%22Near+Mint+Gaming%22+Nederland+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1984,6 +2120,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Aorksendorks.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -1998,6 +2135,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Apaaprika.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -2012,6 +2150,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Aparadisecardstcg.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -2030,6 +2169,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Aplayourgames.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -2044,12 +2184,13 @@
       "zoekroute": "https://www.google.com/search?q=site%3Apoke-maat.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
       "id": 150,
       "winkel": "PokéFamily",
-      "url": "https://pokefamily.nl/products/disney-lorcana-archazias-island-booster-box",
+      "url": "https://pokefamily.nl/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -2058,6 +2199,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Apokefamily.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -2069,11 +2211,11 @@
       "eigen_site": true,
       "status": "onbekend",
       "prijs": null,
+      "zoekroute": "https://www.google.com/search?q=site%3Apurperendraak.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "fouten": [
-        "Webshop purperendraak.nl: The read operation timed out",
         "Google: backoff active"
       ],
-      "zoekroute": "https://www.google.com/search?q=site%3Apurperendraak.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -2088,12 +2230,13 @@
       "zoekroute": "https://www.google.com/search?q=site%3Arenexx.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
       "id": 153,
       "winkel": "ShibeTCG",
-      "url": "https://shibetcg.com/",
+      "url": "https://shibetcg.com/lorcana/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -2103,12 +2246,13 @@
       "fouten": [
         "Google: backoff active"
       ],
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
       "id": 154,
       "winkel": "Side7",
-      "url": "https://side7.nl/collections/disney-lorcana",
+      "url": "https://side7.nl/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -2117,12 +2261,13 @@
       "zoekroute": "https://www.google.com/search?q=site%3Aside7.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
       "id": 155,
       "winkel": "Speedytoys",
-      "url": "https://www.speedytoys.nl/trading-card-games/",
+      "url": "https://speedytoys.nl/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -2131,6 +2276,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Aspeedytoys.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -2145,12 +2291,13 @@
       "zoekroute": "https://www.google.com/search?q=site%3Amijnspeeleiland.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
       "id": 157,
       "winkel": "Spel en Meer",
-      "url": "https://spelenmeer.nl/",
+      "url": "https://spelenmeer.nl/tradingcardgames-lorcana/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -2160,6 +2307,7 @@
       "fouten": [
         "Google: backoff active"
       ],
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -2174,6 +2322,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Aspelkwartier.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -2188,6 +2337,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Atitanhobbygames.com+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -2206,6 +2356,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Atcgcenter.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -2220,6 +2371,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Atradingcardgenie.com+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -2234,6 +2386,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Aurbancardhouse.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -2248,6 +2401,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Avalhallaboardgames.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -2262,12 +2416,13 @@
       "zoekroute": "https://www.google.com/search?q=site%3Avendettaspellencentrum.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
       "id": 165,
       "winkel": "Welpie Toys",
-      "url": "https://welpietoys.nl/",
+      "url": "https://welpietoys.nl/pc/disney-lorcana/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -2275,8 +2430,9 @@
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=site%3Awelpietoys.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "fouten": [
-        "Google: HTTP Error 429: Too Many Requests"
+        "Google: backoff active"
       ],
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -2291,6 +2447,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Ayu-gi-wang.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -2308,6 +2465,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Agoosegames.de+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -2325,6 +2483,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Aholotablehub.de+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -2343,6 +2502,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Aspellen-direct.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -2358,6 +2518,7 @@
       "fouten": [
         "Google: backoff active"
       ],
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -2372,6 +2533,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Adespelletjesvrienden.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -2387,6 +2549,7 @@
       "fouten": [
         "Google: backoff active"
       ],
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -2403,6 +2566,7 @@
         "Google: backoff active"
       ],
       "zoekroute": "https://www.google.com/search?q=site%3Ameeplesbordspellen.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -2417,6 +2581,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Acultofthenew.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -2431,6 +2596,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Accgwinkel.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -2445,6 +2611,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Atabletopkingdom.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -2459,6 +2626,7 @@
       "zoekroute": "https://www.google.com/search?q=site%3Atabletopkingdom.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -2474,6 +2642,7 @@
       "fouten": [
         "Google: backoff active"
       ],
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -2488,6 +2657,7 @@
       "zoekroute": "https://www.google.com/search?q=%22MP+Trade+-+Maximus%22+Nederland+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     },
     {
@@ -2505,6 +2675,610 @@
       "zoekroute": "https://www.google.com/search?q=site%3Aprizecards.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
+      "betrouwbaarheid": 0
+    },
+    {
+      "id": 200,
+      "winkel": "Au Bazar de Yiruld",
+      "url": "",
+      "land": "BE",
+      "poging": true,
+      "eigen_site": false,
+      "status": "onbekend",
+      "prijs": null,
+      "zoekroute": "https://www.google.com/search?q=%22Au+Bazar+de+Yiruld%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
+      "betrouwbaarheid": 0
+    },
+    {
+      "id": 201,
+      "winkel": "Boom's BD",
+      "url": "",
+      "land": "BE",
+      "poging": true,
+      "eigen_site": false,
+      "status": "onbekend",
+      "prijs": null,
+      "zoekroute": "https://www.google.com/search?q=%22Boom%27s+BD%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
+      "betrouwbaarheid": 0
+    },
+    {
+      "id": 202,
+      "winkel": "Brood en Spelen",
+      "url": "",
+      "land": "BE",
+      "poging": true,
+      "eigen_site": false,
+      "status": "onbekend",
+      "prijs": null,
+      "zoekroute": "https://www.google.com/search?q=%22Brood+en+Spelen%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
+      "betrouwbaarheid": 0
+    },
+    {
+      "id": 203,
+      "winkel": "Case Depart",
+      "url": "",
+      "land": "BE",
+      "poging": true,
+      "eigen_site": false,
+      "status": "onbekend",
+      "prijs": null,
+      "zoekroute": "https://www.google.com/search?q=%22Case+Depart%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
+      "betrouwbaarheid": 0
+    },
+    {
+      "id": 204,
+      "winkel": "CITY CASH - CODE GEEK",
+      "url": "",
+      "land": "BE",
+      "poging": true,
+      "eigen_site": false,
+      "status": "onbekend",
+      "prijs": null,
+      "zoekroute": "https://www.google.com/search?q=%22CITY+CASH+-+CODE+GEEK%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
+      "betrouwbaarheid": 0
+    },
+    {
+      "id": 205,
+      "winkel": "Crach Card Club",
+      "url": "",
+      "land": "BE",
+      "poging": true,
+      "eigen_site": false,
+      "status": "onbekend",
+      "prijs": null,
+      "zoekroute": "https://www.google.com/search?q=%22Crach+Card+Club%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
+      "betrouwbaarheid": 0
+    },
+    {
+      "id": 206,
+      "winkel": "CTRL HUB",
+      "url": "",
+      "land": "BE",
+      "poging": true,
+      "eigen_site": false,
+      "status": "onbekend",
+      "prijs": null,
+      "zoekroute": "https://www.google.com/search?q=%22CTRL+HUB%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
+      "betrouwbaarheid": 0
+    },
+    {
+      "id": 207,
+      "winkel": "De Dobbelkelder",
+      "url": "",
+      "land": "BE",
+      "poging": true,
+      "eigen_site": false,
+      "status": "onbekend",
+      "prijs": null,
+      "zoekroute": "https://www.google.com/search?q=%22De+Dobbelkelder%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
+      "betrouwbaarheid": 0
+    },
+    {
+      "id": 208,
+      "winkel": "Dedale Bailli",
+      "url": "",
+      "land": "BE",
+      "poging": true,
+      "eigen_site": false,
+      "status": "onbekend",
+      "prijs": null,
+      "zoekroute": "https://www.google.com/search?q=%22Dedale+Bailli%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
+      "betrouwbaarheid": 0
+    },
+    {
+      "id": 209,
+      "winkel": "Dés Tour",
+      "url": "",
+      "land": "BE",
+      "poging": true,
+      "eigen_site": false,
+      "status": "onbekend",
+      "prijs": null,
+      "zoekroute": "https://www.google.com/search?q=%22D%C3%A9s+Tour%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
+      "betrouwbaarheid": 0
+    },
+    {
+      "id": 210,
+      "winkel": "Games Trotters",
+      "url": "",
+      "land": "BE",
+      "poging": true,
+      "eigen_site": false,
+      "status": "onbekend",
+      "prijs": null,
+      "zoekroute": "https://www.google.com/search?q=%22Games+Trotters%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
+      "betrouwbaarheid": 0
+    },
+    {
+      "id": 211,
+      "winkel": "Hasard Ludique",
+      "url": "",
+      "land": "BE",
+      "poging": true,
+      "eigen_site": false,
+      "status": "onbekend",
+      "prijs": null,
+      "zoekroute": "https://www.google.com/search?q=%22Hasard+Ludique%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
+      "betrouwbaarheid": 0
+    },
+    {
+      "id": 212,
+      "winkel": "Hasard Ludique Namur",
+      "url": "",
+      "land": "BE",
+      "poging": true,
+      "eigen_site": false,
+      "status": "onbekend",
+      "prijs": null,
+      "zoekroute": "https://www.google.com/search?q=%22Hasard+Ludique+Namur%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
+      "betrouwbaarheid": 0
+    },
+    {
+      "id": 213,
+      "winkel": "Hasard Ludique Tournai",
+      "url": "",
+      "land": "BE",
+      "poging": true,
+      "eigen_site": false,
+      "status": "onbekend",
+      "prijs": null,
+      "zoekroute": "https://www.google.com/search?q=%22Hasard+Ludique+Tournai%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
+      "betrouwbaarheid": 0
+    },
+    {
+      "id": 214,
+      "winkel": "Hermelijn",
+      "url": "",
+      "land": "BE",
+      "poging": true,
+      "eigen_site": false,
+      "status": "onbekend",
+      "prijs": null,
+      "zoekroute": "https://www.google.com/search?q=%22Hermelijn%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
+      "betrouwbaarheid": 0
+    },
+    {
+      "id": 215,
+      "winkel": "HiroShop Heusden",
+      "url": "",
+      "land": "BE",
+      "poging": true,
+      "eigen_site": false,
+      "status": "onbekend",
+      "prijs": null,
+      "zoekroute": "https://www.google.com/search?q=%22HiroShop+Heusden%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
+      "betrouwbaarheid": 0
+    },
+    {
+      "id": 216,
+      "winkel": "Koffie & Spel",
+      "url": "",
+      "land": "BE",
+      "poging": true,
+      "eigen_site": false,
+      "status": "onbekend",
+      "prijs": null,
+      "zoekroute": "https://www.google.com/search?q=%22Koffie+%26+Spel%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
+      "betrouwbaarheid": 0
+    },
+    {
+      "id": 217,
+      "winkel": "L'Autre Monde SRL",
+      "url": "",
+      "land": "BE",
+      "poging": true,
+      "eigen_site": false,
+      "status": "onbekend",
+      "prijs": null,
+      "zoekroute": "https://www.google.com/search?q=%22L%27Autre+Monde+SRL%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
+      "betrouwbaarheid": 0
+    },
+    {
+      "id": 218,
+      "winkel": "La Guilde",
+      "url": "",
+      "land": "BE",
+      "poging": true,
+      "eigen_site": false,
+      "status": "onbekend",
+      "prijs": null,
+      "zoekroute": "https://www.google.com/search?q=%22La+Guilde%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
+      "betrouwbaarheid": 0
+    },
+    {
+      "id": 219,
+      "winkel": "La Parenthèse (BB Books)",
+      "url": "",
+      "land": "BE",
+      "poging": true,
+      "eigen_site": false,
+      "status": "onbekend",
+      "prijs": null,
+      "zoekroute": "https://www.google.com/search?q=%22La+Parenth%C3%A8se+%28BB+Books%29%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
+      "betrouwbaarheid": 0
+    },
+    {
+      "id": 220,
+      "winkel": "La Toupie",
+      "url": "",
+      "land": "BE",
+      "poging": true,
+      "eigen_site": false,
+      "status": "onbekend",
+      "prijs": null,
+      "zoekroute": "https://www.google.com/search?q=%22La+Toupie%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
+      "fysieke_lgs_status": "ongeverifieerd",
+      "betrouwbaarheid": 0
+    },
+    {
+      "id": 221,
+      "winkel": "le Nexus",
+      "url": "",
+      "land": "BE",
+      "poging": true,
+      "eigen_site": false,
+      "status": "technische_fout",
+      "prijs": null,
+      "zoekroute": "https://www.google.com/search?q=%22le+Nexus%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "fouten": [
+        "Google: HTTP Error 429: Too Many Requests"
+      ],
+      "fysieke_lgs_status": "ongeverifieerd",
+      "betrouwbaarheid": 0
+    },
+    {
+      "id": 222,
+      "winkel": "Les Nouveaux Disciples",
+      "url": "",
+      "land": "BE",
+      "poging": true,
+      "eigen_site": false,
+      "status": "geen_route",
+      "prijs": null,
+      "zoekroute": "https://www.google.com/search?q=%22Les+Nouveaux+Disciples%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "fouten": [
+        "Google: backoff active"
+      ],
+      "fysieke_lgs_status": "ongeverifieerd",
+      "betrouwbaarheid": 0
+    },
+    {
+      "id": 223,
+      "winkel": "London Parc",
+      "url": "",
+      "land": "BE",
+      "poging": true,
+      "eigen_site": false,
+      "status": "geen_route",
+      "prijs": null,
+      "zoekroute": "https://www.google.com/search?q=%22London+Parc%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "fouten": [
+        "Google: backoff active"
+      ],
+      "fysieke_lgs_status": "ongeverifieerd",
+      "betrouwbaarheid": 0
+    },
+    {
+      "id": 224,
+      "winkel": "Ludi Corner",
+      "url": "",
+      "land": "BE",
+      "poging": true,
+      "eigen_site": false,
+      "status": "geen_route",
+      "prijs": null,
+      "zoekroute": "https://www.google.com/search?q=%22Ludi+Corner%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "fouten": [
+        "Google: backoff active"
+      ],
+      "fysieke_lgs_status": "ongeverifieerd",
+      "betrouwbaarheid": 0
+    },
+    {
+      "id": 225,
+      "winkel": "Ludicolor",
+      "url": "",
+      "land": "BE",
+      "poging": true,
+      "eigen_site": false,
+      "status": "geen_route",
+      "prijs": null,
+      "zoekroute": "https://www.google.com/search?q=%22Ludicolor%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "fouten": [
+        "Google: backoff active"
+      ],
+      "fysieke_lgs_status": "ongeverifieerd",
+      "betrouwbaarheid": 0
+    },
+    {
+      "id": 226,
+      "winkel": "Ludotrotter Bruxelles",
+      "url": "",
+      "land": "BE",
+      "poging": true,
+      "eigen_site": false,
+      "status": "geen_route",
+      "prijs": null,
+      "zoekroute": "https://www.google.com/search?q=%22Ludotrotter+Bruxelles%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "fouten": [
+        "Google: backoff active"
+      ],
+      "fysieke_lgs_status": "ongeverifieerd",
+      "betrouwbaarheid": 0
+    },
+    {
+      "id": 227,
+      "winkel": "Ludotrotter Charleroi",
+      "url": "",
+      "land": "BE",
+      "poging": true,
+      "eigen_site": false,
+      "status": "geen_route",
+      "prijs": null,
+      "zoekroute": "https://www.google.com/search?q=%22Ludotrotter+Charleroi%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "fouten": [
+        "Google: backoff active"
+      ],
+      "fysieke_lgs_status": "ongeverifieerd",
+      "betrouwbaarheid": 0
+    },
+    {
+      "id": 228,
+      "winkel": "Ludotrotter Ixelles",
+      "url": "",
+      "land": "BE",
+      "poging": true,
+      "eigen_site": false,
+      "status": "geen_route",
+      "prijs": null,
+      "zoekroute": "https://www.google.com/search?q=%22Ludotrotter+Ixelles%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "fouten": [
+        "Google: backoff active"
+      ],
+      "fysieke_lgs_status": "ongeverifieerd",
+      "betrouwbaarheid": 0
+    },
+    {
+      "id": 229,
+      "winkel": "Ludotrotter Namur",
+      "url": "",
+      "land": "BE",
+      "poging": true,
+      "eigen_site": false,
+      "status": "geen_route",
+      "prijs": null,
+      "zoekroute": "https://www.google.com/search?q=%22Ludotrotter+Namur%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "fouten": [
+        "Google: backoff active"
+      ],
+      "fysieke_lgs_status": "ongeverifieerd",
+      "betrouwbaarheid": 0
+    },
+    {
+      "id": 230,
+      "winkel": "Ludotrotter Nivelles",
+      "url": "",
+      "land": "BE",
+      "poging": true,
+      "eigen_site": false,
+      "status": "geen_route",
+      "prijs": null,
+      "zoekroute": "https://www.google.com/search?q=%22Ludotrotter+Nivelles%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "fouten": [
+        "Google: backoff active"
+      ],
+      "fysieke_lgs_status": "ongeverifieerd",
+      "betrouwbaarheid": 0
+    },
+    {
+      "id": 231,
+      "winkel": "MAGICFRANCO",
+      "url": "",
+      "land": "BE",
+      "poging": true,
+      "eigen_site": false,
+      "status": "geen_route",
+      "prijs": null,
+      "zoekroute": "https://www.google.com/search?q=%22MAGICFRANCO%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "fouten": [
+        "Google: backoff active"
+      ],
+      "fysieke_lgs_status": "ongeverifieerd",
+      "betrouwbaarheid": 0
+    },
+    {
+      "id": 232,
+      "winkel": "Monsieur Sapin",
+      "url": "",
+      "land": "BE",
+      "poging": true,
+      "eigen_site": false,
+      "status": "geen_route",
+      "prijs": null,
+      "zoekroute": "https://www.google.com/search?q=%22Monsieur+Sapin%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "fouten": [
+        "Google: backoff active"
+      ],
+      "fysieke_lgs_status": "ongeverifieerd",
+      "betrouwbaarheid": 0
+    },
+    {
+      "id": 233,
+      "winkel": "Nerdgeek",
+      "url": "",
+      "land": "BE",
+      "poging": true,
+      "eigen_site": false,
+      "status": "geen_route",
+      "prijs": null,
+      "zoekroute": "https://www.google.com/search?q=%22Nerdgeek%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "fouten": [
+        "Google: backoff active"
+      ],
+      "fysieke_lgs_status": "ongeverifieerd",
+      "betrouwbaarheid": 0
+    },
+    {
+      "id": 234,
+      "winkel": "Nexus Games",
+      "url": "",
+      "land": "BE",
+      "poging": true,
+      "eigen_site": false,
+      "status": "geen_route",
+      "prijs": null,
+      "zoekroute": "https://www.google.com/search?q=%22Nexus+Games%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "fouten": [
+        "Google: backoff active"
+      ],
+      "fysieke_lgs_status": "ongeverifieerd",
+      "betrouwbaarheid": 0
+    },
+    {
+      "id": 235,
+      "winkel": "Njoy Games",
+      "url": "",
+      "land": "BE",
+      "poging": true,
+      "eigen_site": false,
+      "status": "geen_route",
+      "prijs": null,
+      "zoekroute": "https://www.google.com/search?q=%22Njoy+Games%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "fouten": [
+        "Google: backoff active"
+      ],
+      "fysieke_lgs_status": "ongeverifieerd",
+      "betrouwbaarheid": 0
+    },
+    {
+      "id": 236,
+      "winkel": "Oberonn",
+      "url": "",
+      "land": "BE",
+      "poging": true,
+      "eigen_site": false,
+      "status": "geen_route",
+      "prijs": null,
+      "zoekroute": "https://www.google.com/search?q=%22Oberonn%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "fouten": [
+        "Google: backoff active"
+      ],
+      "fysieke_lgs_status": "ongeverifieerd",
+      "betrouwbaarheid": 0
+    },
+    {
+      "id": 237,
+      "winkel": "Olleke",
+      "url": "",
+      "land": "BE",
+      "poging": true,
+      "eigen_site": false,
+      "status": "geen_route",
+      "prijs": null,
+      "zoekroute": "https://www.google.com/search?q=%22Olleke%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "fouten": [
+        "Google: backoff active"
+      ],
+      "fysieke_lgs_status": "ongeverifieerd",
+      "betrouwbaarheid": 0
+    },
+    {
+      "id": 238,
+      "winkel": "Outpost Ghent",
+      "url": "",
+      "land": "BE",
+      "poging": true,
+      "eigen_site": false,
+      "status": "geen_route",
+      "prijs": null,
+      "zoekroute": "https://www.google.com/search?q=%22Outpost+Ghent%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "fouten": [
+        "Google: backoff active"
+      ],
+      "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0
     }
   ]
