@@ -213,7 +213,7 @@ class DiscoveryTests(unittest.TestCase):
         page.feed('<title>Into the Inkdark Collector Booster Box</title><a href="https://example.com/into-the-inkdark-collector-booster-box">Offer</a>')
         with patch.object(m,"read_page",return_value=("https://example.com/",page)):
             rows=m.scan_discovery_sources()
-        self.assertEqual(len(rows),4)
+        self.assertEqual(len(rows),len(__import__("json").loads(m.Path("runs/2026-11-28-product-discovery-sources.json").read_text())["sources"]))
         self.assertTrue(all(r["status"]=="bereikt" for r in rows))
         self.assertTrue(all(r["kandidaat_urls"] for r in rows))
 
@@ -231,7 +231,7 @@ class DiscoveryTests(unittest.TestCase):
         from unittest.mock import patch
         with patch.object(m,"read_page",side_effect=TimeoutError):
             rows=m.scan_discovery_sources()
-        self.assertEqual(len(rows),4)
+        self.assertEqual(len(rows),len(__import__("json").loads(m.Path("runs/2026-11-28-product-discovery-sources.json").read_text())["sources"]))
         self.assertTrue(all(r["status"]=="technische_fout" for r in rows))
 
 class RouteCacheTests(unittest.TestCase):
