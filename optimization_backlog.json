@@ -1,5 +1,5 @@
 {
-  "version": 10,
+  "version": 11,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -739,12 +739,6 @@
       "progress": "Candidate rows persisted and integration tests passed; verification and reconciliation pending."
     },
     {
-      "id": "OP-20",
-      "title": "Use official event IDs as evidence keys",
-      "priority": "P1",
-      "status": "open"
-    },
-    {
       "id": "OP-21",
       "title": "Discover future championships automatically",
       "priority": "P0",
@@ -767,6 +761,24 @@
       "id": "QA-16",
       "priority": "P0",
       "title": "Audit unsupported event and shipping claims in original evidence and CSV; require source verification",
+      "status": "open"
+    },
+    {
+      "id": "QA-17",
+      "title": "Validate legacy held dates with independent result evidence; never infer completion from registration",
+      "priority": "P1",
+      "status": "open"
+    },
+    {
+      "id": "QA-18",
+      "title": "Reject malformed or mismatched official event IDs and conflicting evidence classifications",
+      "priority": "P1",
+      "status": "open"
+    },
+    {
+      "id": "AL-08",
+      "title": "Calibrate announced versus held championship scheduling weights against actual allocation observations",
+      "priority": "P1",
       "status": "open"
     }
   ],
@@ -892,11 +904,38 @@
       "status": "completed",
       "progress": "Candidate rows persisted and integration tests passed; verification and reconciliation pending.",
       "evidence": "Seven official event pages opened and records reconciled; CI pending"
+    },
+    {
+      "id": "OP-20",
+      "title": "Use official event IDs as evidence keys",
+      "priority": "P1",
+      "status": "completed",
+      "evidence": {
+        "run": 46182611372,
+        "logs": [
+          {
+            "job": 141095337372,
+            "conclusion": "success",
+            "lines": [
+              "2026-11-28T19:43:02.8226666Z test_championship_score (test_organized_play.OrganizedPlayTests.test_championship_score) ... ok",
+              "2026-11-28T19:43:02.8243298Z test_official_conflict (test_organized_play.OrganizedPlayTests.test_official_conflict) ... ok",
+              "2026-11-28T19:43:02.8247432Z test_official_duplicate (test_organized_play.OrganizedPlayTests.test_official_duplicate) ... ok",
+              "2026-11-28T19:43:02.9374187Z Ran 13 tests in 0.115s",
+              "2026-11-28T19:43:02.9376938Z WARNING: Organized Play evidence unavailable: JSONDecodeError",
+              "2026-11-28T19:43:02.9379589Z WARNING: Organized Play evidence unavailable: ValueError",
+              "2026-11-28T19:43:02.9381986Z WARNING: Organized Play evidence unavailable: ValueError",
+              "2026-11-28T19:43:02.9384388Z WARNING: Organized Play evidence unavailable: ValueError",
+              "2026-11-28T19:43:02.9387050Z WARNING: Organized Play evidence unavailable: FileNotFoundError",
+              "2026-11-28T19:43:03.0026170Z Ran 2 tests in 0.002s"
+            ]
+          }
+        ]
+      }
     }
   ],
   "next_batch": [
-    "OP-20",
-    "QA-16",
+    "QA-18",
+    "QA-17",
     "DB-09"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
@@ -1083,6 +1122,42 @@
       "run": null,
       "logs": [],
       "limitations": "CSV unchanged; event IDs stored and tested for uniqueness, runtime deduplication not changed; held status unknown; previous seven not independently rechecked in this batch."
+    },
+    {
+      "batch": "003F",
+      "previous_verified": {
+        "run": 46182530720,
+        "tests": 12
+      },
+      "commits": [
+        "218ddb6fea984514ae593bbd1c77c0b494f91fe0",
+        "761014f31048ecc2ba1d1d948de59ddbb91d515e",
+        "2e39d6a5dfb92ed84675b03e28f2e44364779c9e"
+      ],
+      "run": {
+        "id": 46182611372,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      "logs": [
+        {
+          "job": 141095337372,
+          "conclusion": "success",
+          "lines": [
+            "2026-11-28T19:43:02.8226666Z test_championship_score (test_organized_play.OrganizedPlayTests.test_championship_score) ... ok",
+            "2026-11-28T19:43:02.8243298Z test_official_conflict (test_organized_play.OrganizedPlayTests.test_official_conflict) ... ok",
+            "2026-11-28T19:43:02.8247432Z test_official_duplicate (test_organized_play.OrganizedPlayTests.test_official_duplicate) ... ok",
+            "2026-11-28T19:43:02.9374187Z Ran 13 tests in 0.115s",
+            "2026-11-28T19:43:02.9376938Z WARNING: Organized Play evidence unavailable: JSONDecodeError",
+            "2026-11-28T19:43:02.9379589Z WARNING: Organized Play evidence unavailable: ValueError",
+            "2026-11-28T19:43:02.9381986Z WARNING: Organized Play evidence unavailable: ValueError",
+            "2026-11-28T19:43:02.9384388Z WARNING: Organized Play evidence unavailable: ValueError",
+            "2026-11-28T19:43:02.9387050Z WARNING: Organized Play evidence unavailable: FileNotFoundError",
+            "2026-11-28T19:43:03.0026170Z Ran 2 tests in 0.002s"
+          ]
+        }
+      ],
+      "limitations": "Official policy checked; individual source records not independently reopened. Legacy held dates retain prior weight. No CSV changes or deployment."
     }
   ]
 }
