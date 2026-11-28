@@ -24,3 +24,13 @@ class SourcesTests(unittest.TestCase):
             self.assertTrue(any(x["evidence_url"] == event["evidence_url"] and x["official_event_verified"] for x in a))
             if event["shipping_nl"] == "confirmed_policy":
                 self.assertTrue(event["shipping_evidence_url"].startswith("https://"))
+
+    def test_event_ids_and_registration(self):
+        stores = json.loads(Path("organized_play_evidence.json").read_text())["stores"]
+        ids = [r["event_id"] for r in stores]
+        self.assertEqual(len(ids), len(set(ids)))
+        for r in stores:
+            self.assertEqual(r["event_id"], r["evidence_url"].rsplit("/", 1)[-1])
+            self.assertEqual(r["event_held_status"], "unknown")
+            if r.get("registered_players") == 0:
+                self.assertEqual(r["registration_status"], "zero_players_listed")
