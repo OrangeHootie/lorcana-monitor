@@ -545,7 +545,7 @@ def search_fallback(store, result):
 
 
 def candidate_route(url):
-    return bool(url and product_url_allowed(url) and COLLECTOR.search(url) and (EXACT.search(url) or "inklands" in url.lower()))
+    return bool(url and product_url_allowed(url) and COLLECTOR.search(url) and EXACT.search(url) and "inklands" not in url.lower())
 
 def browser_candidate(store, result):
     if os.environ.get("ENABLE_BROWSER") != "1":
@@ -602,6 +602,8 @@ def make_stores():
     for position, row in enumerate(read_csv(DATABASE)):
         if row["land"] not in {"NL", "DE", "BE"}:
             continue
+        if row.get("fysieke_lgs_status") != "ja":
+            continue
         index = int(row["winkel_id"])
         previous = trial.get(index, {})
         if previous.get("winkel") != row["winkel"]:
@@ -623,7 +625,7 @@ def make_stores():
             if known and route.startswith("https://") and same_site(known, host(route)) and product_url_allowed(route)
         ]
         routes.sort(key=lambda u: not bool(candidate_route(u)))
-        yield {"id": index, "land": row["land"], "domein": known, "winkel": row["winkel"], "url": routes[0] if routes else "", "fallback": routes[1:]}
+        yield {"id": index, "land": row["land"], "domein": known, "winkel": row["winkel"], "url": routes[0] if routes else "", "fallback": routes[1:], "prioriteit": row.get("controleprioriteit", ""), "webshop_id": row.get("webshop_id", "")}
 
 
 def confidence_level(result):
@@ -638,7 +640,7 @@ def confidence_level(result):
 def main():
     started = datetime.now(timezone.utc)
     stores = list(make_stores())
-    stores.sort(key=lambda s: not bool(candidate_route(s["url"])))
+    stores.sort(key=lambda s: (s.get("prioriteit") != "P0", not bool(candidate_route(s["url"]))))
     def safe_inspect(store):
         try:
             result=inspect_store(store)
