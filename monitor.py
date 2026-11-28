@@ -626,7 +626,7 @@ def update_route_cache(results):
             continue
         if not candidate_route(row.get("url", "")):
             continue
-        cache[int(row["id"])] = {k: row[k] for k in ("id", "winkel", "land", "url")}
+        cache[int(row["id"])] = {k: row[k] for k in ("id", "winkel", "land", "url")} | {"status": row["status"], "verified_utc": datetime.now(timezone.utc).isoformat()}
     tmp = ROUTE_CACHE.with_suffix(".tmp")
     tmp.write_text(json.dumps(cache, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     tmp.replace(ROUTE_CACHE)
@@ -636,10 +636,10 @@ def make_stores():
     trial = {int(row["winkel_id"]): row for row in read_csv(TRIAL)}
     # Reuse observed product routes without modifying curated database.
     try:
-        cached = {int(r["id"]): r for r in json.loads(Path("runs/latest-direct.json").read_text(encoding="utf-8"))["winkels"] if r.get("eigen_site") and candidate_route(r.get("url", ""))}
+        cached = {int(r["id"]): r for r in json.loads(Path("runs/latest-direct.json").read_text(encoding="utf-8"))["winkels"] if r.get("eigen_site") and r.get("status") in {"uitverkocht","binnenkort","kans_open","kans_onvolledig"} and candidate_route(r.get("url", ""))}
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
         cached = {}
-    cached = {**load_route_cache(), **cached}
+    cached = {**cached, **load_route_cache()}
     for position, row in enumerate(read_csv(DATABASE)):
         if row["land"] not in {"NL", "DE", "BE"}:
             continue
@@ -739,10 +739,18 @@ def record_signal(row, started):
         handle.write(json.dumps(event, ensure_ascii=False) + "\n")
 
 
+def store_priority(store):
+    # P0 always retained; prioritize known product routes within each tier.
+    routes = [store.get("url", ""), *store.get("fallback", [])]
+    return (store.get("prioriteit") != "P0",
+            not any(candidate_route(u) for u in routes),
+            store.get("verzendclassificatie") != "NL_bevestigd")
+
+
 def main():
     started = datetime.now(timezone.utc)
     stores = list(make_stores())
-    stores.sort(key=lambda s: (s.get("prioriteit") != "P0", not bool(candidate_route(s["url"]))))
+    stores.sort(key=store_priority)
     def safe_inspect(store):
         try:
             result=inspect_store(store)
