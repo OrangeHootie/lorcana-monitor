@@ -36,22 +36,23 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           id=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/organized-play-regression.yml/runs?branch=intelligence-3-public-signals&status=success&per_page=20" --jq '.workflow_runs[].id' | while read -r run; do
-            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts" --jq '.artifacts[] | select(.name=="offline-snapshot" and .expired==false) | .id' | grep -q .; then echo "$run"; break; fi
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts" --jq '.artifacts[] | select(.name=="scanner-snapshot" and .expired==false) | .id' | grep -q .; then echo "$run"; break; fi
           done)
           echo "run=$id" >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v4
         if: steps.previous.outputs.run != ''
         with:
-          name: offline-snapshot
+          name: scanner-snapshot
           run-id: ${{ steps.previous.outputs.run }}
           github-token: ${{ github.token }}
           path: recovered-snapshot
       - name: Verify recovered fixture and save next snapshot
         run: |
-          python3 -c 'import json,pathlib; p=pathlib.Path("recovered-snapshot/snapshot.json"); assert not p.exists() or json.loads(p.read_text()) == {"records":[{"fixture":True}]}; print("ARTIFACT_RECOVERY",p.exists())'
-          python3 -c 'from organized_play import write_unresolved; write_unresolved("ci-snapshot/snapshot.json",[{"fixture":True}])'
+          python3 -c 'import json,pathlib; p=pathlib.Path("recovered-snapshot/organized-play-unresolved.json"); assert not p.exists() or isinstance(json.loads(p.read_text())["records"],list); print("SCANNER_ARTIFACT_RECOVERY",p.exists())'
+          test -f runs/organized-play-unresolved.json
       - uses: actions/upload-artifact@v4
         with:
-          name: offline-snapshot
-          path: ci-snapshot/snapshot.json
+          name: scanner-snapshot
+          path: runs/organized-play-unresolved.json
+          if-no-files-found: error
           retention-days: 1
