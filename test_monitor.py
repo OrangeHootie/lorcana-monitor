@@ -233,5 +233,26 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(len(rows),4)
         self.assertTrue(all(r["status"]=="technische_fout" for r in rows))
 
+class RouteCacheTests(unittest.TestCase):
+    def test_cache_identity_and_domain(self):
+        from unittest.mock import patch
+        import json
+        url="https://example.com/into-the-inkdark-collector-booster-box"
+        row=dict(land="NL", domein="example.com", zoekroute_product="", productcontrole_url="", zoekroute_webshop="", zoekroute_sitemap="", winkel_id="1", winkel="Example", fysieke_lgs_status="ja")
+        evidence=dict(id=1,winkel="Example",land="NL",url=url,eigen_site=True)
+        for changes, expected in [({},url),({"winkel":"Other"},"https://example.com/"),({"land":"BE"},"https://example.com/"),({"url":url.replace("example.com","evil.org")},"https://example.com/"),({"eigen_site":False},"https://example.com/")]:
+            with patch.object(m,"read_csv",side_effect=[[],[row]]), patch.object(m.Path,"read_text",return_value=json.dumps({"winkels":[evidence | changes]})):
+                self.assertEqual(list(m.make_stores())[0]["url"],expected)
+    def test_positive_report_chain(self):
+        from combine_report import merge
+        from datetime import datetime, timezone
+        url="https://example.com/into-the-inkdark-collector-booster-box"
+        for signal in ("InStock","PreOrder"):
+            direct={"totaal":1,"direct_geprobeerd":1,"winkels":[{"id":1,"winkel":"Example","land":"NL","url":url,"status":"onbekend"}]}
+            vercel={"status":"ok","data":{"checked_at":datetime.now(timezone.utc).isoformat(),"results":[{"url":url,"identity":True,"signals":["https://schema.org/"+signal]}]}}
+            result=merge(direct,vercel,"test")
+            self.assertEqual(len(result["kansen_nader_verifieren"]),1)
+            self.assertEqual(result["kansen_nader_verifieren"][0]["url"],url)
+
 if __name__=="__main__":
     unittest.main()
