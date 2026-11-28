@@ -426,3 +426,23 @@ class CoverageTests(unittest.TestCase):
                 monitor.safe_read_url(base+suffix)
         for suffix in ("/products/collector-box?variant=123", "/search?q=lorcana", "/sitemap.xml", "/products/collector-box.js"):
             self.assertEqual(monitor.safe_read_url(base+suffix),base+suffix)
+
+    def test_comparator_discovery_only(self):
+        import monitor
+        from unittest.mock import patch
+        from types import SimpleNamespace
+        sources = ["https://restockhero.eu/en/price-comparison/disney-lorcana/into-the-inkdark-collector-booster-box-922981", "https://tcgping.com/game/lorcana", "https://lorcanacompare.com/sealed"]
+        product = "https://example.org/products/into-the-inkdark-collector-booster-box"
+        page = SimpleNamespace(title="Into the Inkdark Collector Booster Box", links=[product, product])
+        with patch.object(monitor.Path, "read_text", return_value=json.dumps({"sources":[{"url":u} for u in sources+sources]})), patch.object(monitor,"read_page",side_effect=lambda u:(u,page)), patch.object(monitor,"offers_for",return_value=[{"availability":"https://schema.org/InStock"}]):
+            rows=monitor.scan_discovery_sources()
+        self.assertEqual(len(rows),3)
+        for row in rows:
+            self.assertIn(row["source_url"],sources)
+            self.assertEqual(row["evidence_class"],"discovery_only")
+            self.assertFalse(row["onafhankelijk_bevestigd"])
+            self.assertEqual(row["kandidaat_urls"],[product])
+            self.assertTrue(row["productidentiteit"])
+            self.assertTrue(row["nader_verifieren"])
+            self.assertTrue(row["checked_at"])
+            self.assertNotEqual(row["status"],"kans_open")
