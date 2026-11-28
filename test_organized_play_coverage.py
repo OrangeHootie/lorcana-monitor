@@ -255,13 +255,15 @@ class CoverageTests(unittest.TestCase):
             def __exit__(self,*args): pass
             def geturl(self): return self.url
             def read(self,*args): return b'<html><head><title>Into the Inkdark Collector Booster Box</title></head><body>English 12 Collector Boosters join waiting list</body></html>'
-            headers={"Content-Type":"text/html; charset=utf-8"}
+            from email.message import Message
+            headers=Message()
+            headers["Content-Type"]="text/html; charset=utf-8"
         class Opener:
             def open(self,request,timeout=None): return Response(request.full_url)
         with patch.object(monitor,"build_opener",return_value=Opener()), patch.dict("os.environ",{"ENABLE_PRIORITY_TINYFISH":"0"}):
             result=monitor.scan_online_only()
         self.assertEqual(result[0]["id"],11)
-        self.assertEqual(result[0]["status"],"binnenkort")
+        self.assertEqual(result[0]["status"],"binnenkort",result[0])
         self.assertTrue(result[0]["wachtlijst"])
         self.assertEqual(before,list(monitor.make_stores()))
         self.assertEqual(sum(s["prioriteit"]=="P0" for s in before),59)
