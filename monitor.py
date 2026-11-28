@@ -624,7 +624,7 @@ def make_stores():
             known = host(evidence)
         observed = cached.get(index, {})
         observed_url = observed.get("url", "") if observed.get("winkel") == row["winkel"] and observed.get("land") == row["land"] else ""
-        aliases = ["https://cardcosmos.de/en-eu/products/disney-lorcana-into-the-inklands-collector-booster-box-english", "https://cardcosmos.de/en/products/disney-lorcana-into-the-inkdark-collector-booster-box-english"] if known == "cardcosmos.de" else []
+        aliases = ["https://cardcosmos.de/en-eu/products/disney-lorcana-into-the-inklands-collector-booster-box-english"] if known == "cardcosmos.de" else []
         options = [
             row["zoekroute_product"],
             *aliases,
@@ -639,7 +639,7 @@ def make_stores():
             route for route in dict.fromkeys(options)
             if known and route.startswith("https://") and same_site(known, host(route)) and product_url_allowed(route)
         ]
-        routes.sort(key=lambda u: not bool(candidate_route(u)))
+        routes.sort(key=lambda u: (u not in aliases, not bool(candidate_route(u))))
         yield {"id": index, "land": row["land"], "domein": known, "winkel": row["winkel"], "url": routes[0] if routes else "", "fallback": routes[1:], "prioriteit": "P0" if row.get("fysieke_lgs_status") == "ja" else "verificatie", "fysieke_lgs_status": row.get("fysieke_lgs_status", "ongeverifieerd"), "webshop_id": row.get("webshop_id", ""), "verzendclassificatie": row.get("verzendclassificatie", "")}
 
 
