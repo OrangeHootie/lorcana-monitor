@@ -426,7 +426,7 @@ google_blocked_until = 0.0
 
 def search_fallback(store, result):
     global google_blocked_until
-    query = (("site:" + store["domein"]) if store["domein"] else ('"' + store["winkel"] + '" ' + {"NL":"Nederland","DE":"Deutschland","BE":"België"}[store["land"]])) + ' Lorcana ("Into the Inkdark" OR "In die Dunkeltinte" OR "donkere inkt" OR "encre sombre") collector'
+    query = (("site:" + store["domein"]) if store["domein"] else ('"' + store["winkel"] + '" ' + {"NL":"Nederland","DE":"Deutschland","BE":"België"}[store["land"]])) + ' Lorcana (("Into the Inkdark" OR "In die Dunkeltinte" OR "donkere inkt" OR "encre sombre") collector OR "4005555051169" OR "RAV12005116" OR "RAVS1505116")'
     try:
         hits = tinyfish_search(query, store["land"])
         if hits is not None:
