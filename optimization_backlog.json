@@ -352,12 +352,6 @@
       "status": "open"
     },
     {
-      "id": "ID-04",
-      "priority": "P0",
-      "title": "Collector vs regular",
-      "status": "open"
-    },
-    {
       "id": "ID-05",
       "priority": "P0",
       "title": "12-pack vs single",
@@ -646,12 +640,6 @@
       "status": "open"
     },
     {
-      "id": "ID-09",
-      "priority": "P0",
-      "title": "Collect and validate SKU and barcode evidence",
-      "status": "open"
-    },
-    {
       "id": "KPI-06",
       "priority": "P1",
       "title": "Measure detection by API and search method",
@@ -661,7 +649,8 @@
       "id": "OP-12",
       "priority": "P0",
       "title": "Integrate historical championship evidence",
-      "status": "open"
+      "status": "in_progress",
+      "progress": "Eleven of twenty event records have official completed results. Nine remaining candidates require source review, including one store name without an exact database match."
     },
     {
       "id": "OP-13",
@@ -711,13 +700,6 @@
       "priority": "P1",
       "title": "Test conflicting event evidence",
       "status": "open"
-    },
-    {
-      "id": "OP-17",
-      "priority": "P0",
-      "title": "Persist unresolved event evidence",
-      "status": "in_progress",
-      "progress": "Candidate rows persisted and integration tests passed; verification and reconciliation pending."
     },
     {
       "id": "OP-18",
@@ -1177,12 +1159,39 @@
       "evidence": {
         "run": 46192267034
       }
+    },
+    {
+      "id": "ID-04",
+      "priority": "P0",
+      "title": "Collector vs regular",
+      "status": "completed",
+      "batch": "005P",
+      "progress": "Publisher and distributor distinction verified. Shopify evidence rejects the standard display code and explicit single-pack, wrong pack-count and multipack display variants. Regression passed.",
+      "commit": "af71fb92b453d8a1a687d8e9bcad701f327eaacd"
+    },
+    {
+      "id": "ID-09",
+      "priority": "P0",
+      "title": "Collect and validate SKU and barcode evidence",
+      "status": "completed",
+      "batch": "005P",
+      "progress": "Asmodee Canada corroborated RAV12005116 and GTIN 4005555051169, Southern Hobby corroborated RAVS1505116 and 12 packs, and Card Knights returned the same GTIN in the live product API.",
+      "commit": "af71fb92b453d8a1a687d8e9bcad701f327eaacd"
+    },
+    {
+      "id": "OP-17",
+      "priority": "P0",
+      "title": "Persist unresolved event evidence",
+      "status": "completed",
+      "progress": "The seven unresolved branch records and four legacy records were reconciled against exact Play Hub event IDs, date, store and public results. Original candidate metadata is retained. The historical cohort follow-up remains in OP-12.",
+      "batch": "005P",
+      "commit": "af71fb92b453d8a1a687d8e9bcad701f327eaacd"
     }
   ],
   "next_batch": [
-    "OP-17",
-    "ID-09",
-    "ID-04"
+    "OP-12",
+    "ID-07",
+    "ID-08"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -2696,13 +2705,271 @@
     },
     {
       "batch": "005P",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "OP-17",
         "ID-09",
         "ID-04"
       ],
       "planned": "Reconcile unresolved official event evidence and validate English Collector Booster Box identity with official SKU, barcode and pack count. Continue read-only checks of unresolved P0 shops. Archive only verified outcomes.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "commits": [
+        "af71fb92b453d8a1a687d8e9bcad701f327eaacd"
+      ],
+      "event_results": {
+        "official_completed": 11,
+        "historical_candidates_remaining": 9,
+        "observed": [
+          {
+            "url": "https://tcg.ravensburgerplay.com/events/843371",
+            "shop": "Outpost Antwerp",
+            "official_name": "Outpost Gamecenter Antwerp",
+            "address": "6 Beggaardenstraat, Antwerp, Vlaams Gewest, 2000, BE",
+            "date": "2026-09-12",
+            "title": "Saturday - Attack of the Vine! Set Championship",
+            "status": [
+              "Event Completed"
+            ],
+            "public_rank_data": true
+          },
+          {
+            "url": "https://tcg.ravensburgerplay.com/events/772543",
+            "shop": "Cardinvestor Düsseldorf",
+            "official_name": "Cardinvestor Düsseldorf",
+            "address": "20 Jacobistraße, Düsseldorf, NRW, 40211, DE",
+            "date": "2026-09-26",
+            "title": "Friday Afternoon Attack of the Vine! Set Championship",
+            "status": [
+              "Event Completed"
+            ],
+            "public_rank_data": true
+          },
+          {
+            "url": "https://tcg.ravensburgerplay.com/events/729684",
+            "shop": "X-Comics Saarbrücken",
+            "official_name": "X-Comics Saarbrücken",
+            "address": "14-16, Lortzingstraße, Saarbrücken, SL, 66111, DE",
+            "date": "2026-09-05",
+            "title": "Saturday Afternoon Attack of the Vine! Set Championship",
+            "status": [
+              "Event Completed"
+            ],
+            "public_rank_data": true
+          },
+          {
+            "url": "https://tcg.ravensburgerplay.com/events/749253",
+            "shop": "ShibeTCG",
+            "official_name": "ShibeTCG",
+            "address": "Operetteweg 21E, Almere, 1323 VK, NL",
+            "date": "2026-09-27",
+            "title": "ShibeTCG: Attack of the Vine! Set Championship",
+            "status": [
+              "Event Completed"
+            ],
+            "public_rank_data": true
+          },
+          {
+            "url": "https://tcg.ravensburgerplay.com/events/742328",
+            "shop": "Dragon Comics",
+            "official_name": "Dragon Comics",
+            "address": "38 Rue de la Régence, Liège, Région Wallonne, 4000, BE",
+            "date": "2026-09-19",
+            "title": "Saturday Morning Attack of the Vine! Set Championship",
+            "status": [
+              "Event Completed"
+            ],
+            "public_rank_data": true
+          },
+          {
+            "url": "https://tcg.ravensburgerplay.com/events/778419",
+            "shop": "Station 11",
+            "official_name": "Station 11",
+            "address": "11 Rue de la Station, Ans, Région Wallonne, 4430, BE",
+            "date": "2026-09-13",
+            "title": "Sunday Morning Attack of the Vine! Set Championship",
+            "status": [
+              "Event Completed"
+            ],
+            "public_rank_data": true
+          },
+          {
+            "url": "https://tcg.ravensburgerplay.com/events/856707",
+            "shop": "FUNtainment Berlin",
+            "official_name": "FUNtainment Berlin",
+            "address": "79-83 Frankfurter Allee, Berlin, BE, 10247, DE",
+            "date": "2026-09-05",
+            "title": "Angriff der Ranke! Set Championship",
+            "status": [
+              "Event Completed"
+            ],
+            "public_rank_data": true
+          },
+          {
+            "url": "https://tcg.ravensburgerplay.com/events/735933",
+            "shop": "Spieletastisch",
+            "official_name": "Spieletastisch",
+            "address": "21 Im Vogelsang, Schönaich, BW, 71101, DE",
+            "date": "2026-09-19",
+            "title": "Lorcana: Attack of the Vine! Set Championship",
+            "status": [
+              "Event Completed"
+            ],
+            "public_rank_data": true
+          },
+          {
+            "url": "https://tcg.ravensburgerplay.com/events/857240",
+            "shop": "Spel en Meer",
+            "official_name": "Spel en Meer",
+            "address": "12 Warande, Zoetermeer, ZH, 2711HZ, NL",
+            "date": "2026-09-19",
+            "title": "Lorcana Set Championship Attack of the Vine!",
+            "status": [
+              "Event Completed"
+            ],
+            "public_rank_data": true
+          },
+          {
+            "url": "https://tcg.ravensburgerplay.com/events/807225",
+            "shop": "Welpie Toys",
+            "official_name": "Welpie Toys (Corio Center)",
+            "address": "2 Oude Kerkstraat, Heerlen, LI, 6412XG, NL",
+            "date": "2026-09-13",
+            "title": "Welpie Toys -- Sunday Morning Attack of the Vine! Set Championship",
+            "status": [
+              "Event Completed"
+            ],
+            "public_rank_data": true
+          },
+          {
+            "url": "https://tcg.ravensburgerplay.com/events/775545",
+            "shop": "Side7",
+            "official_name": "Side7",
+            "address": "Van Boetzelaerstraat 10B, 2406 BG Alphen aan den Rijn, Netherlands",
+            "date": "2026-09-05",
+            "title": "Saturday Afternoon Attack of the Vine! Set Championship",
+            "status": [
+              "Event Completed"
+            ],
+            "public_rank_data": true
+          }
+        ]
+      },
+      "store_checks": [
+        {
+          "id": 52,
+          "winkel": "The Happy Halfling",
+          "url": "https://thehappyhalfling.com/",
+          "status": "onbekend",
+          "eigen_site": true,
+          "poging": true
+        },
+        {
+          "id": 39,
+          "winkel": "Hoge Ogen",
+          "url": "https://hogeogen-alphen.nl/",
+          "status": "onbekend",
+          "eigen_site": true,
+          "poging": true
+        },
+        {
+          "id": 33,
+          "winkel": "Dobbel & Dwars",
+          "url": "https://dobbelendwars.nl/",
+          "status": "onbekend",
+          "eigen_site": true,
+          "poging": true
+        },
+        {
+          "id": 29,
+          "winkel": "De Schildknaap",
+          "url": "https://deschildknaap.nl/",
+          "status": "onbekend",
+          "eigen_site": true,
+          "poging": true
+        },
+        {
+          "id": 37,
+          "winkel": "Halte 13",
+          "url": "https://halte13.nl/",
+          "status": "onbekend",
+          "eigen_site": true,
+          "poging": true
+        },
+        {
+          "id": 43,
+          "winkel": "Spellcast",
+          "url": "https://www.spellcast.nl/",
+          "status": "onbekend",
+          "eigen_site": true,
+          "poging": true
+        },
+        {
+          "id": 40,
+          "winkel": "It’s all Fun and Games",
+          "url": "https://itsallfunandgames.nl/",
+          "status": "onbekend",
+          "eigen_site": true,
+          "poging": true
+        },
+        {
+          "id": 32,
+          "winkel": "De Zilveren Vos",
+          "url": "https://www.dezilverenvos.nl/",
+          "status": "onbekend",
+          "eigen_site": true,
+          "poging": true
+        },
+        {
+          "id": 20,
+          "winkel": "Bordspelers",
+          "url": "https://www.magicers.nl/home",
+          "status": "onbekend",
+          "eigen_site": true,
+          "poging": true
+        },
+        {
+          "id": 2,
+          "winkel": "GameForce",
+          "url": "https://www.gameforce.nl/",
+          "status": "onbekend",
+          "eigen_site": true,
+          "poging": true
+        }
+      ],
+      "additional_product_checks": [
+        {
+          "url": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng.js",
+          "available": false,
+          "gtin": "4005555051169"
+        },
+        {
+          "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+          "available": false,
+          "price_status": "placeholder"
+        }
+      ],
+      "database": {
+        "rows": 220,
+        "p0_unique_ids": 59,
+        "sha256": "c9ef815c4f1a1a78a274ab0d6ae9adde05de3f3cb16ba9db0138a5b0b10ac815"
+      },
+      "limitations": "EU allocation, German and Belgian checkout evidence, and the remaining nine historical events are open. The ten merchant scans returned unresolved product status. No purchases, real test notifications or production deployment.",
+      "ci": {
+        "run": 46193262047,
+        "jobs_passed": 6,
+        "offline_tests": 98,
+        "snapshot_byte_comparison": "passed"
+      }
+    },
+    {
+      "batch": "005Q",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "OP-12",
+        "ID-07",
+        "ID-08"
+      ],
+      "planned": "Verify the nine remaining Play Hub candidates, review unresolved NL/DE/BE merchant routes, and confirm Dutch shipping and iDEAL/Wero using public store evidence without state-changing checkout actions. Archive only verified outcomes.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ]
