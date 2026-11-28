@@ -258,7 +258,10 @@ def inspect_store(store):
         if EXACT.search(page.title) and COLLECTOR.search(page.title) and PACKS.search(visible) and ENGLISH.search(visible):
             if re.search(r"prijs en voorraad volgen|prijs en voorraad worden toegevoegd|preis und verfügbarkeit stehen noch nicht fest|bald verfügbar",visible,re.I):
                 return result | {"status":"binnenkort","actieve_bestelknop":False}
-        offers = list(offers_for(page))
+        identity = bool(EXACT.search(page.title) and COLLECTOR.search(page.title) and PACKS.search(visible) and ENGLISH.search(visible))
+        offers = list(offers_for(page)) if identity else []
+        if identity:
+            result.update(product_title=page.title, product_identity_text="12 Collector Boosters English")
         for offer in offers:
             availability = str(offer["availability"]).split("/")[-1].lower()
             price = offer.get("price")
