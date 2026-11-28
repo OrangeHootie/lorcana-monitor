@@ -318,3 +318,29 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(monitor.confidence_level(positive),5)
         self.assertLess(monitor.confidence_level(positive|{"bewijs_conflict":True}),5)
         self.assertEqual(monitor.apply_shipping(positive.copy(),"NL_geen_verzending")["status"],"kans_onvolledig")
+
+    def test_final_positive_gate(self):
+        import monitor, tempfile
+        from unittest.mock import patch
+        from datetime import datetime, timezone
+        store={"id":999,"domein":"example.org","fysieke_lgs_status":"ja","verzendclassificatie":"NL_bevestigd"}
+        url="https://example.org/products/inkdark-collector-booster-box"
+        row=monitor.apply_fetch(store,{"id":999,"status":"onbekend"},[{"url":url,"title":"Into the Inkdark Collector Booster Box","text":"English 12 Collector Boosters add to cart"}])
+        row.update(prijs="99.95",valuta="EUR",actieve_bestelknop=True,verzending_nederland_bevestigd=True,onafhankelijk_bevestigd=True)
+        self.assertEqual(monitor.finalize_order_status(row.copy(),store)["status"],"kans_open")
+        for key in ("eigen_site","product_title","product_identity_text","prijs","valuta","actieve_bestelknop","verzending_nederland_bevestigd","onafhankelijk_bevestigd"):
+            with self.subTest(key=key):
+                missing=row.copy()
+                del missing[key]
+                self.assertEqual(monitor.finalize_order_status(missing,store)["status"],"kans_onvolledig")
+        for key in ("bewijs_conflict","wachtlijst","verzendbeperking"):
+            self.assertEqual(monitor.finalize_order_status(row|{key:True},store)["status"],"kans_onvolledig")
+        for key in ("fysieke_lgs_status","verzendclassificatie"):
+            self.assertEqual(monitor.finalize_order_status(row.copy(),store|{key:"onbekend"})["status"],"kans_onvolledig")
+        for price in ("NaN","Infinity","0","-1"):
+            self.assertEqual(monitor.finalize_order_status(row|{"prijs":price},store)["status"],"kans_onvolledig")
+        with tempfile.TemporaryDirectory() as d:
+            journal=Path(d)/"signals.jsonl"
+            with patch.object(monitor,"SIGNAL_JOURNAL",journal), patch("supabase_storage.persist"):
+                monitor.record_signal(monitor.finalize_order_status(row.copy(),store),datetime.now(timezone.utc))
+            self.assertEqual(json.loads(journal.read_text())["status"],"kans_open")
