@@ -253,7 +253,7 @@ def inspect_store(store):
             errors.append("Browsercontrole")
             continue
         result |= {"eigen_site": True, "status": "onbekend", "url": final_url}
-        if EXACT.search(page.title) and COLLECTOR.search(page.title) and re.search(r"join (?:the )?waiting list|join waitlist|warteliste|wachtlijst",visible,re.I):
+        if EXACT.search(page.title) and COLLECTOR.search(page.title) and PACKS.search(visible) and ENGLISH.search(visible) and re.search(r"join (?:the )?waiting list|join waitlist|warteliste|wachtlijst",visible,re.I):
             return result | {"status":"binnenkort","wachtlijst":True,"actieve_bestelknop":False}
         if EXACT.search(page.title) and COLLECTOR.search(page.title) and PACKS.search(visible) and ENGLISH.search(visible):
             if re.search(r"prijs en voorraad volgen|prijs en voorraad worden toegevoegd|preis und verfügbarkeit stehen noch nicht fest|bald verfügbar",visible,re.I):
@@ -624,8 +624,10 @@ def make_stores():
             known = host(evidence)
         observed = cached.get(index, {})
         observed_url = observed.get("url", "") if observed.get("winkel") == row["winkel"] and observed.get("land") == row["land"] else ""
+        aliases = ["https://cardcosmos.de/en-eu/products/disney-lorcana-into-the-inklands-collector-booster-box-english"] if known == "cardcosmos.de" else []
         options = [
             row["zoekroute_product"],
+            *aliases,
             observed_url,
             row["productcontrole_url"],
             row["zoekroute_webshop"],
