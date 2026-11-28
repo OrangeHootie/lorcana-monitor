@@ -747,6 +747,33 @@ def apply_shipping(result, classification):
     return result
 
 
+def finalize_order_status(result, store):
+    """Fail closed: only explicit, complete read-only evidence permits promotion."""
+    from decimal import Decimal, InvalidOperation
+    try:
+        price = Decimal(str(result.get("prijs")))
+        valid_price = price.is_finite() and price > 0
+    except (InvalidOperation, ValueError):
+        valid_price = False
+    url = result.get("url", "")
+    valid = (
+        result.get("eigen_site") is True
+        and bool(store.get("domein")) and same_site(store["domein"], host(url))
+        and product_url_allowed(url)
+        and bool(EXACT.search(result.get("product_title", "")))
+        and bool(COLLECTOR.search(result.get("product_title", "")))
+        and result.get("product_identity_text") == "12 Collector Boosters English"
+        and valid_price and result.get("valuta") == "EUR"
+        and store.get("fysieke_lgs_status") == "ja"
+        and store.get("verzendclassificatie") == "NL_bevestigd"
+        and all(result.get(k) is True for k in ("actieve_bestelknop", "verzending_nederland_bevestigd", "onafhankelijk_bevestigd"))
+        and not any(result.get(k) for k in ("bewijs_conflict", "wachtlijst", "verzendbeperking"))
+    )
+    if result.get("status") in {"kans_open", "kans_onvolledig"}:
+        result["status"] = "kans_open" if valid else "kans_onvolledig"
+    return result
+
+
 def confidence_level(result):
     status=result.get("status")
     if status in {"kans_open","kans_onvolledig"}:
@@ -897,6 +924,7 @@ def main():
                 if row["fysieke_lgs_status"] != "ja" and row["status"] == "kans_open":
                     row["status"] = "kans_onvolledig"
                 apply_shipping(row, store.get("verzendclassificatie"))
+                finalize_order_status(row, store)
                 row["betrouwbaarheid"] = confidence_level(row)
                 row["checked_at"] = datetime.now(timezone.utc).isoformat()
                 results.append(row)
