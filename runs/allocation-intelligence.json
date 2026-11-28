@@ -46,5 +46,17 @@
       "status": "merchant_explicitly_does_not_sell_collectors",
       "checked": "2026-11-28"
     }
-  ]
+  ],
+  "merchant_pause": {
+    "url": "https://www.thegreatilluminary.nl/",
+    "observed_date": "2026-11-28",
+    "scope": "Lorcana preorders temporarily paused",
+    "exclude_from_monitor": false
+  },
+  "comparator_caution": {
+    "url": "https://restockhero.eu/en/price-comparison/disney-lorcana/into-the-inkdark-collector-booster-box-922981",
+    "reported_update": "2026-11-20",
+    "conflicting_pack_count": true,
+    "stock_confirmation": false
+  }
 }
