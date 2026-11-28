@@ -18,3 +18,13 @@ class CoverageTests(unittest.TestCase):
         before, after = [15 * bool(r.get("championship_gehouden_datum")) for r in rows], [championship_score(r) for r in linked]
         print("OFFLINE_COVERAGE", len(ids), len(p0), "score_changed", sum(a != b for a,b in zip(before,after)), "old_total", sum(before), "new_total", sum(after), "unresolved", len(unresolved))
         self.assertTrue(all(s in (0,5) for s in after))
+
+    def test_persistent_unresolved(self):
+        import tempfile
+        from organized_play import write_unresolved
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "unresolved.json"
+            write_unresolved(path, [{"event_id": "123"}])
+            self.assertEqual(json.loads(path.read_text())["records"], [{"event_id": "123"}])
+            write_unresolved(path, [])
+            self.assertEqual(json.loads(path.read_text())["records"], [])
