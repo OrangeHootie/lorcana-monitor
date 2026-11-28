@@ -915,6 +915,50 @@ def store_priority(store):
     return (store.get("prioriteit") != "P0", -allocation_score(store))
 
 
+def follow_comparator_leads(stores, discovery):
+    """Bounded read-only discovery; only known merchant domains, never stock proof."""
+    comparator_hosts = {"restockhero.eu", "tcgping.com", "lorcanacompare.com"}
+    known = {s["domein"] for s in stores if s.get("domein")}
+    seen = set()
+    leads = []
+    def read(url):
+        safe_read_url(url)
+        return read_page(url)
+    for row in discovery:
+        source = row.get("source_url", "")
+        if not any(same_site(h, host(source)) for h in comparator_hosts):
+            continue
+        for url in row.get("kandidaat_urls", [])[:3]:
+            if not same_site(host(source), host(url)) or url in seen or len(seen) >= 9:
+                continue
+            seen.add(url)
+            try:
+                final, page = read(url)
+                for link in list(dict.fromkeys(urljoin(final, x) for x in page.links))[:100]:
+                    if len(leads) >= 12:
+                        return leads
+                    if link in seen or len(seen) >= 21 or not candidate_route(link) or not any(same_site(h, host(link)) for h in known):
+                        continue
+                    if any(same_site(h, host(link)) for h in comparator_hosts):
+                        continue
+                    seen.add(link)
+                    try:
+                        target, product = read(link)
+                        visible = " ".join(product.visible)
+                        if not any(same_site(h, host(target)) for h in known) or not same_site(host(link), host(target)):
+                            continue
+                        if not (EXACT.search(product.title) and COLLECTOR.search(product.title) and PACKS.search(visible) and ENGLISH.search(visible)):
+                            continue
+                        if any(x["url"] == target for x in leads):
+                            continue
+                        leads.append({"url": target, "source_url": source, "comparator_url": final, "checked_at": datetime.now(timezone.utc).isoformat(), "productidentiteit": True, "evidence_class": "discovery_only", "onafhankelijk_bevestigd": False})
+                    except Exception:
+                        continue
+            except Exception:
+                continue
+    return leads
+
+
 def attach_discovered_routes(stores, discovery):
     """Only attach same-domain product leads; never treat discovery as stock proof."""
     urls = list(dict.fromkeys(u for r in discovery for u in [r.get("url",""), *r.get("kandidaat_urls", [])] if candidate_route(u)))
