@@ -820,6 +820,8 @@ def main():
                 except OSError:
                     print("WARNING: Signal journal unavailable; continuing scan")
     results.sort(key=lambda row: row["id"])
+    from supabase_storage import persist
+    storage_status = persist("shop_state", [{"shop_id":r["id"],"status":r["status"],"product_url":r.get("url"),"checked_at":r.get("checked_at",started.isoformat()),"evidence":r} for r in results])
     try:
         update_route_cache(results)
     except OSError:
@@ -827,6 +829,7 @@ def main():
     summary = {
         "onafhankelijke_productbronnen": discovery,
         "winkels_met_nieuwe_zoekroute": linked,
+        "supabase_storage": storage_status,
         "productstatus_bekend": sum(row["status"] in {"uitverkocht","binnenkort","kans_open"} for row in results),
         "onbeslist": sum(row["status"] in {"onbekend","technische_fout","geen_route","kans_onvolledig"} for row in results),
         "start_utc": started.isoformat(),
