@@ -13,7 +13,7 @@ class CoverageTests(unittest.TestCase):
         evidence = json.loads(Path("organized_play_evidence.json").read_text())["stores"]
         linked, unresolved = link_evidence(rows, evidence)
         self.assertEqual(sorted(int(r["winkel_id"]) for r in linked), ids)
-        self.assertEqual(sorted(int(r["winkel_id"]) for r in linked if r["fysieke_lgs_status"] == "ja"), p0)
+        self.assertEqual(sorted(int(r["winkel_id"]) for r in linked if r["controleprioriteit"] == "P0"), p0)
         self.assertEqual(rows, [{k:v for k,v in r.items() if k != "organized_play_evidence"} for r in linked])
         before, after = [15 * bool(r.get("championship_gehouden_datum")) for r in rows], [championship_score(r) for r in linked]
         print("OFFLINE_COVERAGE", len(ids), len(p0), "score_changed", sum(a != b for a,b in zip(before,after)), "old_total", sum(before), "new_total", sum(after), "unresolved", len(unresolved))
@@ -82,7 +82,7 @@ class CoverageTests(unittest.TestCase):
         missing = {int(r["winkel_id"]): r for r in rows if int(r["winkel_id"]) not in {s["id"] for s in stores}}
         self.assertEqual(set(missing), {11})
         self.assertEqual(missing[11]["winkel"], "Brothers in Cards")
-        self.assertEqual(missing[11]["fysieke_lgs_status"], "nee")
+        self.assertEqual(missing[11]["controleprioriteit"], "uitgesloten")
         self.assertEqual(sum(s["prioriteit"] == "P0" for s in stores), 59)
 
     def test_hard_process_crash_restart(self):
