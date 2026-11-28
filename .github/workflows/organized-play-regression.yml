@@ -160,6 +160,8 @@ jobs:
           with patch.object(monitor.Path, "read_text", selected):
               rows = monitor.scan_discovery_sources()
           print("COMPARATOR_LIVE", json.dumps(rows, ensure_ascii=False))
+          leads = monitor.follow_comparator_leads(list(monitor.make_stores()), rows)
+          print("COMPARATOR_FOLLOWUP", json.dumps(leads, ensure_ascii=False))
           assert len(rows) == 3
           assert all(r["evidence_class"] == "discovery_only" and not r["onafhankelijk_bevestigd"] for r in rows)
           assert all(len(r.get("kandidaat_urls", [])) == len(set(r.get("kandidaat_urls", []))) for r in rows)
