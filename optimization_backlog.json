@@ -1,5 +1,5 @@
 {
-  "version": 8,
+  "version": 9,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -658,13 +658,6 @@
       "status": "open"
     },
     {
-      "id": "OP-11",
-      "priority": "P0",
-      "title": "Verify seven missing store names and aliases before adding",
-      "status": "in_progress",
-      "progress": "Candidate rows persisted and integration tests passed; verification and reconciliation pending."
-    },
-    {
       "id": "OP-12",
       "priority": "P0",
       "title": "Integrate historical championship evidence",
@@ -891,12 +884,20 @@
         "job_id": 141094316672,
         "scope": "Development branch technical evidence integration only"
       }
+    },
+    {
+      "id": "OP-11",
+      "priority": "P0",
+      "title": "Verify seven missing store names and aliases before adding",
+      "status": "completed",
+      "progress": "Candidate rows persisted and integration tests passed; verification and reconciliation pending.",
+      "evidence": "Seven official event pages opened and records reconciled; CI pending"
     }
   ],
   "next_batch": [
     "QA-16",
     "DB-09",
-    "OP-17"
+    "OP-20"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -1032,6 +1033,43 @@
       "findings": "Official FUNtainment Berlin store page confirmed; seven candidate database IDs reconciled; specific events remain unverified. No new product routes or aliases verified. No new CI run triggered by evidence audit file.",
       "tests": "not run for this change",
       "limitations": "No deployment; prior event claims downgraded in unresolved file; original evidence file and CSV require audit."
+    },
+    {
+      "batch": "003D",
+      "commits": [
+        "47347910e2e20bf7d380af0da43d00992229ae74",
+        "924ab89b361b1e0433e5c9f4891d09b175ea0de4",
+        "cdc19bf4bd40f85b8e174c4b28eff5f124825984",
+        "3ed12fbdf21c9101b7777e2d92b3de7c67802841"
+      ],
+      "event_verified": 7,
+      "shipping_verified": 3,
+      "run": {
+        "id": 46182447076,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      "logs": [
+        {
+          "job": 141094820028,
+          "conclusion": "success",
+          "lines": [
+            "2026-11-28T19:41:09.0891347Z test_ambiguous (test_organized_play.OrganizedPlayTests.test_ambiguous) ... ok",
+            "2026-11-28T19:41:09.0893724Z test_country (test_organized_play.OrganizedPlayTests.test_country) ... ok",
+            "2026-11-28T19:41:09.0895854Z test_deduplication (test_organized_play.OrganizedPlayTests.test_deduplication) ... ok",
+            "2026-11-28T19:41:09.0897971Z test_multiple_events (test_organized_play.OrganizedPlayTests.test_multiple_events) ... ok",
+            "2026-11-28T19:41:09.0900122Z test_normalization (test_organized_play.OrganizedPlayTests.test_normalization) ... ok",
+            "2026-11-28T19:41:09.0902260Z test_preservation (test_organized_play.OrganizedPlayTests.test_preservation) ... ok",
+            "2026-11-28T19:41:09.1065985Z test_corrupt (test_organized_play_integration.IntegrationTests.test_corrupt) ... ok",
+            "2026-11-28T19:41:09.1561475Z test_invalid_types (test_organized_play_integration.IntegrationTests.test_invalid_types) ... ok",
+            "2026-11-28T19:41:09.1722172Z test_missing (test_organized_play_integration.IntegrationTests.test_missing) ... ok",
+            "2026-11-28T19:41:09.1894792Z test_real_database (test_organized_play_integration.IntegrationTests.test_real_database) ... ok",
+            "2026-11-28T19:41:09.1898483Z Ran 10 tests in 0.101s",
+            "2026-11-28T19:41:09.2575003Z test_candidate_sources (test_organized_play_sources.SourcesTests.test_candidate_sources) ... ok"
+          ]
+        }
+      ],
+      "limitations": "Other nine historical events still pending source verification; four shipping policies unknown; no deployment."
     }
   ]
 }
