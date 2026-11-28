@@ -446,3 +446,20 @@ class CoverageTests(unittest.TestCase):
             self.assertTrue(row["nader_verifieren"])
             self.assertTrue(row["checked_at"])
             self.assertNotEqual(row["status"],"kans_open")
+
+    def test_comparator_followup(self):
+        import monitor
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        source = "https://tcgping.com/game/lorcana"
+        internal = "https://tcgping.com/product/into-the-inkdark-collector-booster-box"
+        merchant = "https://example.org/products/into-the-inkdark-collector-booster-box"
+        bad = merchant+"?add-to-cart=1"
+        pages = {internal: SimpleNamespace(links=[merchant, merchant, bad, "https://unknown.org/products/into-the-inkdark-collector-booster-box"]), merchant: SimpleNamespace(title="Into the Inkdark Collector Booster Box", visible=["English 12 Collector Boosters"])}
+        with patch.object(monitor,"read_page",side_effect=lambda u:(u,pages[u])) as read:
+            rows=monitor.follow_comparator_leads([{"domein":"example.org"}],[{"source_url":source,"kandidaat_urls":[internal,internal]}])
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0]["url"],merchant)
+        self.assertFalse(rows[0]["onafhankelijk_bevestigd"])
+        self.assertEqual(rows[0]["evidence_class"],"discovery_only")
+        self.assertEqual(read.call_count,2)
