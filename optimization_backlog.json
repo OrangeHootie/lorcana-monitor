@@ -1180,9 +1180,9 @@
     }
   ],
   "next_batch": [
-    "QA-20",
     "OP-17",
-    "API-12"
+    "ID-09",
+    "ID-04"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -2537,22 +2537,173 @@
       "batch": "005O",
       "commits": [
         "fd70b2b7386b07ea881deb7f7f437d6cc3321a16",
-        "d33c872407f0ca3e195696dd5a01ab7a38972001"
+        "d33c872407f0ca3e195696dd5a01ab7a38972001",
+        "f0b3e71a76492eece2713a2bfadfe909b6e88d78"
       ],
       "ci": {
         "run": 46192267034,
         "offline": 45,
-        "signal_fixture": "passed"
+        "signal_fixture": "passed",
+        "final_run": 46192806891,
+        "final_jobs_passed": 6,
+        "full_discovery_suite": 98,
+        "snapshot_byte_comparison": "passed"
       },
       "physical_evidence": [
         "https://www.magicers.nl/info/bedrijfsgegevens",
         "https://de-dondersteen.nl/pages/speelgoedwinkel-spellencafe-in-twente-de-dondersteen",
         "https://www.tabletopkingdom.nl/",
-        "https://www.gameforce.nl/",
-        "https://arlytrading.nl/winkel/events/pokemon-events/ticket-pokemon-challenge-september-arlytoys/"
+        "https://www.gameforce.nl/category/winkel/",
+        "https://arlytrading.nl/over-ons/"
       ],
       "csvExact": true,
-      "limitations": "Seven existing physical records corroborated by actual returned search content; browser job pending validation; actual Preorderchat delivery untested; optimization automation disabled."
+      "limitations": "No live comparator merchant route qualified. Browser extraction is wired to read-only development CI. Unknown or blocked shop results remain unresolved. Live Preorderchat delivery was not tested. No purchase or production deployment.",
+      "comparator_browser": {
+        "job": 141127234712,
+        "static_links": [
+          35,
+          36,
+          64
+        ],
+        "rendered_links": [
+          35,
+          36,
+          66
+        ],
+        "https_links_added_before_merchant_validation": [
+          0,
+          0,
+          1
+        ],
+        "validated_product_routes": 0
+      },
+      "store_checks": [
+        {
+          "id": 0,
+          "winkel": "Friends & Foes",
+          "url": "https://www.shopfriendsfoes.nl/",
+          "status": "onbekend",
+          "eigen_site": true,
+          "poging": true
+        },
+        {
+          "id": 4,
+          "winkel": "Comicasa",
+          "url": "https://www.comicasa.nl/",
+          "status": "onbekend",
+          "eigen_site": true,
+          "poging": true,
+          "fouten": [
+            "Webshop comicasa.nl: HTTP Error 503: Service Unavailable"
+          ]
+        },
+        {
+          "id": 9,
+          "winkel": "CardCosmos",
+          "url": "https://cardcosmos.de/en-eu/products/disney-lorcana-into-the-inklands-collector-booster-box-english",
+          "status": "binnenkort",
+          "eigen_site": true,
+          "poging": true
+        },
+        {
+          "id": 14,
+          "winkel": "4 Your Games",
+          "url": "https://4yourgames.nl/",
+          "status": "onbekend",
+          "eigen_site": true,
+          "poging": true
+        },
+        {
+          "id": 16,
+          "winkel": "Animerch",
+          "url": "https://animerch.nl/",
+          "status": "onbekend",
+          "eigen_site": true,
+          "poging": true
+        },
+        {
+          "id": 19,
+          "winkel": "Bonfire Collectibles",
+          "url": "https://www.bonfirecollectibles.com/",
+          "status": "onbekend",
+          "eigen_site": true,
+          "poging": true
+        },
+        {
+          "id": 21,
+          "winkel": "Bumblebeez",
+          "url": "https://bumblebeez.nl/shop/",
+          "status": "technische_fout",
+          "eigen_site": false,
+          "poging": true,
+          "fouten": [
+            "Webshop bumblebeez.nl: HTTP Error 403: Forbidden",
+            "Webshop bumblebeez.nl: HTTP Error 403: Forbidden",
+            "Webshop bumblebeez.nl: HTTP Error 403: Forbidden"
+          ]
+        },
+        {
+          "id": 23,
+          "winkel": "CollectorStore",
+          "url": "https://www.collectorstore.nl/product-categorie/trading-cards/meer-tcg/lorcana1/lorcana-edities/",
+          "status": "onbekend",
+          "eigen_site": true,
+          "poging": true,
+          "fouten": [
+            "Webshop collectorstore.nl: HTTP Error 403: Forbidden"
+          ]
+        },
+        {
+          "id": 26,
+          "winkel": "De Dobbelsteen",
+          "url": "https://dedobbelsteen.com/",
+          "status": "onbekend",
+          "eigen_site": true,
+          "poging": true
+        },
+        {
+          "id": 27,
+          "winkel": "De Dwalende Dwerg",
+          "url": "https://dedwalendedwerg.nl/",
+          "status": "onbekend",
+          "eigen_site": true,
+          "poging": true
+        }
+      ],
+      "heartbeat": {
+        "run": 46184227348,
+        "job": 141100396641,
+        "trigger": "one-off development heartbeat commit",
+        "observed_id": 11,
+        "observed_status": "onbekend",
+        "automatic_optimization": "paused"
+      },
+      "database": {
+        "rows": 220,
+        "p0_unique_ids": 59,
+        "sha256": "c9ef815c4f1a1a78a274ab0d6ae9adde05de3f3cb16ba9db0138a5b0b10ac815",
+        "byte_identical_to": "e7fa44745531188c36e19e9940cc6c07888737f2",
+        "verified_physical_ids": [
+          1,
+          2,
+          5,
+          17,
+          20,
+          180,
+          181
+        ]
+      }
+    },
+    {
+      "batch": "005P",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "OP-17",
+        "ID-09",
+        "ID-04"
+      ],
+      "planned": "Reconcile unresolved official event evidence and validate English Collector Booster Box identity with official SKU, barcode and pack count. Continue read-only checks of unresolved P0 shops. Archive only verified outcomes.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ]
 }
