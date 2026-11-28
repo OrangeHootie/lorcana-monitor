@@ -28,3 +28,26 @@ class CoverageTests(unittest.TestCase):
             self.assertEqual(json.loads(path.read_text())["records"], [{"event_id": "123"}])
             write_unresolved(path, [])
             self.assertEqual(json.loads(path.read_text())["records"], [])
+
+    def test_snapshot_failure_preserves_previous(self):
+        import tempfile
+        from unittest.mock import patch
+        from organized_play import write_unresolved
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "snapshot.json"
+            write_unresolved(path, [{"old": True}])
+            with patch("os.replace", side_effect=OSError("interrupted")):
+                with self.assertRaises(OSError):
+                    write_unresolved(path, [{"new": True}])
+            self.assertEqual(json.loads(path.read_text())["records"], [{"old": True}])
+            self.assertEqual(list(Path(d).iterdir()), [path])
+
+    def test_scan_order(self):
+        import monitor
+        stores = list(monitor.make_stores())
+        old = sorted(stores, key=lambda s: (s.get("prioriteit") != "P0", -(monitor.allocation_score(s) - championship_score(s) + 15 * bool(s.get("championship_gehouden_datum")))))
+        new = sorted(stores, key=monitor.store_priority)
+        self.assertEqual(sorted(s["id"] for s in old), sorted(s["id"] for s in new))
+        p0 = sum(s["prioriteit"] == "P0" for s in new)
+        self.assertTrue(all(s["prioriteit"] == "P0" for s in new[:p0]))
+        print("ORDER_METRIC", len(new), p0, "changed_positions", sum(a["id"] != b["id"] for a,b in zip(old,new)))
