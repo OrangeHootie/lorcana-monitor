@@ -12,6 +12,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   offline-tests:
     if: github.event.repository.private == false && github.ref == 'refs/heads/intelligence-3-public-signals'
@@ -29,3 +30,28 @@ jobs:
           python3 -m py_compile monitor.py organized_play.py
           python3 -m unittest -v test_organized_play test_organized_play_integration
           python3 -m unittest -v test_organized_play_sources test_organized_play_coverage
+      - name: Locate previous successful development snapshot
+        id: previous
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          id=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/organized-play-regression.yml/runs?branch=intelligence-3-public-signals&status=success&per_page=20" --jq '.workflow_runs[].id' | while read -r run; do
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts" --jq '.artifacts[] | select(.name=="offline-snapshot" and .expired==false) | .id' | grep -q .; then echo "$run"; break; fi
+          done)
+          echo "run=$id" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        if: steps.previous.outputs.run != ''
+        with:
+          name: offline-snapshot
+          run-id: ${{ steps.previous.outputs.run }}
+          github-token: ${{ github.token }}
+          path: recovered-snapshot
+      - name: Verify recovered fixture and save next snapshot
+        run: |
+          python3 -c 'import json,pathlib; p=pathlib.Path("recovered-snapshot/snapshot.json"); assert not p.exists() or json.loads(p.read_text()) == {"records":[{"fixture":True}]}; print("ARTIFACT_RECOVERY",p.exists())'
+          python3 -c 'from organized_play import write_unresolved; write_unresolved("ci-snapshot/snapshot.json",[{"fixture":True}])'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: offline-snapshot
+          path: ci-snapshot/snapshot.json
+          retention-days: 1
