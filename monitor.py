@@ -320,6 +320,8 @@ def inspect_store(store):
             currency = offer.get("priceCurrency")
             if availability in OPEN:
                 status = "kans_onvolledig"
+                if any(str(other["availability"]).split("/")[-1].lower() not in OPEN for other in offers):
+                    result["bewijs_conflict"] = True
                 return result | {"status": status, "prijs": price, "valuta": currency, "http_offer_url": final_url, "http_offer_availability": availability} | offer_shipping_evidence(offer, final_url)
         if offers and PACKS.search(visible) and ENGLISH.search(visible) and all(str(item["availability"]).split("/")[-1].lower() in CLOSED for item in offers):
             return result | {"status": "uitverkocht"}
@@ -777,6 +779,17 @@ def apply_shipping(result, classification):
     return result
 
 
+def finalize_scan_evidence(row, store):
+    apply_shipping(row, store.get("verzendclassificatie"))
+    # Independent read-only browser observation must agree with HTTP offer URL.
+    row["onafhankelijk_bevestigd"] = bool(row.get("browser_positief") and row.get("http_offer_url") and row.get("http_offer_url") == row.get("browser_evidence_url") == row.get("url") and row.get("http_offer_availability") in OPEN and not row.get("bewijs_conflict"))
+    if row.get("shipping_evidence_url") != row.get("url") or row.get("shipping_conflict"):
+        row["verzending_nederland_bevestigd"] = False
+    finalize_order_status(row, store)
+    row["betrouwbaarheid"] = confidence_level(row)
+    return row
+
+
 def finalize_order_status(result, store):
     """Fail closed: only explicit, complete read-only evidence permits promotion."""
     from decimal import Decimal, InvalidOperation
@@ -953,13 +966,7 @@ def main():
                 row.update(id=store["id"], winkel=store["winkel"], land=store["land"], fysieke_lgs_status=store["fysieke_lgs_status"], gedeeld_webshop_bewijs_van=group[0]["id"])
                 if row["fysieke_lgs_status"] != "ja" and row["status"] == "kans_open":
                     row["status"] = "kans_onvolledig"
-                apply_shipping(row, store.get("verzendclassificatie"))
-                # Independent read-only browser observation must agree with HTTP offer URL.
-                row["onafhankelijk_bevestigd"] = bool(row.get("browser_positief") and row.get("http_offer_url") and row.get("http_offer_url") == row.get("browser_evidence_url") == row.get("url") and row.get("http_offer_availability") in OPEN and not row.get("bewijs_conflict"))
-                if row.get("shipping_evidence_url") != row.get("url") or row.get("shipping_conflict"):
-                    row["verzending_nederland_bevestigd"] = False
-                finalize_order_status(row, store)
-                row["betrouwbaarheid"] = confidence_level(row)
+                finalize_scan_evidence(row, store)
                 row["checked_at"] = datetime.now(timezone.utc).isoformat()
                 results.append(row)
                 try:
