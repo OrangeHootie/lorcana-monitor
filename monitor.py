@@ -775,11 +775,12 @@ def record_signal(row, started):
 
 def allocation_score(store):
     """Heuristic scheduling score, not a probability or confirmed allocation."""
+    from organized_play import championship_score
     tier = (store.get("play_hub_niveau") or "").strip().casefold()
     routes = [store.get("url", ""), *store.get("fallback", [])]
     return ({"legendary": 40, "standard": 30, "welcome": 0}.get(tier, 0)
             + 25 * any(candidate_route(u) for u in routes)
-            + 15 * bool(store.get("championship_gehouden_datum"))
+            + championship_score(store)
             + 10 * (store.get("verzendclassificatie") == "NL_bevestigd"))
 
 
