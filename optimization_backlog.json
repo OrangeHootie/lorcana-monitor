@@ -1,5 +1,5 @@
 {
-  "version": 7,
+  "version": 8,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -705,7 +705,7 @@
       "id": "OP-14",
       "priority": "P0",
       "title": "Explicit store aliases",
-      "status": "open"
+      "status": "in_progress"
     },
     {
       "id": "OP-15",
@@ -768,6 +768,12 @@
       "id": "DB-10",
       "title": "Separate local stock from central warehouse stock",
       "priority": "P0",
+      "status": "open"
+    },
+    {
+      "id": "QA-16",
+      "priority": "P0",
+      "title": "Audit unsupported event and shipping claims in original evidence and CSV; require source verification",
       "status": "open"
     }
   ],
@@ -888,9 +894,9 @@
     }
   ],
   "next_batch": [
+    "QA-16",
     "DB-09",
-    "OP-17",
-    "OP-14"
+    "OP-17"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -1019,6 +1025,13 @@
         "after": 220
       },
       "limitations": "Seven candidate rows added; no aliases implemented; official event URLs not independently revalidated in this batch; shipping proof outstanding except Outpost and Cardinvestor; no production deployment."
+    },
+    {
+      "batch": "003C",
+      "commit": "a774a1408d36e65ad344b1f3fb05574f54b618fc",
+      "findings": "Official FUNtainment Berlin store page confirmed; seven candidate database IDs reconciled; specific events remain unverified. No new product routes or aliases verified. No new CI run triggered by evidence audit file.",
+      "tests": "not run for this change",
+      "limitations": "No deployment; prior event claims downgraded in unresolved file; original evidence file and CSV require audit."
     }
   ]
 }
