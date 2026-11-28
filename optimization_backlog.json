@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -60,7 +60,8 @@
       "id": "OP-10",
       "priority": "P0",
       "title": "Deduplicate integrate stores",
-      "status": "open"
+      "status": "in_progress",
+      "progress": "Standalone matching module and six unit tests verified; scanner integration and full database test pending."
     },
     {
       "id": "AL-01",
@@ -558,7 +559,8 @@
       "id": "QA-02",
       "priority": "P1",
       "title": "Integrate OP evidence",
-      "status": "open"
+      "status": "in_progress",
+      "progress": "Standalone matching module and six unit tests verified; scanner integration and full database test pending."
     },
     {
       "id": "QA-03",
@@ -637,12 +639,176 @@
       "priority": "P1",
       "title": "Measure retest",
       "status": "open"
+    },
+    {
+      "id": "QA-07",
+      "priority": "P1",
+      "title": "Audit existing functionality against backlog",
+      "status": "open"
+    },
+    {
+      "id": "API-11",
+      "priority": "P0",
+      "title": "Measure Shopify and WooCommerce effectiveness",
+      "status": "open"
+    },
+    {
+      "id": "ID-09",
+      "priority": "P0",
+      "title": "Collect and validate SKU and barcode evidence",
+      "status": "open"
+    },
+    {
+      "id": "KPI-06",
+      "priority": "P1",
+      "title": "Measure detection by API and search method",
+      "status": "open"
+    },
+    {
+      "id": "OP-11",
+      "priority": "P0",
+      "title": "Verify seven missing store names and aliases before adding",
+      "status": "open"
+    },
+    {
+      "id": "OP-12",
+      "priority": "P0",
+      "title": "Integrate historical championship evidence",
+      "status": "open"
+    },
+    {
+      "id": "OP-13",
+      "priority": "P0",
+      "title": "Assess five candidate stores for P0",
+      "status": "open"
+    },
+    {
+      "id": "DB-07",
+      "priority": "P0",
+      "title": "Resolve missing webshop domains",
+      "status": "open"
+    },
+    {
+      "id": "DB-08",
+      "priority": "P0",
+      "title": "Link branches and shared webshops",
+      "status": "open"
+    },
+    {
+      "id": "SCAN-07",
+      "priority": "P0",
+      "title": "Include Organized Play evidence in priority",
+      "status": "open"
+    },
+    {
+      "id": "SCAN-08",
+      "priority": "P0",
+      "title": "Honor curated control priority",
+      "status": "open"
+    },
+    {
+      "id": "QA-08",
+      "priority": "P0",
+      "title": "Regression test preservation of all stores",
+      "status": "open"
+    },
+    {
+      "id": "OP-14",
+      "priority": "P0",
+      "title": "Explicit store aliases",
+      "status": "open"
+    },
+    {
+      "id": "OP-15",
+      "priority": "P0",
+      "title": "Report ambiguous store matches",
+      "status": "open"
+    },
+    {
+      "id": "OP-16",
+      "priority": "P1",
+      "title": "Preserve multiple historical events per store",
+      "status": "open"
+    },
+    {
+      "id": "QA-09",
+      "priority": "P0",
+      "title": "Test country and branch name conflicts",
+      "status": "open"
+    },
+    {
+      "id": "QA-10",
+      "priority": "P0",
+      "title": "Integration test with full store database",
+      "status": "open"
+    },
+    {
+      "id": "QA-11",
+      "priority": "P0",
+      "title": "Test missing or corrupt evidence files",
+      "status": "open"
+    },
+    {
+      "id": "QA-12",
+      "priority": "P1",
+      "title": "Test conflicting event evidence",
+      "status": "open"
+    },
+    {
+      "id": "QA-13",
+      "priority": "P1",
+      "title": "Include Organized Play tests in GitHub regression workflow",
+      "status": "open"
     }
   ],
   "completed": [],
   "next_batch": [
     "QA-02",
-    "OP-10"
+    "QA-10",
+    "QA-11"
   ],
-  "notes": "Migrated from chat master list; existing implementation statuses require verification."
+  "notes": "Migrated from chat master list; existing implementation statuses require verification.",
+  "batch_history": [
+    {
+      "batch": "001D",
+      "date": "2026-11-28",
+      "commits": [
+        "a400f4b8280546916772649bb8eef233b2fe04f9",
+        "b1d427f81c34a5f411ad90ba2e73040997965e1c"
+      ],
+      "tests": {
+        "command": "python -m unittest -v test_organized_play",
+        "passed": 6,
+        "failed": 0,
+        "environment": "local Python; Git blob hashes matched",
+        "blobs": [
+          "0cddb372a2a9ccd805650be2d211d1dc8ebcac8c",
+          "21f42418e7a833365cda944a66a25200b6151ca5"
+        ]
+      },
+      "limitations": "Not integrated into monitor.py; event source authenticity not verified; full suite not run.",
+      "added_ids": [
+        "QA-07",
+        "API-11",
+        "ID-09",
+        "KPI-06",
+        "OP-11",
+        "OP-12",
+        "OP-13",
+        "DB-07",
+        "DB-08",
+        "SCAN-07",
+        "SCAN-08",
+        "QA-08",
+        "OP-14",
+        "OP-15",
+        "OP-16",
+        "QA-09",
+        "QA-10",
+        "QA-11",
+        "QA-12",
+        "QA-13"
+      ]
+    }
+  ]
 }
