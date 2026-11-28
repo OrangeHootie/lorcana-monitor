@@ -52,10 +52,25 @@ jobs:
           if test -f recovered-snapshot/organized-play-unresolved.json; then cp recovered-snapshot/organized-play-unresolved.json runs/organized-play-unresolved.json; fi
           python3 -c 'import monitor; from pathlib import Path; assert len(list(monitor.make_stores(snapshot=Path("runs/organized-play-unresolved.json")))) == 219'
           test -f runs/organized-play-unresolved.json
+      - name: Verify nonempty cross-run integrity fixture
+        run: |
+          set -eu
+          mkdir -p runs
+          if test -f recovered-snapshot/integrity.json; then
+            (cd recovered-snapshot && sha256sum -c integrity.sha256)
+            python3 -c 'import json; assert json.load(open("recovered-snapshot/integrity.json")) == {"records":[{"fixture":"cross-run-integrity","id":11}]}'
+            echo NONEMPTY_RECOVERY_VERIFIED
+          fi
+          python3 -c 'from organized_play import write_unresolved; write_unresolved("runs/integrity.json",[{"fixture":"cross-run-integrity","id":11}])'
+          (cd runs && sha256sum integrity.json > integrity.sha256)
+          if test -f recovered-snapshot/integrity.json; then cmp runs/integrity.json recovered-snapshot/integrity.json; fi
       - uses: actions/upload-artifact@v4
         with:
           name: scanner-snapshot
-          path: runs/organized-play-unresolved.json
+          path: |
+            runs/organized-play-unresolved.json
+            runs/integrity.json
+            runs/integrity.sha256
           if-no-files-found: error
           retention-days: 1
   p2-offline:
