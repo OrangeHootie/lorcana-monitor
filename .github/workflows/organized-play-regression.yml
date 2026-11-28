@@ -100,3 +100,37 @@ jobs:
       - name: Read public P2 shop pages without notifications
         run: |
           python3 -c 'import monitor; rows=monitor.scan_online_only(); assert [r["id"] for r in rows]==[11]; print("P2_LIVE",[(r["id"],r["status"],r.get("eigen_site")) for r in rows])'
+
+  live-browser-readonly:
+    if: github.event.repository.private == false && github.ref == 'refs/heads/intelligence-3-public-signals' && !startsWith(github.event.head_commit.message, 'P2 heartbeat:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      ENABLE_BROWSER: "1"
+      ENABLE_PRIORITY_TINYFISH: "0"
+      ENABLE_PAID_FALLBACK: "0"
+      TINYFISH_API_KEY: ""
+      FIRECRAWL_API_KEY: ""
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install open source browser
+        run: |
+          python3 -m pip install playwright
+          python3 -m playwright install chromium
+      - name: Read known public product page
+        run: |
+          python3 - <<'PY'
+          import monitor
+          url = "https://cardcosmos.nl/products/disney-lorcana-into-the-inklands-collector-booster-box-engels"
+          store = next(s for s in monitor.make_stores() if s["domein"] == "cardcosmos.nl")
+          store = dict(store, url=url, fallback=[], read_only_p2=True)
+          row = monitor.inspect_store(store)
+          print("LIVE_HTTP", row.get("status"), row.get("eigen_site"), row.get("fouten"))
+          row = monitor.browser_candidate(store, row)
+          row = monitor.finalize_scan_evidence(row, store)
+          print("LIVE_BROWSER", row.get("browser_poging"), row.get("status"), row.get("fouten"))
+          assert row.get("browser_poging") is True, "No successful browser observation"
+          assert row.get("onafhankelijk_bevestigd") is False
+          PY
