@@ -66,6 +66,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git restore -- lorcana_winkeldatabase.csv
           if [ -f runs/product-route-cache.json ]; then git add runs/product-route-cache.json; fi
+          if [ -f runs/positive-signals.jsonl ]; then git add runs/positive-signals.jsonl; fi
           git add runs/latest-direct.json runs/*-uurlijkse-preordercheck.csv
           if [ -f runs/latest-vercel.json ]; then git add runs/latest-vercel.json; fi
           if [ -f runs/latest-report.json ]; then git add runs/latest-report.json; fi
@@ -86,6 +87,7 @@ jobs:
         with:
           name: shop-audit-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
+            runs/positive-signals.jsonl
             runs/latest-direct.json
             runs/latest-vercel.json
             runs/latest-report.json
