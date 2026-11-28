@@ -757,9 +757,28 @@ def store_priority(store):
     return (store.get("prioriteit") != "P0", -allocation_score(store))
 
 
+def attach_discovered_routes(stores, discovery):
+    """Only attach same-domain product leads; never treat discovery as stock proof."""
+    urls = list(dict.fromkeys(u for r in discovery for u in [r.get("url",""), *r.get("kandidaat_urls", [])] if candidate_route(u)))
+    count = 0
+    for store in stores:
+        known = store.get("domein")
+        if not known:
+            continue
+        existing = [store["url"], *store["fallback"]]
+        added = [u for u in urls if same_site(known, host(u)) and u not in existing]
+        if added:
+            routes = list(dict.fromkeys(added[:3] + existing))
+            store["url"], store["fallback"] = routes[0], routes[1:]
+            count += 1
+    return count
+
+
 def main():
     started = datetime.now(timezone.utc)
     stores = list(make_stores())
+    discovery = scan_discovery_sources()
+    linked = attach_discovered_routes(stores, discovery)
     stores.sort(key=store_priority)
     def safe_inspect(store):
         try:
@@ -801,7 +820,8 @@ def main():
     except OSError:
         print("WARNING: Route cache unavailable; continuing report")
     summary = {
-        "onafhankelijke_productbronnen": scan_discovery_sources(),
+        "onafhankelijke_productbronnen": discovery,
+        "winkels_met_nieuwe_zoekroute": linked,
         "productstatus_bekend": sum(row["status"] in {"uitverkocht","binnenkort","kans_open"} for row in results),
         "onbeslist": sum(row["status"] in {"onbekend","technische_fout","geen_route","kans_onvolledig"} for row in results),
         "start_utc": started.isoformat(),
@@ -837,7 +857,9 @@ def main():
         writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
-    LATEST.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp = LATEST.with_suffix(".tmp")
+    tmp.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(LATEST)
     if not all(row["poging"] for row in results):
         print("WARNING: Onvolledige pogingdekking; behoud beschikbare signalen")
     print(f"Directe pogingen: {summary['direct_geprobeerd']}/{summary['totaal']}; eigen sites: {summary['eigen_sites']}; signalen: {len(summary['kansen_nader_verifieren'])}")
