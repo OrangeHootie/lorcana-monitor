@@ -1,5 +1,5 @@
 {
-  "version": 47,
+  "version": 48,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -2276,6 +2276,13 @@
         ]
       },
       "limitations": "Historical source claims in prior batches lack independently retrieved results in transcript; do not treat as verified. Notification filters and independent stock sources not audited. Heartbeat pending. Live job outcome only as recorded."
+    },
+    {
+      "batch": "005H",
+      "commit": "eff70317ff1ff3e21557ade7e6f762797a7502f2",
+      "failed_run": 46186692957,
+      "diagnosis": "StopIteration before browser; actual CSV store 9 uses cardcosmos.de, not .nl",
+      "limitations": "No new external source retrieval in this batch; prior source claims without returned evidence must not be treated as verified. Live CI pending; mutation guard and notification tests pending."
     }
   ]
 }
