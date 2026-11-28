@@ -1,5 +1,5 @@
 {
-  "version": 26,
+  "version": 27,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -768,18 +768,6 @@
       "title": "Calibrate announced versus held championship scheduling weights against actual allocation observations",
       "priority": "P1",
       "status": "open"
-    },
-    {
-      "id": "QA-20",
-      "title": "Hard process kill and restart snapshot recovery with cross-run retention",
-      "priority": "P1",
-      "status": "open"
-    },
-    {
-      "id": "API-12",
-      "title": "Benchmark platform parallelism and sitemap fallback with controlled fixture latency",
-      "priority": "P1",
-      "status": "open"
     }
   ],
   "completed": [
@@ -1003,6 +991,42 @@
       "evidence": {
         "run": 46183120462,
         "result": "27 tests passed; explicit exclusion verified"
+      }
+    },
+    {
+      "id": "QA-20",
+      "title": "Hard process kill and restart snapshot recovery with cross-run retention",
+      "priority": "P1",
+      "status": "completed",
+      "evidence": {
+        "run": 46183579792,
+        "lines": [
+          "2026-11-28T19:54:27.2220628Z Ran 16 tests in 0.064s",
+          "2026-11-28T19:54:27.3555322Z test_hard_process_crash_restart (test_organized_play_coverage.CoverageTests.test_hard_process_crash_restart) ... ok",
+          "2026-11-28T19:54:28.3235270Z Ran 18 tests in 1.051s",
+          "2026-11-28T19:54:28.3236085Z API_BENCHMARK 0.301 0.151 positive 1 false_positive 0",
+          "2026-11-28T19:54:28.3366760Z SITEMAP_BENCHMARK 0.301 0.151",
+          "2026-11-28T19:54:30.5465087Z SCANNER_ARTIFACT_RECOVERY True",
+          "2026-11-28T19:54:26.0813273Z Ran 2 tests in 0.083s"
+        ]
+      }
+    },
+    {
+      "id": "API-12",
+      "title": "Benchmark platform parallelism and sitemap fallback with controlled fixture latency",
+      "priority": "P1",
+      "status": "completed",
+      "evidence": {
+        "run": 46183579792,
+        "lines": [
+          "2026-11-28T19:54:27.2220628Z Ran 16 tests in 0.064s",
+          "2026-11-28T19:54:27.3555322Z test_hard_process_crash_restart (test_organized_play_coverage.CoverageTests.test_hard_process_crash_restart) ... ok",
+          "2026-11-28T19:54:28.3235270Z Ran 18 tests in 1.051s",
+          "2026-11-28T19:54:28.3236085Z API_BENCHMARK 0.301 0.151 positive 1 false_positive 0",
+          "2026-11-28T19:54:28.3366760Z SITEMAP_BENCHMARK 0.301 0.151",
+          "2026-11-28T19:54:30.5465087Z SCANNER_ARTIFACT_RECOVERY True",
+          "2026-11-28T19:54:26.0813273Z Ran 2 tests in 0.083s"
+        ]
       }
     }
   ],
@@ -1515,6 +1539,125 @@
           ]
         }
       ]
+    },
+    {
+      "batch": "004H",
+      "commits": [
+        "ba8f3b0714585f23ba7d23abe1c14803c43256e4",
+        "6c6e5893f9de34278d4a3b2f41a4bb9c88bd1da9",
+        "0955fb5b3d6e8abb552cb18555dc298e25605e5d"
+      ],
+      "evidence": [
+        {
+          "id": 46183733044,
+          "head": "0955fb5b3d6e8abb552cb18555dc298e25605e5d",
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "name": "p2-live-readonly",
+              "status": "completed",
+              "conclusion": "success",
+              "lines": [
+                "2026-11-28T19:56:15.9118938Z ##[group]Run python3 -c 'import monitor; rows=monitor.scan_online_only(); assert [r[\"id\"] for r in rows]==[11]; print(\"P2_LIVE\",[(r[\"id\"],r[\"status\"],r.get(\"eigen_site\")) for r in rows])'",
+                "2026-11-28T19:56:15.9120798Z \u001b[36;1mpython3 -c 'import monitor; rows=monitor.scan_online_only(); assert [r[\"id\"] for r in rows]==[11]; print(\"P2_LIVE\",[(r[\"id\"],r[\"status\"],r.get(\"eigen_site\")) for r in rows])'\u001b[0m",
+                "2026-11-28T19:56:17.7274335Z P2_LIVE [(11, 'onbekend', True)]"
+              ]
+            },
+            {
+              "name": "offline-tests",
+              "status": "completed",
+              "conclusion": "success",
+              "lines": [
+                "2026-11-28T19:56:18.5810201Z Ran 16 tests in 0.119s",
+                "2026-11-28T19:56:18.7766841Z test_hard_process_crash_restart (test_organized_play_coverage.CoverageTests.test_hard_process_crash_restart) ... ok",
+                "2026-11-28T19:56:19.3165385Z test_recovered_candidate_and_corrupt_source (test_organized_play_coverage.CoverageTests.test_recovered_candidate_and_corrupt_source) ... ok",
+                "2026-11-28T19:56:19.7911246Z Ran 19 tests in 1.142s",
+                "2026-11-28T19:56:19.7913271Z API_BENCHMARK 0.3 0.151 positive 1 false_positive 0",
+                "2026-11-28T19:56:19.7915473Z SITEMAP_BENCHMARK 0.301 0.151",
+                "2026-11-28T19:56:21.9399677Z SCANNER_ARTIFACT_RECOVERY True"
+              ]
+            },
+            {
+              "name": "p2-offline",
+              "status": "completed",
+              "conclusion": "success",
+              "lines": [
+                "2026-11-28T19:56:17.9529449Z Ran 2 tests in 0.101s"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 46183719743,
+          "head": "6c6e5893f9de34278d4a3b2f41a4bb9c88bd1da9",
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "name": "p2-live-readonly",
+              "status": "completed",
+              "conclusion": "success",
+              "lines": [
+                "2026-11-28T19:56:07.4744166Z ##[group]Run python3 -c 'import monitor; rows=monitor.scan_online_only(); assert [r[\"id\"] for r in rows]==[11]; print(\"P2_LIVE\",[(r[\"id\"],r[\"status\"],r.get(\"eigen_site\")) for r in rows])'",
+                "2026-11-28T19:56:07.4745403Z \u001b[36;1mpython3 -c 'import monitor; rows=monitor.scan_online_only(); assert [r[\"id\"] for r in rows]==[11]; print(\"P2_LIVE\",[(r[\"id\"],r[\"status\"],r.get(\"eigen_site\")) for r in rows])'\u001b[0m",
+                "2026-11-28T19:56:09.6604963Z P2_LIVE [(11, 'onbekend', True)]"
+              ]
+            },
+            {
+              "name": "p2-offline",
+              "status": "completed",
+              "conclusion": "success",
+              "lines": [
+                "2026-11-28T19:56:07.7978590Z Ran 2 tests in 0.087s"
+              ]
+            },
+            {
+              "name": "offline-tests",
+              "status": "completed",
+              "conclusion": "success",
+              "lines": [
+                "2026-11-28T19:56:09.3445672Z Ran 16 tests in 0.086s",
+                "2026-11-28T19:56:09.5062396Z test_hard_process_crash_restart (test_organized_play_coverage.CoverageTests.test_hard_process_crash_restart) ... ok",
+                "2026-11-28T19:56:10.4952849Z API_BENCHMARK 0.301 0.151 positive 1 false_positive 0",
+                "2026-11-28T19:56:10.4953915Z SITEMAP_BENCHMARK 0.301 0.151",
+                "2026-11-28T19:56:10.4969694Z Ran 18 tests in 1.093s",
+                "2026-11-28T19:56:12.8321054Z SCANNER_ARTIFACT_RECOVERY True"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 46183579792,
+          "head": "f776fccef04e4ce34c784b7548094f49e1bc8145",
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "name": "offline-tests",
+              "status": "completed",
+              "conclusion": "success",
+              "lines": [
+                "2026-11-28T19:54:27.2220628Z Ran 16 tests in 0.064s",
+                "2026-11-28T19:54:27.3555322Z test_hard_process_crash_restart (test_organized_play_coverage.CoverageTests.test_hard_process_crash_restart) ... ok",
+                "2026-11-28T19:54:28.3235270Z Ran 18 tests in 1.051s",
+                "2026-11-28T19:54:28.3236085Z API_BENCHMARK 0.301 0.151 positive 1 false_positive 0",
+                "2026-11-28T19:54:28.3366760Z SITEMAP_BENCHMARK 0.301 0.151",
+                "2026-11-28T19:54:30.5465087Z SCANNER_ARTIFACT_RECOVERY True"
+              ]
+            },
+            {
+              "name": "p2-offline",
+              "status": "completed",
+              "conclusion": "success",
+              "lines": [
+                "2026-11-28T19:54:26.0813273Z Ran 2 tests in 0.083s"
+              ]
+            }
+          ]
+        }
+      ],
+      "limitations": "External historical event and shipping claims not independently reverified; no hourly P2 schedule; live job success does not imply product reached."
     }
   ]
 }
