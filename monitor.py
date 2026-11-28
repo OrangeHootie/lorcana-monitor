@@ -813,6 +813,7 @@ def main():
                     row["status"] = "kans_onvolledig"
                 apply_shipping(row, store.get("verzendclassificatie"))
                 row["betrouwbaarheid"] = confidence_level(row)
+                row["checked_at"] = datetime.now(timezone.utc).isoformat()
                 results.append(row)
                 try:
                     record_signal(row, started)
