@@ -1,5 +1,5 @@
 {
-  "version": 14,
+  "version": 15,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -768,6 +768,18 @@
       "title": "Calibrate announced versus held championship scheduling weights against actual allocation observations",
       "priority": "P1",
       "status": "open"
+    },
+    {
+      "id": "QA-20",
+      "title": "Hard process kill and restart snapshot recovery with cross-run retention",
+      "priority": "P1",
+      "status": "open"
+    },
+    {
+      "id": "API-12",
+      "title": "Benchmark platform parallelism and sitemap fallback with controlled fixture latency",
+      "priority": "P1",
+      "status": "open"
     }
   ],
   "completed": [
@@ -985,9 +997,9 @@
     }
   ],
   "next_batch": [
-    "OP-17",
-    "DB-09",
-    "SCAN-07"
+    "QA-20",
+    "API-12",
+    "KPI-06"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -1264,6 +1276,21 @@
         "2026-11-28T19:45:14.6469688Z Ran 4 tests in 0.007s",
         "2026-11-28T19:45:14.6470623Z OFFLINE_COVERAGE 220 59 score_changed 20 old_total 60 new_total 100 unresolved 0"
       ]
+    },
+    {
+      "batch": "004A",
+      "commits": [
+        "07cd56233727ec5dab9b690d1340df46f68f5c4e",
+        "30b250b2518f54671f93c9fd2e18e45683857b20",
+        "26ebdd44ed04f981837438fbbf19d9e47c524eb2"
+      ],
+      "run": {
+        "id": 46182919050,
+        "status": "in_progress",
+        "conclusion": null
+      },
+      "logs": [],
+      "limitations": "No real network timing; sitemap remains fallback; simulated replace failure not process kill; snapshot local, cross-run retention not configured."
     }
   ]
 }
