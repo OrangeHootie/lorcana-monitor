@@ -1,5 +1,5 @@
 {
-  "version": 52,
+  "version": 53,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -1151,6 +1151,15 @@
       "status": "completed",
       "evidence": {
         "run": 46187331465
+      }
+    },
+    {
+      "id": "QA-COMPARATOR-FOLLOWUP-FIXTURE",
+      "title": "Bounded comparator follow-up fixture",
+      "status": "completed",
+      "evidence": {
+        "run": 46187529897,
+        "test": "test_comparator_followup ... ok"
       }
     }
   ],
@@ -2440,6 +2449,39 @@
         ]
       },
       "limitations": "Ten search queries executed; only two official domains supported four physical locations. Comparator links are internal, not merchant links. Notification chain untested; heartbeat pending; specific cf791df9 run not located; CSV commit CI pending."
+    },
+    {
+      "batch": "005M",
+      "commits": [
+        "1b35888e57c4bc541850f71cabc718b52a9b0cd0",
+        "51b04e70d75887e4976137741b2dd927f0a562f2",
+        "2b104cf07d496bad2343a7bf56093b2634d31093",
+        "8692fc764de0e7eec689243a6256aafb47a92a20"
+      ],
+      "ci": {
+        "run": 46187529897,
+        "offline": 44,
+        "live": [
+          {
+            "job": "comparator-live-readonly",
+            "conclusion": "success",
+            "lines": [
+              "2026-11-28T20:39:34.2818359Z COMPARATOR_FOLLOWUP []"
+            ]
+          },
+          {
+            "job": "live-browser-readonly",
+            "conclusion": "success",
+            "lines": [
+              "2026-11-28T20:39:39.5531440Z LIVE_HTTP binnenkort True None",
+              "2026-11-28T20:39:39.5532203Z LIVE_BROWSER True binnenkort None"
+            ]
+          }
+        ],
+        "previous_csv_run": 46187368383
+      },
+      "csvExact": true,
+      "limitations": "No new external shop web calls or notification tests in this batch. Earlier unsupported physical claims require revalidation. Source config run not found. Heartbeat pending."
     }
   ]
 }
