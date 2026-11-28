@@ -1,5 +1,5 @@
 {
-  "version": 15,
+  "version": 16,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -1291,6 +1291,21 @@
       },
       "logs": [],
       "limitations": "No real network timing; sitemap remains fallback; simulated replace failure not process kill; snapshot local, cross-run retention not configured."
+    },
+    {
+      "batch": "004A-CI",
+      "run": 46182919050,
+      "job": 141096318413,
+      "conclusion": "success",
+      "lines": [
+        "2026-11-28T19:46:39.8118750Z Ran 16 tests in 0.115s",
+        "2026-11-28T19:46:39.9238314Z test_platform_parallel_and_false_positives (test_organized_play_coverage.CoverageTests.test_platform_parallel_and_false_positives) ... ok",
+        "2026-11-28T19:46:39.9409470Z test_scan_order (test_organized_play_coverage.CoverageTests.test_scan_order) ... ok",
+        "2026-11-28T19:46:39.9431170Z test_snapshot_failure_preserves_previous (test_organized_play_coverage.CoverageTests.test_snapshot_failure_preserves_previous) ... ok",
+        "2026-11-28T19:46:39.9435711Z Ran 7 tests in 0.065s",
+        "2026-11-28T19:46:39.9438406Z OFFLINE_COVERAGE 220 59 score_changed 20 old_total 60 new_total 100 unresolved 0",
+        "2026-11-28T19:46:39.9440292Z ORDER_METRIC 219 59 changed_positions 198"
+      ]
     }
   ]
 }
