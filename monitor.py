@@ -601,6 +601,11 @@ def read_csv(path):
 
 def make_stores():
     trial = {int(row["winkel_id"]): row for row in read_csv(TRIAL)}
+    # Reuse observed product routes without modifying curated database.
+    try:
+        cached = {int(r["id"]): r for r in json.loads(Path("runs/latest-direct.json").read_text(encoding="utf-8"))["winkels"] if r.get("eigen_site") and candidate_route(r.get("url", ""))}
+    except (OSError, ValueError, KeyError, TypeError):
+        cached = {}
     for position, row in enumerate(read_csv(DATABASE)):
         if row["land"] not in {"NL", "DE", "BE"}:
             continue
@@ -614,8 +619,11 @@ def make_stores():
         evidence = previous.get("bron_url", "")
         if not known and previous.get("controle") == "Eigen site geraadpleegd":
             known = host(evidence)
+        observed = cached.get(index, {})
+        observed_url = observed.get("url", "") if observed.get("winkel") == row["winkel"] and observed.get("land") == row["land"] else ""
         options = [
             row["zoekroute_product"],
+            observed_url,
             row["productcontrole_url"],
             row["zoekroute_webshop"],
             row["zoekroute_sitemap"],
