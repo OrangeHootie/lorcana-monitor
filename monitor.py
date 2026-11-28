@@ -727,6 +727,18 @@ def scan_discovery_sources():
         return list(executor.map(check, json.loads(source.read_text(encoding="utf-8"))["sources"]))
 
 
+SIGNAL_JOURNAL = Path("runs/positive-signals.jsonl")
+
+
+def record_signal(row, started):
+    if row.get("status") not in {"kans_open", "kans_onvolledig"}:
+        return
+    event = {**row, "scan_start_utc": started.isoformat(),
+             "detected_utc": datetime.now(timezone.utc).isoformat()}
+    with SIGNAL_JOURNAL.open("a", encoding="utf-8") as handle:
+        handle.write(json.dumps(event, ensure_ascii=False) + "\n")
+
+
 def main():
     started = datetime.now(timezone.utc)
     stores = list(make_stores())
@@ -748,9 +760,7 @@ def main():
             return {k:store[k] for k in ("id","winkel","land","url")} | {"poging":False,"eigen_site":False,"status":"technische_fout","fouten":[type(error).__name__]}
     groups = group_webshops(stores)
     from concurrent.futures import as_completed
-    from telegram_alert import alert_candidate
     results = []
-    sent = set()
     with ThreadPoolExecutor(max_workers=12) as executor:
         pending = {executor.submit(safe_inspect, g[0]): g for g in groups.values()}
         for future in as_completed(pending):
@@ -764,11 +774,14 @@ def main():
                 row["betrouwbaarheid"] = confidence_level(row)
                 results.append(row)
                 try:
-                    alert_candidate(row, sent)
-                except Exception:
-                    print("WARNING: Telegram alert failed; continuing scan")
+                    record_signal(row, started)
+                except OSError:
+                    print("WARNING: Signal journal unavailable; continuing scan")
     results.sort(key=lambda row: row["id"])
-    update_route_cache(results)
+    try:
+        update_route_cache(results)
+    except OSError:
+        print("WARNING: Route cache unavailable; continuing report")
     summary = {
         "onafhankelijke_productbronnen": scan_discovery_sources(),
         "productstatus_bekend": sum(row["status"] in {"uitverkocht","binnenkort","kans_open"} for row in results),
