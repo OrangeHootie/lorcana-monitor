@@ -1,5 +1,5 @@
 {
-  "version": 43,
+  "version": 44,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -2094,6 +2094,49 @@
       ],
       "event_quarantine_commit": "b386424223d4f24ee80064a6422df1db30e0d6b6",
       "limitations": "Full HTTP pipeline, mismatch test and other historical files pending; event quarantine CI not yet verified."
+    },
+    {
+      "batch": "005A",
+      "previous_failed_run": 46185589742,
+      "commits": [
+        "07f35abc6ae313676212b3a835d4241a1a1d3293",
+        "ba193111f5d6c4e675b6357e66d915f9de3a55bd",
+        "c7b86a208a7e04c86cd02e4e9e432edd5aaedc2d"
+      ],
+      "sources": [
+        {
+          "ids": [
+            27
+          ],
+          "url": "https://dedwalendedwerg.nl/pages/adres-en-openingstijden"
+        },
+        {
+          "ids": [
+            27
+          ],
+          "url": "https://dedwalendedwerg.nl/policies/shipping-policy"
+        },
+        {
+          "ids": [
+            5,
+            180,
+            181
+          ],
+          "url": "https://tabletopkingdom.nl/"
+        }
+      ],
+      "ci": {
+        "id": 46185779086,
+        "status": "completed",
+        "conclusion": "success",
+        "logs": [
+          "2026-11-28T20:19:26.8734672Z Ran 2 tests in 0.118s",
+          "2026-11-28T20:19:30.7381784Z Ran 16 tests in 0.074s",
+          "2026-11-28T20:19:31.8684040Z Ran 22 tests in 1.076s",
+          "2026-11-28T20:19:35.4055281Z BYTE_COMPARISON_OK"
+        ]
+      },
+      "limitations": "Full HTTP-to-signal fixture pending; only four physical locations independently retrieved; CSV IDs and routes unchanged."
     }
   ]
 }
