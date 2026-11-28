@@ -1,5 +1,5 @@
 {
-  "version": 20,
+  "version": 21,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -1008,6 +1008,7 @@
   ],
   "next_batch": [
     "QA-20",
+    "OP-17",
     "API-12",
     "KPI-06"
   ],
@@ -1375,6 +1376,29 @@
         "shipping_source": "https://brothersincards.nl/pages/veelgestelde-vragen"
       },
       "limitations": "Cross-run storage not implemented; separate online channel not implemented; waiting list and conflicting status fixtures pending."
+    },
+    {
+      "batch": "004D",
+      "prior_run": 46183197645,
+      "api_ms": [
+        301,
+        151
+      ],
+      "sitemap_ms": [
+        301,
+        151
+      ],
+      "commits": [
+        "f8e840b429f845d83980a93bdf96bc140997662e",
+        "03d9f71300c068f29ee41d3f09e3f40dd9cd17f7"
+      ],
+      "run": {
+        "id": 46183288632,
+        "status": "in_progress",
+        "conclusion": null
+      },
+      "logs": [],
+      "limitations": "P2 opt-in only; cross-run storage and additional stock fixtures not implemented."
     }
   ]
 }
