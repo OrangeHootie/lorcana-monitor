@@ -96,7 +96,7 @@ def merge(direct, vercel, run_id, render=None):
             shop = matches[0] if len(matches) == 1 else {}
         external_time = render.get("einde_utc") if candidate.get("bron") == "render" else vercel.get("data",{}).get("checked_at")
         if candidate.get("bron") in {"render","vercel"}:
-            classify_conflict(candidate, shop, now, direct.get("einde_utc"), external_time)
+            classify_conflict(candidate, shop, now, shop.get("checked_at") or direct.get("einde_utc"), external_time)
         apply_shipping(candidate, shop.get("verzendclassificatie"))
     known=sum(s.get("status") in {"uitverkocht","binnenkort","kans_open"} for s in shops)
     for profile,shop in zip(profiles,shops):
