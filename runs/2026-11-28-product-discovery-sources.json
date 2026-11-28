@@ -3,12 +3,6 @@
   "product": "Into the Inkdark Collector Booster Display English 12",
   "sources": [
     {
-      "url": "https://bangerpack.com/nl/trading-card-games/disney-lorcana/disney-lorcana-into-the-inkdark-collector-booster-display",
-      "status": "sold_out",
-      "price_eur": 489,
-      "lgs": "unverified"
-    },
-    {
       "url": "https://www.tcgsniper.nl/product/357543-disney-lorcana-into-the-inkdark-collector-booster-display",
       "type": "independent_comparator",
       "status": "no_stock"
@@ -25,9 +19,10 @@
       "type": "category"
     },
     {
-      "url": "https://keepseven.de/product-category/pre-order/",
-      "status": "sold_out",
-      "price_eur": 419.88
+      "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+      "status": "conflicting_unverified",
+      "price_eur": 419.88,
+      "source_note": "Indexed page says Vorbestellbar; no live checkout verification"
     }
   ]
 }
