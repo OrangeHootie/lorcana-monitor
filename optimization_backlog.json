@@ -1,5 +1,5 @@
 {
-  "version": 19,
+  "version": 20,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -780,12 +780,6 @@
       "title": "Benchmark platform parallelism and sitemap fallback with controlled fixture latency",
       "priority": "P1",
       "status": "open"
-    },
-    {
-      "id": "QA-21",
-      "priority": "P0",
-      "title": "Reconcile 220 database IDs against 219 selected scanner IDs; document exclusion without weakening eligibility",
-      "status": "open"
     }
   ],
   "completed": [
@@ -999,6 +993,16 @@
           "2026-11-28T19:45:14.6469688Z Ran 4 tests in 0.007s",
           "2026-11-28T19:45:14.6470623Z OFFLINE_COVERAGE 220 59 score_changed 20 old_total 60 new_total 100 unresolved 0"
         ]
+      }
+    },
+    {
+      "id": "QA-21",
+      "priority": "P0",
+      "title": "Reconcile 220 database IDs against 219 selected scanner IDs; document exclusion without weakening eligibility",
+      "status": "completed",
+      "evidence": {
+        "run": 46183120462,
+        "result": "27 tests passed; explicit exclusion verified"
       }
     }
   ],
@@ -1352,6 +1356,25 @@
         "2026-11-28T19:48:26.3903100Z ORDER_METRIC 219 59 changed_positions 198",
         "2026-11-28T19:48:26.3913607Z FAILED (failures=1)"
       ]
+    },
+    {
+      "batch": "004C",
+      "prior_run": 46183120462,
+      "api_benchmark": {
+        "sequential": 0.301,
+        "parallel": 0.152,
+        "positive": 1,
+        "false_positive": 0
+      },
+      "commit": "b192b7716938f69ee165ac58adec40ab0c075060",
+      "webshop_evidence": {
+        "id": 11,
+        "physical": "no",
+        "source": "https://brothersincards.nl/pages/contact",
+        "shipping": "NL",
+        "shipping_source": "https://brothersincards.nl/pages/veelgestelde-vragen"
+      },
+      "limitations": "Cross-run storage not implemented; separate online channel not implemented; waiting list and conflicting status fixtures pending."
     }
   ]
 }
