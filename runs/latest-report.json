@@ -1,11 +1,11 @@
 {
   "productstatus_bekend": 4,
   "onbeslist": 173,
-  "start_utc": "2026-11-28T09:04:20.633258+00:00",
-  "einde_utc": "2026-11-28T09:05:53.115158+00:00",
+  "start_utc": "2026-11-28T10:02:43.692262+00:00",
+  "einde_utc": "2026-11-28T10:04:07.512291+00:00",
   "totaal": 177,
   "direct_geprobeerd": 177,
-  "eigen_sites": 132,
+  "eigen_sites": 128,
   "kansen_nader_verifieren": [
     {
       "id": 185,
@@ -73,18 +73,30 @@
     {
       "id": 173,
       "winkel": "TCG GEEK",
-      "url": "https://tcggeek.nl/",
+      "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
       "land": "NL",
       "poging": true,
-      "eigen_site": true,
+      "eigen_site": false,
       "status": "onbekend",
       "prijs": null,
+      "fouten": [
+        "Webshop tcggeek.nl: <urlopen error [Errno 101] Network is unreachable>",
+        "Webshop tcggeek.nl: <urlopen error [Errno 101] Network is unreachable>",
+        "Webshop tcggeek.nl: <urlopen error [Errno 101] Network is unreachable>",
+        "Browser: TimeoutError"
+      ],
       "zoekroute": "https://www.google.com/search?q=site%3Atcggeek.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
-      "browser_poging": true,
-      "actieve_bestelknop": false,
-      "betrouwbaarheid": 0
+      "betrouwbaarheid": 0,
+      "vercel_bewijs": {
+        "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+        "http": 200,
+        "title": "Disney Lorcana Into the Inkdark Collector Booster Box kopen | TCG",
+        "identity": true,
+        "signals": [],
+        "status": "nader_verifieren"
+      }
     },
     {
       "id": 185,
@@ -117,7 +129,7 @@
     {
       "id": 1,
       "winkel": "De Dondersteen",
-      "url": "https://de-dondersteen.nl/collections/disney-lorcana",
+      "url": "https://de-dondersteen.nl/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -179,7 +191,7 @@
     {
       "id": 5,
       "winkel": "Tabletop Kingdom",
-      "url": "https://www.tabletopkingdom.nl/",
+      "url": "https://tabletopkingdom.nl/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -207,7 +219,7 @@
     {
       "id": 11,
       "winkel": "Brothers in Cards",
-      "url": "https://brothersincards.nl/collections/all",
+      "url": "https://brothersincards.nl/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -235,7 +247,7 @@
     {
       "id": 13,
       "winkel": "Amsterdam Toys",
-      "url": "https://amsterdam-toys.com/page-sitemap.xml",
+      "url": "https://amsterdam-toys.com/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -330,7 +342,7 @@
     {
       "id": 19,
       "winkel": "Bonfire Collectibles",
-      "url": "https://bonfirecollectibles.com/",
+      "url": "https://www.bonfirecollectibles.com/lorcana-boosterbox/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -358,7 +370,7 @@
     {
       "id": 21,
       "winkel": "Bumblebeez",
-      "url": "https://bumblebeez.nl/shop",
+      "url": "https://bumblebeez.nl/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -432,7 +444,7 @@
     {
       "id": 26,
       "winkel": "De Dobbelsteen",
-      "url": "https://dedobbelsteen.com/agenda/lorcana-winterspell-set-championship/",
+      "url": "https://dedobbelsteen.com/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -460,7 +472,7 @@
     {
       "id": 28,
       "winkel": "De Fantasievaarder",
-      "url": "https://defantasievaarder.nl/disney-lorcana/",
+      "url": "https://defantasievaarder.nl/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -533,9 +545,12 @@
       "url": "https://dobbelendwars.nl/",
       "land": "NL",
       "poging": true,
-      "eigen_site": true,
+      "eigen_site": false,
       "status": "onbekend",
       "prijs": null,
+      "fouten": [
+        "Webshop dobbelendwars.nl: The read operation timed out"
+      ],
       "zoekroute": "https://www.google.com/search?q=site%3Adobbelendwars.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
@@ -575,7 +590,7 @@
     {
       "id": 36,
       "winkel": "Games & Greetings",
-      "url": "https://games-greetings.nl/product-categorie/disney-lorcana/into-the-inkdark/",
+      "url": "https://games-greetings.nl/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -631,7 +646,7 @@
     {
       "id": 40,
       "winkel": "It’s all Fun and Games",
-      "url": "https://itsallfunandgames.nl/evenementen/disney-lorcana-whispers-in-the-well-prerelease/",
+      "url": "https://itsallfunandgames.nl/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -645,7 +660,7 @@
     {
       "id": 41,
       "winkel": "Kai of Cards",
-      "url": "https://kaiofcards.com/",
+      "url": "https://kaiofcards.com/products/disney-lorcana-the-great-hunny-rescue-illumineers-quest",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -942,7 +957,7 @@
     {
       "id": 62,
       "winkel": "Card&Crunch",
-      "url": "https://cardandcrunch.be/",
+      "url": "https://cardandcrunch.be",
       "land": "BE",
       "poging": true,
       "eigen_site": true,
@@ -970,7 +985,7 @@
     {
       "id": 64,
       "winkel": "De Kolonisten",
-      "url": "https://dekolonisten.be/products",
+      "url": "https://dekolonisten.be/",
       "land": "BE",
       "poging": true,
       "eigen_site": true,
@@ -984,7 +999,7 @@
     {
       "id": 65,
       "winkel": "De Spelarena",
-      "url": "https://despelarena.be/shop/",
+      "url": "https://despelarena.be/",
       "land": "BE",
       "poging": true,
       "eigen_site": true,
@@ -1068,7 +1083,7 @@
     {
       "id": 71,
       "winkel": "Hobby Neverland",
-      "url": "https://neverland.be/",
+      "url": "https://neverland.be/home",
       "land": "BE",
       "poging": true,
       "eigen_site": true,
@@ -1273,7 +1288,7 @@
     {
       "id": 89,
       "winkel": "Pokeca",
-      "url": "https://pokeca.nl/",
+      "url": "https://pokeca.nl/collections/disney-lorcana-tcg",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -1305,19 +1320,20 @@
       "land": "NL",
       "poging": true,
       "eigen_site": false,
-      "status": "technische_fout",
+      "status": "onbekend",
       "prijs": null,
       "fouten": [
-        "Webshop tote-mo.nl: <urlopen error [Errno -3] Temporary failure in name resolution>",
-        "Google: backoff active"
+        "Webshop tote-mo.nl: <urlopen error [Errno -3] Temporary failure in name resolution>"
       ],
       "zoekroute": "https://www.google.com/search?q=site%3Atote-mo.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
       "betrouwbaarheid": 0
     },
     {
       "id": 92,
       "winkel": "Mandruas Magic Corner",
-      "url": "https://mandruasmagiccorner.eu/store/Disney-Lorcana-D100-Mass-giftable-p713630249/",
+      "url": "https://mandruasmagiccorner.eu/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -1548,7 +1564,7 @@
     {
       "id": 108,
       "winkel": "Rarecards",
-      "url": "https://rarecards.nl/",
+      "url": "https://rarecards.nl/en",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -1604,7 +1620,7 @@
     {
       "id": 112,
       "winkel": "VividNerd",
-      "url": "https://vividnerd.nl/",
+      "url": "https://vividnerd.nl/blogs/news/aangekondigd-disney-lorcana-set-15-into-the-inkdark",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -1694,9 +1710,12 @@
       "url": "https://fusionforce.nl/",
       "land": "NL",
       "poging": true,
-      "eigen_site": true,
+      "eigen_site": false,
       "status": "onbekend",
       "prijs": null,
+      "fouten": [
+        "Webshop fusionforce.nl: Remote end closed connection without response"
+      ],
       "zoekroute": "https://www.google.com/search?q=site%3Afusionforce.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
@@ -2138,7 +2157,7 @@
     {
       "id": 150,
       "winkel": "PokéFamily",
-      "url": "https://pokefamily.nl/",
+      "url": "https://pokefamily.nl/products/disney-lorcana-archazias-island-booster-box",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -2158,10 +2177,12 @@
       "eigen_site": true,
       "status": "onbekend",
       "prijs": null,
-      "zoekroute": "https://www.google.com/search?q=site%3Apurperendraak.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "fouten": [
+        "Webshop purperendraak.nl: The read operation timed out",
+        "Webshop purperendraak.nl: The read operation timed out",
         "Google: backoff active"
       ],
+      "zoekroute": "https://www.google.com/search?q=site%3Apurperendraak.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "betrouwbaarheid": 0
     },
     {
@@ -2181,7 +2202,7 @@
     {
       "id": 153,
       "winkel": "ShibeTCG",
-      "url": "https://shibetcg.com/lorcana/",
+      "url": "https://shibetcg.com/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -2196,7 +2217,7 @@
     {
       "id": 154,
       "winkel": "Side7",
-      "url": "https://side7.nl/",
+      "url": "https://side7.nl/collections/disney-lorcana",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -2210,15 +2231,16 @@
     {
       "id": 155,
       "winkel": "Speedytoys",
-      "url": "https://speedytoys.nl/",
+      "url": "https://www.speedytoys.nl/trading-card-games/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
       "status": "onbekend",
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=site%3Aspeedytoys.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
-      "zoekresultaat_bereikt": true,
-      "zoeksignaal": false,
+      "fouten": [
+        "Google: backoff active"
+      ],
       "betrouwbaarheid": 0
     },
     {
@@ -2238,7 +2260,7 @@
     {
       "id": 157,
       "winkel": "Spel en Meer",
-      "url": "https://spelenmeer.nl/tradingcardgames-lorcana/",
+      "url": "https://spelenmeer.nl/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -2335,8 +2357,9 @@
       "status": "onbekend",
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=site%3Avalhallaboardgames.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
-      "zoekresultaat_bereikt": true,
-      "zoeksignaal": false,
+      "fouten": [
+        "Google: backoff active"
+      ],
       "betrouwbaarheid": 0
     },
     {
@@ -2349,14 +2372,15 @@
       "status": "onbekend",
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=site%3Avendettaspellencentrum.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
-      "zoekresultaat_bereikt": true,
-      "zoeksignaal": false,
+      "fouten": [
+        "Google: backoff active"
+      ],
       "betrouwbaarheid": 0
     },
     {
       "id": 165,
       "winkel": "Welpie Toys",
-      "url": "https://welpietoys.nl/pc/disney-lorcana/",
+      "url": "https://welpietoys.nl/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -2378,8 +2402,9 @@
       "status": "onbekend",
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=site%3Ayu-gi-wang.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
-      "zoekresultaat_bereikt": true,
-      "zoeksignaal": false,
+      "fouten": [
+        "Google: backoff active"
+      ],
       "betrouwbaarheid": 0
     },
     {
@@ -2389,14 +2414,13 @@
       "land": "DE",
       "poging": true,
       "eigen_site": false,
-      "status": "onbekend",
+      "status": "technische_fout",
       "prijs": null,
       "fouten": [
-        "Webshop goosegames.de: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'goosegames.de'. (_ssl.c:1081)>"
+        "Webshop goosegames.de: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'goosegames.de'. (_ssl.c:1081)>",
+        "Google: backoff active"
       ],
       "zoekroute": "https://www.google.com/search?q=site%3Agoosegames.de+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
-      "zoekresultaat_bereikt": true,
-      "zoeksignaal": false,
       "betrouwbaarheid": 0
     },
     {
@@ -2423,15 +2447,14 @@
       "land": "NL",
       "poging": true,
       "eigen_site": false,
-      "status": "onbekend",
+      "status": "technische_fout",
       "prijs": null,
       "fouten": [
         "Webshop spellen-direct.nl: HTTP Error 403: Forbidden",
-        "Webshop spellen-direct.nl: HTTP Error 403: Forbidden"
+        "Webshop spellen-direct.nl: HTTP Error 403: Forbidden",
+        "Google: HTTP Error 429: Too Many Requests"
       ],
       "zoekroute": "https://www.google.com/search?q=site%3Aspellen-direct.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
-      "zoekresultaat_bereikt": true,
-      "zoeksignaal": false,
       "betrouwbaarheid": 0
     },
     {
@@ -2460,7 +2483,7 @@
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=site%3Adespelletjesvrienden.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "fouten": [
-        "Google: HTTP Error 429: Too Many Requests"
+        "Google: backoff active"
       ],
       "betrouwbaarheid": 0
     },
@@ -2485,13 +2508,14 @@
       "url": "https://meeplesbordspellen.nl/",
       "land": "NL",
       "poging": true,
-      "eigen_site": true,
-      "status": "onbekend",
+      "eigen_site": false,
+      "status": "technische_fout",
       "prijs": null,
-      "zoekroute": "https://www.google.com/search?q=site%3Ameeplesbordspellen.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "fouten": [
+        "Webshop meeplesbordspellen.nl: Remote end closed connection without response",
         "Google: backoff active"
       ],
+      "zoekroute": "https://www.google.com/search?q=site%3Ameeplesbordspellen.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "betrouwbaarheid": 0
     },
     {
@@ -2504,8 +2528,9 @@
       "status": "onbekend",
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=site%3Acultofthenew.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
-      "zoekresultaat_bereikt": true,
-      "zoeksignaal": false,
+      "fouten": [
+        "Google: backoff active"
+      ],
       "betrouwbaarheid": 0
     },
     {
@@ -2642,11 +2667,16 @@
     {
       "id": 173,
       "winkel": "TCG GEEK",
-      "classification": "reached",
-      "errors": [],
-      "manual_url": "https://tcggeek.nl/",
+      "classification": "other",
+      "errors": [
+        "Webshop tcggeek.nl: <urlopen error [Errno 101] Network is unreachable>",
+        "Webshop tcggeek.nl: <urlopen error [Errno 101] Network is unreachable>",
+        "Webshop tcggeek.nl: <urlopen error [Errno 101] Network is unreachable>",
+        "Browser: TimeoutError"
+      ],
+      "manual_url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
       "status": "onbekend",
-      "successful_route": "https://tcggeek.nl/"
+      "successful_route": null
     },
     {
       "id": 185,
@@ -2671,9 +2701,9 @@
       "winkel": "De Dondersteen",
       "classification": "reached",
       "errors": [],
-      "manual_url": "https://de-dondersteen.nl/collections/disney-lorcana",
+      "manual_url": "https://de-dondersteen.nl/",
       "status": "onbekend",
-      "successful_route": "https://de-dondersteen.nl/collections/disney-lorcana"
+      "successful_route": "https://de-dondersteen.nl/"
     },
     {
       "id": 2,
@@ -2712,9 +2742,9 @@
       "winkel": "Tabletop Kingdom",
       "classification": "reached",
       "errors": [],
-      "manual_url": "https://www.tabletopkingdom.nl/",
+      "manual_url": "https://tabletopkingdom.nl/",
       "status": "onbekend",
-      "successful_route": "https://www.tabletopkingdom.nl/"
+      "successful_route": "https://tabletopkingdom.nl/"
     },
     {
       "id": 6,
@@ -2730,9 +2760,9 @@
       "winkel": "Brothers in Cards",
       "classification": "reached",
       "errors": [],
-      "manual_url": "https://brothersincards.nl/collections/all",
+      "manual_url": "https://brothersincards.nl/",
       "status": "onbekend",
-      "successful_route": "https://brothersincards.nl/collections/all"
+      "successful_route": "https://brothersincards.nl/"
     },
     {
       "id": 12,
@@ -2748,9 +2778,9 @@
       "winkel": "Amsterdam Toys",
       "classification": "reached",
       "errors": [],
-      "manual_url": "https://amsterdam-toys.com/page-sitemap.xml",
+      "manual_url": "https://amsterdam-toys.com/",
       "status": "onbekend",
-      "successful_route": "https://amsterdam-toys.com/page-sitemap.xml"
+      "successful_route": "https://amsterdam-toys.com/"
     },
     {
       "id": 14,
@@ -2810,9 +2840,9 @@
       "winkel": "Bonfire Collectibles",
       "classification": "reached",
       "errors": [],
-      "manual_url": "https://bonfirecollectibles.com/",
+      "manual_url": "https://www.bonfirecollectibles.com/lorcana-boosterbox/",
       "status": "onbekend",
-      "successful_route": "https://bonfirecollectibles.com/"
+      "successful_route": "https://www.bonfirecollectibles.com/lorcana-boosterbox/"
     },
     {
       "id": 20,
@@ -2828,9 +2858,9 @@
       "winkel": "Bumblebeez",
       "classification": "reached",
       "errors": [],
-      "manual_url": "https://bumblebeez.nl/shop",
+      "manual_url": "https://bumblebeez.nl/",
       "status": "onbekend",
-      "successful_route": "https://bumblebeez.nl/shop"
+      "successful_route": "https://bumblebeez.nl/"
     },
     {
       "id": 22,
@@ -2876,9 +2906,9 @@
       "winkel": "De Dobbelsteen",
       "classification": "reached",
       "errors": [],
-      "manual_url": "https://dedobbelsteen.com/agenda/lorcana-winterspell-set-championship/",
+      "manual_url": "https://dedobbelsteen.com/",
       "status": "onbekend",
-      "successful_route": "https://dedobbelsteen.com/agenda/lorcana-winterspell-set-championship/"
+      "successful_route": "https://dedobbelsteen.com/"
     },
     {
       "id": 27,
@@ -2894,9 +2924,9 @@
       "winkel": "De Fantasievaarder",
       "classification": "reached",
       "errors": [],
-      "manual_url": "https://defantasievaarder.nl/disney-lorcana/",
+      "manual_url": "https://defantasievaarder.nl/",
       "status": "onbekend",
-      "successful_route": "https://defantasievaarder.nl/disney-lorcana/"
+      "successful_route": "https://defantasievaarder.nl/"
     },
     {
       "id": 29,
@@ -2937,11 +2967,13 @@
     {
       "id": 33,
       "winkel": "Dobbel & Dwars",
-      "classification": "reached",
-      "errors": [],
+      "classification": "other",
+      "errors": [
+        "Webshop dobbelendwars.nl: The read operation timed out"
+      ],
       "manual_url": "https://dobbelendwars.nl/",
       "status": "onbekend",
-      "successful_route": "https://dobbelendwars.nl/"
+      "successful_route": null
     },
     {
       "id": 34,
@@ -2968,9 +3000,9 @@
       "winkel": "Games & Greetings",
       "classification": "reached",
       "errors": [],
-      "manual_url": "https://games-greetings.nl/product-categorie/disney-lorcana/into-the-inkdark/",
+      "manual_url": "https://games-greetings.nl/",
       "status": "onbekend",
-      "successful_route": "https://games-greetings.nl/product-categorie/disney-lorcana/into-the-inkdark/"
+      "successful_route": "https://games-greetings.nl/"
     },
     {
       "id": 37,
@@ -3004,18 +3036,18 @@
       "winkel": "It’s all Fun and Games",
       "classification": "reached",
       "errors": [],
-      "manual_url": "https://itsallfunandgames.nl/evenementen/disney-lorcana-whispers-in-the-well-prerelease/",
+      "manual_url": "https://itsallfunandgames.nl/",
       "status": "onbekend",
-      "successful_route": "https://itsallfunandgames.nl/evenementen/disney-lorcana-whispers-in-the-well-prerelease/"
+      "successful_route": "https://itsallfunandgames.nl/"
     },
     {
       "id": 41,
       "winkel": "Kai of Cards",
       "classification": "reached",
       "errors": [],
-      "manual_url": "https://kaiofcards.com/",
+      "manual_url": "https://kaiofcards.com/products/disney-lorcana-the-great-hunny-rescue-illumineers-quest",
       "status": "onbekend",
-      "successful_route": "https://kaiofcards.com/"
+      "successful_route": "https://kaiofcards.com/products/disney-lorcana-the-great-hunny-rescue-illumineers-quest"
     },
     {
       "id": 42,
@@ -3204,9 +3236,9 @@
       "winkel": "Card&Crunch",
       "classification": "reached",
       "errors": [],
-      "manual_url": "https://cardandcrunch.be/",
+      "manual_url": "https://cardandcrunch.be",
       "status": "onbekend",
-      "successful_route": "https://cardandcrunch.be/"
+      "successful_route": "https://cardandcrunch.be"
     },
     {
       "id": 63,
@@ -3222,18 +3254,18 @@
       "winkel": "De Kolonisten",
       "classification": "reached",
       "errors": [],
-      "manual_url": "https://dekolonisten.be/products",
+      "manual_url": "https://dekolonisten.be/",
       "status": "onbekend",
-      "successful_route": "https://dekolonisten.be/products"
+      "successful_route": "https://dekolonisten.be/"
     },
     {
       "id": 65,
       "winkel": "De Spelarena",
       "classification": "reached",
       "errors": [],
-      "manual_url": "https://despelarena.be/shop/",
+      "manual_url": "https://despelarena.be/",
       "status": "onbekend",
-      "successful_route": "https://despelarena.be/shop/"
+      "successful_route": "https://despelarena.be/"
     },
     {
       "id": 66,
@@ -3285,9 +3317,9 @@
       "winkel": "Hobby Neverland",
       "classification": "reached",
       "errors": [],
-      "manual_url": "https://neverland.be/",
+      "manual_url": "https://neverland.be/home",
       "status": "onbekend",
-      "successful_route": "https://neverland.be/"
+      "successful_route": "https://neverland.be/home"
     },
     {
       "id": 72,
@@ -3417,9 +3449,9 @@
       "winkel": "Pokeca",
       "classification": "reached",
       "errors": [],
-      "manual_url": "https://pokeca.nl/",
+      "manual_url": "https://pokeca.nl/collections/disney-lorcana-tcg",
       "status": "onbekend",
-      "successful_route": "https://pokeca.nl/"
+      "successful_route": "https://pokeca.nl/collections/disney-lorcana-tcg"
     },
     {
       "id": 90,
@@ -3435,11 +3467,10 @@
       "winkel": "Totemo",
       "classification": "other",
       "errors": [
-        "Webshop tote-mo.nl: <urlopen error [Errno -3] Temporary failure in name resolution>",
-        "Google: backoff active"
+        "Webshop tote-mo.nl: <urlopen error [Errno -3] Temporary failure in name resolution>"
       ],
       "manual_url": "https://tote-mo.nl/",
-      "status": "technische_fout",
+      "status": "onbekend",
       "successful_route": null
     },
     {
@@ -3447,9 +3478,9 @@
       "winkel": "Mandruas Magic Corner",
       "classification": "reached",
       "errors": [],
-      "manual_url": "https://mandruasmagiccorner.eu/store/Disney-Lorcana-D100-Mass-giftable-p713630249/",
+      "manual_url": "https://mandruasmagiccorner.eu/",
       "status": "onbekend",
-      "successful_route": "https://mandruasmagiccorner.eu/store/Disney-Lorcana-D100-Mass-giftable-p713630249/"
+      "successful_route": "https://mandruasmagiccorner.eu/"
     },
     {
       "id": 93,
@@ -3596,9 +3627,9 @@
       "winkel": "Rarecards",
       "classification": "reached",
       "errors": [],
-      "manual_url": "https://rarecards.nl/",
+      "manual_url": "https://rarecards.nl/en",
       "status": "onbekend",
-      "successful_route": "https://rarecards.nl/"
+      "successful_route": "https://rarecards.nl/en"
     },
     {
       "id": 109,
@@ -3632,9 +3663,9 @@
       "winkel": "VividNerd",
       "classification": "reached",
       "errors": [],
-      "manual_url": "https://vividnerd.nl/",
+      "manual_url": "https://vividnerd.nl/blogs/news/aangekondigd-disney-lorcana-set-15-into-the-inkdark",
       "status": "onbekend",
-      "successful_route": "https://vividnerd.nl/"
+      "successful_route": "https://vividnerd.nl/blogs/news/aangekondigd-disney-lorcana-set-15-into-the-inkdark"
     },
     {
       "id": 113,
@@ -3686,11 +3717,13 @@
     {
       "id": 120,
       "winkel": "Fusion Force",
-      "classification": "reached",
-      "errors": [],
+      "classification": "other",
+      "errors": [
+        "Webshop fusionforce.nl: Remote end closed connection without response"
+      ],
       "manual_url": "https://fusionforce.nl/",
       "status": "onbekend",
-      "successful_route": "https://fusionforce.nl/"
+      "successful_route": null
     },
     {
       "id": 121,
@@ -3978,15 +4011,17 @@
       "winkel": "PokéFamily",
       "classification": "reached",
       "errors": [],
-      "manual_url": "https://pokefamily.nl/",
+      "manual_url": "https://pokefamily.nl/products/disney-lorcana-archazias-island-booster-box",
       "status": "onbekend",
-      "successful_route": "https://pokefamily.nl/"
+      "successful_route": "https://pokefamily.nl/products/disney-lorcana-archazias-island-booster-box"
     },
     {
       "id": 151,
       "winkel": "Purperen Draak",
       "classification": "reached",
       "errors": [
+        "Webshop purperendraak.nl: The read operation timed out",
+        "Webshop purperendraak.nl: The read operation timed out",
         "Google: backoff active"
       ],
       "manual_url": "https://www.purperendraak.nl/",
@@ -4009,27 +4044,29 @@
       "errors": [
         "Google: backoff active"
       ],
-      "manual_url": "https://shibetcg.com/lorcana/",
+      "manual_url": "https://shibetcg.com/",
       "status": "onbekend",
-      "successful_route": "https://shibetcg.com/lorcana/"
+      "successful_route": "https://shibetcg.com/"
     },
     {
       "id": 154,
       "winkel": "Side7",
       "classification": "reached",
       "errors": [],
-      "manual_url": "https://side7.nl/",
+      "manual_url": "https://side7.nl/collections/disney-lorcana",
       "status": "onbekend",
-      "successful_route": "https://side7.nl/"
+      "successful_route": "https://side7.nl/collections/disney-lorcana"
     },
     {
       "id": 155,
       "winkel": "Speedytoys",
       "classification": "reached",
-      "errors": [],
-      "manual_url": "https://speedytoys.nl/",
+      "errors": [
+        "Google: backoff active"
+      ],
+      "manual_url": "https://www.speedytoys.nl/trading-card-games/",
       "status": "onbekend",
-      "successful_route": "https://speedytoys.nl/"
+      "successful_route": "https://www.speedytoys.nl/trading-card-games/"
     },
     {
       "id": 156,
@@ -4047,9 +4084,9 @@
       "errors": [
         "Google: backoff active"
       ],
-      "manual_url": "https://spelenmeer.nl/tradingcardgames-lorcana/",
+      "manual_url": "https://spelenmeer.nl/",
       "status": "onbekend",
-      "successful_route": "https://spelenmeer.nl/tradingcardgames-lorcana/"
+      "successful_route": "https://spelenmeer.nl/"
     },
     {
       "id": 158,
@@ -4105,7 +4142,9 @@
       "id": 163,
       "winkel": "Valhalla Boardgames",
       "classification": "reached",
-      "errors": [],
+      "errors": [
+        "Google: backoff active"
+      ],
       "manual_url": "https://www.valhallaboardgames.nl/nl/",
       "status": "onbekend",
       "successful_route": "https://www.valhallaboardgames.nl/nl/"
@@ -4114,7 +4153,9 @@
       "id": 164,
       "winkel": "Vendetta spellencentrum",
       "classification": "reached",
-      "errors": [],
+      "errors": [
+        "Google: backoff active"
+      ],
       "manual_url": "https://vendettaspellencentrum.nl/",
       "status": "onbekend",
       "successful_route": "https://vendettaspellencentrum.nl/"
@@ -4126,15 +4167,17 @@
       "errors": [
         "Google: backoff active"
       ],
-      "manual_url": "https://welpietoys.nl/pc/disney-lorcana/",
+      "manual_url": "https://welpietoys.nl/",
       "status": "onbekend",
-      "successful_route": "https://welpietoys.nl/pc/disney-lorcana/"
+      "successful_route": "https://welpietoys.nl/"
     },
     {
       "id": 166,
       "winkel": "Yu-Gi-Wang",
       "classification": "reached",
-      "errors": [],
+      "errors": [
+        "Google: backoff active"
+      ],
       "manual_url": "https://yu-gi-wang.nl/",
       "status": "onbekend",
       "successful_route": "https://yu-gi-wang.nl/"
@@ -4144,10 +4187,11 @@
       "winkel": "Goose Games",
       "classification": "other",
       "errors": [
-        "Webshop goosegames.de: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'goosegames.de'. (_ssl.c:1081)>"
+        "Webshop goosegames.de: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'goosegames.de'. (_ssl.c:1081)>",
+        "Google: backoff active"
       ],
       "manual_url": "https://goosegames.de/",
-      "status": "onbekend",
+      "status": "technische_fout",
       "successful_route": null
     },
     {
@@ -4167,10 +4211,11 @@
       "classification": "http_403",
       "errors": [
         "Webshop spellen-direct.nl: HTTP Error 403: Forbidden",
-        "Webshop spellen-direct.nl: HTTP Error 403: Forbidden"
+        "Webshop spellen-direct.nl: HTTP Error 403: Forbidden",
+        "Google: HTTP Error 429: Too Many Requests"
       ],
       "manual_url": "https://spellen-direct.nl/into-the-inkdark/",
-      "status": "onbekend",
+      "status": "technische_fout",
       "successful_route": null
     },
     {
@@ -4189,7 +4234,7 @@
       "winkel": "De Spelletjesvrienden",
       "classification": "reached",
       "errors": [
-        "Google: HTTP Error 429: Too Many Requests"
+        "Google: backoff active"
       ],
       "manual_url": "https://despelletjesvrienden.nl/",
       "status": "onbekend",
@@ -4209,19 +4254,22 @@
     {
       "id": 177,
       "winkel": "Meeples Bordspellen",
-      "classification": "reached",
+      "classification": "other",
       "errors": [
+        "Webshop meeplesbordspellen.nl: Remote end closed connection without response",
         "Google: backoff active"
       ],
       "manual_url": "https://meeplesbordspellen.nl/",
-      "status": "onbekend",
-      "successful_route": "https://meeplesbordspellen.nl/"
+      "status": "technische_fout",
+      "successful_route": null
     },
     {
       "id": 178,
       "winkel": "Cult of the New",
       "classification": "reached",
-      "errors": [],
+      "errors": [
+        "Google: backoff active"
+      ],
       "manual_url": "https://cultofthenew.nl/",
       "status": "onbekend",
       "successful_route": "https://cultofthenew.nl/"
@@ -4294,8 +4342,8 @@
       "successful_route": null
     }
   ],
-  "github_run_id": "46128653913",
+  "github_run_id": "46133242928",
   "github_run_attempt": "1",
   "vercel_status": "ok",
-  "rapport_utc": "2026-11-28T09:06:07.312731+00:00"
+  "rapport_utc": "2026-11-28T10:04:21.728604+00:00"
 }
