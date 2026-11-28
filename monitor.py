@@ -460,6 +460,8 @@ def product_search_query(store):
 
 def search_fallback(store, result):
     global google_blocked_until
+    if store.get("read_only_p2"):
+        return result
     query = product_search_query(store)
     try:
         hits = tinyfish_search(query, store["land"])
@@ -668,6 +670,17 @@ def load_organized_play_rows(rows, path=Path("organized_play_evidence.json"), sn
             for item in evidence
         ):
             raise ValueError("Invalid Organized Play evidence")
+        if snapshot is not None and Path(snapshot).exists():
+            try:
+                previous = json.loads(Path(snapshot).read_text(encoding="utf-8"))["records"]
+                if isinstance(previous, list):
+                    # Restored records are candidates only, never verified allocation evidence.
+                    for item in previous:
+                        if isinstance(item, dict) and all(isinstance(item.get(k), str) for k in ("name", "country", "event_date", "evidence_url")):
+                            if not any(x["evidence_url"] == item["evidence_url"] for x in evidence):
+                                evidence.append(item | {"official_event_verified": False, "held_result_verified": False})
+            except (OSError, ValueError, KeyError, TypeError):
+                print("WARNING: Invalid recovered snapshot ignored")
         linked, unresolved = link_evidence(rows, evidence)
         if snapshot is not None:
             try:
@@ -838,7 +851,7 @@ def scan_online_only():
     results = []
     for store in make_stores(online_only=True):
         try:
-            row = inspect_store(store)
+            row = inspect_store(store | {"read_only_p2": True})
             if row["status"] == "kans_open":
                 row["status"] = "kans_onvolledig"
             apply_shipping(row, store.get("verzendclassificatie"))
