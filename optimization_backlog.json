@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -61,7 +61,7 @@
       "priority": "P0",
       "title": "Deduplicate integrate stores",
       "status": "in_progress",
-      "progress": "Standalone matching module and six unit tests verified; scanner integration and full database test pending."
+      "progress": "Integration and tests committed; full database execution pending. Existing CI only runs test_monitor on main."
     },
     {
       "id": "AL-01",
@@ -560,7 +560,7 @@
       "priority": "P1",
       "title": "Integrate OP evidence",
       "status": "in_progress",
-      "progress": "Standalone matching module and six unit tests verified; scanner integration and full database test pending."
+      "progress": "Integration and tests committed; full database execution pending. Existing CI only runs test_monitor on main."
     },
     {
       "id": "QA-03",
@@ -710,7 +710,8 @@
       "id": "QA-08",
       "priority": "P0",
       "title": "Regression test preservation of all stores",
-      "status": "open"
+      "status": "in_progress",
+      "progress": "Integration and tests committed; full database execution pending. Existing CI only runs test_monitor on main."
     },
     {
       "id": "OP-14",
@@ -725,28 +726,18 @@
       "status": "open"
     },
     {
-      "id": "OP-16",
-      "priority": "P1",
-      "title": "Preserve multiple historical events per store",
-      "status": "open"
-    },
-    {
-      "id": "QA-09",
-      "priority": "P0",
-      "title": "Test country and branch name conflicts",
-      "status": "open"
-    },
-    {
       "id": "QA-10",
       "priority": "P0",
       "title": "Integration test with full store database",
-      "status": "open"
+      "status": "in_progress",
+      "progress": "Integration and tests committed; full database execution pending. Existing CI only runs test_monitor on main."
     },
     {
       "id": "QA-11",
       "priority": "P0",
       "title": "Test missing or corrupt evidence files",
-      "status": "open"
+      "status": "in_progress",
+      "progress": "Integration and tests committed; full database execution pending. Existing CI only runs test_monitor on main."
     },
     {
       "id": "QA-12",
@@ -758,12 +749,54 @@
       "id": "QA-13",
       "priority": "P1",
       "title": "Include Organized Play tests in GitHub regression workflow",
+      "status": "in_progress",
+      "progress": "Integration and tests committed; full database execution pending. Existing CI only runs test_monitor on main."
+    },
+    {
+      "id": "QA-14",
+      "priority": "P0",
+      "title": "Test invalid evidence types",
+      "status": "in_progress",
+      "progress": "Integration and tests committed; full database execution pending. Existing CI only runs test_monitor on main."
+    },
+    {
+      "id": "QA-15",
+      "priority": "P0",
+      "title": "Compare store IDs before and after integration",
+      "status": "in_progress",
+      "progress": "Integration and tests committed; full database execution pending. Existing CI only runs test_monitor on main."
+    },
+    {
+      "id": "OP-17",
+      "priority": "P0",
+      "title": "Persist unresolved event evidence",
+      "status": "open"
+    },
+    {
+      "id": "OP-18",
+      "priority": "P1",
+      "title": "Include Organized Play evidence in reports",
       "status": "open"
     }
   ],
-  "completed": [],
+  "completed": [
+    {
+      "id": "QA-09",
+      "priority": "P0",
+      "title": "Test country and branch name conflicts",
+      "status": "completed",
+      "evidence": "Local offline unit tests test_country, test_ambiguous, test_multiple_events passed; exact Git blobs 0cddb372a2a9ccd805650be2d211d1dc8ebcac8c and 21f42418e7a833365cda944a66a25200b6151ca5. Scope: matching module only."
+    },
+    {
+      "id": "OP-16",
+      "priority": "P1",
+      "title": "Preserve multiple historical events per store",
+      "status": "completed",
+      "evidence": "Local offline unit tests test_country, test_ambiguous, test_multiple_events passed; exact Git blobs 0cddb372a2a9ccd805650be2d211d1dc8ebcac8c and 21f42418e7a833365cda944a66a25200b6151ca5. Scope: matching module only."
+    }
+  ],
   "next_batch": [
-    "QA-02",
+    "QA-13",
     "QA-10",
     "QA-11"
   ],
@@ -809,6 +842,28 @@
         "QA-12",
         "QA-13"
       ]
+    },
+    {
+      "batch": "002C",
+      "date": "2026-11-28",
+      "commits": [
+        "21ec2ba87bf103a380260af236d873851041a691",
+        "d03bdd9d7387531c50e2ed9c26a756b49a684489"
+      ],
+      "tests": {
+        "command": "python -m unittest -v test_organized_play",
+        "passed": 6,
+        "failed": 0,
+        "verified_blobs": true,
+        "integration": "not executed: local clone DNS failure; no branch workflow runs; existing regression workflow main only"
+      },
+      "added_ids": [
+        "QA-14",
+        "QA-15",
+        "OP-17",
+        "OP-18"
+      ],
+      "limitations": "No deployment; no CI quota assumed; no production workflow triggered."
     }
   ]
 }
