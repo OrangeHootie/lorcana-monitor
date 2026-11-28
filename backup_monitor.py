@@ -7,11 +7,13 @@ from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor
 import monitor
 state = {"status":"starting","winkels":[]}
+last_success = None
 lock = threading.Lock()
 def cycle():
-    global state
+    global state, last_success
     while True:
         started = datetime.now(timezone.utc)
+        gap = (started-last_success).total_seconds() if last_success else None
         try:
             # Refresh the public database without writing back to GitHub.
             with urlopen("https://raw.githubusercontent.com/OrangeHootie/lorcana-monitor/main/lorcana_winkeldatabase.csv", timeout=15) as response:
@@ -30,11 +32,12 @@ def cycle():
             with ThreadPoolExecutor(max_workers=4) as pool:
                 rows=list(pool.map(check,stores))
             with lock:
-                state={"status":"ok" if stores else "no_routes","start_utc":started.isoformat(),"einde_utc":datetime.now(timezone.utc).isoformat(),"totaal":len(stores),"winkels":rows}
+                state={"status":"ok" if stores else "no_routes","start_utc":started.isoformat(),"einde_utc":datetime.now(timezone.utc).isoformat(),"totaal":len(stores),"winkels":rows,"gap_since_success_seconds":gap}
+                if stores: last_success = datetime.now(timezone.utc)
         except Exception as e:
             with lock:
-                state={"status":"error","error":type(e).__name__,"winkels":[]}
-        print(json.dumps({"cycle":state.get("einde_utc"),"status":state["status"],"total":state.get("totaal",0)}),flush=True)
+                state={"status":"error","error":type(e).__name__,"einde_utc":datetime.now(timezone.utc).isoformat(),"last_success_utc":last_success.isoformat() if last_success else None,"winkels":[]}
+        print(json.dumps({"cycle":state.get("einde_utc"),"status":state["status"],"total":state.get("totaal",0),"gap_since_success_seconds":gap,"error":state.get("error")}),flush=True)
         time.sleep(max(0,300-(datetime.now(timezone.utc)-started).total_seconds()))
 class Handler(BaseHTTPRequestHandler):
     def do_HEAD(self):
