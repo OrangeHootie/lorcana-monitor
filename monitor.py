@@ -745,6 +745,10 @@ def record_signal(row, started):
         handle.flush()
         import os
         os.fsync(handle.fileno())
+    from supabase_storage import persist
+    import hashlib
+    event_key = hashlib.sha256(json.dumps([row.get("id"), row.get("url"), started.isoformat()], ensure_ascii=False).encode()).hexdigest()
+    persist("positive_signal", [{"event_key":event_key,"shop_id":row["id"],"detected_at":event["detected_utc"],"evidence":event}])
 
 
 def allocation_score(store):
