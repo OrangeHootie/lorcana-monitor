@@ -22,6 +22,23 @@ def fresh_render(data, now):
         return data.get('status')=='ok' and 0<=age<=900 and isinstance(data.get('winkels'),list)
     except (KeyError,ValueError,TypeError): return False
 
+def evidence_age(timestamp, now):
+    try:
+        age = (now - datetime.fromisoformat(timestamp.replace("Z","+00:00"))).total_seconds()
+        return age if 0 <= age <= 900 else None
+    except (AttributeError, TypeError, ValueError):
+        return None
+
+def classify_conflict(candidate, shop, now, direct_time, external_time):
+    direct_age = evidence_age(direct_time, now)
+    external_age = evidence_age(external_time, now)
+    candidate["bewijs_ouderdom_seconden"] = external_age
+    candidate["direct_bewijs_ouderdom_seconden"] = direct_age
+    if candidate.get("bron") in {"render","vercel"} and shop.get("status") in {"uitverkocht","binnenkort"}:
+        candidate.update(status="kans_onvolledig", bewijs_conflict=True,
+                         conflict_classificatie="nieuw_extern_signaal" if external_age is not None and (direct_age is None or external_age < direct_age) else "direct_bewijs_nieuwer_of_onbeslist")
+    return candidate
+
 def merge(direct, vercel, run_id, render=None):
     shops=direct["winkels"]
     assert len(shops)==direct["totaal"]
@@ -77,6 +94,9 @@ def merge(direct, vercel, run_id, render=None):
         if not shop:
             matches = [s for s in shops if s["winkel"] == candidate.get("winkel") and (not candidate.get("land") or s.get("land") == candidate["land"])]
             shop = matches[0] if len(matches) == 1 else {}
+        external_time = render.get("einde_utc") if candidate.get("bron") == "render" else vercel.get("data",{}).get("checked_at")
+        if candidate.get("bron") in {"render","vercel"}:
+            classify_conflict(candidate, shop, now, direct.get("einde_utc"), external_time)
         apply_shipping(candidate, shop.get("verzendclassificatie"))
     known=sum(s.get("status") in {"uitverkocht","binnenkort","kans_open"} for s in shops)
     for profile,shop in zip(profiles,shops):
