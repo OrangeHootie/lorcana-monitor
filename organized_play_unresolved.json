@@ -17,7 +17,9 @@
       "event_verification_status": "official_event_page_confirmed",
       "event_verified_date": "2026-11-28",
       "store_address": "6 Beggaardenstraat, 2000 Antwerp",
-      "shipping_evidence_url": "https://web.outpost.be/nl/shipping"
+      "shipping_evidence_url": "https://web.outpost.be/nl/shipping",
+      "event_id": "843371",
+      "event_held_status": "unknown"
     },
     {
       "name": "Station 11",
@@ -34,7 +36,9 @@
       "event_verification_status": "official_event_page_confirmed",
       "event_verified_date": "2026-11-28",
       "store_address": "11 Rue de la Station, 4430 Ans",
-      "shipping_evidence_url": null
+      "shipping_evidence_url": null,
+      "event_id": "778419",
+      "event_held_status": "unknown"
     },
     {
       "name": "Dragon Comics",
@@ -51,7 +55,9 @@
       "event_verification_status": "official_event_page_confirmed",
       "event_verified_date": "2026-11-28",
       "store_address": "38 Rue de la Régence, 4000 Liège",
-      "shipping_evidence_url": null
+      "shipping_evidence_url": null,
+      "event_id": "742328",
+      "event_held_status": "unknown"
     },
     {
       "name": "FUNtainment Berlin",
@@ -70,7 +76,9 @@
       "store_address": "79-83 Frankfurter Allee, 10247 Berlin",
       "store_verified": true,
       "event_verified_date": "2026-11-28",
-      "shipping_evidence_url": null
+      "shipping_evidence_url": null,
+      "event_id": "856707",
+      "event_held_status": "unknown"
     },
     {
       "name": "Cardinvestor Düsseldorf",
@@ -87,7 +95,9 @@
       "event_verification_status": "official_event_page_confirmed",
       "event_verified_date": "2026-11-28",
       "store_address": "20 Jacobistraße, 40211 Düsseldorf",
-      "shipping_evidence_url": "https://www.cardinvestor.de/zahlung-versand"
+      "shipping_evidence_url": "https://www.cardinvestor.de/zahlung-versand",
+      "event_id": "772543",
+      "event_held_status": "unknown"
     },
     {
       "name": "Spieletastisch",
@@ -104,7 +114,9 @@
       "event_verification_status": "official_event_page_confirmed",
       "event_verified_date": "2026-11-28",
       "store_address": "21 Im Vogelsang, 71101 Schönaich",
-      "shipping_evidence_url": "https://www.spieletastisch.de/de/webeditcontent/versand_und_lieferung"
+      "shipping_evidence_url": "https://www.spieletastisch.de/de/webeditcontent/versand_und_lieferung",
+      "event_id": "735933",
+      "event_held_status": "unknown"
     },
     {
       "name": "X-Comics Saarbrücken",
@@ -121,7 +133,9 @@
       "event_verification_status": "official_event_page_confirmed",
       "event_verified_date": "2026-11-28",
       "store_address": "14-16 Lortzingstraße, 66111 Saarbrücken",
-      "shipping_evidence_url": null
+      "shipping_evidence_url": null,
+      "event_id": "729684",
+      "event_held_status": "unknown"
     }
   ]
 }
