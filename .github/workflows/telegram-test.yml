@@ -1,16 +1,10 @@
-name: Telegram verbindingstest
+name: Telegram verbindingstest (uitgeschakeld)
 on:
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  test:
+  disabled:
     runs-on: ubuntu-latest
-    timeout-minutes: 2
     steps:
-      - uses: actions/checkout@v4
-      - name: Send explicit test notification
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python3 telegram_alert.py
+      - run: echo "Telegram disabled; ChatGPT is the notification channel."
