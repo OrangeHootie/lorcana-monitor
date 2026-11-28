@@ -362,6 +362,9 @@ class CoverageTests(unittest.TestCase):
         self.assertTrue(conflict["shipping_conflict"])
         self.assertFalse(conflict["verzending_nederland_bevestigd"])
         self.assertFalse(check([])["verzending_nederland_bevestigd"])
+        rates=check([detail,detail|{"shippingRate":{"currency":"EUR","value":"6.95"}}])
+        self.assertTrue(rates["shipping_conflict"])
+        self.assertFalse(rates["verzending_nederland_bevestigd"])
 
     def test_http_browser_journal_pipeline(self):
         import monitor, tempfile, types, sys
@@ -407,7 +410,10 @@ class CoverageTests(unittest.TestCase):
                     row=monitor.browser_candidate(store,row)
                     row=monitor.finalize_scan_evidence(row,store)
                     monitor.record_signal(row,datetime.now(timezone.utc))
-                self.assertEqual(row["status"],"kans_open" if variant=="positive" else "kans_onvolledig",row)
+                self.assertEqual(row["status"],"kans_onvolledig",row)
+                self.assertFalse(row["onafhankelijk_bevestigd"])
+                if variant == "positive":
+                    self.assertTrue(row["technisch_gecorroboreerd"])
                 self.assertEqual(json.loads(journal.read_text())["status"],row["status"])
                 self.assertEqual(page.goto.call_count,1)
                 page.click.assert_not_called()
