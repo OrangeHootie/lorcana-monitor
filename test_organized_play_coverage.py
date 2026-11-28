@@ -156,3 +156,46 @@ class CoverageTests(unittest.TestCase):
             self.assertEqual(monitor.sitemap_routes("example.org"),["https://example.org/into-the-inkdark-collector-booster-box"])
         self.assertEqual(len(calls),5)
         self.assertEqual(len(set(calls)),5)
+
+    def test_sitemap_latency(self):
+        import monitor, time
+        from unittest.mock import patch
+        class Response:
+            def __init__(self,url): self.url=url
+            def __enter__(self): return self
+            def __exit__(self,*args): pass
+            def geturl(self): return self.url
+            def read(self,size):
+                time.sleep(.15)
+                return b"<urlset><url><loc>https://example.org/into-the-inkdark-collector-booster-box</loc></url></urlset>"
+        class Opener:
+            def open(self,request,timeout): return Response(request.full_url)
+        class Sequential:
+            def __init__(self,**kwargs): pass
+            def __enter__(self): return self
+            def __exit__(self,*args): pass
+            def map(self,fn,items): return map(fn,items)
+        with patch.object(monitor,"build_opener",return_value=Opener()):
+            with patch.object(monitor,"ThreadPoolExecutor",Sequential):
+                t=time.monotonic(); old=monitor.sitemap_routes("example.org"); a=time.monotonic()-t
+            t=time.monotonic(); new=monitor.sitemap_routes("example.org"); b=time.monotonic()-t
+        self.assertEqual(old,new)
+        self.assertEqual(len(new),1)
+        print("SITEMAP_BENCHMARK",round(a,3),round(b,3))
+
+    def test_negative_api_variants(self):
+        import monitor
+        from unittest.mock import patch
+        titles=["Into the Inkdark Collector Booster Box German 12 Collector Boosters","Into the Inkdark single Collector Booster English","Into the Inkdark Booster Box English 24 boosters"]
+        class Response:
+            def __init__(self,url): self.url=url
+            def __enter__(self): return self
+            def __exit__(self,*args): pass
+            def geturl(self): return self.url
+            def read(self,size):
+                items=[{"name":t,"permalink":"https://example.org/product/"+str(i),"is_purchasable":True,"is_in_stock":True} for i,t in enumerate(titles)]
+                return json.dumps({"resources":{"results":{"products":[]}}} if "suggest.json" in self.url else items).encode()
+        class Opener:
+            def open(self,request,timeout): return Response(request.full_url)
+        with patch.object(monitor,"build_opener",return_value=Opener()):
+            self.assertEqual(monitor.platform_routes({"domein":"example.org"})[1],[])
