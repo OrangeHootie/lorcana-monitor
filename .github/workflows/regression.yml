@@ -1,18 +1,21 @@
-name: Lorcana regressietests
+name: Lorcana regression tests
 on:
-  workflow_dispatch:
   push:
     branches: [main]
     paths:
       - '**.py'
       - '.github/workflows/regression.yml'
-      - '.github/workflows/lorcana-preorder.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  tests:
+  regression:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 3
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -m unittest -v test_monitor
+      - name: Verify revision and run offline tests
+        run: |
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -m unittest -v test_monitor
