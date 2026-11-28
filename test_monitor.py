@@ -271,5 +271,16 @@ class CardCosmosAliasTests(unittest.TestCase):
             with patch.object(m,"read_page",return_value=(url,page)), patch.object(m,"offers_for",return_value=[{"availability":"https://schema.org/InStock"}]), patch.object(m,"search_fallback",side_effect=lambda s,r:r):
                 self.assertEqual(m.inspect_store(store)["status"],expected)
 
+class ShippingTests(unittest.TestCase):
+    def test_negative_retains_lead(self):
+        result=m.apply_shipping({"status":"kans_open","verzending_nederland_bevestigd":True},"NL_geen_verzending")
+        self.assertEqual(result["status"],"kans_onvolledig")
+        self.assertFalse(result["verzending_nederland_bevestigd"])
+        self.assertTrue(result["verzendbeperking"])
+    def test_positive_does_not_invent_checkout(self):
+        result=m.apply_shipping({"status":"kans_onvolledig"},"NL_bevestigd")
+        self.assertEqual(result["status"],"kans_onvolledig")
+        self.assertNotIn("verzending_nederland_bevestigd",result)
+
 if __name__=="__main__":
     unittest.main()
