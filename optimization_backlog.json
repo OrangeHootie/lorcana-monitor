@@ -1,5 +1,5 @@
 {
-  "version": 22,
+  "version": 23,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -1433,6 +1433,33 @@
         }
       ],
       "limitations": "P2 mocked at inspect_store boundary; artifact fixture only, not runtime snapshot; actual cross-run recovery pending unless logs confirm; Woo API fixtures only."
+    },
+    {
+      "batch": "004F",
+      "prior_run": 46183385525,
+      "prior_tests": 32,
+      "artifact_fixture_recovery": true,
+      "commits": [
+        "19610ace3247559779e5b1a5e61ef98ef2debf37",
+        "03e8b11edbc72cd1ea9bffc17a5b5a0aa041c4b4"
+      ],
+      "evidence": [
+        {
+          "id": 46183472501,
+          "head": "03e8b11edbc72cd1ea9bffc17a5b5a0aa041c4b4",
+          "status": "in_progress",
+          "conclusion": null,
+          "lines": []
+        },
+        {
+          "id": 46183463203,
+          "head": "19610ace3247559779e5b1a5e61ef98ef2debf37",
+          "status": "in_progress",
+          "conclusion": null,
+          "lines": []
+        }
+      ],
+      "limitations": "Actual scanner snapshot generated offline; cross-run restore still requires proof; P2 HTTP fixture pending CI; no live deployment."
     }
   ]
 }
