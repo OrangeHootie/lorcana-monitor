@@ -216,6 +216,16 @@ class DiscoveryTests(unittest.TestCase):
         self.assertTrue(all(r["status"]=="bereikt" for r in rows))
         self.assertTrue(all(r["kandidaat_urls"] for r in rows))
 
+    def test_positive_discovery_signals(self):
+        from unittest.mock import patch
+        for availability in ("https://schema.org/InStock", "https://schema.org/PreOrder"):
+            page=m.ShopPage()
+            page.feed('<title>Into the Inkdark Collector Booster Box</title>')
+            with patch.object(m,"read_page",return_value=("https://example.com/",page)), patch.object(m,"offers_for",return_value=[{"availability":availability}]):
+                rows=m.scan_discovery_sources()
+            self.assertTrue(rows)
+            self.assertTrue(all(r.get("nader_verifieren") for r in rows))
+
     def test_discovery_failure_isolated(self):
         from unittest.mock import patch
         with patch.object(m,"read_page",side_effect=TimeoutError):
