@@ -4,25 +4,18 @@
   "sources": [
     {
       "url": "https://www.tcgsniper.nl/product/357543-disney-lorcana-into-the-inkdark-collector-booster-display",
-      "type": "independent_comparator",
-      "status": "no_stock"
+      "type": "independent_comparator"
     },
     {
       "url": "https://restockhero.eu/en/price-comparison/disney-lorcana/into-the-inkdark-collector-booster-box-922981",
-      "type": "historical_comparator",
-      "status": "sold_out",
-      "source_date": "2026-11-20"
+      "type": "discovery_only"
     },
     {
       "url": "https://cardcosmos.de/en-eu/collections/disney-lorcana-set-15-into-the-inklands",
-      "status": "sold_out",
       "type": "category"
     },
     {
-      "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
-      "status": "conflicting_unverified",
-      "price_eur": 419.88,
-      "source_note": "Indexed page says Vorbestellbar; no live checkout verification"
+      "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/"
     },
     {
       "url": "https://card-pulse.org/en/blog/into-the-inkdark-preorder-prices-collector-booster/",
@@ -30,7 +23,7 @@
     },
     {
       "url": "https://restockhero.eu/preisvergleich/disney-lorcana/into-the-inkdark-collector-display-922981",
-      "type": "independent_comparator"
+      "type": "discovery_only"
     },
     {
       "url": "https://keepseven.de/product-category/pre-order/",
@@ -42,18 +35,15 @@
     },
     {
       "url": "https://lorcanaplayer.com/product/into-the-inkdark-collector-booster-box/",
-      "type": "supplementary_lead",
-      "status": "unverified_live"
+      "type": "supplementary_lead"
     },
     {
       "url": "https://mtcg.app/en/blog/into-the-inkdark-illustrious-cards",
-      "type": "supplementary_lead",
-      "status": "unverified_live"
+      "type": "supplementary_lead"
     },
     {
       "url": "https://cardcosmos.nl/products/disney-lorcana-into-the-inklands-collector-booster-box-engels",
-      "type": "supplementary_lead",
-      "status": "unverified_live"
+      "type": "supplementary_lead"
     },
     {
       "url": "https://keepseven.de/product-category/expansions-disney-lorcana/in-die-dunkeltinte-into-the-inkdark/",
@@ -62,6 +52,14 @@
     {
       "url": "https://business.cardsandtoys.de/Ravensburger__Display",
       "type": "category"
+    },
+    {
+      "url": "https://tcgping.com/game/lorcana",
+      "type": "discovery_only"
+    },
+    {
+      "url": "https://lorcanacompare.com/sealed",
+      "type": "discovery_only"
     }
   ]
 }
