@@ -1,5 +1,5 @@
 {
-  "version": 48,
+  "version": 49,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -1118,6 +1118,14 @@
       "title": "Separate technical corroboration and independent evidence; reject ambiguous rates",
       "evidence": {
         "run": 46186431324
+      }
+    },
+    {
+      "id": "QA-LIVE-BROWSER",
+      "status": "completed",
+      "title": "Real read-only HTTP and browser observation of German CardCosmos product",
+      "evidence": {
+        "run": 46186816022
       }
     }
   ],
@@ -2283,6 +2291,53 @@
       "failed_run": 46186692957,
       "diagnosis": "StopIteration before browser; actual CSV store 9 uses cardcosmos.de, not .nl",
       "limitations": "No new external source retrieval in this batch; prior source claims without returned evidence must not be treated as verified. Live CI pending; mutation guard and notification tests pending."
+    },
+    {
+      "batch": "005I",
+      "commits": [
+        "3ca1bd115e8c9e04c1bf2632ee658d3137af92d3",
+        "b7e4596309b9b514dd43549853008ac07c1aafa9"
+      ],
+      "live_proof": {
+        "run": 46186816022,
+        "commit": "eff70317ff1ff3e21557ade7e6f762797a7502f2",
+        "http": "binnenkort True None",
+        "browser": "True binnenkort None"
+      },
+      "discovery_sources": [
+        "https://restockhero.eu/en/price-comparison/disney-lorcana/into-the-inkdark-collector-booster-box-922981",
+        "https://tcgping.com/game/lorcana",
+        "https://lorcanacompare.com/sealed"
+      ],
+      "ci": {
+        "id": 46186956227,
+        "status": "in_progress",
+        "logs": [
+          {
+            "job": "p2-live-readonly",
+            "conclusion": "success",
+            "lines": []
+          },
+          {
+            "job": "offline-tests",
+            "conclusion": "success",
+            "lines": [
+              "2026-11-28T20:32:49.0185882Z Ran 16 tests in 0.108s",
+              "2026-11-28T20:32:49.1359584Z test_encoded_mutating_get (test_organized_play_coverage.CoverageTests.test_encoded_mutating_get) ... ok",
+              "2026-11-28T20:32:50.3044273Z Ran 24 tests in 1.211s",
+              "2026-11-28T20:32:53.9828655Z BYTE_COMPARISON_OK"
+            ]
+          },
+          {
+            "job": "p2-offline",
+            "conclusion": "success",
+            "lines": [
+              "2026-11-28T20:32:54.7517952Z Ran 2 tests in 0.080s"
+            ]
+          }
+        ]
+      },
+      "limitations": "Sources retrieved but not integrated. No new physical verification committed; historical claims need quarantine. Notification tests pending."
     }
   ]
 }
