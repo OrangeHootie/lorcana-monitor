@@ -753,14 +753,6 @@ def allocation_score(store):
             + 10 * (store.get("verzendclassificatie") == "NL_bevestigd"))
 
 
-def allocation_score(store):
-    """Heuristic ordering, not a probability of allocation."""
-    tier = store.get("play_hub_niveau", "").casefold().strip()
-    return ({"legendary": 30, "standard": 15}.get(tier, 0)
-            + 15 * bool(store.get("championship_gehouden_datum"))
-            + 10 * (store.get("verzendclassificatie") == "NL_bevestigd"))
-
-
 def store_priority(store):
     return (store.get("prioriteit") != "P0", -allocation_score(store))
 
