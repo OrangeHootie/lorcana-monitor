@@ -56,3 +56,13 @@ jobs:
           path: runs/organized-play-unresolved.json
           if-no-files-found: error
           retention-days: 1
+  p2-offline:
+    if: github.event.repository.private == false && github.ref == 'refs/heads/intelligence-3-public-signals'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run isolated P2 HTTP regression
+        run: python3 -m unittest -v test_organized_play_coverage.CoverageTests.test_p2_http_fixture test_organized_play_coverage.CoverageTests.test_p2_isolation
