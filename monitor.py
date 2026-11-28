@@ -671,7 +671,7 @@ def make_stores():
             if known and route.startswith("https://") and same_site(known, host(route)) and product_url_allowed(route)
         ]
         routes.sort(key=lambda u: (u not in aliases, not bool(candidate_route(u))))
-        yield {"id": index, "land": row["land"], "domein": known, "winkel": row["winkel"], "url": routes[0] if routes else "", "fallback": routes[1:], "prioriteit": "P0" if row.get("fysieke_lgs_status") == "ja" else "verificatie", "fysieke_lgs_status": row.get("fysieke_lgs_status", "ongeverifieerd"), "webshop_id": row.get("webshop_id", ""), "verzendclassificatie": row.get("verzendclassificatie", "")}
+        yield {"id": index, "land": row["land"], "domein": known, "winkel": row["winkel"], "url": routes[0] if routes else "", "fallback": routes[1:], "prioriteit": "P0" if row.get("fysieke_lgs_status") == "ja" else "verificatie", "fysieke_lgs_status": row.get("fysieke_lgs_status", "ongeverifieerd"), "webshop_id": row.get("webshop_id", ""), "verzendclassificatie": row.get("verzendclassificatie", ""), "championship_gehouden_datum": row.get("championship_gehouden_datum", ""), "play_hub_niveau": row.get("play_hub_niveau", "")}
 
 
 def apply_shipping(result, classification):
@@ -705,7 +705,11 @@ def group_webshops(stores):
 def scan_discovery_sources():
     """Read-only supplementary leads; never treat comparator text as confirmed stock."""
     source = Path("runs/2026-11-28-product-discovery-sources.json")
-    if not source.exists():
+    try:
+        entries = json.loads(source.read_text(encoding="utf-8"))["sources"]
+        if not isinstance(entries, list):
+            return []
+    except (OSError, ValueError, KeyError, TypeError):
         return []
     def check(entry):
         url = entry["url"]
@@ -724,7 +728,7 @@ def scan_discovery_sources():
             result.update(status="technische_fout", error=type(error).__name__)
         return result
     with ThreadPoolExecutor(max_workers=4) as executor:
-        return list(executor.map(check, json.loads(source.read_text(encoding="utf-8"))["sources"]))
+        return list(executor.map(check, [e for e in entries if isinstance(e, dict) and isinstance(e.get("url"), str)]))
 
 
 SIGNAL_JOURNAL = Path("runs/positive-signals.jsonl")
@@ -744,7 +748,9 @@ def store_priority(store):
     routes = [store.get("url", ""), *store.get("fallback", [])]
     return (store.get("prioriteit") != "P0",
             not any(candidate_route(u) for u in routes),
-            store.get("verzendclassificatie") != "NL_bevestigd")
+            store.get("verzendclassificatie") != "NL_bevestigd",
+            not bool(store.get("championship_gehouden_datum")),
+            store.get("play_hub_niveau", "").casefold() not in {"legendary", "standard"})
 
 
 def main():
