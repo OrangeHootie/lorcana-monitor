@@ -243,6 +243,7 @@ def offer_shipping_evidence(offer, url):
     if isinstance(details, dict):
         details = [details]
     positive = negative = False
+    rates = set()
     for detail in details if isinstance(details, list) else []:
         if not isinstance(detail, dict):
             continue
@@ -257,12 +258,15 @@ def offer_shipping_evidence(offer, url):
             continue
         try:
             amount = Decimal(str(rate.get("value")))
-            positive |= amount.is_finite() and amount >= 0
+            if amount.is_finite() and amount >= 0:
+                positive = True
+                rates.add(amount)
         except (InvalidOperation, ValueError):
             pass
-    return {"verzending_nederland_bevestigd": positive and not negative,
+    conflict = (positive and negative) or len(rates) > 1
+    return {"verzending_nederland_bevestigd": positive and not conflict,
             "shipping_evidence_url": url, "shipping_evidence_scope": "product_offer",
-            "shipping_conflict": positive and negative}
+            "shipping_conflict": conflict}
 
 
 def inspect_store(store):
@@ -781,8 +785,9 @@ def apply_shipping(result, classification):
 
 def finalize_scan_evidence(row, store):
     apply_shipping(row, store.get("verzendclassificatie"))
-    # Independent read-only browser observation must agree with HTTP offer URL.
-    row["onafhankelijk_bevestigd"] = bool(row.get("browser_positief") and row.get("http_offer_url") and row.get("http_offer_url") == row.get("browser_evidence_url") == row.get("url") and row.get("http_offer_availability") in OPEN and not row.get("bewijs_conflict"))
+    # Same merchant, two technical routes: not independent external evidence.
+    row["technisch_gecorroboreerd"] = bool(row.get("browser_positief") and row.get("http_offer_url") and row.get("http_offer_url") == row.get("browser_evidence_url") == row.get("url") and row.get("http_offer_availability") in OPEN and not row.get("bewijs_conflict"))
+    row["onafhankelijk_bevestigd"] = False  # No validated independent stock source yet.
     if row.get("shipping_evidence_url") != row.get("url") or row.get("shipping_conflict"):
         row["verzending_nederland_bevestigd"] = False
     finalize_order_status(row, store)
