@@ -1,5 +1,5 @@
 {
-  "version": 46,
+  "version": 47,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -2218,6 +2218,64 @@
         ]
       },
       "limitations": "No live browser chain or independent stock source; prior external claims not all substantiated; CSV unchanged."
+    },
+    {
+      "batch": "005F",
+      "commits": [
+        "79ac345786014e5768143a9018446652ccdba387",
+        "3fd2ee0fb9465957282bdda0bfe7ad8e608da65b"
+      ],
+      "sources": [
+        {
+          "id": 17,
+          "url": "https://arlytrading.nl/over-ons/"
+        },
+        {
+          "id": 26,
+          "url": "https://dedobbelsteen.com/contact/"
+        },
+        {
+          "id": 29,
+          "url": "https://deschildknaap.nl/winkel/"
+        }
+      ],
+      "ci": {
+        "id": 46186532652,
+        "status": "completed",
+        "logs": [
+          {
+            "job": "p2-live-readonly",
+            "conclusion": "success",
+            "lines": []
+          },
+          {
+            "job": "p2-offline",
+            "conclusion": "success",
+            "lines": [
+              "2026-11-28T20:28:03.1995409Z Ran 2 tests in 0.099s"
+            ]
+          },
+          {
+            "job": "offline-tests",
+            "conclusion": "success",
+            "lines": [
+              "2026-11-28T20:28:07.4503554Z Ran 16 tests in 0.074s",
+              "2026-11-28T20:28:08.6428661Z Ran 23 tests in 1.133s",
+              "2026-11-28T20:28:12.7867384Z \u001b[36;1mif test -f recovered-snapshot/integrity.json; then cmp runs/integrity.json recovered-snapshot/integrity.json; echo BYTE_COMPARISON_OK; fi\u001b[0m",
+              "2026-11-28T20:28:12.8447427Z BYTE_COMPARISON_OK"
+            ]
+          },
+          {
+            "job": "live-browser-readonly",
+            "conclusion": "failure",
+            "lines": [
+              "2026-11-28T20:28:14.3705149Z \u001b[36;1mprint(\"LIVE_HTTP\", row.get(\"status\"), row.get(\"eigen_site\"), row.get(\"fouten\"))\u001b[0m",
+              "2026-11-28T20:28:14.3706269Z \u001b[36;1mprint(\"LIVE_BROWSER\", row.get(\"browser_poging\"), row.get(\"status\"), row.get(\"fouten\"))\u001b[0m"
+            ]
+          }
+        ]
+      },
+      "limitations": "Historical source claims in prior batches lack independently retrieved results in transcript; do not treat as verified. Notification filters and independent stock sources not audited. Heartbeat pending. Live job outcome only as recorded."
     }
   ]
 }
