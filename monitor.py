@@ -429,9 +429,15 @@ def firecrawl_search(query):
 google_lock = threading.Lock()
 google_blocked_until = 0.0
 
+def product_search_query(store):
+    scope = ("site:" + store["domein"]) if store["domein"] else ('"' + store["winkel"] + '" ' + {"NL":"Nederland","DE":"Deutschland","BE":"België"}[store["land"]])
+    sku = ' OR "281026-1"' if store["domein"] == "tbhstore.eu" else ""
+    return scope + ' Lorcana (("Into the Inkdark" OR "In die Dunkeltinte" OR "donkere inkt" OR "encre sombre") (collector OR sammler) OR "4005555051169" OR "RAV12005116" OR "RAVS1505116"' + sku + ')'
+
+
 def search_fallback(store, result):
     global google_blocked_until
-    query = (("site:" + store["domein"]) if store["domein"] else ('"' + store["winkel"] + '" ' + {"NL":"Nederland","DE":"Deutschland","BE":"België"}[store["land"]])) + ' Lorcana (("Into the Inkdark" OR "In die Dunkeltinte" OR "donkere inkt" OR "encre sombre") collector OR "4005555051169" OR "RAV12005116" OR "RAVS1505116")'
+    query = product_search_query(store)
     try:
         hits = tinyfish_search(query, store["land"])
         if hits is not None:
@@ -607,7 +613,7 @@ def make_stores():
     # Reuse observed product routes without modifying curated database.
     try:
         cached = {int(r["id"]): r for r in json.loads(Path("runs/latest-direct.json").read_text(encoding="utf-8"))["winkels"] if r.get("eigen_site") and candidate_route(r.get("url", ""))}
-    except (OSError, ValueError, KeyError, TypeError):
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
         cached = {}
     for position, row in enumerate(read_csv(DATABASE)):
         if row["land"] not in {"NL", "DE", "BE"}:
