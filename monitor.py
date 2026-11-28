@@ -624,7 +624,7 @@ def make_stores():
             known = host(evidence)
         observed = cached.get(index, {})
         observed_url = observed.get("url", "") if observed.get("winkel") == row["winkel"] and observed.get("land") == row["land"] else ""
-        aliases = ["https://cardcosmos.de/en-eu/products/disney-lorcana-into-the-inklands-collector-booster-box-english"] if known == "cardcosmos.de" else []
+        aliases = ["https://cardcosmos.de/en-eu/products/disney-lorcana-into-the-inklands-collector-booster-box-english", "https://cardcosmos.de/en/products/disney-lorcana-into-the-inkdark-collector-booster-box-english"] if known == "cardcosmos.de" else []
         options = [
             row["zoekroute_product"],
             *aliases,
