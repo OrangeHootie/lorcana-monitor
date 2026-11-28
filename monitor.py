@@ -608,6 +608,30 @@ def read_csv(path):
         return list(csv.DictReader(handle))
 
 
+ROUTE_CACHE = Path("runs/product-route-cache.json")
+
+
+def load_route_cache():
+    try:
+        data = json.loads(ROUTE_CACHE.read_text(encoding="utf-8"))
+        return {int(k): v for k, v in data.items() if isinstance(v, dict)}
+    except (OSError, ValueError, TypeError, AttributeError):
+        return {}
+
+
+def update_route_cache(results):
+    cache = load_route_cache()
+    for row in results:
+        if not row.get("eigen_site") or row.get("status") not in {"uitverkocht", "binnenkort", "kans_open", "kans_onvolledig"}:
+            continue
+        if not candidate_route(row.get("url", "")):
+            continue
+        cache[int(row["id"])] = {k: row[k] for k in ("id", "winkel", "land", "url")}
+    tmp = ROUTE_CACHE.with_suffix(".tmp")
+    tmp.write_text(json.dumps(cache, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(ROUTE_CACHE)
+
+
 def make_stores():
     trial = {int(row["winkel_id"]): row for row in read_csv(TRIAL)}
     # Reuse observed product routes without modifying curated database.
@@ -615,6 +639,7 @@ def make_stores():
         cached = {int(r["id"]): r for r in json.loads(Path("runs/latest-direct.json").read_text(encoding="utf-8"))["winkels"] if r.get("eigen_site") and candidate_route(r.get("url", ""))}
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
         cached = {}
+    cached = {**load_route_cache(), **cached}
     for position, row in enumerate(read_csv(DATABASE)):
         if row["land"] not in {"NL", "DE", "BE"}:
             continue
@@ -734,6 +759,7 @@ def main():
             apply_shipping(row, store.get("verzendclassificatie"))
             row["betrouwbaarheid"] = confidence_level(row)
             results.append(row)
+    update_route_cache(results)
     summary = {
         "onafhankelijke_productbronnen": scan_discovery_sources(),
         "productstatus_bekend": sum(row["status"] in {"uitverkocht","binnenkort","kans_open"} for row in results),
