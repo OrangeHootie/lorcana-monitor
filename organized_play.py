@@ -1,5 +1,6 @@
 """Non-destructive matching of unverified Organized Play evidence."""
 import unicodedata
+import re
 from urllib.parse import urlsplit
 from collections import Counter, defaultdict
 
@@ -11,19 +12,34 @@ def normalize_name(value):
 def key(name, country):
     return (normalize_name(name), str(country or "").strip().upper())
 
+def official_id(item):
+    raw = item.get("evidence_url")
+    if not isinstance(raw, str) or re.search(r"[\s\\\\]", raw):
+        return None
+    try:
+        url = urlsplit(raw)
+    except ValueError:
+        return None
+    match = re.fullmatch(r"/events/([1-9][0-9]*)/?", url.path)
+    if url.scheme != "https" or url.netloc != "tcg.ravensburgerplay.com" or not match:
+        return None
+    ident = match.group(1)
+    if "event_id" in item and str(item["event_id"]) != ident:
+        return None
+    return ident
+
 def event_identity(item):
-    url = urlsplit(str(item.get("evidence_url") or ""))
-    parts = url.path.strip("/").split("/")
-    if url.scheme == "https" and url.netloc == "tcg.ravensburgerplay.com" and len(parts) == 2 and parts[0] == "events" and parts[1].isdigit():
-        if str(item.get("event_id") or parts[1]) == parts[1]:
-            return ("official", parts[1])
-    return ("legacy", key(item.get("name"), item.get("country")), item.get("event_date"), item.get("evidence_url"))
+    ident = official_id(item)
+    if ident:
+        return ("official", ident)
+    return ("legacy", key(item.get("name"), item.get("country")), item.get("event_date"), str(item.get("evidence_url")))
+
+def invalid_claim(item):
+    return not official_id(item) and ("event_id" in item or item.get("official_event_verified") is True)
 
 def championship_score(store):
-    events = [e for e in store.get("organized_play_evidence", []) if e.get("official_event_verified") is True]
-    if any(e.get("event_held_status") == "confirmed" and e.get("held_evidence_url") for e in events):
-        return 15
-    if store.get("championship_gehouden_datum"):
+    events = [e for e in store.get("organized_play_evidence", []) if official_id(e) and e.get("official_event_verified") is True]
+    if any(e.get("event_held_status") == "confirmed" and official_id({"evidence_url": e.get("held_evidence_url"), "event_id": official_id(e)}) and e.get("held_result_verified") is True for e in events):
         return 15
     return 5 if events else 0
 
@@ -36,11 +52,11 @@ def link_evidence(rows, evidence):
     seen = set()
     owners = defaultdict(set)
     for item in evidence:
-        owners[event_identity(item)].add((key(item.get('name'), item.get('country')), item.get('event_date')))
+        owners[event_identity(item)].add((key(item.get('name'), item.get('country')), item.get('event_date'), repr(item.get('official_event_verified')), repr(item.get('event_held_status')), repr(item.get('held_result_verified')), repr(item.get('shipping_nl')), repr(item.get('allocation'))))
     for item in evidence:
         k = key(item.get("name"), item.get("country"))
         identity = event_identity(item)
-        if len(owners[identity]) != 1:
+        if invalid_claim(item) or len(owners[identity]) != 1:
             unresolved.append(dict(item))
             continue
         if identity in seen:
