@@ -2,12 +2,15 @@
   "status": "ok",
   "data": {
     "source": "vercel",
-    "checked_at": "2026-11-28T14:46:48.257Z",
+    "checked_at": "2026-11-28T14:52:45.959Z",
     "results": [
       {
         "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
-        "status": "onbekend",
-        "error": "TimeoutError"
+        "http": 200,
+        "title": "Disney Lorcana Into the Inkdark Collector Booster Box kopen | TCG",
+        "identity": true,
+        "signals": [],
+        "status": "nader_verifieren"
       },
       {
         "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
