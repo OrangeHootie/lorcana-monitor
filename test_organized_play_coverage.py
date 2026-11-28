@@ -242,3 +242,33 @@ class CoverageTests(unittest.TestCase):
                     routes,signals=monitor.platform_routes({"domein":"example.org"})
                 self.assertEqual(len(routes),1)
                 self.assertEqual(signals,[])
+
+    def test_p2_http_fixture(self):
+        import monitor
+        from unittest.mock import patch
+        before=list(monitor.make_stores())
+        secondary=list(monitor.make_stores(online_only=True))
+        self.assertEqual(len(secondary),1)
+        class Response:
+            def __init__(self,url): self.url=url
+            def __enter__(self): return self
+            def __exit__(self,*args): pass
+            def geturl(self): return self.url
+            def read(self,*args): return b'<html><head><title>Into the Inkdark Collector Booster Box</title></head><body>English 12 Collector Boosters join waiting list</body></html>'
+            headers={"Content-Type":"text/html; charset=utf-8"}
+        class Opener:
+            def open(self,request,timeout=None): return Response(request.full_url)
+        with patch.object(monitor,"build_opener",return_value=Opener()), patch.dict("os.environ",{"ENABLE_PRIORITY_TINYFISH":"0"}):
+            result=monitor.scan_online_only()
+        self.assertEqual(result[0]["id"],11)
+        self.assertEqual(result[0]["status"],"binnenkort")
+        self.assertTrue(result[0]["wachtlijst"])
+        self.assertEqual(before,list(monitor.make_stores()))
+        self.assertEqual(sum(s["prioriteit"]=="P0" for s in before),59)
+
+    def test_real_scanner_snapshot(self):
+        import monitor
+        path=Path("runs/organized-play-unresolved.json")
+        stores=list(monitor.make_stores(snapshot=path))
+        self.assertEqual(len(stores),219)
+        self.assertTrue(isinstance(json.loads(path.read_text())["records"],list))
