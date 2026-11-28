@@ -1,5 +1,5 @@
 {
-  "version": 41,
+  "version": 42,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -2047,6 +2047,29 @@
         "logs": []
       },
       "limitations": "Same-site browser and HTTP corroboration only; shipping evidence acquisition and end-to-end fixture pending. No external sources retrieved in this batch; earlier external claims not independently established. CSV unchanged."
+    },
+    {
+      "batch": "004X",
+      "prior_run": 46185227973,
+      "tests": 39,
+      "commit": "6519bf910cff6b8bab442f3611795a5c6adc9588",
+      "verified_id": 27,
+      "physical_source": "https://dedwalendedwerg.nl/pages/adres-en-openingstijden",
+      "shipping_source": "https://dedwalendedwerg.nl/policies/shipping-policy",
+      "shipping_scope": "general NL shipping only; tariff conflict",
+      "quarantined_ids": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        17,
+        26,
+        29,
+        180,
+        181
+      ],
+      "limitations": "Historical event and shipping claims elsewhere still require quarantine. Automatic shipping acquisition and full HTTP fixture not implemented."
     }
   ]
 }
