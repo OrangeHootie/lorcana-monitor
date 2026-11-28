@@ -1,5 +1,5 @@
 {
-  "version": 9,
+  "version": 10,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -895,9 +895,9 @@
     }
   ],
   "next_batch": [
+    "OP-20",
     "QA-16",
-    "DB-09",
-    "OP-20"
+    "DB-09"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -1070,6 +1070,19 @@
         }
       ],
       "limitations": "Other nine historical events still pending source verification; four shipping policies unknown; no deployment."
+    },
+    {
+      "batch": "003E",
+      "commits": [
+        "7ac3097d3648378c9219c9c8653f031b5eda2f95",
+        "a2302e449aff2c9937226a44c10293f3b3e17462",
+        "242b32dbae8f301775feac6109cb0ce6925d6829"
+      ],
+      "direct_verified_events": 9,
+      "shipping_new_confirmations": 0,
+      "run": null,
+      "logs": [],
+      "limitations": "CSV unchanged; event IDs stored and tested for uniqueness, runtime deduplication not changed; held status unknown; previous seven not independently rechecked in this batch."
     }
   ]
 }
