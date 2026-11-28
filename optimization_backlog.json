@@ -1,5 +1,5 @@
 {
-  "version": 12,
+  "version": 13,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -974,9 +974,9 @@
     }
   ],
   "next_batch": [
-    "QA-19",
+    "OP-17",
     "DB-09",
-    "OP-17"
+    "SCAN-07"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -1227,6 +1227,20 @@
       "legacy_fields_checked": 4,
       "shipping": "Dragon Comics other countries on request; NL unconfirmed for all four",
       "limitations": "Audit not yet integrated into runtime; CSV unchanged; no deployment."
+    },
+    {
+      "batch": "003H",
+      "previous_ci": 46182705694,
+      "run": {
+        "id": 46182796370,
+        "status": "in_progress",
+        "conclusion": null
+      },
+      "logs": [],
+      "events": 20,
+      "baseline": 220,
+      "p0": 59,
+      "limitations": "Atomic snapshot helper not wired into runtime; no checkout verified; source search inconclusive; no deployment."
     }
   ]
 }
