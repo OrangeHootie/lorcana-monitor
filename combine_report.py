@@ -1,6 +1,7 @@
 import json, os
 from datetime import datetime, timezone
 from pathlib import Path
+import subprocess
 from urllib.parse import urlsplit
 from urllib.request import build_opener, Request, HTTPRedirectHandler
 from monitor import product_url_allowed, candidate_route, same_site, host, EXACT, COLLECTOR, PACKS, ENGLISH
@@ -72,7 +73,7 @@ def merge(direct, vercel, run_id, render=None):
     known=sum(s.get("status") in {"uitverkocht","binnenkort","kans_open"} for s in shops)
     for profile,shop in zip(profiles,shops):
         profile["status"]=shop.get("status")
-    return dict(direct,productstatus_bekend=known,onbeslist=len(shops)-known,render_status=render.get("status"),render_bewijzen=render_count,winkelprofielen=profiles,github_run_id=run_id,github_run_attempt=os.getenv("GITHUB_RUN_ATTEMPT",""),vercel_status=vercel.get("status"),kansen_nader_verifieren=candidates,rapport_utc=datetime.now(timezone.utc).isoformat())
+    return dict(direct,productstatus_bekend=known,onbeslist=len(shops)-known,render_status=render.get("status"),render_bewijzen=render_count,winkelprofielen=profiles,github_run_id=run_id,github_run_attempt=os.getenv("GITHUB_RUN_ATTEMPT",""),vercel_status=vercel.get("status"),kansen_nader_verifieren=candidates,rapport_utc=datetime.now(timezone.utc).isoformat(), code_commit=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip() if os.getenv("GITHUB_ACTIONS") == "true" else None, productstatusdekking=round(known/max(1,len(shops)),4), bereikdekking=round(sum(bool(s.get("eigen_site")) for s in shops)/max(1,len(shops)),4))
 
 if __name__=="__main__":
     p=Path("runs")
