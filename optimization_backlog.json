@@ -1,5 +1,5 @@
 {
-  "version": 51,
+  "version": 52,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -1143,6 +1143,14 @@
       "evidence": {
         "run": 46187189725,
         "test": "test_comparator_discovery_only ... ok"
+      }
+    },
+    {
+      "id": "QA-COMPARATOR-LIVE",
+      "title": "Three comparator live HTTP observations and deduplicated internal product leads",
+      "status": "completed",
+      "evidence": {
+        "run": 46187331465
       }
     }
   ],
@@ -2390,6 +2398,48 @@
         ]
       },
       "limitations": "No external web results retrieved in this batch. Earlier unsupported citations and claims must not count as verification. Comparator fixture mocks read_page and offers_for; live comparator checks and notification tests remain open. CSV CI not fully read. Heartbeat pending."
+    },
+    {
+      "batch": "005L",
+      "commits": [
+        "00814cad8fdbbc6ee56f82fc2fe08ee9ceb657d9",
+        "3cd73c9c0b80999e0bef9f541725ad4b4d802f36"
+      ],
+      "ci": {
+        "run": 46187331465,
+        "offline": 43,
+        "comparators": 3,
+        "unique_links": 3,
+        "live_browser": "success",
+        "previous_run": 46187216296
+      },
+      "sources": [
+        {
+          "ids": [
+            1
+          ],
+          "url": "https://de-dondersteen.nl/pages/speelgoedwinkel-spellenwinkel-borne-de-dondersteen"
+        },
+        {
+          "ids": [
+            5,
+            180,
+            181
+          ],
+          "url": "https://www.tabletopkingdom.nl/"
+        }
+      ],
+      "csv": {
+        "rows": 220,
+        "p0": 59,
+        "changedColumns": [
+          "fysieke_lgs_status",
+          "fysieke_lgs_adres",
+          "fysieke_lgs_bewijs_url",
+          "fysieke_lgs_verificatiedatum"
+        ]
+      },
+      "limitations": "Ten search queries executed; only two official domains supported four physical locations. Comparator links are internal, not merchant links. Notification chain untested; heartbeat pending; specific cf791df9 run not located; CSV commit CI pending."
     }
   ]
 }
