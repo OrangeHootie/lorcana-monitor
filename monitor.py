@@ -747,18 +747,27 @@ def main():
         except Exception as error:
             return {k:store[k] for k in ("id","winkel","land","url")} | {"poging":False,"eigen_site":False,"status":"technische_fout","fouten":[type(error).__name__]}
     groups = group_webshops(stores)
-    with ThreadPoolExecutor(max_workers=12) as executor:
-        primary = list(executor.map(safe_inspect, [g[0] for g in groups.values()]))
+    from concurrent.futures import as_completed
+    from telegram_alert import alert_candidate
     results = []
-    for group, evidence in zip(groups.values(), primary):
-        for store in group:
-            row = evidence.copy()
-            row.update(id=store["id"], winkel=store["winkel"], land=store["land"], fysieke_lgs_status=store["fysieke_lgs_status"], gedeeld_webshop_bewijs_van=group[0]["id"])
-            if row["fysieke_lgs_status"] != "ja" and row["status"] == "kans_open":
-                row["status"] = "kans_onvolledig"
-            apply_shipping(row, store.get("verzendclassificatie"))
-            row["betrouwbaarheid"] = confidence_level(row)
-            results.append(row)
+    sent = set()
+    with ThreadPoolExecutor(max_workers=12) as executor:
+        pending = {executor.submit(safe_inspect, g[0]): g for g in groups.values()}
+        for future in as_completed(pending):
+            group, evidence = pending[future], future.result()
+            for store in group:
+                row = evidence.copy()
+                row.update(id=store["id"], winkel=store["winkel"], land=store["land"], fysieke_lgs_status=store["fysieke_lgs_status"], gedeeld_webshop_bewijs_van=group[0]["id"])
+                if row["fysieke_lgs_status"] != "ja" and row["status"] == "kans_open":
+                    row["status"] = "kans_onvolledig"
+                apply_shipping(row, store.get("verzendclassificatie"))
+                row["betrouwbaarheid"] = confidence_level(row)
+                results.append(row)
+                try:
+                    alert_candidate(row, sent)
+                except Exception:
+                    print("WARNING: Telegram alert failed; continuing scan")
+    results.sort(key=lambda row: row["id"])
     update_route_cache(results)
     summary = {
         "onafhankelijke_productbronnen": scan_discovery_sources(),
