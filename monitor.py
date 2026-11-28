@@ -223,8 +223,8 @@ def platform_routes(store):
                             except Exception:
                                 pass
                         description = " ".join(str(item.get(k,"")) for k in ("name","title","description","short_description","body"))
-                        if PACKS.search(description) and ENGLISH.search(description):
-                            available = False if kind=="shopify" else (item.get("is_purchasable") is True and (item.get("is_in_stock") is True or item.get("backorders_allowed") is True))
+                        if PACKS.search(description) and ENGLISH.search(description) and not re.search(r"\b(?:german|deutsch|french|français|japanese|japanisch|wachtlijst|waitlist|waiting list|warteliste)\b", description, re.I):
+                            available = False if kind=="shopify" else (item.get("is_purchasable") is True and item.get("is_in_stock") is True and item.get("is_on_backorder") is not True)
                             if available is True:
                                 evidence.append({"url":url,"status":"kans_onvolledig","prijs":None,"bron":kind+"_api"})
         except Exception:
