@@ -648,6 +648,30 @@ def group_webshops(stores):
     return groups
 
 
+def scan_discovery_sources():
+    """Read-only supplementary leads; never treat comparator text as confirmed stock."""
+    source = Path("runs/2026-11-28-product-discovery-sources.json")
+    if not source.exists():
+        return []
+    def check(entry):
+        url = entry["url"]
+        result = {"url": url, "checked_at": datetime.now(timezone.utc).isoformat(), "status": "onbekend"}
+        try:
+            final, page = read_page(url)
+            result.update(url=final, title=page.title, status="bereikt")
+            result["kandidaat_urls"] = list(dict.fromkeys(
+                u for link in page.links
+                if candidate_route(u := urljoin(final, link))
+            ))[:30]
+            result["productidentiteit"] = bool(EXACT.search(page.title) and COLLECTOR.search(page.title))
+            result["voorraadsignalen"] = [str(o.get("availability")) for o in offers_for(page)]
+        except Exception as error:
+            result.update(status="technische_fout", error=type(error).__name__)
+        return result
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        return list(executor.map(check, json.loads(source.read_text(encoding="utf-8"))["sources"]))
+
+
 def main():
     started = datetime.now(timezone.utc)
     stores = list(make_stores())
@@ -679,6 +703,7 @@ def main():
                 row["status"] = "kans_onvolledig"
             results.append(row)
     summary = {
+        "onafhankelijke_productbronnen": scan_discovery_sources(),
         "productstatus_bekend": sum(row["status"] in {"uitverkocht","binnenkort","kans_open"} for row in results),
         "onbeslist": sum(row["status"] in {"onbekend","technische_fout","geen_route","kans_onvolledig"} for row in results),
         "start_utc": started.isoformat(),
