@@ -1,5 +1,5 @@
 {
-  "version": 25,
+  "version": 26,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -1484,6 +1484,37 @@
       "commit": "f776fccef04e4ce34c784b7548094f49e1bc8145",
       "run": 46183579792,
       "limitations": "Separate automatic offline P2 job only; live P2 not enabled; recovery confirmation pending."
+    },
+    {
+      "batch": "004G-CI",
+      "run": 46183579792,
+      "evidence": [
+        {
+          "name": "offline-tests",
+          "conclusion": "success",
+          "lines": [
+            "2026-11-28T19:54:27.2220628Z Ran 16 tests in 0.064s",
+            "2026-11-28T19:54:27.3714174Z test_p2_execution (test_organized_play_coverage.CoverageTests.test_p2_execution) ... ok",
+            "2026-11-28T19:54:27.3891681Z test_p2_http_fixture (test_organized_play_coverage.CoverageTests.test_p2_http_fixture) ... ok",
+            "2026-11-28T19:54:27.3972207Z test_p2_isolation (test_organized_play_coverage.CoverageTests.test_p2_isolation) ... ok",
+            "2026-11-28T19:54:28.3235270Z Ran 18 tests in 1.051s",
+            "2026-11-28T19:54:30.5251077Z ##[group]Run python3 -c 'import json,pathlib; p=pathlib.Path(\"recovered-snapshot/organized-play-unresolved.json\"); assert not p.exists() or isinstance(json.loads(p.read_text())[\"records\"],list); print(\"SCANNER_ARTIFACT_RECOVERY\",p.exists())'",
+            "2026-11-28T19:54:30.5252228Z \u001b[36;1mpython3 -c 'import json,pathlib; p=pathlib.Path(\"recovered-snapshot/organized-play-unresolved.json\"); assert not p.exists() or isinstance(json.loads(p.read_text())[\"records\"],list); print(\"SCANNER_ARTIFACT_RECOVERY\",p.exists())'\u001b[0m",
+            "2026-11-28T19:54:30.5465087Z SCANNER_ARTIFACT_RECOVERY True"
+          ]
+        },
+        {
+          "name": "p2-offline",
+          "conclusion": "success",
+          "lines": [
+            "2026-11-28T19:54:25.9299210Z ##[group]Run python3 -m unittest -v test_organized_play_coverage.CoverageTests.test_p2_http_fixture test_organized_play_coverage.CoverageTests.test_p2_isolation",
+            "2026-11-28T19:54:25.9300571Z \u001b[36;1mpython3 -m unittest -v test_organized_play_coverage.CoverageTests.test_p2_http_fixture test_organized_play_coverage.CoverageTests.test_p2_isolation\u001b[0m",
+            "2026-11-28T19:54:26.0725398Z test_p2_http_fixture (test_organized_play_coverage.CoverageTests.test_p2_http_fixture) ... ok",
+            "2026-11-28T19:54:26.0811499Z test_p2_isolation (test_organized_play_coverage.CoverageTests.test_p2_isolation) ... ok",
+            "2026-11-28T19:54:26.0813273Z Ran 2 tests in 0.083s"
+          ]
+        }
+      ]
     }
   ]
 }
