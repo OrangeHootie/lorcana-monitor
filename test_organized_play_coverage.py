@@ -112,7 +112,7 @@ class CoverageTests(unittest.TestCase):
             def geturl(self): return self.url
             def read(self, size):
                 time.sleep(0.15)
-                items = [{"name":"Disney Lorcana Into the Inkdark Collector Booster Box English 12 boosters", "permalink":"https://example.org/into-the-inkdark-collector-booster-box", "is_purchasable":True, "is_in_stock":True}, {"name":"Unrelated booster","permalink":"https://example.org/wrong","is_purchasable":True,"is_in_stock":True}]
+                items = [{"name":"Disney Lorcana Into the Inkdark Collector Booster Box English 12 Collector Boosters", "permalink":"https://example.org/into-the-inkdark-collector-booster-box", "is_purchasable":True, "is_in_stock":True}, {"name":"Unrelated booster","permalink":"https://example.org/wrong","is_purchasable":True,"is_in_stock":True}]
                 return json.dumps({"resources":{"results":{"products":[]}}} if "suggest.json" in self.url else items).encode()
         class Opener:
             def open(self, request, timeout): return Response(request.full_url)
