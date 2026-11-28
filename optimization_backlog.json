@@ -1,5 +1,5 @@
 {
-  "version": 31,
+  "version": 32,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -1028,6 +1028,37 @@
           "2026-11-28T19:54:26.0813273Z Ran 2 tests in 0.083s"
         ]
       }
+    },
+    {
+      "id": "QA-16-event-pages",
+      "title": "Independently verify 20 official event listings, dates and displayed player counts",
+      "status": "completed",
+      "evidence": {
+        "date": "2026-11-28",
+        "event_ids": [
+          "867160",
+          "843371",
+          "754691",
+          "777758",
+          "772478",
+          "778419",
+          "796238",
+          "848018",
+          "742328",
+          "775378",
+          "775178",
+          "760716",
+          "856707",
+          "772543",
+          "735933",
+          "729684",
+          "749253",
+          "775545",
+          "857240",
+          "807225"
+        ],
+        "scope": "Listing only; held results and allocation unknown"
+      }
     }
   ],
   "next_batch": [
@@ -1721,6 +1752,47 @@
       ],
       "outpost_shipping": "403 unknown",
       "limitations": "First scheduled heartbeat pending; broader CSV evidence audit remains open; event listings do not establish held results or allocation. No production deployment."
+    },
+    {
+      "batch": "004O",
+      "commit": "f2ee26183e702336ca9ebc089775abd4a18da15c",
+      "shipping_claims_neutralized": 30,
+      "physical_dates_cleared": 51,
+      "ids": 220,
+      "p0": 59,
+      "ci": [
+        {
+          "id": 46184413119,
+          "head": "f2ee26183e702336ca9ebc089775abd4a18da15c",
+          "status": "queued",
+          "conclusion": null,
+          "lines": []
+        },
+        {
+          "id": 46184227348,
+          "head": "3cd9b2da41f7c1df21e1483d1c7aca5d1ba3e5ee",
+          "status": "completed",
+          "conclusion": "success",
+          "lines": [
+            "2026-11-28T20:02:03.4966725Z P2_LIVE [(11, 'onbekend', True)]"
+          ]
+        },
+        {
+          "id": 46184223741,
+          "head": "ddda5989c70f093eeaa5c747c480c666cb957cd0",
+          "status": "completed",
+          "conclusion": "success",
+          "lines": [
+            "2026-11-28T20:01:59.9827603Z Ran 16 tests in 0.114s",
+            "2026-11-28T20:02:01.2125140Z OFFLINE_COVERAGE 220 59 score_changed 20 old_total 60 new_total 100 unresolved 0",
+            "2026-11-28T20:02:01.2130315Z Ran 19 tests in 1.160s",
+            "2026-11-28T20:02:03.1252495Z BYTE_COMPARISON_OK",
+            "2026-11-28T20:02:06.9611758Z P2_LIVE [(11, 'onbekend', True)]",
+            "2026-11-28T20:02:01.2135719Z Ran 2 tests in 0.082s"
+          ]
+        }
+      ],
+      "limitations": "Physical classification remains operational; independent physical verification remains open. Scheduled heartbeat not yet established."
     }
   ]
 }
