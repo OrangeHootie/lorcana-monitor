@@ -1,5 +1,5 @@
 {
-  "version": 45,
+  "version": 46,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -1111,6 +1111,14 @@
         "commit": "9522624aeca7fbdfd3e0969cdbc64cdec552f8a4",
         "test": "test_http_browser_journal_pipeline ... ok"
       }
+    },
+    {
+      "id": "QA-CORROBORATION-SPLIT",
+      "status": "completed",
+      "title": "Separate technical corroboration and independent evidence; reject ambiguous rates",
+      "evidence": {
+        "run": 46186431324
+      }
     }
   ],
   "next_batch": [
@@ -2168,6 +2176,48 @@
         }
       ],
       "limitations": "Simulated browser, not independent external stock or live checkout evidence. 53 remaining physical checks relative to previous stored baseline; historical four claims need independently retrieved source verification. CSV CI pending. Heartbeat not yet due."
+    },
+    {
+      "batch": "005E",
+      "commits": [
+        "677d540056840e900ef5f180b98c94ccf8ab8e33",
+        "8561e0975deee9d65c8f8867840d2bdc41e96b35"
+      ],
+      "sources": [
+        {
+          "ids": [
+            1
+          ],
+          "url": "https://de-dondersteen.nl/pages/contact"
+        },
+        {
+          "ids": [
+            5,
+            180,
+            181
+          ],
+          "url": "https://www.tabletopkingdom.nl/"
+        },
+        {
+          "ids": [
+            27
+          ],
+          "url": "https://dedwalendedwerg.nl/pages/adres-en-openingstijden"
+        }
+      ],
+      "ci": {
+        "id": 46186431324,
+        "status": "completed",
+        "conclusion": "success",
+        "logs": [
+          "2026-11-28T20:26:49.6164795Z Ran 16 tests in 0.100s",
+          "2026-11-28T20:26:49.8540947Z test_http_browser_journal_pipeline (test_organized_play_coverage.CoverageTests.test_http_browser_journal_pipeline) ... ok",
+          "2026-11-28T20:26:49.8549120Z test_offer_shipping_evidence (test_organized_play_coverage.CoverageTests.test_offer_shipping_evidence) ... ok",
+          "2026-11-28T20:26:50.8597788Z Ran 23 tests in 1.167s",
+          "2026-11-28T20:26:53.7559888Z Ran 2 tests in 0.071s"
+        ]
+      },
+      "limitations": "No live browser chain or independent stock source; prior external claims not all substantiated; CSV unchanged."
     }
   ]
 }
