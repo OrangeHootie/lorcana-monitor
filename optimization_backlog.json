@@ -1,5 +1,5 @@
 {
-  "version": 16,
+  "version": 17,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -780,6 +780,12 @@
       "title": "Benchmark platform parallelism and sitemap fallback with controlled fixture latency",
       "priority": "P1",
       "status": "open"
+    },
+    {
+      "id": "QA-21",
+      "priority": "P0",
+      "title": "Reconcile 220 database IDs against 219 selected scanner IDs; document exclusion without weakening eligibility",
+      "status": "open"
     }
   ],
   "completed": [
@@ -997,6 +1003,7 @@
     }
   ],
   "next_batch": [
+    "QA-21",
     "QA-20",
     "API-12",
     "KPI-06"
