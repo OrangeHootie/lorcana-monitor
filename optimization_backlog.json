@@ -1,5 +1,5 @@
 {
-  "version": 33,
+  "version": 34,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -1059,6 +1059,19 @@
         ],
         "scope": "Listing only; held results and allocation unknown"
       }
+    },
+    {
+      "id": "QA-16-PHYSICAL-COHORT",
+      "title": "Separate operational P0 cohort from physical verification and quarantine unsupported physical statuses",
+      "status": "completed",
+      "evidence": {
+        "run": 46184524874,
+        "tests": 37,
+        "coverage": 220,
+        "primary": 219,
+        "p0": 59,
+        "commit": "131c19e288b14cedbcae4ed5495f8ede4a5a95d3"
+      }
     }
   ],
   "next_batch": [
@@ -1806,6 +1819,19 @@
       ],
       "run": 46184524874,
       "limitations": "All physical statuses quarantined; P0 operational priority retained; existing positive gate unchanged, therefore no confirmed physical positive until reverified. CI pending; historical audit not archived."
+    },
+    {
+      "batch": "004P-final",
+      "run": 46184524874,
+      "conclusion": "success",
+      "tests": 37,
+      "logs": [
+        "OFFLINE_COVERAGE 220 59 score_changed 20 old_total 60 new_total 100 unresolved 0",
+        "ORDER_METRIC 219 59 changed_positions 199",
+        "BYTE_COMPARISON_OK",
+        "P2_LIVE [(11, 'onbekend', True)]"
+      ],
+      "limitations": "Physical verification gate prevents confirmed positive on development branch; historical event evidence still requires independent audit; first scheduled heartbeat pending."
     }
   ]
 }
