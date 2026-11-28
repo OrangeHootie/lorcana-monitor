@@ -1,5 +1,5 @@
 {
-  "version": 21,
+  "version": 22,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -1009,8 +1009,7 @@
   "next_batch": [
     "QA-20",
     "OP-17",
-    "API-12",
-    "KPI-06"
+    "API-12"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -1399,6 +1398,41 @@
       },
       "logs": [],
       "limitations": "P2 opt-in only; cross-run storage and additional stock fixtures not implemented."
+    },
+    {
+      "batch": "004E",
+      "prior_run": 46183288632,
+      "prior_tests": 30,
+      "commits": [
+        "e5706b82ed42258e2f4116929e200a7631b873e8",
+        "635c63031e0e9ef6e358304fbf1610ddfc8aa2c3",
+        "d1750ba6fef00c54c205458f550260539763d4e1",
+        "1b061581a1f3577003bb6cc973486e667612ccc5"
+      ],
+      "evidence": [
+        {
+          "id": 46183385525,
+          "head": "1b061581a1f3577003bb6cc973486e667612ccc5",
+          "status": "queued",
+          "conclusion": null,
+          "lines": []
+        },
+        {
+          "id": 46183362783,
+          "head": "635c63031e0e9ef6e358304fbf1610ddfc8aa2c3",
+          "status": "completed",
+          "conclusion": "success",
+          "lines": [
+            "2026-11-28T19:51:52.0861844Z Ran 16 tests in 0.098s",
+            "2026-11-28T19:51:52.2977397Z test_p2_execution (test_organized_play_coverage.CoverageTests.test_p2_execution) ... ok",
+            "2026-11-28T19:51:53.2395947Z Ran 15 tests in 1.085s",
+            "2026-11-28T19:51:59.4036922Z ##[group]Run python3 -c 'import json,pathlib; p=pathlib.Path(\"recovered-snapshot/snapshot.json\"); assert not p.exists() or json.loads(p.read_text()) == {\"records\":[{\"fixture\":True}]}; print(\"ARTIFACT_RECOVERY\",p.exists())'",
+            "2026-11-28T19:51:59.4038595Z \u001b[36;1mpython3 -c 'import json,pathlib; p=pathlib.Path(\"recovered-snapshot/snapshot.json\"); assert not p.exists() or json.loads(p.read_text()) == {\"records\":[{\"fixture\":True}]}; print(\"ARTIFACT_RECOVERY\",p.exists())'\u001b[0m",
+            "2026-11-28T19:51:59.4295639Z ARTIFACT_RECOVERY False"
+          ]
+        }
+      ],
+      "limitations": "P2 mocked at inspect_store boundary; artifact fixture only, not runtime snapshot; actual cross-run recovery pending unless logs confirm; Woo API fixtures only."
     }
   ]
 }
