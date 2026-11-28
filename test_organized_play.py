@@ -51,10 +51,28 @@ class OrganizedPlayTests(unittest.TestCase):
 
     def test_championship_score(self):
         from organized_play import championship_score
-        e = {"official_event_verified": True, "event_held_status": "unknown"}
+        e = {"official_event_verified": True, "event_held_status": "unknown", "evidence_url": "https://tcg.ravensburgerplay.com/events/123"}
         self.assertEqual(championship_score({"organized_play_evidence": [e]}), 5)
         self.assertEqual(championship_score({"organized_play_evidence": [dict(e, official_event_verified=False)]}), 0)
-        self.assertEqual(championship_score({"organized_play_evidence": [dict(e, event_held_status="confirmed", held_evidence_url="https://example.org/result")]}), 15)
+        self.assertEqual(championship_score({"organized_play_evidence": [dict(e, event_held_status="confirmed", held_evidence_url=e["evidence_url"], held_result_verified=True)]}), 15)
+
+    def test_bad_official_claims(self):
+        for url in ("https://tcg.ravensburgerplay.com.evil.org/events/123", "https://[broken", "http://tcg.ravensburgerplay.com/events/123", "https://tcg.ravensburgerplay.com/events/", "https://tcg.ravensburgerplay.com/events/１２３"):
+            e = dict(self.event, evidence_url=url, official_event_verified=True)
+            rows, unresolved = link_evidence([self.row], [e])
+            self.assertEqual(unresolved, [e])
+            self.assertEqual(rows, [self.row])
+
+    def test_mismatch_and_classification_conflict(self):
+        e = dict(self.event, evidence_url="https://tcg.ravensburgerplay.com/events/123", event_id="123", official_event_verified=True)
+        for other in (dict(e, official_event_verified=False), dict(e, event_held_status="confirmed")):
+            rows, unresolved = link_evidence([self.row], [e, other])
+            self.assertEqual(len(unresolved), 2)
+        self.assertEqual(link_evidence([self.row], [dict(e, event_id="999")])[0], [self.row])
+
+    def test_legacy_date_not_result(self):
+        from organized_play import championship_score
+        self.assertEqual(championship_score({"championship_gehouden_datum": "2026-09-05"}), 0)
 
 if __name__ == "__main__":
     unittest.main()
