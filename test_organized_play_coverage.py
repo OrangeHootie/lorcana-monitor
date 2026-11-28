@@ -209,3 +209,16 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual([s["id"] for s in secondary],[11])
         self.assertTrue(all(s["prioriteit"]=="P2" for s in secondary))
         self.assertFalse({s["id"] for s in primary}&{s["id"] for s in secondary})
+
+    def test_p2_execution(self):
+        import monitor, tempfile
+        from unittest.mock import patch
+        before=list(monitor.make_stores())
+        with tempfile.TemporaryDirectory() as d:
+            with patch.object(monitor,"inspect_store",return_value={"status":"kans_open","url":"https://example.org/product"}) as inspect, patch.object(monitor,"apply_shipping"), patch("organized_play.write_unresolved") as save:
+                result=monitor.scan_online_only()
+            self.assertEqual(inspect.call_count,1)
+            self.assertEqual(result[0]["id"],11)
+            self.assertEqual(result[0]["status"],"kans_onvolledig")
+            save.assert_called_once()
+        self.assertEqual(before,list(monitor.make_stores()))
