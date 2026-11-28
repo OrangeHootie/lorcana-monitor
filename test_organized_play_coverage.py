@@ -74,3 +74,63 @@ class CoverageTests(unittest.TestCase):
             self.assertEqual(monitor.platform_routes({"domein":"example.org"}), ([], []))
         self.assertEqual(barrier.n_waiting, 0)
         self.assertFalse(barrier.broken)
+
+    def test_explicit_exclusion(self):
+        import monitor
+        rows = monitor.read_csv(monitor.DATABASE)
+        stores = list(monitor.make_stores())
+        missing = {int(r["winkel_id"]): r for r in rows if int(r["winkel_id"]) not in {s["id"] for s in stores}}
+        self.assertEqual(set(missing), {11})
+        self.assertEqual(missing[11]["winkel"], "Brothers in Cards")
+        self.assertEqual(missing[11]["fysieke_lgs_status"], "nee")
+        self.assertEqual(sum(s["prioriteit"] == "P0" for s in stores), 59)
+
+    def test_hard_process_crash_restart(self):
+        import subprocess
+        import sys
+        import tempfile
+        from organized_play import write_unresolved
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "snapshot.json"
+            write_unresolved(path, [{"old": True}])
+            code = "import os,sys,signal; from organized_play import write_unresolved; os.replace=lambda *a: os.kill(os.getpid(),signal.SIGKILL); write_unresolved(sys.argv[1],[{'new':True}])"
+            child = subprocess.run([sys.executable, "-c", code, str(path)])
+            self.assertEqual(child.returncode, -9)
+            self.assertEqual(json.loads(path.read_text())["records"], [{"old": True}])
+            subprocess.run([sys.executable, "-c", "import sys; from organized_play import write_unresolved; write_unresolved(sys.argv[1],[{'new':True}])", str(path)], check=True)
+            self.assertEqual(json.loads(path.read_text())["records"], [{"new": True}])
+
+    def test_platform_latency_fixture(self):
+        import monitor
+        import time
+        from unittest.mock import patch
+        from concurrent.futures import ThreadPoolExecutor
+        class Response:
+            def __init__(self, url): self.url = url
+            def __enter__(self): return self
+            def __exit__(self, *args): pass
+            def geturl(self): return self.url
+            def read(self, size):
+                time.sleep(0.15)
+                items = [{"name":"Disney Lorcana Into the Inkdark Collector Booster Box English 12 boosters", "permalink":"https://example.org/into-the-inkdark-collector-booster-box", "is_purchasable":True, "is_in_stock":True}, {"name":"Unrelated booster","permalink":"https://example.org/wrong","is_purchasable":True,"is_in_stock":True}]
+                return json.dumps({"resources":{"results":{"products":[]}}} if "suggest.json" in self.url else items).encode()
+        class Opener:
+            def open(self, request, timeout): return Response(request.full_url)
+        class Sequential:
+            def __init__(self, **kwargs): pass
+            def __enter__(self): return self
+            def __exit__(self, *args): pass
+            def map(self, fn, items): return map(fn, items)
+        with patch.object(monitor, "build_opener", return_value=Opener()):
+            with patch.object(monitor, "ThreadPoolExecutor", Sequential):
+                t = time.monotonic()
+                old = monitor.platform_routes({"domein":"example.org"})
+                sequential = time.monotonic()-t
+            t = time.monotonic()
+            new = monitor.platform_routes({"domein":"example.org"})
+            parallel = time.monotonic()-t
+        self.assertEqual(old, new)
+        self.assertEqual(len(new[0]), 1)
+        self.assertEqual(len(new[1]), 1)
+        self.assertEqual(new[1][0]["status"], "kans_onvolledig")
+        print("API_BENCHMARK", round(sequential,3), round(parallel,3), "positive",len(new[1]),"false_positive",0)
