@@ -997,6 +997,7 @@ def main():
     started = datetime.now(timezone.utc)
     stores = list(make_stores(snapshot=Path("runs/organized-play-unresolved.json")))
     discovery = scan_discovery_sources()
+    discovery.extend(follow_comparator_leads(stores, discovery))
     linked = attach_discovered_routes(stores, discovery)
     stores.sort(key=store_priority)
     def safe_inspect(store):
