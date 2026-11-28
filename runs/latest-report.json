@@ -1,11 +1,11 @@
 {
   "productstatus_bekend": 3,
   "onbeslist": 173,
-  "start_utc": "2026-11-28T05:15:30.982614+00:00",
-  "einde_utc": "2026-11-28T05:17:03.271311+00:00",
+  "start_utc": "2026-11-28T06:15:39.096379+00:00",
+  "einde_utc": "2026-11-28T06:16:42.353860+00:00",
   "totaal": 176,
   "direct_geprobeerd": 176,
-  "eigen_sites": 128,
+  "eigen_sites": 96,
   "kansen_nader_verifieren": [],
   "winkels": [
     {
@@ -76,7 +76,7 @@
     {
       "id": 1,
       "winkel": "De Dondersteen",
-      "url": "https://de-dondersteen.nl/collections/disney-lorcana",
+      "url": "https://de-dondersteen.nl/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -138,7 +138,7 @@
     {
       "id": 5,
       "winkel": "Tabletop Kingdom",
-      "url": "https://www.tabletopkingdom.nl/",
+      "url": "https://tabletopkingdom.nl/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -166,7 +166,7 @@
     {
       "id": 11,
       "winkel": "Brothers in Cards",
-      "url": "https://brothersincards.nl/collections/all",
+      "url": "https://brothersincards.nl/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -194,7 +194,7 @@
     {
       "id": 13,
       "winkel": "Amsterdam Toys",
-      "url": "https://amsterdam-toys.com/page-sitemap.xml",
+      "url": "https://amsterdam-toys.com/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -289,7 +289,7 @@
     {
       "id": 19,
       "winkel": "Bonfire Collectibles",
-      "url": "https://bonfirecollectibles.com/",
+      "url": "https://www.bonfirecollectibles.com/lorcana-boosterbox/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -317,7 +317,7 @@
     {
       "id": 21,
       "winkel": "Bumblebeez",
-      "url": "https://bumblebeez.nl/shop",
+      "url": "https://bumblebeez.nl/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -391,7 +391,7 @@
     {
       "id": 26,
       "winkel": "De Dobbelsteen",
-      "url": "https://dedobbelsteen.com/agenda/lorcana-winterspell-set-championship/",
+      "url": "https://dedobbelsteen.com/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -419,7 +419,7 @@
     {
       "id": 28,
       "winkel": "De Fantasievaarder",
-      "url": "https://defantasievaarder.nl/disney-lorcana/",
+      "url": "https://defantasievaarder.nl/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -526,9 +526,12 @@
       "url": "https://gamerzparadize.nl/",
       "land": "NL",
       "poging": true,
-      "eigen_site": true,
+      "eigen_site": false,
       "status": "onbekend",
       "prijs": null,
+      "fouten": [
+        "Webshop gamerzparadize.nl: HTTP Error 429: Too Many Requests"
+      ],
       "zoekroute": "https://www.google.com/search?q=site%3Agamerzparadize.nl+Lorcana+%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
@@ -537,7 +540,7 @@
     {
       "id": 36,
       "winkel": "Games & Greetings",
-      "url": "https://games-greetings.nl/product-categorie/disney-lorcana/into-the-inkdark/",
+      "url": "https://games-greetings.nl/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -593,7 +596,7 @@
     {
       "id": 40,
       "winkel": "It’s all Fun and Games",
-      "url": "https://itsallfunandgames.nl/evenementen/disney-lorcana-whispers-in-the-well-prerelease/",
+      "url": "https://itsallfunandgames.nl/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -610,9 +613,13 @@
       "url": "https://kaiofcards.com/products/disney-lorcana-the-great-hunny-rescue-illumineers-quest",
       "land": "NL",
       "poging": true,
-      "eigen_site": true,
+      "eigen_site": false,
       "status": "onbekend",
       "prijs": null,
+      "fouten": [
+        "Webshop kaiofcards.com: HTTP Error 429: Too Many Requests",
+        "Webshop kaiofcards.com: HTTP Error 429: Too Many Requests"
+      ],
       "zoekroute": "https://www.google.com/search?q=site%3Akaiofcards.com+Lorcana+%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
@@ -638,9 +645,13 @@
       "url": "https://www.spellcast.nl/",
       "land": "NL",
       "poging": true,
-      "eigen_site": true,
+      "eigen_site": false,
       "status": "onbekend",
       "prijs": null,
+      "fouten": [
+        "Webshop spellcast.nl: HTTP Error 429: Too Many Requests",
+        "Webshop spellcast.nl: HTTP Error 429: Too Many Requests"
+      ],
       "zoekroute": "https://www.google.com/search?q=site%3Aspellcast.nl+Lorcana+%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
@@ -736,9 +747,13 @@
       "url": "https://www.tcgfamily.nl/",
       "land": "NL",
       "poging": true,
-      "eigen_site": true,
+      "eigen_site": false,
       "status": "onbekend",
       "prijs": null,
+      "fouten": [
+        "Webshop tcgfamily.nl: HTTP Error 429: Too Many Requests",
+        "Webshop tcgfamily.nl: HTTP Error 429: Too Many Requests"
+      ],
       "zoekroute": "https://www.google.com/search?q=site%3Atcgfamily.nl+Lorcana+%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
@@ -764,9 +779,12 @@
       "url": "https://thehappyhalfling.com/",
       "land": "NL",
       "poging": true,
-      "eigen_site": true,
+      "eigen_site": false,
       "status": "onbekend",
       "prijs": null,
+      "fouten": [
+        "Webshop thehappyhalfling.com: HTTP Error 429: Too Many Requests"
+      ],
       "zoekroute": "https://www.google.com/search?q=site%3Athehappyhalfling.com+Lorcana+%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
@@ -795,9 +813,12 @@
       "url": "https://pbcards.nl/",
       "land": "NL",
       "poging": true,
-      "eigen_site": true,
+      "eigen_site": false,
       "status": "onbekend",
       "prijs": null,
+      "fouten": [
+        "Webshop pbcards.nl: HTTP Error 429: Too Many Requests"
+      ],
       "zoekroute": "https://www.google.com/search?q=site%3Apbcards.nl+Lorcana+%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
@@ -809,9 +830,12 @@
       "url": "https://feenturm.de/",
       "land": "DE",
       "poging": true,
-      "eigen_site": true,
+      "eigen_site": false,
       "status": "onbekend",
       "prijs": null,
+      "fouten": [
+        "Webshop feenturm.de: HTTP Error 429: Too Many Requests"
+      ],
       "zoekroute": "https://www.google.com/search?q=site%3Afeenturm.de+Lorcana+%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
@@ -823,9 +847,14 @@
       "url": "https://www.battle-bear.de/",
       "land": "DE",
       "poging": true,
-      "eigen_site": true,
+      "eigen_site": false,
       "status": "onbekend",
       "prijs": null,
+      "fouten": [
+        "Webshop battle-bear.de: HTTP Error 429: Too Many Requests",
+        "Webshop battle-bear.de: HTTP Error 429: Too Many Requests",
+        "Webshop battle-bear.de: HTTP Error 429: Too Many Requests"
+      ],
       "zoekroute": "https://www.google.com/search?q=site%3Abattle-bear.de+Lorcana+%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
@@ -851,9 +880,12 @@
       "url": "https://tspeelkot.be/",
       "land": "BE",
       "poging": true,
-      "eigen_site": true,
+      "eigen_site": false,
       "status": "onbekend",
       "prijs": null,
+      "fouten": [
+        "Webshop tspeelkot.be: HTTP Error 429: Too Many Requests"
+      ],
       "zoekroute": "https://www.google.com/search?q=site%3Atspeelkot.be+Lorcana+%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
@@ -904,7 +936,7 @@
     {
       "id": 62,
       "winkel": "Card&Crunch",
-      "url": "https://cardandcrunch.be/",
+      "url": "https://cardandcrunch.be",
       "land": "BE",
       "poging": true,
       "eigen_site": true,
@@ -932,7 +964,7 @@
     {
       "id": 64,
       "winkel": "De Kolonisten",
-      "url": "https://dekolonisten.be/products",
+      "url": "https://dekolonisten.be/",
       "land": "BE",
       "poging": true,
       "eigen_site": true,
@@ -946,7 +978,7 @@
     {
       "id": 65,
       "winkel": "De Spelarena",
-      "url": "https://despelarena.be/shop/",
+      "url": "https://despelarena.be/",
       "land": "BE",
       "poging": true,
       "eigen_site": true,
@@ -1030,7 +1062,7 @@
     {
       "id": 71,
       "winkel": "Hobby Neverland",
-      "url": "https://neverland.be/",
+      "url": "https://neverland.be/home",
       "land": "BE",
       "poging": true,
       "eigen_site": true,
@@ -1148,9 +1180,12 @@
       "url": "https://magictraders.nl/",
       "land": "NL",
       "poging": true,
-      "eigen_site": true,
+      "eigen_site": false,
       "status": "onbekend",
       "prijs": null,
+      "fouten": [
+        "Webshop magictraders.nl: HTTP Error 429: Too Many Requests"
+      ],
       "zoekroute": "https://www.google.com/search?q=site%3Amagictraders.nl+Lorcana+%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
@@ -1207,9 +1242,12 @@
       "url": "https://elbenwald.de/",
       "land": "DE",
       "poging": true,
-      "eigen_site": true,
+      "eigen_site": false,
       "status": "onbekend",
       "prijs": null,
+      "fouten": [
+        "Webshop elbenwald.de: HTTP Error 429: Too Many Requests"
+      ],
       "zoekroute": "https://www.google.com/search?q=site%3Aelbenwald.de+Lorcana+%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
@@ -1238,9 +1276,13 @@
       "url": "https://pokeca.nl/collections/disney-lorcana-tcg",
       "land": "NL",
       "poging": true,
-      "eigen_site": true,
+      "eigen_site": false,
       "status": "onbekend",
       "prijs": null,
+      "fouten": [
+        "Webshop pokeca.nl: HTTP Error 429: Too Many Requests",
+        "Webshop pokeca.nl: HTTP Error 429: Too Many Requests"
+      ],
       "zoekroute": "https://www.google.com/search?q=site%3Apokeca.nl+Lorcana+%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
@@ -1252,9 +1294,12 @@
       "url": "https://speldorado.com/",
       "land": "NL",
       "poging": true,
-      "eigen_site": true,
+      "eigen_site": false,
       "status": "onbekend",
       "prijs": null,
+      "fouten": [
+        "Webshop speldorado.com: HTTP Error 429: Too Many Requests"
+      ],
       "zoekroute": "https://www.google.com/search?q=site%3Aspeldorado.com+Lorcana+%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
@@ -1280,7 +1325,7 @@
     {
       "id": 92,
       "winkel": "Mandruas Magic Corner",
-      "url": "https://mandruasmagiccorner.eu/store/Disney-Lorcana-D100-Mass-giftable-p713630249/",
+      "url": "https://mandruasmagiccorner.eu/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -1353,9 +1398,13 @@
       "url": "https://www.shoguntcg.nl/",
       "land": "NL",
       "poging": true,
-      "eigen_site": true,
+      "eigen_site": false,
       "status": "onbekend",
       "prijs": null,
+      "fouten": [
+        "Webshop shoguntcg.nl: HTTP Error 429: Too Many Requests",
+        "Webshop shoguntcg.nl: HTTP Error 429: Too Many Requests"
+      ],
       "zoekroute": "https://www.google.com/search?q=site%3Ashoguntcg.nl+Lorcana+%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
@@ -1367,9 +1416,13 @@
       "url": "https://www.y3cardpulls.nl/",
       "land": "NL",
       "poging": true,
-      "eigen_site": true,
+      "eigen_site": false,
       "status": "onbekend",
       "prijs": null,
+      "fouten": [
+        "Webshop y3cardpulls.nl: HTTP Error 429: Too Many Requests",
+        "Webshop y3cardpulls.nl: HTTP Error 429: Too Many Requests"
+      ],
       "zoekroute": "https://www.google.com/search?q=site%3Ay3cardpulls.nl+Lorcana+%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
@@ -1381,9 +1434,12 @@
       "url": "https://tcgworld.nl/",
       "land": "NL",
       "poging": true,
-      "eigen_site": true,
+      "eigen_site": false,
       "status": "onbekend",
       "prijs": null,
+      "fouten": [
+        "Webshop tcgworld.nl: HTTP Error 429: Too Many Requests"
+      ],
       "zoekroute": "https://www.google.com/search?q=site%3Atcgworld.nl+Lorcana+%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
@@ -1395,9 +1451,13 @@
       "url": "https://www.cishop.nl/",
       "land": "NL",
       "poging": true,
-      "eigen_site": true,
+      "eigen_site": false,
       "status": "onbekend",
       "prijs": null,
+      "fouten": [
+        "Webshop cishop.nl: HTTP Error 429: Too Many Requests",
+        "Webshop cishop.nl: HTTP Error 429: Too Many Requests"
+      ],
       "zoekroute": "https://www.google.com/search?q=site%3Acishop.nl+Lorcana+%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
@@ -1437,9 +1497,12 @@
       "url": "https://deichcards.de/",
       "land": "DE",
       "poging": true,
-      "eigen_site": true,
+      "eigen_site": false,
       "status": "onbekend",
       "prijs": null,
+      "fouten": [
+        "Webshop deichcards.de: HTTP Error 429: Too Many Requests"
+      ],
       "zoekroute": "https://www.google.com/search?q=site%3Adeichcards.de+Lorcana+%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
@@ -1487,7 +1550,7 @@
       "status": "onbekend",
       "prijs": null,
       "fouten": [
-        "Browsercontrole"
+        "Webshop spellenvariant.nl: HTTP Error 403: Forbidden"
       ],
       "zoekroute": "https://www.google.com/search?q=site%3Aspellenvariant.nl+Lorcana+%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector",
       "zoekresultaat_bereikt": true,
@@ -1500,9 +1563,13 @@
       "url": "https://www.tcgshoppers.nl/",
       "land": "NL",
       "poging": true,
-      "eigen_site": true,
+      "eigen_site": false,
       "status": "onbekend",
       "prijs": null,
+      "fouten": [
+        "Webshop tcgshoppers.nl: HTTP Error 429: Too Many Requests",
+        "Webshop tcgshoppers.nl: HTTP Error 429: Too Many Requests"
+      ],
       "zoekroute": "https://www.google.com/search?q=site%3Atcgshoppers.nl+Lorcana+%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
@@ -1514,9 +1581,13 @@
       "url": "https://rarecards.nl/en",
       "land": "NL",
       "poging": true,
-      "eigen_site": true,
+      "eigen_site": false,
       "status": "onbekend",
       "prijs": null,
+      "fouten": [
+        "Webshop rarecards.nl: HTTP Error 429: Too Many Requests",
+        "Webshop rarecards.nl: HTTP Error 429: Too Many Requests"
+      ],
       "zoekroute": "https://www.google.com/search?q=site%3Ararecards.nl+Lorcana+%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
@@ -1542,9 +1613,12 @@
       "url": "https://tcglegends.nl/",
       "land": "NL",
       "poging": true,
-      "eigen_site": true,
+      "eigen_site": false,
       "status": "onbekend",
       "prijs": null,
+      "fouten": [
+        "Webshop tcglegends.nl: HTTP Error 429: Too Many Requests"
+      ],
       "zoekroute": "https://www.google.com/search?q=site%3Atcglegends.nl+Lorcana+%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
@@ -1556,9 +1630,13 @@
       "url": "https://www.speelkaartenwinkel.nl/",
       "land": "NL",
       "poging": true,
-      "eigen_site": true,
+      "eigen_site": false,
       "status": "onbekend",
       "prijs": null,
+      "fouten": [
+        "Webshop speelkaartenwinkel.nl: HTTP Error 403: Forbidden",
+        "Webshop speelkaartenwinkel.nl: HTTP Error 403: Forbidden"
+      ],
       "zoekroute": "https://www.google.com/search?q=site%3Aspeelkaartenwinkel.nl+Lorcana+%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
@@ -1570,9 +1648,13 @@
       "url": "https://vividnerd.nl/blogs/news/aangekondigd-disney-lorcana-set-15-into-the-inkdark",
       "land": "NL",
       "poging": true,
-      "eigen_site": true,
+      "eigen_site": false,
       "status": "onbekend",
       "prijs": null,
+      "fouten": [
+        "Webshop vividnerd.nl: HTTP Error 429: Too Many Requests",
+        "Webshop vividnerd.nl: HTTP Error 429: Too Many Requests"
+      ],
       "zoekroute": "https://www.google.com/search?q=site%3Avividnerd.nl+Lorcana+%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
@@ -1584,9 +1666,13 @@
       "url": "https://www.playingcardshop.eu/",
       "land": "NL",
       "poging": true,
-      "eigen_site": true,
+      "eigen_site": false,
       "status": "onbekend",
       "prijs": null,
+      "fouten": [
+        "Webshop playingcardshop.eu: HTTP Error 403: Forbidden",
+        "Webshop playingcardshop.eu: HTTP Error 403: Forbidden"
+      ],
       "zoekroute": "https://www.google.com/search?q=site%3Aplayingcardshop.eu+Lorcana+%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
@@ -1629,9 +1715,12 @@
       "url": "https://ntradingcards.com/",
       "land": "NL",
       "poging": true,
-      "eigen_site": true,
+      "eigen_site": false,
       "status": "onbekend",
       "prijs": null,
+      "fouten": [
+        "Webshop ntradingcards.com: HTTP Error 429: Too Many Requests"
+      ],
       "zoekroute": "https://www.google.com/search?q=site%3Antradingcards.com+Lorcana+%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
@@ -1671,9 +1760,12 @@
       "url": "https://mojocards.nl/",
       "land": "NL",
       "poging": true,
-      "eigen_site": true,
+      "eigen_site": false,
       "status": "onbekend",
       "prijs": null,
+      "fouten": [
+        "Webshop mojocards.nl: HTTP Error 429: Too Many Requests"
+      ],
       "zoekroute": "https://www.google.com/search?q=site%3Amojocards.nl+Lorcana+%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
@@ -1900,10 +1992,11 @@
       "url": "https://www.mediamarkt.nl/nl/",
       "land": "NL",
       "poging": true,
-      "eigen_site": true,
+      "eigen_site": false,
       "status": "onbekend",
       "prijs": null,
       "fouten": [
+        "Webshop mediamarkt.nl: HTTP Error 403: Forbidden",
         "Webshop mediamarkt.nl: HTTP Error 403: Forbidden"
       ],
       "zoekroute": "https://www.google.com/search?q=site%3Amediamarkt.nl+Lorcana+%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector",
@@ -2033,9 +2126,8 @@
       "status": "onbekend",
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=site%3Aorksendorks.nl+Lorcana+%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector",
-      "fouten": [
-        "Google: HTTP Error 429: Too Many Requests"
-      ],
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
       "betrouwbaarheid": 0
     },
     {
@@ -2104,9 +2196,13 @@
       "url": "https://pokefamily.nl/products/disney-lorcana-archazias-island-booster-box",
       "land": "NL",
       "poging": true,
-      "eigen_site": true,
+      "eigen_site": false,
       "status": "onbekend",
       "prijs": null,
+      "fouten": [
+        "Webshop pokefamily.nl: HTTP Error 429: Too Many Requests",
+        "Webshop pokefamily.nl: HTTP Error 429: Too Many Requests"
+      ],
       "zoekroute": "https://www.google.com/search?q=site%3Apokefamily.nl+Lorcana+%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
@@ -2118,16 +2214,12 @@
       "url": "https://www.purperendraak.nl/",
       "land": "NL",
       "poging": true,
-      "eigen_site": false,
-      "status": "technische_fout",
+      "eigen_site": true,
+      "status": "onbekend",
       "prijs": null,
-      "fouten": [
-        "Webshop purperendraak.nl: <urlopen error [Errno 101] Network is unreachable>",
-        "Webshop purperendraak.nl: <urlopen error [Errno 101] Network is unreachable>",
-        "Webshop purperendraak.nl: <urlopen error [Errno 101] Network is unreachable>",
-        "Google: backoff active"
-      ],
       "zoekroute": "https://www.google.com/search?q=site%3Apurperendraak.nl+Lorcana+%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector",
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
       "betrouwbaarheid": 0
     },
     {
@@ -2147,16 +2239,15 @@
     {
       "id": 153,
       "winkel": "ShibeTCG",
-      "url": "https://shibetcg.com/lorcana/",
+      "url": "https://shibetcg.com/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
       "status": "onbekend",
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=site%3Ashibetcg.com+Lorcana+%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector",
-      "fouten": [
-        "Google: backoff active"
-      ],
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
       "betrouwbaarheid": 0
     },
     {
@@ -2165,9 +2256,13 @@
       "url": "https://side7.nl/collections/disney-lorcana",
       "land": "NL",
       "poging": true,
-      "eigen_site": true,
+      "eigen_site": false,
       "status": "onbekend",
       "prijs": null,
+      "fouten": [
+        "Webshop side7.nl: HTTP Error 429: Too Many Requests",
+        "Webshop side7.nl: HTTP Error 429: Too Many Requests"
+      ],
       "zoekroute": "https://www.google.com/search?q=site%3Aside7.nl+Lorcana+%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
@@ -2176,7 +2271,7 @@
     {
       "id": 155,
       "winkel": "Speedytoys",
-      "url": "https://speedytoys.nl/",
+      "url": "https://www.speedytoys.nl/trading-card-games/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
@@ -2204,16 +2299,15 @@
     {
       "id": 157,
       "winkel": "Spel en Meer",
-      "url": "https://spelenmeer.nl/tradingcardgames-lorcana/",
+      "url": "https://spelenmeer.nl/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
       "status": "onbekend",
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=site%3Aspelenmeer.nl+Lorcana+%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector",
-      "fouten": [
-        "Google: backoff active"
-      ],
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
       "betrouwbaarheid": 0
     },
     {
@@ -2236,9 +2330,12 @@
       "url": "https://titanhobbygames.com/",
       "land": "NL",
       "poging": true,
-      "eigen_site": true,
+      "eigen_site": false,
       "status": "onbekend",
       "prijs": null,
+      "fouten": [
+        "Webshop titanhobbygames.com: HTTP Error 429: Too Many Requests"
+      ],
       "zoekroute": "https://www.google.com/search?q=site%3Atitanhobbygames.com+Lorcana+%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
@@ -2282,9 +2379,12 @@
       "url": "https://urbancardhouse.nl/",
       "land": "NL",
       "poging": true,
-      "eigen_site": true,
+      "eigen_site": false,
       "status": "onbekend",
       "prijs": null,
+      "fouten": [
+        "Webshop urbancardhouse.nl: HTTP Error 429: Too Many Requests"
+      ],
       "zoekroute": "https://www.google.com/search?q=site%3Aurbancardhouse.nl+Lorcana+%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
@@ -2321,16 +2421,15 @@
     {
       "id": 165,
       "winkel": "Welpie Toys",
-      "url": "https://welpietoys.nl/pc/disney-lorcana/",
+      "url": "https://welpietoys.nl/",
       "land": "NL",
       "poging": true,
       "eigen_site": true,
       "status": "onbekend",
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=site%3Awelpietoys.nl+Lorcana+%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector",
-      "fouten": [
-        "Google: backoff active"
-      ],
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
       "betrouwbaarheid": 0
     },
     {
@@ -2427,7 +2526,7 @@
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=site%3Aspelschuur.nl+Lorcana+%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector",
       "fouten": [
-        "Google: backoff active"
+        "Google: HTTP Error 429: Too Many Requests"
       ],
       "betrouwbaarheid": 0
     },
@@ -2437,9 +2536,12 @@
       "url": "https://despelletjesvrienden.nl/",
       "land": "NL",
       "poging": true,
-      "eigen_site": true,
+      "eigen_site": false,
       "status": "onbekend",
       "prijs": null,
+      "fouten": [
+        "Webshop despelletjesvrienden.nl: HTTP Error 429: Too Many Requests"
+      ],
       "zoekroute": "https://www.google.com/search?q=site%3Adespelletjesvrienden.nl+Lorcana+%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
@@ -2455,9 +2557,8 @@
       "status": "onbekend",
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=site%3Agame-shock.nl+Lorcana+%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector",
-      "fouten": [
-        "Google: backoff active"
-      ],
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
       "betrouwbaarheid": 0
     },
     {
@@ -2494,9 +2595,12 @@
       "url": "https://ccgwinkel.nl/",
       "land": "NL",
       "poging": true,
-      "eigen_site": true,
+      "eigen_site": false,
       "status": "onbekend",
       "prijs": null,
+      "fouten": [
+        "Webshop ccgwinkel.nl: HTTP Error 429: Too Many Requests"
+      ],
       "zoekroute": "https://www.google.com/search?q=site%3Accgwinkel.nl+Lorcana+%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
@@ -2540,9 +2644,8 @@
       "status": "onbekend",
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=site%3Aspellenhuis.nl+Lorcana+%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+collector",
-      "fouten": [
-        "Google: backoff active"
-      ],
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
       "betrouwbaarheid": 0
     },
     {
@@ -2630,9 +2733,9 @@
       "winkel": "De Dondersteen",
       "classification": "reached",
       "errors": [],
-      "manual_url": "https://de-dondersteen.nl/collections/disney-lorcana",
+      "manual_url": "https://de-dondersteen.nl/",
       "status": "onbekend",
-      "successful_route": "https://de-dondersteen.nl/collections/disney-lorcana"
+      "successful_route": "https://de-dondersteen.nl/"
     },
     {
       "id": 2,
@@ -2671,9 +2774,9 @@
       "winkel": "Tabletop Kingdom",
       "classification": "reached",
       "errors": [],
-      "manual_url": "https://www.tabletopkingdom.nl/",
+      "manual_url": "https://tabletopkingdom.nl/",
       "status": "onbekend",
-      "successful_route": "https://www.tabletopkingdom.nl/"
+      "successful_route": "https://tabletopkingdom.nl/"
     },
     {
       "id": 6,
@@ -2689,9 +2792,9 @@
       "winkel": "Brothers in Cards",
       "classification": "reached",
       "errors": [],
-      "manual_url": "https://brothersincards.nl/collections/all",
+      "manual_url": "https://brothersincards.nl/",
       "status": "onbekend",
-      "successful_route": "https://brothersincards.nl/collections/all"
+      "successful_route": "https://brothersincards.nl/"
     },
     {
       "id": 12,
@@ -2707,9 +2810,9 @@
       "winkel": "Amsterdam Toys",
       "classification": "reached",
       "errors": [],
-      "manual_url": "https://amsterdam-toys.com/page-sitemap.xml",
+      "manual_url": "https://amsterdam-toys.com/",
       "status": "onbekend",
-      "successful_route": "https://amsterdam-toys.com/page-sitemap.xml"
+      "successful_route": "https://amsterdam-toys.com/"
     },
     {
       "id": 14,
@@ -2769,9 +2872,9 @@
       "winkel": "Bonfire Collectibles",
       "classification": "reached",
       "errors": [],
-      "manual_url": "https://bonfirecollectibles.com/",
+      "manual_url": "https://www.bonfirecollectibles.com/lorcana-boosterbox/",
       "status": "onbekend",
-      "successful_route": "https://bonfirecollectibles.com/"
+      "successful_route": "https://www.bonfirecollectibles.com/lorcana-boosterbox/"
     },
     {
       "id": 20,
@@ -2787,9 +2890,9 @@
       "winkel": "Bumblebeez",
       "classification": "reached",
       "errors": [],
-      "manual_url": "https://bumblebeez.nl/shop",
+      "manual_url": "https://bumblebeez.nl/",
       "status": "onbekend",
-      "successful_route": "https://bumblebeez.nl/shop"
+      "successful_route": "https://bumblebeez.nl/"
     },
     {
       "id": 22,
@@ -2835,9 +2938,9 @@
       "winkel": "De Dobbelsteen",
       "classification": "reached",
       "errors": [],
-      "manual_url": "https://dedobbelsteen.com/agenda/lorcana-winterspell-set-championship/",
+      "manual_url": "https://dedobbelsteen.com/",
       "status": "onbekend",
-      "successful_route": "https://dedobbelsteen.com/agenda/lorcana-winterspell-set-championship/"
+      "successful_route": "https://dedobbelsteen.com/"
     },
     {
       "id": 27,
@@ -2853,9 +2956,9 @@
       "winkel": "De Fantasievaarder",
       "classification": "reached",
       "errors": [],
-      "manual_url": "https://defantasievaarder.nl/disney-lorcana/",
+      "manual_url": "https://defantasievaarder.nl/",
       "status": "onbekend",
-      "successful_route": "https://defantasievaarder.nl/disney-lorcana/"
+      "successful_route": "https://defantasievaarder.nl/"
     },
     {
       "id": 29,
@@ -2918,20 +3021,22 @@
     {
       "id": 35,
       "winkel": "GamerzParadize",
-      "classification": "reached",
-      "errors": [],
+      "classification": "http_429",
+      "errors": [
+        "Webshop gamerzparadize.nl: HTTP Error 429: Too Many Requests"
+      ],
       "manual_url": "https://gamerzparadize.nl/",
       "status": "onbekend",
-      "successful_route": "https://gamerzparadize.nl/"
+      "successful_route": null
     },
     {
       "id": 36,
       "winkel": "Games & Greetings",
       "classification": "reached",
       "errors": [],
-      "manual_url": "https://games-greetings.nl/product-categorie/disney-lorcana/into-the-inkdark/",
+      "manual_url": "https://games-greetings.nl/",
       "status": "onbekend",
-      "successful_route": "https://games-greetings.nl/product-categorie/disney-lorcana/into-the-inkdark/"
+      "successful_route": "https://games-greetings.nl/"
     },
     {
       "id": 37,
@@ -2965,18 +3070,21 @@
       "winkel": "It’s all Fun and Games",
       "classification": "reached",
       "errors": [],
-      "manual_url": "https://itsallfunandgames.nl/evenementen/disney-lorcana-whispers-in-the-well-prerelease/",
+      "manual_url": "https://itsallfunandgames.nl/",
       "status": "onbekend",
-      "successful_route": "https://itsallfunandgames.nl/evenementen/disney-lorcana-whispers-in-the-well-prerelease/"
+      "successful_route": "https://itsallfunandgames.nl/"
     },
     {
       "id": 41,
       "winkel": "Kai of Cards",
-      "classification": "reached",
-      "errors": [],
+      "classification": "http_429",
+      "errors": [
+        "Webshop kaiofcards.com: HTTP Error 429: Too Many Requests",
+        "Webshop kaiofcards.com: HTTP Error 429: Too Many Requests"
+      ],
       "manual_url": "https://kaiofcards.com/products/disney-lorcana-the-great-hunny-rescue-illumineers-quest",
       "status": "onbekend",
-      "successful_route": "https://kaiofcards.com/products/disney-lorcana-the-great-hunny-rescue-illumineers-quest"
+      "successful_route": null
     },
     {
       "id": 42,
@@ -2990,11 +3098,14 @@
     {
       "id": 43,
       "winkel": "Spellcast",
-      "classification": "reached",
-      "errors": [],
+      "classification": "http_429",
+      "errors": [
+        "Webshop spellcast.nl: HTTP Error 429: Too Many Requests",
+        "Webshop spellcast.nl: HTTP Error 429: Too Many Requests"
+      ],
       "manual_url": "https://www.spellcast.nl/",
       "status": "onbekend",
-      "successful_route": "https://www.spellcast.nl/"
+      "successful_route": null
     },
     {
       "id": 44,
@@ -3053,11 +3164,14 @@
     {
       "id": 50,
       "winkel": "TCGFamily",
-      "classification": "reached",
-      "errors": [],
+      "classification": "http_429",
+      "errors": [
+        "Webshop tcgfamily.nl: HTTP Error 429: Too Many Requests",
+        "Webshop tcgfamily.nl: HTTP Error 429: Too Many Requests"
+      ],
       "manual_url": "https://www.tcgfamily.nl/",
       "status": "onbekend",
-      "successful_route": "https://www.tcgfamily.nl/"
+      "successful_route": null
     },
     {
       "id": 51,
@@ -3071,11 +3185,13 @@
     {
       "id": 52,
       "winkel": "The Happy Halfling",
-      "classification": "reached",
-      "errors": [],
+      "classification": "http_429",
+      "errors": [
+        "Webshop thehappyhalfling.com: HTTP Error 429: Too Many Requests"
+      ],
       "manual_url": "https://thehappyhalfling.com/",
       "status": "onbekend",
-      "successful_route": "https://thehappyhalfling.com/"
+      "successful_route": null
     },
     {
       "id": 53,
@@ -3091,29 +3207,37 @@
     {
       "id": 54,
       "winkel": "PBCards",
-      "classification": "reached",
-      "errors": [],
+      "classification": "http_429",
+      "errors": [
+        "Webshop pbcards.nl: HTTP Error 429: Too Many Requests"
+      ],
       "manual_url": "https://pbcards.nl/",
       "status": "onbekend",
-      "successful_route": "https://pbcards.nl/"
+      "successful_route": null
     },
     {
       "id": 55,
       "winkel": "Feenturm",
-      "classification": "reached",
-      "errors": [],
+      "classification": "http_429",
+      "errors": [
+        "Webshop feenturm.de: HTTP Error 429: Too Many Requests"
+      ],
       "manual_url": "https://feenturm.de/",
       "status": "onbekend",
-      "successful_route": "https://feenturm.de/"
+      "successful_route": null
     },
     {
       "id": 56,
       "winkel": "Battle Bear Trading Cards & Games",
-      "classification": "reached",
-      "errors": [],
+      "classification": "http_429",
+      "errors": [
+        "Webshop battle-bear.de: HTTP Error 429: Too Many Requests",
+        "Webshop battle-bear.de: HTTP Error 429: Too Many Requests",
+        "Webshop battle-bear.de: HTTP Error 429: Too Many Requests"
+      ],
       "manual_url": "https://www.battle-bear.de/",
       "status": "onbekend",
-      "successful_route": "https://www.battle-bear.de/"
+      "successful_route": null
     },
     {
       "id": 57,
@@ -3127,11 +3251,13 @@
     {
       "id": 58,
       "winkel": "’t Speelkot",
-      "classification": "reached",
-      "errors": [],
+      "classification": "http_429",
+      "errors": [
+        "Webshop tspeelkot.be: HTTP Error 429: Too Many Requests"
+      ],
       "manual_url": "https://tspeelkot.be/",
       "status": "onbekend",
-      "successful_route": "https://tspeelkot.be/"
+      "successful_route": null
     },
     {
       "id": 59,
@@ -3165,9 +3291,9 @@
       "winkel": "Card&Crunch",
       "classification": "reached",
       "errors": [],
-      "manual_url": "https://cardandcrunch.be/",
+      "manual_url": "https://cardandcrunch.be",
       "status": "onbekend",
-      "successful_route": "https://cardandcrunch.be/"
+      "successful_route": "https://cardandcrunch.be"
     },
     {
       "id": 63,
@@ -3183,18 +3309,18 @@
       "winkel": "De Kolonisten",
       "classification": "reached",
       "errors": [],
-      "manual_url": "https://dekolonisten.be/products",
+      "manual_url": "https://dekolonisten.be/",
       "status": "onbekend",
-      "successful_route": "https://dekolonisten.be/products"
+      "successful_route": "https://dekolonisten.be/"
     },
     {
       "id": 65,
       "winkel": "De Spelarena",
       "classification": "reached",
       "errors": [],
-      "manual_url": "https://despelarena.be/shop/",
+      "manual_url": "https://despelarena.be/",
       "status": "onbekend",
-      "successful_route": "https://despelarena.be/shop/"
+      "successful_route": "https://despelarena.be/"
     },
     {
       "id": 66,
@@ -3246,9 +3372,9 @@
       "winkel": "Hobby Neverland",
       "classification": "reached",
       "errors": [],
-      "manual_url": "https://neverland.be/",
+      "manual_url": "https://neverland.be/home",
       "status": "onbekend",
-      "successful_route": "https://neverland.be/"
+      "successful_route": "https://neverland.be/home"
     },
     {
       "id": 72,
@@ -3318,11 +3444,13 @@
     {
       "id": 83,
       "winkel": "Magic Traders",
-      "classification": "reached",
-      "errors": [],
+      "classification": "http_429",
+      "errors": [
+        "Webshop magictraders.nl: HTTP Error 429: Too Many Requests"
+      ],
       "manual_url": "https://magictraders.nl/",
       "status": "onbekend",
-      "successful_route": "https://magictraders.nl/"
+      "successful_route": null
     },
     {
       "id": 84,
@@ -3356,11 +3484,13 @@
     {
       "id": 87,
       "winkel": "Elbenwald",
-      "classification": "reached",
-      "errors": [],
+      "classification": "http_429",
+      "errors": [
+        "Webshop elbenwald.de: HTTP Error 429: Too Many Requests"
+      ],
       "manual_url": "https://elbenwald.de/",
       "status": "onbekend",
-      "successful_route": "https://elbenwald.de/"
+      "successful_route": null
     },
     {
       "id": 88,
@@ -3376,20 +3506,25 @@
     {
       "id": 89,
       "winkel": "Pokeca",
-      "classification": "reached",
-      "errors": [],
+      "classification": "http_429",
+      "errors": [
+        "Webshop pokeca.nl: HTTP Error 429: Too Many Requests",
+        "Webshop pokeca.nl: HTTP Error 429: Too Many Requests"
+      ],
       "manual_url": "https://pokeca.nl/collections/disney-lorcana-tcg",
       "status": "onbekend",
-      "successful_route": "https://pokeca.nl/collections/disney-lorcana-tcg"
+      "successful_route": null
     },
     {
       "id": 90,
       "winkel": "Speldorado",
-      "classification": "reached",
-      "errors": [],
+      "classification": "http_429",
+      "errors": [
+        "Webshop speldorado.com: HTTP Error 429: Too Many Requests"
+      ],
       "manual_url": "https://speldorado.com/",
       "status": "onbekend",
-      "successful_route": "https://speldorado.com/"
+      "successful_route": null
     },
     {
       "id": 91,
@@ -3407,9 +3542,9 @@
       "winkel": "Mandruas Magic Corner",
       "classification": "reached",
       "errors": [],
-      "manual_url": "https://mandruasmagiccorner.eu/store/Disney-Lorcana-D100-Mass-giftable-p713630249/",
+      "manual_url": "https://mandruasmagiccorner.eu/",
       "status": "onbekend",
-      "successful_route": "https://mandruasmagiccorner.eu/store/Disney-Lorcana-D100-Mass-giftable-p713630249/"
+      "successful_route": "https://mandruasmagiccorner.eu/"
     },
     {
       "id": 93,
@@ -3450,38 +3585,49 @@
     {
       "id": 97,
       "winkel": "Shogun TCG",
-      "classification": "reached",
-      "errors": [],
+      "classification": "http_429",
+      "errors": [
+        "Webshop shoguntcg.nl: HTTP Error 429: Too Many Requests",
+        "Webshop shoguntcg.nl: HTTP Error 429: Too Many Requests"
+      ],
       "manual_url": "https://www.shoguntcg.nl/",
       "status": "onbekend",
-      "successful_route": "https://www.shoguntcg.nl/"
+      "successful_route": null
     },
     {
       "id": 98,
       "winkel": "Y3 Card Pulls",
-      "classification": "reached",
-      "errors": [],
+      "classification": "http_429",
+      "errors": [
+        "Webshop y3cardpulls.nl: HTTP Error 429: Too Many Requests",
+        "Webshop y3cardpulls.nl: HTTP Error 429: Too Many Requests"
+      ],
       "manual_url": "https://www.y3cardpulls.nl/",
       "status": "onbekend",
-      "successful_route": "https://www.y3cardpulls.nl/"
+      "successful_route": null
     },
     {
       "id": 99,
       "winkel": "TCG World",
-      "classification": "reached",
-      "errors": [],
+      "classification": "http_429",
+      "errors": [
+        "Webshop tcgworld.nl: HTTP Error 429: Too Many Requests"
+      ],
       "manual_url": "https://tcgworld.nl/",
       "status": "onbekend",
-      "successful_route": "https://tcgworld.nl/"
+      "successful_route": null
     },
     {
       "id": 100,
       "winkel": "CI Shop",
-      "classification": "reached",
-      "errors": [],
+      "classification": "http_429",
+      "errors": [
+        "Webshop cishop.nl: HTTP Error 429: Too Many Requests",
+        "Webshop cishop.nl: HTTP Error 429: Too Many Requests"
+      ],
       "manual_url": "https://www.cishop.nl/",
       "status": "onbekend",
-      "successful_route": "https://www.cishop.nl/"
+      "successful_route": null
     },
     {
       "id": 101,
@@ -3504,11 +3650,13 @@
     {
       "id": 103,
       "winkel": "Deichcards",
-      "classification": "reached",
-      "errors": [],
+      "classification": "http_429",
+      "errors": [
+        "Webshop deichcards.de: HTTP Error 429: Too Many Requests"
+      ],
       "manual_url": "https://deichcards.de/",
       "status": "onbekend",
-      "successful_route": "https://deichcards.de/"
+      "successful_route": null
     },
     {
       "id": 104,
@@ -3534,9 +3682,9 @@
     {
       "id": 106,
       "winkel": "Spellenvariant",
-      "classification": "other",
+      "classification": "http_403",
       "errors": [
-        "Browsercontrole"
+        "Webshop spellenvariant.nl: HTTP Error 403: Forbidden"
       ],
       "manual_url": "https://spellenvariant.nl/",
       "status": "onbekend",
@@ -3545,20 +3693,26 @@
     {
       "id": 107,
       "winkel": "TCGShoppers",
-      "classification": "reached",
-      "errors": [],
+      "classification": "http_429",
+      "errors": [
+        "Webshop tcgshoppers.nl: HTTP Error 429: Too Many Requests",
+        "Webshop tcgshoppers.nl: HTTP Error 429: Too Many Requests"
+      ],
       "manual_url": "https://www.tcgshoppers.nl/",
       "status": "onbekend",
-      "successful_route": "https://www.tcgshoppers.nl/"
+      "successful_route": null
     },
     {
       "id": 108,
       "winkel": "Rarecards",
-      "classification": "reached",
-      "errors": [],
+      "classification": "http_429",
+      "errors": [
+        "Webshop rarecards.nl: HTTP Error 429: Too Many Requests",
+        "Webshop rarecards.nl: HTTP Error 429: Too Many Requests"
+      ],
       "manual_url": "https://rarecards.nl/en",
       "status": "onbekend",
-      "successful_route": "https://rarecards.nl/en"
+      "successful_route": null
     },
     {
       "id": 109,
@@ -3572,38 +3726,49 @@
     {
       "id": 110,
       "winkel": "TCG Legends",
-      "classification": "reached",
-      "errors": [],
+      "classification": "http_429",
+      "errors": [
+        "Webshop tcglegends.nl: HTTP Error 429: Too Many Requests"
+      ],
       "manual_url": "https://tcglegends.nl/",
       "status": "onbekend",
-      "successful_route": "https://tcglegends.nl/"
+      "successful_route": null
     },
     {
       "id": 111,
       "winkel": "Speelkaartenwinkel",
-      "classification": "reached",
-      "errors": [],
+      "classification": "http_403",
+      "errors": [
+        "Webshop speelkaartenwinkel.nl: HTTP Error 403: Forbidden",
+        "Webshop speelkaartenwinkel.nl: HTTP Error 403: Forbidden"
+      ],
       "manual_url": "https://www.speelkaartenwinkel.nl/",
       "status": "onbekend",
-      "successful_route": "https://www.speelkaartenwinkel.nl/"
+      "successful_route": null
     },
     {
       "id": 112,
       "winkel": "VividNerd",
-      "classification": "reached",
-      "errors": [],
+      "classification": "http_429",
+      "errors": [
+        "Webshop vividnerd.nl: HTTP Error 429: Too Many Requests",
+        "Webshop vividnerd.nl: HTTP Error 429: Too Many Requests"
+      ],
       "manual_url": "https://vividnerd.nl/blogs/news/aangekondigd-disney-lorcana-set-15-into-the-inkdark",
       "status": "onbekend",
-      "successful_route": "https://vividnerd.nl/blogs/news/aangekondigd-disney-lorcana-set-15-into-the-inkdark"
+      "successful_route": null
     },
     {
       "id": 113,
       "winkel": "Playingcardshop",
-      "classification": "reached",
-      "errors": [],
+      "classification": "http_403",
+      "errors": [
+        "Webshop playingcardshop.eu: HTTP Error 403: Forbidden",
+        "Webshop playingcardshop.eu: HTTP Error 403: Forbidden"
+      ],
       "manual_url": "https://www.playingcardshop.eu/",
       "status": "onbekend",
-      "successful_route": "https://www.playingcardshop.eu/"
+      "successful_route": null
     },
     {
       "id": 114,
@@ -3628,11 +3793,13 @@
     {
       "id": 118,
       "winkel": "Nero Trading Cards",
-      "classification": "reached",
-      "errors": [],
+      "classification": "http_429",
+      "errors": [
+        "Webshop ntradingcards.com: HTTP Error 429: Too Many Requests"
+      ],
       "manual_url": "https://ntradingcards.com/",
       "status": "onbekend",
-      "successful_route": "https://ntradingcards.com/"
+      "successful_route": null
     },
     {
       "id": 119,
@@ -3655,11 +3822,13 @@
     {
       "id": 121,
       "winkel": "Mojocards",
-      "classification": "reached",
-      "errors": [],
+      "classification": "http_429",
+      "errors": [
+        "Webshop mojocards.nl: HTTP Error 429: Too Many Requests"
+      ],
       "manual_url": "https://mojocards.nl/",
       "status": "onbekend",
-      "successful_route": "https://mojocards.nl/"
+      "successful_route": null
     },
     {
       "id": 122,
@@ -3803,13 +3972,14 @@
     {
       "id": 136,
       "winkel": "MediaMarkt",
-      "classification": "reached",
+      "classification": "http_403",
       "errors": [
+        "Webshop mediamarkt.nl: HTTP Error 403: Forbidden",
         "Webshop mediamarkt.nl: HTTP Error 403: Forbidden"
       ],
       "manual_url": "https://www.mediamarkt.nl/nl/",
       "status": "onbekend",
-      "successful_route": "https://www.mediamarkt.nl/nl/"
+      "successful_route": null
     },
     {
       "id": 137,
@@ -3887,9 +4057,7 @@
       "id": 145,
       "winkel": "Orks & Dorks",
       "classification": "reached",
-      "errors": [
-        "Google: HTTP Error 429: Too Many Requests"
-      ],
+      "errors": [],
       "manual_url": "https://orksendorks.nl/",
       "status": "onbekend",
       "successful_route": "https://orksendorks.nl/"
@@ -3936,25 +4104,23 @@
     {
       "id": 150,
       "winkel": "PokéFamily",
-      "classification": "reached",
-      "errors": [],
+      "classification": "http_429",
+      "errors": [
+        "Webshop pokefamily.nl: HTTP Error 429: Too Many Requests",
+        "Webshop pokefamily.nl: HTTP Error 429: Too Many Requests"
+      ],
       "manual_url": "https://pokefamily.nl/products/disney-lorcana-archazias-island-booster-box",
       "status": "onbekend",
-      "successful_route": "https://pokefamily.nl/products/disney-lorcana-archazias-island-booster-box"
+      "successful_route": null
     },
     {
       "id": 151,
       "winkel": "Purperen Draak",
-      "classification": "other",
-      "errors": [
-        "Webshop purperendraak.nl: <urlopen error [Errno 101] Network is unreachable>",
-        "Webshop purperendraak.nl: <urlopen error [Errno 101] Network is unreachable>",
-        "Webshop purperendraak.nl: <urlopen error [Errno 101] Network is unreachable>",
-        "Google: backoff active"
-      ],
+      "classification": "reached",
+      "errors": [],
       "manual_url": "https://www.purperendraak.nl/",
-      "status": "technische_fout",
-      "successful_route": null
+      "status": "onbekend",
+      "successful_route": "https://www.purperendraak.nl/"
     },
     {
       "id": 152,
@@ -3969,30 +4135,31 @@
       "id": 153,
       "winkel": "ShibeTCG",
       "classification": "reached",
-      "errors": [
-        "Google: backoff active"
-      ],
-      "manual_url": "https://shibetcg.com/lorcana/",
+      "errors": [],
+      "manual_url": "https://shibetcg.com/",
       "status": "onbekend",
-      "successful_route": "https://shibetcg.com/lorcana/"
+      "successful_route": "https://shibetcg.com/"
     },
     {
       "id": 154,
       "winkel": "Side7",
-      "classification": "reached",
-      "errors": [],
+      "classification": "http_429",
+      "errors": [
+        "Webshop side7.nl: HTTP Error 429: Too Many Requests",
+        "Webshop side7.nl: HTTP Error 429: Too Many Requests"
+      ],
       "manual_url": "https://side7.nl/collections/disney-lorcana",
       "status": "onbekend",
-      "successful_route": "https://side7.nl/collections/disney-lorcana"
+      "successful_route": null
     },
     {
       "id": 155,
       "winkel": "Speedytoys",
       "classification": "reached",
       "errors": [],
-      "manual_url": "https://speedytoys.nl/",
+      "manual_url": "https://www.speedytoys.nl/trading-card-games/",
       "status": "onbekend",
-      "successful_route": "https://speedytoys.nl/"
+      "successful_route": "https://www.speedytoys.nl/trading-card-games/"
     },
     {
       "id": 156,
@@ -4007,12 +4174,10 @@
       "id": 157,
       "winkel": "Spel en Meer",
       "classification": "reached",
-      "errors": [
-        "Google: backoff active"
-      ],
-      "manual_url": "https://spelenmeer.nl/tradingcardgames-lorcana/",
+      "errors": [],
+      "manual_url": "https://spelenmeer.nl/",
       "status": "onbekend",
-      "successful_route": "https://spelenmeer.nl/tradingcardgames-lorcana/"
+      "successful_route": "https://spelenmeer.nl/"
     },
     {
       "id": 158,
@@ -4026,11 +4191,13 @@
     {
       "id": 159,
       "winkel": "Titan Games",
-      "classification": "reached",
-      "errors": [],
+      "classification": "http_429",
+      "errors": [
+        "Webshop titanhobbygames.com: HTTP Error 429: Too Many Requests"
+      ],
       "manual_url": "https://titanhobbygames.com/",
       "status": "onbekend",
-      "successful_route": "https://titanhobbygames.com/"
+      "successful_route": null
     },
     {
       "id": 160,
@@ -4056,11 +4223,13 @@
     {
       "id": 162,
       "winkel": "Urban Cardhouse",
-      "classification": "reached",
-      "errors": [],
+      "classification": "http_429",
+      "errors": [
+        "Webshop urbancardhouse.nl: HTTP Error 429: Too Many Requests"
+      ],
       "manual_url": "https://urbancardhouse.nl/",
       "status": "onbekend",
-      "successful_route": "https://urbancardhouse.nl/"
+      "successful_route": null
     },
     {
       "id": 163,
@@ -4084,12 +4253,10 @@
       "id": 165,
       "winkel": "Welpie Toys",
       "classification": "reached",
-      "errors": [
-        "Google: backoff active"
-      ],
-      "manual_url": "https://welpietoys.nl/pc/disney-lorcana/",
+      "errors": [],
+      "manual_url": "https://welpietoys.nl/",
       "status": "onbekend",
-      "successful_route": "https://welpietoys.nl/pc/disney-lorcana/"
+      "successful_route": "https://welpietoys.nl/"
     },
     {
       "id": 166,
@@ -4150,7 +4317,7 @@
       "winkel": "Spelschuur",
       "classification": "reached",
       "errors": [
-        "Google: backoff active"
+        "Google: HTTP Error 429: Too Many Requests"
       ],
       "manual_url": "https://spelschuur.nl/",
       "status": "onbekend",
@@ -4159,19 +4326,19 @@
     {
       "id": 175,
       "winkel": "De Spelletjesvrienden",
-      "classification": "reached",
-      "errors": [],
+      "classification": "http_429",
+      "errors": [
+        "Webshop despelletjesvrienden.nl: HTTP Error 429: Too Many Requests"
+      ],
       "manual_url": "https://despelletjesvrienden.nl/",
       "status": "onbekend",
-      "successful_route": "https://despelletjesvrienden.nl/"
+      "successful_route": null
     },
     {
       "id": 176,
       "winkel": "Game Shock Oss",
       "classification": "reached",
-      "errors": [
-        "Google: backoff active"
-      ],
+      "errors": [],
       "manual_url": "https://www.game-shock.nl/",
       "status": "onbekend",
       "successful_route": "https://www.game-shock.nl/"
@@ -4197,11 +4364,13 @@
     {
       "id": 179,
       "winkel": "CCGwinkel",
-      "classification": "reached",
-      "errors": [],
+      "classification": "http_429",
+      "errors": [
+        "Webshop ccgwinkel.nl: HTTP Error 429: Too Many Requests"
+      ],
       "manual_url": "https://ccgwinkel.nl/",
       "status": "onbekend",
-      "successful_route": "https://ccgwinkel.nl/"
+      "successful_route": null
     },
     {
       "id": 180,
@@ -4225,9 +4394,7 @@
       "id": 182,
       "winkel": "Spellenhuis Haarlem",
       "classification": "reached",
-      "errors": [
-        "Google: backoff active"
-      ],
+      "errors": [],
       "manual_url": "https://www.spellenhuis.nl/",
       "status": "onbekend",
       "successful_route": "https://www.spellenhuis.nl/"
@@ -4253,8 +4420,8 @@
       "successful_route": null
     }
   ],
-  "github_run_id": "46111208729",
+  "github_run_id": "46115707256",
   "github_run_attempt": "1",
   "vercel_status": "ok",
-  "rapport_utc": "2026-11-28T05:17:17.427607+00:00"
+  "rapport_utc": "2026-11-28T06:16:56.556251+00:00"
 }
