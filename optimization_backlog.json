@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -777,24 +777,23 @@
       "priority": "P1",
       "title": "Include Organized Play evidence in reports",
       "status": "open"
-    }
-  ],
-  "completed": [
+    },
     {
       "id": "QA-09",
       "priority": "P0",
       "title": "Test country and branch name conflicts",
-      "status": "completed",
-      "evidence": "Local offline unit tests test_country, test_ambiguous, test_multiple_events passed; exact Git blobs 0cddb372a2a9ccd805650be2d211d1dc8ebcac8c and 21f42418e7a833365cda944a66a25200b6151ca5. Scope: matching module only."
+      "status": "in_progress",
+      "evidence": "Test source committed; execution evidence not independently established."
     },
     {
       "id": "OP-16",
       "priority": "P1",
       "title": "Preserve multiple historical events per store",
-      "status": "completed",
-      "evidence": "Local offline unit tests test_country, test_ambiguous, test_multiple_events passed; exact Git blobs 0cddb372a2a9ccd805650be2d211d1dc8ebcac8c and 21f42418e7a833365cda944a66a25200b6151ca5. Scope: matching module only."
+      "status": "in_progress",
+      "evidence": "Test source committed; execution evidence not independently established."
     }
   ],
+  "completed": [],
   "next_batch": [
     "QA-13",
     "QA-10",
@@ -864,6 +863,15 @@
         "OP-18"
       ],
       "limitations": "No deployment; no CI quota assumed; no production workflow triggered."
+    },
+    {
+      "batch": "002D",
+      "date": "2026-11-28",
+      "tests": {
+        "integration": "not executed",
+        "reason": "Nine source files retrieved via connector, but no connector-to-local file transfer available; local git ls-remote failed DNS resolution. No verified local blob hashes or Python integration results."
+      },
+      "limitations": "No deployment or paid sandbox. Prior unit test execution claims lack captured runner output and must be independently revalidated."
     }
   ]
 }
