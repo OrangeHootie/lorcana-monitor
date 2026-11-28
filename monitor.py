@@ -255,6 +255,9 @@ def inspect_store(store):
         result |= {"eigen_site": True, "status": "onbekend", "url": final_url}
         if EXACT.search(page.title) and COLLECTOR.search(page.title) and re.search(r"join (?:the )?waiting list|join waitlist|warteliste|wachtlijst",visible,re.I):
             return result | {"status":"binnenkort","wachtlijst":True,"actieve_bestelknop":False}
+        if EXACT.search(page.title) and COLLECTOR.search(page.title) and PACKS.search(visible) and ENGLISH.search(visible):
+            if re.search(r"prijs en voorraad volgen|prijs en voorraad worden toegevoegd|preis und verfügbarkeit stehen noch nicht fest|bald verfügbar",visible,re.I):
+                return result | {"status":"binnenkort","actieve_bestelknop":False}
         offers = list(offers_for(page))
         for offer in offers:
             availability = str(offer["availability"]).split("/")[-1].lower()
