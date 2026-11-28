@@ -307,5 +307,16 @@ class ProductSearchQueryTests(unittest.TestCase):
             self.assertEqual("281026-1" in query,domain=="tbhstore.eu")
             self.assertIn("sammler",query)
 
+class DurableRouteTests(unittest.TestCase):
+    def test_transient_failure_preserves_route(self):
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        from unittest.mock import patch
+        with TemporaryDirectory() as directory, patch.object(m, "ROUTE_CACHE", Path(directory)/"routes.json"):
+            row = dict(id=1,winkel="Example",land="NL",url="https://example.com/into-the-inkdark-collector-booster-box",eigen_site=True,status="uitverkocht")
+            m.update_route_cache([row])
+            m.update_route_cache([dict(row,eigen_site=False,status="technische_fout",url="")])
+            self.assertEqual(m.load_route_cache()[1]["url"],row["url"])
+
 if __name__=="__main__":
     unittest.main()
