@@ -6,6 +6,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor
 import monitor
+import fast_monitor
 state = {"status":"starting","winkels":[]}
 last_success = None
 lock = threading.Lock()
@@ -23,14 +24,18 @@ def cycle():
             temp = Path("backup-database.tmp")
             temp.write_bytes(data)
             temp.replace(monitor.DATABASE)
-            stores = [s for s in monitor.make_stores() if any(monitor.candidate_route(u) for u in [s["url"],*s["fallback"]])]
-            def check(s):
-                try:
-                    return monitor.inspect_store(s)
-                except Exception as e:
-                    return {"id":s["id"],"winkel":s["winkel"],"status":"technische_fout","error":type(e).__name__}
-            with ThreadPoolExecutor(max_workers=4) as pool:
-                rows=list(pool.map(check,stores))
+            # Refresh durable routes independently of the deployed code snapshot.
+            try:
+                with urlopen("https://raw.githubusercontent.com/OrangeHootie/lorcana-monitor/main/runs/product-route-cache.json", timeout=10) as response:
+                    cache = json.loads(response.read(500000))
+                if isinstance(cache, dict):
+                    tmp = monitor.ROUTE_CACHE.with_suffix(".backup.tmp")
+                    tmp.write_text(json.dumps(cache))
+                    tmp.replace(monitor.ROUTE_CACHE)
+            except Exception:
+                pass  # Keep last local routes when upstream is unavailable.
+            stores = fast_monitor.select_routes(monitor.make_stores())
+            rows = fast_monitor.scan(stores)["winkels"]
             with lock:
                 state={"status":"ok" if stores else "no_routes","start_utc":started.isoformat(),"einde_utc":datetime.now(timezone.utc).isoformat(),"totaal":len(stores),"winkels":rows,"gap_since_success_seconds":gap}
                 if stores: last_success = datetime.now(timezone.utc)
