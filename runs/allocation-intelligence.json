@@ -1,0 +1,29 @@
+{
+  "verified_date": "2026-11-28",
+  "first_collector_release": true,
+  "sources": [
+    {
+      "url": "https://disneylorcana.com/en/information-on-ravensburger-play-hub-tiers-and-faq/",
+      "scope": "global",
+      "facts": [
+        "Allocation varies by market and product",
+        "RPH tier relevant",
+        "Selected Disney retail and Ravensburger online store also supplied"
+      ]
+    },
+    {
+      "url": "https://www.southernhobby.com/lorcana-tcg-into-the-inkdark-collector-booster-display-pre-allocated-/p83781/",
+      "scope": "North America distributor only",
+      "allocation_finalized": "2026-12-14",
+      "sku": "RAVS1505116",
+      "packs": 12,
+      "preallocated": true
+    },
+    {
+      "url": "https://card-pulse.org/en/blog/into-the-inkdark-preorder-prices-collector-booster/",
+      "scope": "secondary source",
+      "first_collector_release": true
+    }
+  ],
+  "eu_allocation_date": null
+}
