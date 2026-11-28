@@ -184,11 +184,13 @@ def platform_routes(store):
         ("/search/suggest.json?" + urlencode({"q":"Into the Inkdark","resources[type]":"product","resources[limit]":10}), "shopify"),
         ("/wp-json/wc/store/v1/products?" + urlencode({"search":"Into the Inkdark","per_page":20}), "woo"),
     ]
-    for path, kind in endpoints:
+    def check(endpoint):
+        path, kind = endpoint
+        routes, evidence = [], []
         try:
             with build_opener(SafeRedirect()).open(Request(base+path,headers={"Accept":"application/json","User-Agent":"LorcanaAvailabilityCheck/1.0"}),timeout=5) as response:
                 if not same_site(domain,host(response.geturl())):
-                    continue
+                    return routes, evidence
                 data=json.loads(response.read(500000))
             items=data.get("resources",{}).get("results",{}).get("products",[]) if kind=="shopify" else data
             for item in items:
@@ -210,7 +212,12 @@ def platform_routes(store):
                             if available is True:
                                 evidence.append({"url":url,"status":"kans_onvolledig","prijs":None,"bron":kind+"_api"})
         except Exception:
-            continue
+            pass
+        return routes, evidence
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        for found, signals in executor.map(check, endpoints):
+            routes.extend(found)
+            evidence.extend(signals)
     return list(dict.fromkeys(routes)), evidence
 
 def inspect_store(store):
@@ -632,9 +639,9 @@ def update_route_cache(results):
     tmp.replace(ROUTE_CACHE)
 
 
-def load_organized_play_rows(rows, path=Path("organized_play_evidence.json")):
+def load_organized_play_rows(rows, path=Path("organized_play_evidence.json"), snapshot=None):
     """Attach candidate evidence only; never change eligibility or stock status."""
-    from organized_play import link_evidence
+    from organized_play import link_evidence, write_unresolved
     try:
         payload = json.loads(path.read_text(encoding="utf-8"))
         evidence = payload["stores"]
@@ -646,6 +653,11 @@ def load_organized_play_rows(rows, path=Path("organized_play_evidence.json")):
         ):
             raise ValueError("Invalid Organized Play evidence")
         linked, unresolved = link_evidence(rows, evidence)
+        if snapshot is not None:
+            try:
+                write_unresolved(snapshot, unresolved)
+            except OSError:
+                print("WARNING: Unresolved snapshot unavailable; continuing scan")
         if unresolved:
             print(f"INFO: {len(unresolved)} unresolved Organized Play evidence records")
         return linked
@@ -654,7 +666,7 @@ def load_organized_play_rows(rows, path=Path("organized_play_evidence.json")):
         return rows
 
 
-def make_stores():
+def make_stores(snapshot=None):
     trial = {int(row["winkel_id"]): row for row in read_csv(TRIAL)}
     # Reuse observed product routes without modifying curated database.
     try:
@@ -662,7 +674,7 @@ def make_stores():
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
         cached = {}
     cached = {**cached, **load_route_cache()}
-    for position, row in enumerate(load_organized_play_rows(read_csv(DATABASE))):
+    for position, row in enumerate((load_organized_play_rows(read_csv(DATABASE), snapshot=snapshot) if snapshot is not None else load_organized_play_rows(read_csv(DATABASE)))):
         if row["land"] not in {"NL", "DE", "BE"}:
             continue
         if row.get("fysieke_lgs_status") == "nee" or row["winkel"].casefold() == "cardjinx":
@@ -807,7 +819,7 @@ def attach_discovered_routes(stores, discovery):
 
 def main():
     started = datetime.now(timezone.utc)
-    stores = list(make_stores())
+    stores = list(make_stores(snapshot=Path("runs/organized-play-unresolved.json")))
     discovery = scan_discovery_sources()
     linked = attach_discovered_routes(stores, discovery)
     stores.sort(key=store_priority)
