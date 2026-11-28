@@ -19,7 +19,7 @@ class SourcesTests(unittest.TestCase):
             self.assertEqual(event["allocation"], "unknown")
             row = index[str(event["database_id"])]
             self.assertEqual(row["fysieke_lgs_bewijs_url"], event["evidence_url"])
-            self.assertEqual(row["fysieke_lgs_status"], "ja")
+            self.assertEqual(row["controleprioriteit"], "P0")
             self.assertEqual(row["verzending_nederland"] == "ja", event["shipping_nl"] == "confirmed_policy")
             self.assertTrue(any(x["evidence_url"] == event["evidence_url"] and x["official_event_verified"] == event["official_event_verified"] for x in a))
             if event["shipping_nl"] == "confirmed_policy":
