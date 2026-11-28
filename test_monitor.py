@@ -300,5 +300,12 @@ class ShippingMergeTests(unittest.TestCase):
                 self.assertEqual(candidate["status"],"kans_onvolledig")
                 self.assertEqual(bool(candidate.get("verzendbeperking")),classification=="NL_geen_verzending")
 
+class ProductSearchQueryTests(unittest.TestCase):
+    def test_merchant_sku_scope(self):
+        for domain in ("tbhstore.eu","example.com",""):
+            query=m.product_search_query(dict(domein=domain,winkel="Example",land="NL"))
+            self.assertEqual("281026-1" in query,domain=="tbhstore.eu")
+            self.assertIn("sammler",query)
+
 if __name__=="__main__":
     unittest.main()
