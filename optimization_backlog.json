@@ -1,5 +1,5 @@
 {
-  "version": 44,
+  "version": 45,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -1101,6 +1101,16 @@
         "run": 46185531170,
         "commit": "999279834610449b9214d3ba9c88bf8685535ac4"
       }
+    },
+    {
+      "id": "QA-HTTP-BROWSER-JOURNAL",
+      "title": "Simulated HTTP parser to browser corroboration and journal integration",
+      "status": "completed",
+      "evidence": {
+        "run": 46186202740,
+        "commit": "9522624aeca7fbdfd3e0969cdbc64cdec552f8a4",
+        "test": "test_http_browser_journal_pipeline ... ok"
+      }
     }
   ],
   "next_batch": [
@@ -2137,6 +2147,27 @@
         ]
       },
       "limitations": "Full HTTP-to-signal fixture pending; only four physical locations independently retrieved; CSV IDs and routes unchanged."
+    },
+    {
+      "batch": "005C",
+      "tests": 41,
+      "run": 46186202740,
+      "commits": [
+        "7a04961d2fe9925f66cde7efbceabedfbc2e3ee8",
+        "9522624aeca7fbdfd3e0969cdbc64cdec552f8a4",
+        "4e115e8bd502732d17f452b049718afe7cef71b0"
+      ],
+      "sources": [
+        {
+          "id": 1,
+          "url": "https://de-dondersteen.nl/pages/contact"
+        },
+        {
+          "id": 4,
+          "url": "https://www.stadtenschede.de/standorte/comicasa"
+        }
+      ],
+      "limitations": "Simulated browser, not independent external stock or live checkout evidence. 53 remaining physical checks relative to previous stored baseline; historical four claims need independently retrieved source verification. CSV CI pending. Heartbeat not yet due."
     }
   ]
 }
