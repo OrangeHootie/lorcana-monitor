@@ -3,18 +3,32 @@
     "id": 7,
     "winkel": "Keepseven",
     "land": "DE",
-    "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/"
+    "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+    "status": "binnenkort",
+    "verified_utc": "2026-11-28T15:08:19.691718+00:00"
   },
   "8": {
     "id": 8,
     "winkel": "TBHstore",
     "land": "NL",
-    "url": "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/"
+    "url": "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/",
+    "status": "binnenkort",
+    "verified_utc": "2026-11-28T15:08:19.691769+00:00"
   },
   "168": {
     "id": 168,
     "winkel": "Cardknights",
     "land": "DE",
-    "url": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng"
+    "url": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng",
+    "status": "uitverkocht",
+    "verified_utc": "2026-11-28T15:08:19.691843+00:00"
+  },
+  "173": {
+    "id": 173,
+    "winkel": "TCG GEEK",
+    "land": "NL",
+    "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+    "status": "binnenkort",
+    "verified_utc": "2026-11-28T15:08:19.691866+00:00"
   }
 }
