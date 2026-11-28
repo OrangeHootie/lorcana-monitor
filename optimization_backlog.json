@@ -1,5 +1,5 @@
 {
-  "version": 49,
+  "version": 50,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -1126,6 +1126,14 @@
       "title": "Real read-only HTTP and browser observation of German CardCosmos product",
       "evidence": {
         "run": 46186816022
+      }
+    },
+    {
+      "id": "QA-ENCODED-GET",
+      "title": "Encoded mutation regression and subsequent live browser smoke",
+      "status": "completed",
+      "evidence": {
+        "run": 46186956227
       }
     }
   ],
@@ -2338,6 +2346,17 @@
         ]
       },
       "limitations": "Sources retrieved but not integrated. No new physical verification committed; historical claims need quarantine. Notification tests pending."
+    },
+    {
+      "batch": "005J",
+      "commit": "cf791df9482162ef601cfa43901d504f3f5c3901",
+      "verified_sources": [
+        "https://restockhero.eu/en/price-comparison/disney-lorcana/into-the-inkdark-collector-booster-box-922981",
+        "https://tcgping.com/game/lorcana",
+        "https://lorcanacompare.com/sealed"
+      ],
+      "verified_live_run": 46186956227,
+      "limitations": "Configuration registered; source-specific runtime tests, report filters and physical evidence quarantine pending."
     }
   ]
 }
