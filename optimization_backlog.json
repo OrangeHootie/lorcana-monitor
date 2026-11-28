@@ -1,5 +1,5 @@
 {
-  "version": 27,
+  "version": 28,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -1658,6 +1658,25 @@
         }
       ],
       "limitations": "External historical event and shipping claims not independently reverified; no hourly P2 schedule; live job success does not imply product reached."
+    },
+    {
+      "batch": "004J",
+      "official_event_pages_checked": 20,
+      "shipping_checked": 4,
+      "commits": [
+        "4208b246a248ca0f1f46d459709470b3b734130d",
+        "b9026f02b30fb16e08cf8254cfdd7ac75458633d",
+        "e5146febad9c11d13d061be6bda15849f7c713fe",
+        "a7ff34bf9b39c4b75b04df7b6ffed84daff48d30",
+        "fd1f55453bc7c7811d832bd3cbb6b436d1239e8a"
+      ],
+      "run": {
+        "id": 46183921825,
+        "status": "in_progress",
+        "conclusion": null
+      },
+      "lines": [],
+      "limitations": "Periodic branch dispatch and nonempty cross-run artifact test remain open; event pages do not prove held results or allocation."
     }
   ]
 }
