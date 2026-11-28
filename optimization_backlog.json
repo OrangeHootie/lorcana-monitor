@@ -1,5 +1,5 @@
 {
-  "version": 37,
+  "version": 38,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -1900,6 +1900,62 @@
       ],
       "remaining": 52,
       "limitations": "No new physical classifications or checkout tests in this batch."
+    },
+    {
+      "batch": "004T",
+      "commits": [
+        "edb0400c9602f9c3c681dc66c38fb9b6e32c6bd9",
+        "36ac0a7a8650362ac5a27093b12af4556b7219e1"
+      ],
+      "sources": [
+        {
+          "id": 17,
+          "url": "https://arlytrading.nl/welkom-bij-arlytoys/"
+        },
+        {
+          "id": 26,
+          "url": "https://dedobbelsteen.com/contact/"
+        },
+        {
+          "id": 27,
+          "url": "https://dedwalendedwerg.nl/pages/adres-en-openingstijden"
+        },
+        {
+          "id": 29,
+          "url": "https://deschildknaap.nl/winkel/"
+        }
+      ],
+      "ci": {
+        "id": 46184891411,
+        "evidence": [
+          {
+            "name": "offline-tests",
+            "status": "completed",
+            "conclusion": "success",
+            "lines": [
+              "2026-11-28T20:09:34.6441020Z Ran 16 tests in 0.108s",
+              "2026-11-28T20:09:34.8523105Z test_order_signal_pipeline_readonly (test_organized_play_coverage.CoverageTests.test_order_signal_pipeline_readonly) ... ok",
+              "2026-11-28T20:09:35.8634569Z Ran 20 tests in 1.143s",
+              "2026-11-28T20:09:38.1480909Z BYTE_COMPARISON_OK"
+            ]
+          },
+          {
+            "name": "p2-offline",
+            "status": "completed",
+            "conclusion": "success",
+            "lines": [
+              "2026-11-28T20:09:33.4814737Z Ran 2 tests in 0.081s"
+            ]
+          },
+          {
+            "name": "p2-live-readonly",
+            "status": "completed",
+            "conclusion": "success",
+            "lines": []
+          }
+        ]
+      },
+      "limitations": "Four newly substantiated physical locations; previous seven not independently revalidated here. Fixture does not prove live checkout or generation of kans_open. Scheduled heartbeat pending."
     }
   ]
 }
