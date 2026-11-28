@@ -9,7 +9,9 @@
       "evidence_url": "https://tcg.ravensburgerplay.com/events/867160",
       "allocation": "unknown",
       "shipping_nl": "unknown",
-      "priority": "P0_candidate"
+      "priority": "P0_candidate",
+      "official_event_verified": false,
+      "event_verification_status": "pending_independent_confirmation"
     },
     {
       "country": "NL",
@@ -18,7 +20,9 @@
       "evidence_url": "https://tcg.ravensburgerplay.com/events/754691",
       "allocation": "unknown",
       "shipping_nl": "unknown",
-      "priority": "P0_candidate"
+      "priority": "P0_candidate",
+      "official_event_verified": false,
+      "event_verification_status": "pending_independent_confirmation"
     },
     {
       "country": "BE",
@@ -27,7 +31,9 @@
       "evidence_url": "https://tcg.ravensburgerplay.com/events/777758",
       "allocation": "unknown",
       "shipping_nl": "unknown",
-      "priority": "P0_candidate"
+      "priority": "P0_candidate",
+      "official_event_verified": false,
+      "event_verification_status": "pending_independent_confirmation"
     },
     {
       "country": "BE",
@@ -35,8 +41,15 @@
       "event_date": "2026-09-12",
       "evidence_url": "https://tcg.ravensburgerplay.com/events/843371",
       "allocation": "unknown",
-      "shipping_nl": "unknown",
-      "priority": "P0_candidate"
+      "shipping_nl": "confirmed_policy",
+      "priority": "P0_candidate",
+      "official_event_verified": true,
+      "event_verification_status": "official_event_page_confirmed",
+      "event_verified_date": "2026-11-28",
+      "store_address": "6 Beggaardenstraat, 2000 Antwerp",
+      "shipping_evidence_url": "https://web.outpost.be/nl/shipping",
+      "database_id": 241,
+      "match_status": "candidate_row_added"
     },
     {
       "country": "BE",
@@ -45,7 +58,9 @@
       "evidence_url": "https://tcg.ravensburgerplay.com/events/772478",
       "allocation": "unknown",
       "shipping_nl": "unknown",
-      "priority": "P0_candidate"
+      "priority": "P0_candidate",
+      "official_event_verified": false,
+      "event_verification_status": "pending_independent_confirmation"
     },
     {
       "country": "BE",
@@ -54,7 +69,14 @@
       "evidence_url": "https://tcg.ravensburgerplay.com/events/778419",
       "allocation": "unknown",
       "shipping_nl": "unknown",
-      "priority": "P0_candidate"
+      "priority": "P0_candidate",
+      "official_event_verified": true,
+      "event_verification_status": "official_event_page_confirmed",
+      "event_verified_date": "2026-11-28",
+      "store_address": "11 Rue de la Station, 4430 Ans",
+      "shipping_evidence_url": null,
+      "database_id": 242,
+      "match_status": "candidate_row_added"
     },
     {
       "country": "BE",
@@ -63,7 +85,9 @@
       "evidence_url": "https://tcg.ravensburgerplay.com/events/796238",
       "allocation": "unknown",
       "shipping_nl": "unknown",
-      "priority": "P0_candidate"
+      "priority": "P0_candidate",
+      "official_event_verified": false,
+      "event_verification_status": "pending_independent_confirmation"
     },
     {
       "country": "BE",
@@ -72,7 +96,9 @@
       "evidence_url": "https://tcg.ravensburgerplay.com/events/848018",
       "allocation": "unknown",
       "shipping_nl": "unknown",
-      "priority": "P0_candidate"
+      "priority": "P0_candidate",
+      "official_event_verified": false,
+      "event_verification_status": "pending_independent_confirmation"
     },
     {
       "country": "BE",
@@ -81,7 +107,14 @@
       "evidence_url": "https://tcg.ravensburgerplay.com/events/742328",
       "allocation": "unknown",
       "shipping_nl": "unknown",
-      "priority": "P0_candidate"
+      "priority": "P0_candidate",
+      "official_event_verified": true,
+      "event_verification_status": "official_event_page_confirmed",
+      "event_verified_date": "2026-11-28",
+      "store_address": "38 Rue de la Régence, 4000 Liège",
+      "shipping_evidence_url": null,
+      "database_id": 243,
+      "match_status": "candidate_row_added"
     },
     {
       "country": "BE",
@@ -90,7 +123,9 @@
       "evidence_url": "https://tcg.ravensburgerplay.com/events/775378",
       "allocation": "unknown",
       "shipping_nl": "unknown",
-      "priority": "P0_candidate"
+      "priority": "P0_candidate",
+      "official_event_verified": false,
+      "event_verification_status": "pending_independent_confirmation"
     },
     {
       "country": "BE",
@@ -99,7 +134,9 @@
       "evidence_url": "https://tcg.ravensburgerplay.com/events/775178",
       "allocation": "unknown",
       "shipping_nl": "unknown",
-      "priority": "P0_candidate"
+      "priority": "P0_candidate",
+      "official_event_verified": false,
+      "event_verification_status": "pending_independent_confirmation"
     },
     {
       "country": "BE",
@@ -108,7 +145,9 @@
       "evidence_url": "https://tcg.ravensburgerplay.com/events/760716",
       "allocation": "unknown",
       "shipping_nl": "unknown",
-      "priority": "P0_candidate"
+      "priority": "P0_candidate",
+      "official_event_verified": false,
+      "event_verification_status": "pending_independent_confirmation"
     },
     {
       "country": "DE",
@@ -117,7 +156,14 @@
       "evidence_url": "https://tcg.ravensburgerplay.com/events/856707",
       "allocation": "unknown",
       "shipping_nl": "unknown",
-      "priority": "P0_candidate"
+      "priority": "P0_candidate",
+      "official_event_verified": true,
+      "event_verification_status": "official_event_page_confirmed",
+      "event_verified_date": "2026-11-28",
+      "store_address": "79-83 Frankfurter Allee, 10247 Berlin",
+      "shipping_evidence_url": null,
+      "database_id": 244,
+      "match_status": "candidate_row_added"
     },
     {
       "country": "DE",
@@ -125,8 +171,15 @@
       "event_date": "2026-09-26",
       "evidence_url": "https://tcg.ravensburgerplay.com/events/772543",
       "allocation": "unknown",
-      "shipping_nl": "unknown",
-      "priority": "P0_candidate"
+      "shipping_nl": "confirmed_policy",
+      "priority": "P0_candidate",
+      "official_event_verified": true,
+      "event_verification_status": "official_event_page_confirmed",
+      "event_verified_date": "2026-11-28",
+      "store_address": "20 Jacobistraße, 40211 Düsseldorf",
+      "shipping_evidence_url": "https://www.cardinvestor.de/zahlung-versand",
+      "database_id": 245,
+      "match_status": "candidate_row_added"
     },
     {
       "country": "DE",
@@ -134,8 +187,15 @@
       "event_date": "2026-09-19",
       "evidence_url": "https://tcg.ravensburgerplay.com/events/735933",
       "allocation": "unknown",
-      "shipping_nl": "unknown",
-      "priority": "P0_candidate"
+      "shipping_nl": "confirmed_policy",
+      "priority": "P0_candidate",
+      "official_event_verified": true,
+      "event_verification_status": "official_event_page_confirmed",
+      "event_verified_date": "2026-11-28",
+      "store_address": "21 Im Vogelsang, 71101 Schönaich",
+      "shipping_evidence_url": "https://www.spieletastisch.de/de/webeditcontent/versand_und_lieferung",
+      "database_id": 246,
+      "match_status": "candidate_row_added"
     },
     {
       "country": "DE",
@@ -144,7 +204,14 @@
       "evidence_url": "https://tcg.ravensburgerplay.com/events/729684",
       "allocation": "unknown",
       "shipping_nl": "unknown",
-      "priority": "P0_candidate"
+      "priority": "P0_candidate",
+      "official_event_verified": true,
+      "event_verification_status": "official_event_page_confirmed",
+      "event_verified_date": "2026-11-28",
+      "store_address": "14-16 Lortzingstraße, 66111 Saarbrücken",
+      "shipping_evidence_url": null,
+      "database_id": 247,
+      "match_status": "candidate_row_added"
     }
   ]
 }
