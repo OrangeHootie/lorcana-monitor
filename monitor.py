@@ -95,14 +95,25 @@ def offers_for(page):
 
 
 def safe_read_url(url):
+    from urllib.parse import unquote_plus
     parts = urlsplit(url)
     if parts.scheme != "https" or not parts.hostname or parts.username or parts.password:
         raise ValueError("Unsafe URL")
-    if re.search(r"/(?:cart|checkout|basket|warenkorb|winkelwagen|panier)(?:/|$)", parts.path, re.I):
+    def decoded(value):
+        for _ in range(8):
+            next_value = unquote_plus(value)
+            if next_value == value:
+                return value.lower()
+            value = next_value
+        raise ValueError("Excessive URL encoding")
+    path = decoded(parts.path).replace("\\", "/")
+    if re.search(r"/(?:cart|checkout|basket|warenkorb|winkelwagen|panier|add[-_]to[-_]cart|remove[-_]item)(?:[/;.]|$)", path):
         raise ValueError("Cart route blocked")
-    if any(re.search(r"add.to.cart|add.to.basket|remove.item|wc.ajax|checkout", key, re.I) for key, _ in parse_qsl(parts.query)):
+    query = decoded(parts.query)
+    if re.search(r"(?:add[\W_]*to[\W_]*(?:cart|basket)|remove[\W_]*item|wc[\W_]*ajax|checkout|update[\W_]*cart|clear[\W_]*cart|empty[\W_]*cart)", query):
         raise ValueError("Mutating query blocked")
     return url
+
 
 def product_url_allowed(url):
     try:
