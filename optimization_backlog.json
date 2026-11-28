@@ -1,5 +1,5 @@
 {
-  "version": 23,
+  "version": 24,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -1460,6 +1460,21 @@
         }
       ],
       "limitations": "Actual scanner snapshot generated offline; cross-run restore still requires proof; P2 HTTP fixture pending CI; no live deployment."
+    },
+    {
+      "batch": "004F-retest",
+      "failed_runs": [
+        46183463203,
+        46183472501
+      ],
+      "correction": "2a06bccc4687134af8a83d921810d51be271cc89",
+      "run": {
+        "id": 46183509380,
+        "status": "in_progress",
+        "conclusion": null
+      },
+      "lines": [],
+      "limitations": "P2 not scheduled; actual artifact restore not yet verified; no production changes."
     }
   ]
 }
