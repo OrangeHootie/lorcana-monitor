@@ -193,7 +193,8 @@ class LGSScopeTests(unittest.TestCase):
         rows = [dict(base, winkel_id=str(i), winkel=status, fysieke_lgs_status=status) for i,status in enumerate(("ja","nee","ongeverifieerd"),1)]
         with patch.object(m,"read_csv",side_effect=[[],rows]):
             stores = list(m.make_stores())
-        self.assertEqual([s["id"] for s in stores],[1])
+        self.assertEqual([s["id"] for s in stores],[1,3])
+        self.assertEqual(stores[1]["prioriteit"],"verificatie")
         self.assertEqual(stores[0]["prioriteit"],"P0")
 
 if __name__=="__main__":
