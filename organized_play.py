@@ -71,3 +71,24 @@ def link_evidence(rows, evidence):
         if k in grouped:
             row["organized_play_evidence"] = grouped[k]
     return rows, unresolved
+
+
+def write_unresolved(path, records):
+    """Atomic local snapshot, without modifying candidate source files."""
+    import json
+    import os
+    import tempfile
+    from pathlib import Path
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    name = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as handle:
+            name = handle.name
+            json.dump({"records": records}, handle, ensure_ascii=False, indent=2)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(name, path)
+    finally:
+        if name and os.path.exists(name):
+            os.unlink(name)
