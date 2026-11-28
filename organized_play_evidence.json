@@ -15,8 +15,9 @@
       "event_id": "867160",
       "event_held_status": "unknown",
       "event_verified_date": "2026-11-28",
-      "registered_players": 6,
-      "registration_status": "players_listed"
+      "registered_players": 14,
+      "registration_status": "players_listed",
+      "audit_date": "2026-11-28"
     },
     {
       "country": "NL",
@@ -26,13 +27,11 @@
       "allocation": "unknown",
       "shipping_nl": "unknown",
       "priority": "P0_candidate",
-      "official_event_verified": true,
-      "event_verification_status": "official_event_page_confirmed",
+      "official_event_verified": false,
+      "event_verification_status": "pending_independent_review",
       "event_id": "754691",
       "event_held_status": "unknown",
-      "event_verified_date": "2026-11-28",
-      "registered_players": 15,
-      "registration_status": "players_listed"
+      "audit_date": "2026-11-28"
     },
     {
       "country": "BE",
@@ -42,13 +41,11 @@
       "allocation": "unknown",
       "shipping_nl": "unknown",
       "priority": "P0_candidate",
-      "official_event_verified": true,
-      "event_verification_status": "official_event_page_confirmed",
+      "official_event_verified": false,
+      "event_verification_status": "pending_independent_review",
       "event_id": "777758",
       "event_held_status": "unknown",
-      "event_verified_date": "2026-11-28",
-      "registered_players": 19,
-      "registration_status": "players_listed"
+      "audit_date": "2026-11-28"
     },
     {
       "country": "BE",
@@ -56,17 +53,20 @@
       "event_date": "2026-09-12",
       "evidence_url": "https://tcg.ravensburgerplay.com/events/843371",
       "allocation": "unknown",
-      "shipping_nl": "confirmed_policy",
+      "shipping_nl": "unknown",
       "priority": "P0_candidate",
       "official_event_verified": true,
       "event_verification_status": "official_event_page_confirmed",
-      "event_verified_date": "2026-11-28",
       "store_address": "6 Beggaardenstraat, 2000 Antwerp",
       "shipping_evidence_url": "https://web.outpost.be/nl/shipping",
       "database_id": 241,
       "match_status": "candidate_row_added",
       "event_id": "843371",
-      "event_held_status": "unknown"
+      "event_held_status": "unknown",
+      "event_verified_date": "2026-11-28",
+      "registered_players": 18,
+      "registration_status": "players_listed",
+      "audit_date": "2026-11-28"
     },
     {
       "country": "BE",
@@ -76,13 +76,11 @@
       "allocation": "unknown",
       "shipping_nl": "unknown",
       "priority": "P0_candidate",
-      "official_event_verified": true,
-      "event_verification_status": "official_event_page_confirmed",
+      "official_event_verified": false,
+      "event_verification_status": "pending_independent_review",
       "event_id": "772478",
       "event_held_status": "unknown",
-      "event_verified_date": "2026-11-28",
-      "registered_players": 17,
-      "registration_status": "players_listed"
+      "audit_date": "2026-11-28"
     },
     {
       "country": "BE",
@@ -92,15 +90,15 @@
       "allocation": "unknown",
       "shipping_nl": "unknown",
       "priority": "P0_candidate",
-      "official_event_verified": true,
-      "event_verification_status": "official_event_page_confirmed",
-      "event_verified_date": "2026-11-28",
+      "official_event_verified": false,
+      "event_verification_status": "pending_independent_review",
       "store_address": "11 Rue de la Station, 4430 Ans",
       "shipping_evidence_url": null,
       "database_id": 242,
       "match_status": "candidate_row_added",
       "event_id": "778419",
-      "event_held_status": "unknown"
+      "event_held_status": "unknown",
+      "audit_date": "2026-11-28"
     },
     {
       "country": "BE",
@@ -110,13 +108,11 @@
       "allocation": "unknown",
       "shipping_nl": "unknown",
       "priority": "P0_candidate",
-      "official_event_verified": true,
-      "event_verification_status": "official_event_page_confirmed",
+      "official_event_verified": false,
+      "event_verification_status": "pending_independent_review",
       "event_id": "796238",
       "event_held_status": "unknown",
-      "event_verified_date": "2026-11-28",
-      "registered_players": 0,
-      "registration_status": "zero_players_listed"
+      "audit_date": "2026-11-28"
     },
     {
       "country": "BE",
@@ -126,13 +122,11 @@
       "allocation": "unknown",
       "shipping_nl": "unknown",
       "priority": "P0_candidate",
-      "official_event_verified": true,
-      "event_verification_status": "official_event_page_confirmed",
+      "official_event_verified": false,
+      "event_verification_status": "pending_independent_review",
       "event_id": "848018",
       "event_held_status": "unknown",
-      "event_verified_date": "2026-11-28",
-      "registered_players": 16,
-      "registration_status": "players_listed"
+      "audit_date": "2026-11-28"
     },
     {
       "country": "BE",
@@ -142,15 +136,15 @@
       "allocation": "unknown",
       "shipping_nl": "unknown",
       "priority": "P0_candidate",
-      "official_event_verified": true,
-      "event_verification_status": "official_event_page_confirmed",
-      "event_verified_date": "2026-11-28",
+      "official_event_verified": false,
+      "event_verification_status": "pending_independent_review",
       "store_address": "38 Rue de la Régence, 4000 Liège",
       "shipping_evidence_url": null,
       "database_id": 243,
       "match_status": "candidate_row_added",
       "event_id": "742328",
-      "event_held_status": "unknown"
+      "event_held_status": "unknown",
+      "audit_date": "2026-11-28"
     },
     {
       "country": "BE",
@@ -160,13 +154,11 @@
       "allocation": "unknown",
       "shipping_nl": "unknown",
       "priority": "P0_candidate",
-      "official_event_verified": true,
-      "event_verification_status": "official_event_page_confirmed",
+      "official_event_verified": false,
+      "event_verification_status": "pending_independent_review",
       "event_id": "775378",
       "event_held_status": "unknown",
-      "event_verified_date": "2026-11-28",
-      "registered_players": 0,
-      "registration_status": "zero_players_listed"
+      "audit_date": "2026-11-28"
     },
     {
       "country": "BE",
@@ -176,13 +168,11 @@
       "allocation": "unknown",
       "shipping_nl": "unknown",
       "priority": "P0_candidate",
-      "official_event_verified": true,
-      "event_verification_status": "official_event_page_confirmed",
+      "official_event_verified": false,
+      "event_verification_status": "pending_independent_review",
       "event_id": "775178",
       "event_held_status": "unknown",
-      "event_verified_date": "2026-11-28",
-      "registered_players": 7,
-      "registration_status": "players_listed"
+      "audit_date": "2026-11-28"
     },
     {
       "country": "BE",
@@ -192,13 +182,11 @@
       "allocation": "unknown",
       "shipping_nl": "unknown",
       "priority": "P0_candidate",
-      "official_event_verified": true,
-      "event_verification_status": "official_event_page_confirmed",
+      "official_event_verified": false,
+      "event_verification_status": "pending_independent_review",
       "event_id": "760716",
       "event_held_status": "unknown",
-      "event_verified_date": "2026-11-28",
-      "registered_players": 17,
-      "registration_status": "players_listed"
+      "audit_date": "2026-11-28"
     },
     {
       "country": "DE",
@@ -208,15 +196,15 @@
       "allocation": "unknown",
       "shipping_nl": "unknown",
       "priority": "P0_candidate",
-      "official_event_verified": true,
-      "event_verification_status": "official_event_page_confirmed",
-      "event_verified_date": "2026-11-28",
+      "official_event_verified": false,
+      "event_verification_status": "pending_independent_review",
       "store_address": "79-83 Frankfurter Allee, 10247 Berlin",
       "shipping_evidence_url": null,
       "database_id": 244,
       "match_status": "candidate_row_added",
       "event_id": "856707",
-      "event_held_status": "unknown"
+      "event_held_status": "unknown",
+      "audit_date": "2026-11-28"
     },
     {
       "country": "DE",
@@ -226,15 +214,15 @@
       "allocation": "unknown",
       "shipping_nl": "confirmed_policy",
       "priority": "P0_candidate",
-      "official_event_verified": true,
-      "event_verification_status": "official_event_page_confirmed",
-      "event_verified_date": "2026-11-28",
+      "official_event_verified": false,
+      "event_verification_status": "pending_independent_review",
       "store_address": "20 Jacobistraße, 40211 Düsseldorf",
       "shipping_evidence_url": "https://www.cardinvestor.de/zahlung-versand",
       "database_id": 245,
       "match_status": "candidate_row_added",
       "event_id": "772543",
-      "event_held_status": "unknown"
+      "event_held_status": "unknown",
+      "audit_date": "2026-11-28"
     },
     {
       "country": "DE",
@@ -244,15 +232,15 @@
       "allocation": "unknown",
       "shipping_nl": "confirmed_policy",
       "priority": "P0_candidate",
-      "official_event_verified": true,
-      "event_verification_status": "official_event_page_confirmed",
-      "event_verified_date": "2026-11-28",
+      "official_event_verified": false,
+      "event_verification_status": "pending_independent_review",
       "store_address": "21 Im Vogelsang, 71101 Schönaich",
       "shipping_evidence_url": "https://www.spieletastisch.de/de/webeditcontent/versand_und_lieferung",
       "database_id": 246,
       "match_status": "candidate_row_added",
       "event_id": "735933",
-      "event_held_status": "unknown"
+      "event_held_status": "unknown",
+      "audit_date": "2026-11-28"
     },
     {
       "country": "DE",
@@ -262,67 +250,67 @@
       "allocation": "unknown",
       "shipping_nl": "unknown",
       "priority": "P0_candidate",
-      "official_event_verified": true,
-      "event_verification_status": "official_event_page_confirmed",
-      "event_verified_date": "2026-11-28",
+      "official_event_verified": false,
+      "event_verification_status": "pending_independent_review",
       "store_address": "14-16 Lortzingstraße, 66111 Saarbrücken",
       "shipping_evidence_url": null,
       "database_id": 247,
       "match_status": "candidate_row_added",
       "event_id": "729684",
-      "event_held_status": "unknown"
+      "event_held_status": "unknown",
+      "audit_date": "2026-11-28"
     },
     {
       "name": "ShibeTCG",
       "event_id": "749253",
-      "registered_players": 16,
       "evidence_url": "https://tcg.ravensburgerplay.com/events/749253",
       "event_held_status": "unknown",
       "country": "NL",
       "event_date": "2026-09-27",
-      "official_event_verified": true,
+      "official_event_verified": false,
       "allocation": "unknown",
       "shipping_nl": "unknown",
-      "registration_status": "players_listed"
+      "event_verification_status": "pending_independent_review",
+      "audit_date": "2026-11-28"
     },
     {
       "name": "Side7",
       "event_id": "775545",
-      "registered_players": 15,
       "evidence_url": "https://tcg.ravensburgerplay.com/events/775545",
       "event_held_status": "unknown",
       "country": "NL",
       "event_date": "2026-09-05",
-      "official_event_verified": true,
+      "official_event_verified": false,
       "allocation": "unknown",
       "shipping_nl": "unknown",
-      "registration_status": "players_listed"
+      "event_verification_status": "pending_independent_review",
+      "audit_date": "2026-11-28"
     },
     {
       "name": "Spel en Meer",
       "event_id": "857240",
-      "registered_players": 18,
       "evidence_url": "https://tcg.ravensburgerplay.com/events/857240",
       "event_held_status": "unknown",
       "country": "NL",
       "event_date": "2026-09-19",
-      "official_event_verified": true,
+      "official_event_verified": false,
       "allocation": "unknown",
       "shipping_nl": "unknown",
-      "registration_status": "players_listed"
+      "event_verification_status": "pending_independent_review",
+      "audit_date": "2026-11-28"
     },
     {
       "name": "Welpie Toys",
       "event_id": "807225",
-      "registered_players": 0,
       "evidence_url": "https://tcg.ravensburgerplay.com/events/807225",
       "event_held_status": "unknown",
       "country": "NL",
       "event_date": "2026-09-13",
-      "official_event_verified": true,
+      "official_event_verified": false,
       "allocation": "unknown",
       "shipping_nl": "unknown",
-      "registration_status": "zero_players_listed"
+      "event_verification_status": "pending_independent_review",
+      "audit_date": "2026-11-28"
     }
   ]
 }
