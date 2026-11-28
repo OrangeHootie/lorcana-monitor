@@ -205,5 +205,23 @@ class WebshopGroupingTests(unittest.TestCase):
         groups=m.group_webshops(stores)
         self.assertEqual([[s["id"] for s in g] for g in groups.values()],[[1,2],[3],[4],[5],[6]])
 
+class DiscoveryTests(unittest.TestCase):
+    def test_comparator_is_not_confirmed_stock(self):
+        from unittest.mock import patch
+        page=m.ShopPage()
+        page.feed('<title>Into the Inkdark Collector Booster Box</title><a href="https://example.com/into-the-inkdark-collector-booster-box">Offer</a>')
+        with patch.object(m,"read_page",return_value=("https://example.com/",page)):
+            rows=m.scan_discovery_sources()
+        self.assertEqual(len(rows),5)
+        self.assertTrue(all(r["status"]=="bereikt" for r in rows))
+        self.assertTrue(all(r["kandidaat_urls"] for r in rows))
+
+    def test_discovery_failure_isolated(self):
+        from unittest.mock import patch
+        with patch.object(m,"read_page",side_effect=TimeoutError):
+            rows=m.scan_discovery_sources()
+        self.assertEqual(len(rows),5)
+        self.assertTrue(all(r["status"]=="technische_fout" for r in rows))
+
 if __name__=="__main__":
     unittest.main()
