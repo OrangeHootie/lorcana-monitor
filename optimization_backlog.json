@@ -1,5 +1,5 @@
 {
-  "version": 29,
+  "version": 30,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -1692,6 +1692,19 @@
       "exact_p0_ids": 59,
       "baseline": "3ce3fed96350b8af611893118759af34ed392ef8",
       "limitations": "Historical external source verification cannot be established from available evidence; QA-16 remains open. Branch dispatch unavailable and default-branch schedule prohibited. No periodic P2 enabled."
+    },
+    {
+      "batch": "004L-final",
+      "run": 46184099668,
+      "conclusion": "success",
+      "integral_tests": 35,
+      "p2_tests": 2,
+      "verified_logs": [
+        "integrity.json: OK",
+        "NONEMPTY_RECOVERY_VERIFIED",
+        "BYTE_COMPARISON_OK"
+      ],
+      "scope": "Nonempty deterministic fixture only; historical external audit remains open."
     }
   ]
 }
