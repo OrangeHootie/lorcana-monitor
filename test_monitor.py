@@ -116,6 +116,18 @@ class MonitorTests(unittest.TestCase):
         evidence=m.shopify_variant_evidence(product,"https://example.com/products/inkdark")
         self.assertEqual(len(evidence),1)
         self.assertEqual(evidence[0]["sku"],"TEST-EN")
+        for label, sku in [
+            ("English Single Collector Booster", "SINGLE"),
+            ("English 1 Collector Booster", "SINGLE"),
+            ("English 4 displays", "CASE"),
+            ("English 24 packs", "REGULAR"),
+            ("English", "RAVS1505074"),
+        ]:
+            with self.subTest(label=label, sku=sku):
+                product["variants"][1].update(title=label, sku=sku)
+                self.assertEqual(m.shopify_variant_evidence(product, "https://example.com/products/inkdark"), [])
+        product["variants"][1].update(title="English 1 box (12 packs)", sku="RAV12005116")
+        self.assertEqual(len(m.shopify_variant_evidence(product, "https://example.com/products/inkdark")), 1)
     def test_confidence_extended(self):
         self.assertEqual(m.confidence_level({"status":"niet_gevonden"}),1)
         self.assertEqual(m.confidence_level({"status":"kans_open","actieve_bestelknop":True,"verzending_nederland_bevestigd":True,"onafhankelijk_bevestigd":True,"prijs":400}),5)

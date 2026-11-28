@@ -17,7 +17,11 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(rows, [{k:v for k,v in r.items() if k != "organized_play_evidence"} for r in linked])
         before, after = [15 * bool(r.get("championship_gehouden_datum")) for r in rows], [championship_score(r) for r in linked]
         print("OFFLINE_COVERAGE", len(ids), len(p0), "score_changed", sum(a != b for a,b in zip(before,after)), "old_total", sum(before), "new_total", sum(after), "unresolved", len(unresolved))
-        self.assertTrue(all(s in (0,5) for s in after))
+        self.assertTrue(all(score in (0, 5, 15) for score in after))
+        verified_ids = {
+            e["database_id"] for e in evidence if e.get("held_result_verified") is True
+        }
+        self.assertEqual({int(row["winkel_id"]) for row, score in zip(linked, after) if score == 15}, verified_ids)
 
     def test_persistent_unresolved(self):
         import tempfile

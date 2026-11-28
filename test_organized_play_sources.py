@@ -12,7 +12,8 @@ class SourcesTests(unittest.TestCase):
         self.assertGreaterEqual(len(ids), 220)
         index = {r["winkel_id"]: r for r in rows}
         a = json.loads(Path("organized_play_evidence.json").read_text())["stores"]
-        b = json.loads(Path("organized_play_unresolved.json").read_text())["records"]
+        audit = json.loads(Path("organized_play_unresolved.json").read_text())
+        b = audit["records"] + audit.get("resolved_records", [])
         for event in b:
             self.assertIsInstance(event["official_event_verified"], bool)
             self.assertTrue(event["evidence_url"].startswith("https://tcg.ravensburgerplay.com/events/"))
@@ -31,6 +32,11 @@ class SourcesTests(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         for r in stores:
             self.assertEqual(r["event_id"], r["evidence_url"].rsplit("/", 1)[-1])
-            self.assertEqual(r["event_held_status"], "unknown")
+            if r.get("held_result_verified") is True:
+                self.assertIs(r["official_event_verified"], True)
+                self.assertEqual(r["event_held_status"], "confirmed")
+                self.assertEqual(r["held_evidence_url"], r["evidence_url"])
+            else:
+                self.assertEqual(r["event_held_status"], "unknown")
             if r.get("registered_players") == 0:
                 self.assertEqual(r["registration_status"], "zero_players_listed")

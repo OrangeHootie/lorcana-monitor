@@ -154,6 +154,18 @@ def shopify_variant_evidence(product, url):
         label=" ".join(str(v.get(k,"")) for k in ("title","option1","option2","option3"))
         if v.get("available") is not True: continue
         if re.search(r"\b(?:german|deutsch|french|français|japanese|japanisch)\b",label,re.I): continue
+        if str(v.get("sku", "")).strip().upper() == "RAVS1505074":
+            continue
+        if re.search(r"\b(?:single|loose)[\s-]+(?:collector[\s-]+)?booster\b|\b(?:sealed|master)[\s-]+case\b", label, re.I):
+            continue
+        quantities = re.findall(
+            r"\b(\d+)\s*(?:[x×]\s*)?(?:collector[\s-]+)?(?:boosters?|packs?)\b",
+            label, re.I,
+        )
+        if any(int(quantity) != 12 for quantity in quantities) or re.search(
+            r"\b(?:[2-9]|[1-9]\d+)\s*(?:[x×]\s*)?(?:displays?|box(?:es)?)\b", label, re.I
+        ):
+            continue
         if not (ENGLISH.search(label) or (len(variants)==1 and ENGLISH.search(description))): continue
         result.append({"url":url,"status":"kans_onvolledig","prijs":v.get("price"),"bron":"shopify_variant","sku":v.get("sku"),"barcode":v.get("barcode"),"variant_id":v.get("id")})
     return result

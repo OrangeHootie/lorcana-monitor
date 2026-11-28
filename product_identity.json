@@ -27,5 +27,40 @@
       "domain": "cardjinx.com",
       "reason": "Seller reliability and pack count unverified; do not treat as confirmed safe preorder"
     }
-  ]
+  ],
+  "identity_evidence": {
+    "publisher": {
+      "url": "https://disneylorcana.com/de/product/into-the-inkdark/",
+      "confirms": [
+        "Into the Inkdark Collector Boosters",
+        "English only"
+      ],
+      "release_dates": {
+        "prerelease": "2027-02-05",
+        "general": "2027-02-12"
+      }
+    },
+    "asmodee_canada": {
+      "url": "https://shop.asmodee.ca/en/rav12005116",
+      "confirms": {
+        "product_type": "English Collector Booster Box",
+        "distributor_code": "RAV12005116",
+        "gtin": "4005555051169"
+      }
+    },
+    "southern_hobby": {
+      "url": "https://www.southernhobby.com/lorcana-tcg-into-the-inkdark-collector-booster-display-pre-allocated-/p83781/",
+      "confirms": {
+        "distributor_code": "RAVS1505116",
+        "packs_per_display": 12,
+        "cards_per_pack": 12,
+        "displays_per_case": 4
+      }
+    },
+    "regular_booster_display": {
+      "url": "https://www.southernhobby.com/ravensburger/m1429/",
+      "distributor_code": "RAVS1505074"
+    },
+    "market_scope": "Distributor identity and configuration references do not establish EU allocation or retailer stock."
+  }
 }
