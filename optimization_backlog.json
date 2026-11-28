@@ -1,5 +1,5 @@
 {
-  "version": 34,
+  "version": 35,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -1832,6 +1832,21 @@
         "P2_LIVE [(11, 'onbekend', True)]"
       ],
       "limitations": "Physical verification gate prevents confirmed positive on development branch; historical event evidence still requires independent audit; first scheduled heartbeat pending."
+    },
+    {
+      "batch": "004Q",
+      "commit": "d777b67726dfd62aa72dfeea803ab2cd8bd19ed7",
+      "verified_physical_ids": [
+        0,
+        1,
+        2,
+        4,
+        5
+      ],
+      "remaining": 54,
+      "run": 46184667491,
+      "logs": [],
+      "limitations": "Only five source pages verified; no end-to-end checkout test; scheduled heartbeat pending."
     }
   ]
 }
