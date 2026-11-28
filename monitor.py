@@ -632,6 +632,28 @@ def update_route_cache(results):
     tmp.replace(ROUTE_CACHE)
 
 
+def load_organized_play_rows(rows, path=Path("organized_play_evidence.json")):
+    """Attach candidate evidence only; never change eligibility or stock status."""
+    from organized_play import link_evidence
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        evidence = payload["stores"]
+        if not isinstance(evidence, list) or any(
+            not isinstance(item, dict) or
+            any(not isinstance(item.get(field), str) for field in
+                ("name", "country", "event_date", "evidence_url"))
+            for item in evidence
+        ):
+            raise ValueError("Invalid Organized Play evidence")
+        linked, unresolved = link_evidence(rows, evidence)
+        if unresolved:
+            print(f"INFO: {len(unresolved)} unresolved Organized Play evidence records")
+        return linked
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+        print(f"WARNING: Organized Play evidence unavailable: {type(error).__name__}")
+        return rows
+
+
 def make_stores():
     trial = {int(row["winkel_id"]): row for row in read_csv(TRIAL)}
     # Reuse observed product routes without modifying curated database.
@@ -640,7 +662,7 @@ def make_stores():
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
         cached = {}
     cached = {**cached, **load_route_cache()}
-    for position, row in enumerate(read_csv(DATABASE)):
+    for position, row in enumerate(load_organized_play_rows(read_csv(DATABASE))):
         if row["land"] not in {"NL", "DE", "BE"}:
             continue
         if row.get("fysieke_lgs_status") == "nee" or row["winkel"].casefold() == "cardjinx":
@@ -671,7 +693,7 @@ def make_stores():
             if known and route.startswith("https://") and same_site(known, host(route)) and product_url_allowed(route)
         ]
         routes.sort(key=lambda u: (u not in aliases, not bool(candidate_route(u))))
-        yield {"id": index, "land": row["land"], "domein": known, "winkel": row["winkel"], "url": routes[0] if routes else "", "fallback": routes[1:], "prioriteit": "P0" if row.get("fysieke_lgs_status") == "ja" else "verificatie", "fysieke_lgs_status": row.get("fysieke_lgs_status", "ongeverifieerd"), "webshop_id": row.get("webshop_id", ""), "verzendclassificatie": row.get("verzendclassificatie", ""), "championship_gehouden_datum": row.get("championship_gehouden_datum", ""), "play_hub_niveau": row.get("play_hub_niveau", "")}
+        yield {"id": index, "land": row["land"], "domein": known, "winkel": row["winkel"], "url": routes[0] if routes else "", "fallback": routes[1:], "prioriteit": "P0" if row.get("fysieke_lgs_status") == "ja" else "verificatie", "fysieke_lgs_status": row.get("fysieke_lgs_status", "ongeverifieerd"), "webshop_id": row.get("webshop_id", ""), "verzendclassificatie": row.get("verzendclassificatie", ""), "championship_gehouden_datum": row.get("championship_gehouden_datum", ""), "play_hub_niveau": row.get("play_hub_niveau", ""), "organized_play_evidence": row.get("organized_play_evidence", [])}
 
 
 def apply_shipping(result, classification):
