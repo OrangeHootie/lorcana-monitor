@@ -1,5 +1,5 @@
 {
-  "version": 54,
+  "version": 55,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -1168,6 +1168,14 @@
       "status": "completed",
       "evidence": {
         "run": 46187835423
+      }
+    },
+    {
+      "id": "QA-INCOMPLETE-SIGNAL-FIXTURE",
+      "title": "Journal through combined report and mocked notification filter",
+      "status": "completed",
+      "evidence": {
+        "run": 46192267034
       }
     }
   ],
@@ -2524,6 +2532,27 @@
         }
       ],
       "limitations": "Ten actual web queries returned official evidence for three shops. Prior batch 005L four physical claims lack returned web evidence in transcript and require quarantine. Comparator Playwright and notification chain not implemented; heartbeat pending."
+    },
+    {
+      "batch": "005O",
+      "commits": [
+        "fd70b2b7386b07ea881deb7f7f437d6cc3321a16",
+        "d33c872407f0ca3e195696dd5a01ab7a38972001"
+      ],
+      "ci": {
+        "run": 46192267034,
+        "offline": 45,
+        "signal_fixture": "passed"
+      },
+      "physical_evidence": [
+        "https://www.magicers.nl/info/bedrijfsgegevens",
+        "https://de-dondersteen.nl/pages/speelgoedwinkel-spellencafe-in-twente-de-dondersteen",
+        "https://www.tabletopkingdom.nl/",
+        "https://www.gameforce.nl/",
+        "https://arlytrading.nl/winkel/events/pokemon-events/ticket-pokemon-challenge-september-arlytoys/"
+      ],
+      "csvExact": true,
+      "limitations": "Seven existing physical records corroborated by actual returned search content; browser job pending validation; actual Preorderchat delivery untested; optimization automation disabled."
     }
   ]
 }
