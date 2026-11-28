@@ -10,6 +10,9 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 def send_message(message):
+    return {"status": "disabled"}
+
+def _legacy_send_message(message):
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
     issues = {}
