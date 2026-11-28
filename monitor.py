@@ -661,10 +661,11 @@ def scan_discovery_sources():
             result.update(url=final, title=page.title, status="bereikt")
             result["kandidaat_urls"] = list(dict.fromkeys(
                 u for link in page.links
-                if candidate_route(u := urljoin(final, link))
+                if candidate_route(u := urljoin(final, link)) and host(u) not in {"wa.me","t.me","facebook.com","twitter.com","x.com","linkedin.com"} and not urlsplit(u).fragment and EXACT.search(urlsplit(u).path) and COLLECTOR.search(urlsplit(u).path)
             ))[:30]
             result["productidentiteit"] = bool(EXACT.search(page.title) and COLLECTOR.search(page.title))
             result["voorraadsignalen"] = [str(o.get("availability")) for o in offers_for(page)]
+            result["nader_verifieren"] = any(s.rsplit("/",1)[-1].lower() in OPEN for s in result["voorraadsignalen"])
         except Exception as error:
             result.update(status="technische_fout", error=type(error).__name__)
         return result
@@ -714,6 +715,7 @@ def main():
         "kansen_nader_verifieren": [row for row in results if row["status"].startswith("kans_")],
         "winkels": results,
     }
+    summary["kansen_nader_verifieren"].extend({"url": r["url"], "winkel": host(r["url"]), "status": "kans_onvolledig", "bron": "onafhankelijke_productbron", "voorraadsignalen": r["voorraadsignalen"]} for r in summary["onafhankelijke_productbronnen"] if r.get("nader_verifieren"))
     assert len({row["id"] for row in results}) == len(stores), "Dubbele winkel-ID"
     stamp = started.strftime("%Y-%m-%dT%H%M%SZ")
     with (LATEST.parent / (stamp + "-uurlijkse-preordercheck.csv")).open("w", encoding="utf-8", newline="") as handle:
