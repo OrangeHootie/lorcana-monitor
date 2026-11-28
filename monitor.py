@@ -291,7 +291,7 @@ def inspect_store(store):
             currency = offer.get("priceCurrency")
             if availability in OPEN:
                 status = "kans_onvolledig"
-                return result | {"status": status, "prijs": price, "valuta": currency}
+                return result | {"status": status, "prijs": price, "valuta": currency, "http_offer_url": final_url, "http_offer_availability": availability}
         if offers and PACKS.search(visible) and ENGLISH.search(visible) and all(str(item["availability"]).split("/")[-1].lower() in CLOSED for item in offers):
             return result | {"status": "uitverkocht"}
         if EXACT.search(visible) and COLLECTOR.search(visible) and PACKS.search(visible):
@@ -623,6 +623,7 @@ def browser_candidate(store, result):
                 result["actieve_bestelknop"]=False
             if result["actieve_bestelknop"] and result["status"]=="kans_onvolledig":
                 result["browser_positief"]=True
+                result["browser_evidence_url"]=page.url
             browser.close()
     except Exception as e:
         result.setdefault("fouten",[]).append("Browser: "+type(e).__name__)
@@ -924,6 +925,8 @@ def main():
                 if row["fysieke_lgs_status"] != "ja" and row["status"] == "kans_open":
                     row["status"] = "kans_onvolledig"
                 apply_shipping(row, store.get("verzendclassificatie"))
+                # Independent read-only browser observation must agree with HTTP offer URL.
+                row["onafhankelijk_bevestigd"] = bool(row.get("browser_positief") and row.get("http_offer_url") and row.get("http_offer_url") == row.get("browser_evidence_url") == row.get("url") and row.get("http_offer_availability") in OPEN and not row.get("bewijs_conflict"))
                 finalize_order_status(row, store)
                 row["betrouwbaarheid"] = confidence_level(row)
                 row["checked_at"] = datetime.now(timezone.utc).isoformat()
