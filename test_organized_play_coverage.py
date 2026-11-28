@@ -222,3 +222,23 @@ class CoverageTests(unittest.TestCase):
             self.assertEqual(result[0]["status"],"kans_onvolledig")
             save.assert_called_once()
         self.assertEqual(before,list(monitor.make_stores()))
+
+    def test_api_ambiguous_availability(self):
+        import monitor
+        from unittest.mock import patch
+        base={"name":"Into the Inkdark Collector Booster Box English 12 Collector Boosters","permalink":"https://example.org/product/target","is_purchasable":True,"is_in_stock":True}
+        for change in ({"description":"German and English"},{"description":"join waiting list"},{"is_in_stock":False,"backorders_allowed":True},{"is_on_backorder":True},{"is_purchasable":False}):
+            with self.subTest(change=change):
+                class Response:
+                    def __init__(self,url): self.url=url
+                    def __enter__(self): return self
+                    def __exit__(self,*args): pass
+                    def geturl(self): return self.url
+                    def read(self,size):
+                        return json.dumps({"resources":{"results":{"products":[]}}} if "suggest.json" in self.url else [base | change]).encode()
+                class Opener:
+                    def open(self,request,timeout): return Response(request.full_url)
+                with patch.object(monitor,"build_opener",return_value=Opener()):
+                    routes,signals=monitor.platform_routes({"domein":"example.org"})
+                self.assertEqual(len(routes),1)
+                self.assertEqual(signals,[])
