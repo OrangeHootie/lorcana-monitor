@@ -640,7 +640,17 @@ def make_stores():
             if known and route.startswith("https://") and same_site(known, host(route)) and product_url_allowed(route)
         ]
         routes.sort(key=lambda u: not bool(candidate_route(u)))
-        yield {"id": index, "land": row["land"], "domein": known, "winkel": row["winkel"], "url": routes[0] if routes else "", "fallback": routes[1:], "prioriteit": "P0" if row.get("fysieke_lgs_status") == "ja" else "verificatie", "fysieke_lgs_status": row.get("fysieke_lgs_status", "ongeverifieerd"), "webshop_id": row.get("webshop_id", "")}
+        yield {"id": index, "land": row["land"], "domein": known, "winkel": row["winkel"], "url": routes[0] if routes else "", "fallback": routes[1:], "prioriteit": "P0" if row.get("fysieke_lgs_status") == "ja" else "verificatie", "fysieke_lgs_status": row.get("fysieke_lgs_status", "ongeverifieerd"), "webshop_id": row.get("webshop_id", ""), "verzendclassificatie": row.get("verzendclassificatie", "")}
+
+
+def apply_shipping(result, classification):
+    classification = classification if classification in {"NL_bevestigd", "NL_geen_verzending"} else "NL_te_verifieren"
+    result["verzendclassificatie"] = classification
+    if classification == "NL_geen_verzending":
+        result["verzending_nederland_bevestigd"] = False
+        if result.get("status", "").startswith("kans_"):
+            result.update(status="kans_onvolledig", verzendbeperking=True)
+    return result
 
 
 def confidence_level(result):
@@ -715,6 +725,8 @@ def main():
             row.update(id=store["id"], winkel=store["winkel"], land=store["land"], fysieke_lgs_status=store["fysieke_lgs_status"], gedeeld_webshop_bewijs_van=group[0]["id"])
             if row["fysieke_lgs_status"] != "ja" and row["status"] == "kans_open":
                 row["status"] = "kans_onvolledig"
+            apply_shipping(row, store.get("verzendclassificatie"))
+            row["betrouwbaarheid"] = confidence_level(row)
             results.append(row)
     summary = {
         "onafhankelijke_productbronnen": scan_discovery_sources(),
