@@ -1,5 +1,5 @@
 {
-  "version": 50,
+  "version": 51,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -1134,6 +1134,15 @@
       "status": "completed",
       "evidence": {
         "run": 46186956227
+      }
+    },
+    {
+      "id": "QA-COMPARATOR-FIXTURE",
+      "title": "Simulated comparator classification and deduplication",
+      "status": "completed",
+      "evidence": {
+        "run": 46187189725,
+        "test": "test_comparator_discovery_only ... ok"
       }
     }
   ],
@@ -2357,6 +2366,30 @@
       ],
       "verified_live_run": 46186956227,
       "limitations": "Configuration registered; source-specific runtime tests, report filters and physical evidence quarantine pending."
+    },
+    {
+      "batch": "005K",
+      "commits": [
+        "595d7005bc5aaeb55636bed86b1ed7afaecdd2e5",
+        "98a9813ba198e466a4fd9c89402682ad9499cad3",
+        "0de3d01ec59d8abb1295826d0bb685eb99026776"
+      ],
+      "ci": {
+        "run": 46187189725,
+        "tests": 43,
+        "live": "LIVE_HTTP binnenkort True None; LIVE_BROWSER True binnenkort None"
+      },
+      "csv": {
+        "rows": 220,
+        "p0": 59,
+        "changedColumns": [
+          "verzending_nederland",
+          "fysieke_lgs_status",
+          "fysieke_lgs_verificatiedatum",
+          "verzendclassificatie"
+        ]
+      },
+      "limitations": "No external web results retrieved in this batch. Earlier unsupported citations and claims must not count as verification. Comparator fixture mocks read_page and offers_for; live comparator checks and notification tests remain open. CSV CI not fully read. Heartbeat pending."
     }
   ]
 }
