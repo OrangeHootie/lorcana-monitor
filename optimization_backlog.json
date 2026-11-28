@@ -1,0 +1,648 @@
+{
+  "version": 1,
+  "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
+  "active": [
+    {
+      "id": "OP-01",
+      "priority": "P0",
+      "title": "Set 13 NL",
+      "status": "open"
+    },
+    {
+      "id": "OP-02",
+      "priority": "P0",
+      "title": "Set 13 BE",
+      "status": "open"
+    },
+    {
+      "id": "OP-03",
+      "priority": "P0",
+      "title": "Set 13 DE",
+      "status": "open"
+    },
+    {
+      "id": "OP-04",
+      "priority": "P0",
+      "title": "Set 14 NL",
+      "status": "open"
+    },
+    {
+      "id": "OP-05",
+      "priority": "P0",
+      "title": "Set 14 BE",
+      "status": "open"
+    },
+    {
+      "id": "OP-06",
+      "priority": "P0",
+      "title": "Set 14 DE",
+      "status": "open"
+    },
+    {
+      "id": "OP-07",
+      "priority": "P0",
+      "title": "Prereleases",
+      "status": "open"
+    },
+    {
+      "id": "OP-08",
+      "priority": "P0",
+      "title": "Legendary Standard",
+      "status": "open"
+    },
+    {
+      "id": "OP-09",
+      "priority": "P0",
+      "title": "Play Hub monitoring",
+      "status": "open"
+    },
+    {
+      "id": "OP-10",
+      "priority": "P0",
+      "title": "Deduplicate integrate stores",
+      "status": "open"
+    },
+    {
+      "id": "AL-01",
+      "priority": "P0",
+      "title": "Official allocation policy",
+      "status": "open"
+    },
+    {
+      "id": "AL-02",
+      "priority": "P0",
+      "title": "Store allocations",
+      "status": "open"
+    },
+    {
+      "id": "AL-03",
+      "priority": "P0",
+      "title": "NL distributors",
+      "status": "open"
+    },
+    {
+      "id": "AL-04",
+      "priority": "P0",
+      "title": "BE distributors",
+      "status": "open"
+    },
+    {
+      "id": "AL-05",
+      "priority": "P0",
+      "title": "DE distributors",
+      "status": "open"
+    },
+    {
+      "id": "AL-06",
+      "priority": "P0",
+      "title": "B2B catalogs",
+      "status": "open"
+    },
+    {
+      "id": "AL-07",
+      "priority": "P0",
+      "title": "Ravensburger Disney stores",
+      "status": "open"
+    },
+    {
+      "id": "SM-01",
+      "priority": "P0",
+      "title": "Facebook accounts",
+      "status": "open"
+    },
+    {
+      "id": "SM-02",
+      "priority": "P0",
+      "title": "Facebook posts",
+      "status": "open"
+    },
+    {
+      "id": "SM-03",
+      "priority": "P0",
+      "title": "Instagram accounts",
+      "status": "open"
+    },
+    {
+      "id": "SM-04",
+      "priority": "P0",
+      "title": "Instagram posts",
+      "status": "open"
+    },
+    {
+      "id": "SM-05",
+      "priority": "P0",
+      "title": "Accessible stories",
+      "status": "open"
+    },
+    {
+      "id": "SM-06",
+      "priority": "P0",
+      "title": "Discord channels",
+      "status": "open"
+    },
+    {
+      "id": "SM-07",
+      "priority": "P0",
+      "title": "Authorized Discord monitoring",
+      "status": "open"
+    },
+    {
+      "id": "SM-08",
+      "priority": "P0",
+      "title": "Reddit",
+      "status": "open"
+    },
+    {
+      "id": "SM-09",
+      "priority": "P0",
+      "title": "YouTube community",
+      "status": "open"
+    },
+    {
+      "id": "SM-10",
+      "priority": "P0",
+      "title": "Other public channels",
+      "status": "open"
+    },
+    {
+      "id": "SM-11",
+      "priority": "P0",
+      "title": "Announcement image text",
+      "status": "open"
+    },
+    {
+      "id": "SM-12",
+      "priority": "P0",
+      "title": "Integrate multilingual classifier",
+      "status": "open"
+    },
+    {
+      "id": "HI-01",
+      "priority": "P0",
+      "title": "Set 13 history",
+      "status": "open"
+    },
+    {
+      "id": "HI-02",
+      "priority": "P0",
+      "title": "Set 14 history",
+      "status": "open"
+    },
+    {
+      "id": "HI-03",
+      "priority": "P0",
+      "title": "First announcement channel",
+      "status": "open"
+    },
+    {
+      "id": "HI-04",
+      "priority": "P0",
+      "title": "Announcement lead time",
+      "status": "open"
+    },
+    {
+      "id": "HI-05",
+      "priority": "P0",
+      "title": "Sellout times",
+      "status": "open"
+    },
+    {
+      "id": "HI-06",
+      "priority": "P0",
+      "title": "Sale weekdays and times",
+      "status": "open"
+    },
+    {
+      "id": "HI-07",
+      "priority": "P0",
+      "title": "Predictive profiles",
+      "status": "open"
+    },
+    {
+      "id": "API-01",
+      "priority": "P0",
+      "title": "Shopify feeds",
+      "status": "open"
+    },
+    {
+      "id": "API-02",
+      "priority": "P0",
+      "title": "WooCommerce Store API",
+      "status": "open"
+    },
+    {
+      "id": "API-03",
+      "priority": "P0",
+      "title": "XML sitemaps",
+      "status": "open"
+    },
+    {
+      "id": "API-04",
+      "priority": "P0",
+      "title": "RSS Atom",
+      "status": "open"
+    },
+    {
+      "id": "API-05",
+      "priority": "P0",
+      "title": "Shop news",
+      "status": "open"
+    },
+    {
+      "id": "API-06",
+      "priority": "P0",
+      "title": "Public newsletter archives",
+      "status": "open"
+    },
+    {
+      "id": "API-07",
+      "priority": "P0",
+      "title": "JSON-LD stock",
+      "status": "open"
+    },
+    {
+      "id": "API-08",
+      "priority": "P0",
+      "title": "New product pages",
+      "status": "open"
+    },
+    {
+      "id": "API-09",
+      "priority": "P0",
+      "title": "Variants and stock",
+      "status": "open"
+    },
+    {
+      "id": "API-10",
+      "priority": "P0",
+      "title": "Public product APIs",
+      "status": "open"
+    },
+    {
+      "id": "DISC-01",
+      "priority": "P0",
+      "title": "TCGSniper",
+      "status": "open"
+    },
+    {
+      "id": "DISC-02",
+      "priority": "P0",
+      "title": "RestockHero EN DE",
+      "status": "open"
+    },
+    {
+      "id": "DISC-03",
+      "priority": "P0",
+      "title": "CardCosmos routes",
+      "status": "open"
+    },
+    {
+      "id": "DISC-04",
+      "priority": "P0",
+      "title": "Keepseven routes",
+      "status": "open"
+    },
+    {
+      "id": "DISC-05",
+      "priority": "P0",
+      "title": "Lorcanaplayer route",
+      "status": "open"
+    },
+    {
+      "id": "DISC-06",
+      "priority": "P0",
+      "title": "MTCG route",
+      "status": "open"
+    },
+    {
+      "id": "DISC-07",
+      "priority": "P0",
+      "title": "Card-Pulse Cardsandtoys",
+      "status": "open"
+    },
+    {
+      "id": "DISC-08",
+      "priority": "P0",
+      "title": "Shopping search indexes",
+      "status": "open"
+    },
+    {
+      "id": "DISC-09",
+      "priority": "P0",
+      "title": "New trackers",
+      "status": "open"
+    },
+    {
+      "id": "ID-01",
+      "priority": "P0",
+      "title": "Verified SKU",
+      "status": "open"
+    },
+    {
+      "id": "ID-02",
+      "priority": "P0",
+      "title": "Verified EAN",
+      "status": "open"
+    },
+    {
+      "id": "ID-03",
+      "priority": "P0",
+      "title": "English language",
+      "status": "open"
+    },
+    {
+      "id": "ID-04",
+      "priority": "P0",
+      "title": "Collector vs regular",
+      "status": "open"
+    },
+    {
+      "id": "ID-05",
+      "priority": "P0",
+      "title": "12-pack vs single",
+      "status": "open"
+    },
+    {
+      "id": "ID-06",
+      "priority": "P0",
+      "title": "Title over slug",
+      "status": "open"
+    },
+    {
+      "id": "ID-07",
+      "priority": "P0",
+      "title": "NL shipping",
+      "status": "open"
+    },
+    {
+      "id": "ID-08",
+      "priority": "P0",
+      "title": "Checkout without purchase",
+      "status": "open"
+    },
+    {
+      "id": "DB-01",
+      "priority": "P0",
+      "title": "Preserve P0 stores",
+      "status": "open"
+    },
+    {
+      "id": "DB-02",
+      "priority": "P0",
+      "title": "Undecided records",
+      "status": "open"
+    },
+    {
+      "id": "DB-03",
+      "priority": "P0",
+      "title": "Alternative routes",
+      "status": "open"
+    },
+    {
+      "id": "DB-04",
+      "priority": "P0",
+      "title": "Discover stores",
+      "status": "open"
+    },
+    {
+      "id": "DB-05",
+      "priority": "P0",
+      "title": "Evidence dates",
+      "status": "open"
+    },
+    {
+      "id": "DB-06",
+      "priority": "P0",
+      "title": "Public channels per store",
+      "status": "open"
+    },
+    {
+      "id": "SCAN-01",
+      "priority": "P0",
+      "title": "Dynamic P0+",
+      "status": "open"
+    },
+    {
+      "id": "SCAN-02",
+      "priority": "P0",
+      "title": "Allocation-triggered frequency",
+      "status": "open"
+    },
+    {
+      "id": "SCAN-03",
+      "priority": "P0",
+      "title": "Sale-time frequency",
+      "status": "open"
+    },
+    {
+      "id": "SCAN-04",
+      "priority": "P0",
+      "title": "Parallel checks",
+      "status": "open"
+    },
+    {
+      "id": "SCAN-05",
+      "priority": "P0",
+      "title": "Content changes",
+      "status": "open"
+    },
+    {
+      "id": "SCAN-06",
+      "priority": "P0",
+      "title": "Rate limits free quotas",
+      "status": "open"
+    },
+    {
+      "id": "INF-01",
+      "priority": "P1",
+      "title": "Review plugins",
+      "status": "open"
+    },
+    {
+      "id": "INF-02",
+      "priority": "P1",
+      "title": "Discover plugins",
+      "status": "open"
+    },
+    {
+      "id": "INF-03",
+      "priority": "P1",
+      "title": "TinyFish",
+      "status": "open"
+    },
+    {
+      "id": "INF-04",
+      "priority": "P1",
+      "title": "Firecrawl",
+      "status": "open"
+    },
+    {
+      "id": "INF-05",
+      "priority": "P1",
+      "title": "Vercel 13 sources",
+      "status": "open"
+    },
+    {
+      "id": "INF-06",
+      "priority": "P1",
+      "title": "Render recovery",
+      "status": "open"
+    },
+    {
+      "id": "ST-01",
+      "priority": "P1",
+      "title": "Supabase adapter",
+      "status": "open"
+    },
+    {
+      "id": "ST-02",
+      "priority": "P1",
+      "title": "REST success failure",
+      "status": "open"
+    },
+    {
+      "id": "ST-03",
+      "priority": "P1",
+      "title": "Hard crash",
+      "status": "open"
+    },
+    {
+      "id": "ST-04",
+      "priority": "P1",
+      "title": "Durable signals",
+      "status": "open"
+    },
+    {
+      "id": "ST-05",
+      "priority": "P1",
+      "title": "Dedup recovery",
+      "status": "open"
+    },
+    {
+      "id": "MSG-01",
+      "priority": "P0",
+      "title": "Early warning",
+      "status": "open"
+    },
+    {
+      "id": "MSG-02",
+      "priority": "P0",
+      "title": "Scheduled openings",
+      "status": "open"
+    },
+    {
+      "id": "MSG-03",
+      "priority": "P0",
+      "title": "Confirmed opportunities",
+      "status": "open"
+    },
+    {
+      "id": "MSG-04",
+      "priority": "P0",
+      "title": "Dedup restocks",
+      "status": "open"
+    },
+    {
+      "id": "MSG-05",
+      "priority": "P0",
+      "title": "Preorderchat only",
+      "status": "open"
+    },
+    {
+      "id": "QA-01",
+      "priority": "P1",
+      "title": "Refresh branch",
+      "status": "open"
+    },
+    {
+      "id": "QA-02",
+      "priority": "P1",
+      "title": "Integrate OP evidence",
+      "status": "open"
+    },
+    {
+      "id": "QA-03",
+      "priority": "P1",
+      "title": "Integrate classifier",
+      "status": "open"
+    },
+    {
+      "id": "QA-04",
+      "priority": "P1",
+      "title": "Full regression",
+      "status": "open"
+    },
+    {
+      "id": "QA-05",
+      "priority": "P1",
+      "title": "Read back commits",
+      "status": "open"
+    },
+    {
+      "id": "QA-06",
+      "priority": "P1",
+      "title": "Safe deployment rollback",
+      "status": "open"
+    },
+    {
+      "id": "JOB-01",
+      "priority": "P1",
+      "title": "Check scheduled tasks",
+      "status": "open"
+    },
+    {
+      "id": "JOB-02",
+      "priority": "P1",
+      "title": "Avoid overlaps",
+      "status": "open"
+    },
+    {
+      "id": "JOB-03",
+      "priority": "P1",
+      "title": "Persistent backlog",
+      "status": "open"
+    },
+    {
+      "id": "JOB-04",
+      "priority": "P1",
+      "title": "Resume unfinished batches",
+      "status": "open"
+    },
+    {
+      "id": "KPI-01",
+      "priority": "P1",
+      "title": "Baseline dashboard",
+      "status": "open"
+    },
+    {
+      "id": "KPI-02",
+      "priority": "P1",
+      "title": "Missed sale review",
+      "status": "open"
+    },
+    {
+      "id": "KPI-03",
+      "priority": "P1",
+      "title": "Latency coverage",
+      "status": "open"
+    },
+    {
+      "id": "KPI-04",
+      "priority": "P1",
+      "title": "Discover new actions",
+      "status": "open"
+    },
+    {
+      "id": "KPI-05",
+      "priority": "P1",
+      "title": "Measure retest",
+      "status": "open"
+    }
+  ],
+  "completed": [],
+  "next_batch": [
+    "QA-02",
+    "OP-10"
+  ],
+  "notes": "Migrated from chat master list; existing implementation statuses require verification."
+}
