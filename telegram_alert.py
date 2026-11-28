@@ -12,8 +12,17 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 def send_message(message):
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
-    if not re.fullmatch(r"[0-9]+:[A-Za-z0-9_-]+", token) or not re.fullmatch(r"[0-9]+", chat):
-        return {"status": "configuration_missing"}
+    issues = {}
+    for name, value, pattern in (
+        ("TELEGRAM_BOT_TOKEN", token, r"[0-9]+:[A-Za-z0-9_-]+"),
+        ("TELEGRAM_CHAT_ID", chat, r"[0-9]+"),
+    ):
+        if not value:
+            issues[name] = "missing_or_empty"
+        elif not re.fullmatch(pattern, value):
+            issues[name] = "invalid_format"
+    if issues:
+        return {"status": "configuration_missing", "issues": issues}
     data = json.dumps({"chat_id": chat, "text": message[:4096], "allow_paid_broadcast": False, "link_preview_options": {"is_disabled": True}}).encode()
     try:
         req = urllib.request.Request("https://api.telegram.org/bot" + token + "/sendMessage", data=data, headers={"Content-Type": "application/json"}, method="POST")
