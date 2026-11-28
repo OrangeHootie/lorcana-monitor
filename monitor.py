@@ -706,7 +706,7 @@ def make_stores(snapshot=None, online_only=False):
     for position, row in enumerate((load_organized_play_rows(read_csv(DATABASE), snapshot=snapshot) if snapshot is not None else load_organized_play_rows(read_csv(DATABASE)))):
         if row["land"] not in {"NL", "DE", "BE"}:
             continue
-        if (row.get("fysieke_lgs_status") == "nee") != online_only or row["winkel"].casefold() == "cardjinx":
+        if (row.get("controleprioriteit") == "uitgesloten") != online_only or row["winkel"].casefold() == "cardjinx":
             continue
         index = int(row["winkel_id"])
         previous = trial.get(index, {})
@@ -734,7 +734,7 @@ def make_stores(snapshot=None, online_only=False):
             if known and route.startswith("https://") and same_site(known, host(route)) and product_url_allowed(route)
         ]
         routes.sort(key=lambda u: (u not in aliases, not bool(candidate_route(u))))
-        yield {"id": index, "land": row["land"], "domein": known, "winkel": row["winkel"], "url": routes[0] if routes else "", "fallback": routes[1:], "prioriteit": "P2" if online_only else ("P0" if row.get("fysieke_lgs_status") == "ja" else "verificatie"), "fysieke_lgs_status": row.get("fysieke_lgs_status", "ongeverifieerd"), "webshop_id": row.get("webshop_id", ""), "verzendclassificatie": row.get("verzendclassificatie", ""), "championship_gehouden_datum": row.get("championship_gehouden_datum", ""), "play_hub_niveau": row.get("play_hub_niveau", ""), "organized_play_evidence": row.get("organized_play_evidence", [])}
+        yield {"id": index, "land": row["land"], "domein": known, "winkel": row["winkel"], "url": routes[0] if routes else "", "fallback": routes[1:], "prioriteit": "P2" if online_only else ("P0" if row.get("controleprioriteit") == "P0" else "verificatie"), "fysieke_lgs_status": row.get("fysieke_lgs_status", "ongeverifieerd"), "webshop_id": row.get("webshop_id", ""), "verzendclassificatie": row.get("verzendclassificatie", ""), "championship_gehouden_datum": row.get("championship_gehouden_datum", ""), "play_hub_niveau": row.get("play_hub_niveau", ""), "organized_play_evidence": row.get("organized_play_evidence", [])}
 
 
 def apply_shipping(result, classification):
