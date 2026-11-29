@@ -367,13 +367,15 @@
       "id": "ID-07",
       "priority": "P0",
       "title": "NL shipping",
-      "status": "open"
+      "status": "in_progress",
+      "progress": "Seven shop policies explicitly confirm NL delivery, one limits delivery to Germany. Checkout-specific delivery and remaining shop policies are open."
     },
     {
       "id": "ID-08",
       "priority": "P0",
       "title": "Checkout without purchase",
-      "status": "open"
+      "status": "in_progress",
+      "progress": "Public product pages and advertised payment methods checked without changing cart or checkout state. Product-specific checkout confirmation remains open while no qualifying listing is orderable."
     },
     {
       "id": "DB-01",
@@ -644,13 +646,6 @@
       "priority": "P1",
       "title": "Measure detection by API and search method",
       "status": "open"
-    },
-    {
-      "id": "OP-12",
-      "priority": "P0",
-      "title": "Integrate historical championship evidence",
-      "status": "in_progress",
-      "progress": "Eleven of twenty event records have official completed results. Nine remaining candidates require source review, including one store name without an exact database match."
     },
     {
       "id": "OP-13",
@@ -1186,11 +1181,20 @@
       "progress": "The seven unresolved branch records and four legacy records were reconciled against exact Play Hub event IDs, date, store and public results. Original candidate metadata is retained. The historical cohort follow-up remains in OP-12.",
       "batch": "005P",
       "commit": "af71fb92b453d8a1a687d8e9bcad701f327eaacd"
+    },
+    {
+      "id": "OP-12",
+      "priority": "P0",
+      "title": "Integrate historical championship evidence",
+      "status": "completed",
+      "progress": "All 20 event records are linked to unique store records and verified against official completed event pages with public ranked results.",
+      "batch": "005Q",
+      "commit": "cda07cf3738aa544f5aedccff92448f40dd68606"
     }
   ],
   "next_batch": [
-    "OP-12",
-    "ID-07",
+    "DB-03",
+    "DB-07",
     "ID-08"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
@@ -2963,13 +2967,353 @@
     },
     {
       "batch": "005Q",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "OP-12",
         "ID-07",
         "ID-08"
       ],
       "planned": "Verify the nine remaining Play Hub candidates, review unresolved NL/DE/BE merchant routes, and confirm Dutch shipping and iDEAL/Wero using public store evidence without state-changing checkout actions. Archive only verified outcomes.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-29",
+      "commits": [
+        "cda07cf3738aa544f5aedccff92448f40dd68606",
+        "cfefa6984efebe0e0652108f230885a9e9034607"
+      ],
+      "verified_events": {
+        "previous": 11,
+        "new": 9,
+        "total": 20,
+        "observed": [
+          {
+            "url": "https://tcg.ravensburgerplay.com/events/867160",
+            "shop": "De Dondersteen",
+            "official_name": "De Dondersteen",
+            "address": "18 Wemenstraat, Hengelo, OV, 7551EX, NL",
+            "date": "2026-09-13",
+            "title": "Dondersteen - Lorcana Attack of the Vine Set Championship",
+            "status": [
+              "Event Completed"
+            ],
+            "public_rank_data": true
+          },
+          {
+            "url": "https://tcg.ravensburgerplay.com/events/772478",
+            "shop": "Card & Crunch",
+            "official_name": "Card&Crunch",
+            "address": "322B, Bredabaan, Brasschaat, Vlaanderen, 2930, BE",
+            "date": "2026-09-13",
+            "title": "Attack of the Vine! Set Championship",
+            "status": [
+              "Event Completed"
+            ],
+            "public_rank_data": true
+          },
+          {
+            "url": "https://tcg.ravensburgerplay.com/events/775178",
+            "shop": "Boom's BD",
+            "official_name": "Boom's BD",
+            "address": "4, Rue des Francs Arquebusiers, Visé, Région wallonne, 4600, BE",
+            "date": "2026-09-20",
+            "title": "Sunday Attack of the Vine! Set Championship",
+            "status": [
+              "Event Completed"
+            ],
+            "public_rank_data": true
+          },
+          {
+            "url": "https://tcg.ravensburgerplay.com/events/777758",
+            "shop": "Outpost Ghent",
+            "official_name": "Outpost Ghent",
+            "address": "13 Ottergemsesteenweg, Ghent, Vlaams Gewest, 9000, BE",
+            "date": "2026-09-12",
+            "title": "Lorcana Set Championship | Attack of the Vine",
+            "status": [
+              "Event Completed"
+            ],
+            "public_rank_data": true
+          },
+          {
+            "url": "https://tcg.ravensburgerplay.com/events/848018",
+            "shop": "De Spelfanaat",
+            "official_name": "De Spelfanaat",
+            "address": "17, Putsesteenweg, Mechelen, Vlaams Gewest, 2800, BE",
+            "date": "2026-09-04",
+            "title": "Friday Evening Attack of the Vine! Set Championship",
+            "status": [
+              "Event Completed"
+            ],
+            "public_rank_data": true
+          },
+          {
+            "url": "https://tcg.ravensburgerplay.com/events/754691",
+            "shop": "Bumblebeez",
+            "official_name": "Bumblebeez Spellenwinkel",
+            "address": "6 Kremerstraat, Bergen op Zoom, NB, 4611TR, NL",
+            "date": "2026-09-19",
+            "title": "Disney Lorcana Set Championship",
+            "status": [
+              "Event Completed"
+            ],
+            "public_rank_data": true
+          },
+          {
+            "url": "https://tcg.ravensburgerplay.com/events/775378",
+            "shop": "Spelshop.be",
+            "official_name": "Spelshop.be",
+            "address": "11 A. Van Looplein, Westmeerbeek, Vlaams Gewest, 2235, BE",
+            "date": "2026-09-25",
+            "title": "Friday Evening Attack of the Vine! Set Championship",
+            "status": [
+              "Event Completed"
+            ],
+            "public_rank_data": true
+          },
+          {
+            "url": "https://tcg.ravensburgerplay.com/events/796238",
+            "shop": "Brood en Spelen",
+            "official_name": "Brood en Spelen",
+            "address": "Stationsstraat, St Nicolas, Vlaams Gewest, 9100, BE",
+            "date": "2026-09-19",
+            "title": "Attack of the Vine! Set Championship",
+            "status": [
+              "Event Completed"
+            ],
+            "public_rank_data": true
+          },
+          {
+            "url": "https://tcg.ravensburgerplay.com/events/760716",
+            "shop": "HiroShop Heusden",
+            "official_name": "HiroShop Heusden",
+            "address": "48, Tramstraat, Destelbergen, Vlaanderen, 9070, BE",
+            "date": "2026-09-26",
+            "title": "Lorcana - Attack of the Vine! Set Championship",
+            "status": [
+              "Event Completed"
+            ],
+            "public_rank_data": true
+          }
+        ]
+      },
+      "policy_evidence": {
+        "scope": "public store policies",
+        "netherlands_confirmed": 7,
+        "netherlands_excluded": 1,
+        "netherlands_and_ideal_or_wero_confirmed": 5,
+        "stores": [
+          {
+            "netherlands": true,
+            "id": 0,
+            "shipping": "https://www.shopfriendsfoes.nl/",
+            "payment": "https://www.shopfriendsfoes.nl/betaalmogelijkheden",
+            "method": "iDEAL"
+          },
+          {
+            "netherlands": true,
+            "id": 3,
+            "shipping": "https://www.spellenrijk.nl/i/vragen.html",
+            "payment": "https://www.spellenrijk.nl/i/vragen.html",
+            "method": "iDEAL"
+          },
+          {
+            "netherlands": true,
+            "id": 8,
+            "shipping": "https://tbhstore.eu/c-7669243/tcg-order-terms-and-conditions/",
+            "payment": "https://tbhstore.eu/c-7669243/tcg-order-terms-and-conditions/",
+            "method": "iDEAL/Wero"
+          },
+          {
+            "netherlands": true,
+            "id": 9,
+            "shipping": "https://cardcosmos.de/policies/shipping-policy",
+            "method": null,
+            "payment_status": "not_listed_in_public_payment_policy"
+          },
+          {
+            "netherlands": true,
+            "id": 77,
+            "shipping": "https://tradingcardgamestore.com/algemene-voorwaarden/",
+            "payment": "https://tradingcardgamestore.com/algemene-voorwaarden/",
+            "method": "iDEAL/Wero"
+          },
+          {
+            "netherlands": false,
+            "id": 168,
+            "shipping": "https://www.card-knights.de/pages/zahlung-und-versand",
+            "method": null,
+            "payment_status": "not_listed_in_public_payment_policy"
+          },
+          {
+            "netherlands": true,
+            "id": 173,
+            "shipping": "https://tcggeek.nl/verzending/",
+            "payment": "https://tcggeek.nl/",
+            "method": "iDEAL"
+          },
+          {
+            "netherlands": true,
+            "id": 7,
+            "shipping": "https://keepseven.de/versand-lieferung/",
+            "payment": "https://keepseven.de/kaufen-bezahlen/",
+            "method": null,
+            "payment_status": "not_listed_in_public_payment_policy"
+          }
+        ]
+      },
+      "store_checks": [
+        {
+          "id": 0,
+          "winkel": "Friends & Foes",
+          "url": "https://www.shopfriendsfoes.nl/",
+          "status": "onbekend",
+          "eigen_site": true,
+          "poging": true,
+          "prijs": null
+        },
+        {
+          "id": 3,
+          "winkel": "Spellenrijk",
+          "url": "https://www.spellenrijk.nl/disney-lorcana/into-the-inklands",
+          "status": "onbekend",
+          "eigen_site": true,
+          "poging": true,
+          "prijs": null
+        },
+        {
+          "id": 7,
+          "winkel": "Keepseven",
+          "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+          "status": "binnenkort",
+          "eigen_site": true,
+          "poging": true,
+          "wachtlijst": true,
+          "prijs": null
+        },
+        {
+          "id": 8,
+          "winkel": "TBHstore",
+          "url": "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/",
+          "status": "binnenkort",
+          "eigen_site": true,
+          "poging": true,
+          "prijs": null
+        },
+        {
+          "id": 9,
+          "winkel": "CardCosmos",
+          "url": "https://cardcosmos.de/en-eu/products/disney-lorcana-into-the-inklands-collector-booster-box-english",
+          "status": "binnenkort",
+          "eigen_site": true,
+          "poging": true,
+          "prijs": null
+        },
+        {
+          "id": 36,
+          "winkel": "Games & Greetings",
+          "url": "https://games-greetings.nl/",
+          "status": "onbekend",
+          "eigen_site": true,
+          "poging": true,
+          "prijs": null
+        },
+        {
+          "id": 77,
+          "winkel": "TCGStore",
+          "url": "https://tradingcardgamestore.com/",
+          "status": "onbekend",
+          "eigen_site": true,
+          "poging": true,
+          "prijs": null
+        },
+        {
+          "id": 168,
+          "winkel": "Cardknights",
+          "url": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng",
+          "status": "uitverkocht",
+          "eigen_site": true,
+          "poging": true,
+          "prijs": null
+        },
+        {
+          "id": 173,
+          "winkel": "TCG GEEK",
+          "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+          "status": "binnenkort",
+          "eigen_site": true,
+          "poging": true,
+          "prijs": null
+        }
+      ],
+      "database": {
+        "records": 220,
+        "p0_ids": 59,
+        "changed_store_ids": [
+          0,
+          3,
+          7,
+          8,
+          9,
+          77,
+          168,
+          173
+        ],
+        "changed_columns": [
+          "verzending_nederland",
+          "verzendclassificatie",
+          "betaalmethoden_bevestigd",
+          "betaalbewijs_url",
+          "betaalbewijs_datum"
+        ],
+        "sha256": "ca6ea36eb3733f5fa44ca93530e2f23602cc62f55ead828d7078f0b379dbaed1"
+      },
+      "limitations": "No confirmed orderable target product. Merchant policies are not product-specific checkout evidence. Games & Greetings terms and FAQ yielded no explicit shipping or iDEAL/Wero evidence.",
+      "browser_product_checks": [
+        {
+          "id": 8,
+          "requested_url": "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/",
+          "url": "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/#description",
+          "http_status": "binnenkort",
+          "browser_observed": true,
+          "status": "binnenkort",
+          "active_order_button": false
+        },
+        {
+          "id": 9,
+          "requested_url": "https://cardcosmos.de/products/disney-lorcana-into-the-inkdark-collector-booster-box-englisch",
+          "url": "https://cardcosmos.de/products/disney-lorcana-into-the-inkdark-collector-booster-box-englisch",
+          "http_status": "binnenkort",
+          "browser_observed": true,
+          "status": "binnenkort",
+          "active_order_button": false
+        },
+        {
+          "id": 173,
+          "requested_url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+          "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+          "http_status": "onbekend",
+          "browser_observed": true,
+          "status": "onbekend",
+          "active_order_button": false
+        }
+      ],
+      "ci": {
+        "run": 46237675137,
+        "prior_failed_run": 46237589019,
+        "prior_failure_resolution": "Parallel API fixtures now match responses by URL path.",
+        "offline_tests": 98,
+        "jobs_passed": 6,
+        "snapshot_byte_comparison": "passed"
+      }
+    },
+    {
+      "batch": "005R",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DB-03",
+        "DB-07",
+        "ID-08"
+      ],
+      "planned": "Find and validate direct product or search routes for inconclusive stores, resolve missing merchant domains using official sources, and repeat public order-button and shipping/payment checks on new exact product listings.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ]
