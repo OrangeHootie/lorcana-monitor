@@ -1,5 +1,5 @@
 {
-  "version": 57,
+  "version": 58,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -774,6 +774,19 @@
         ],
         "scope": "Listing only; held results and allocation unknown"
       }
+    },
+    {
+      "id": "DB-11",
+      "parent": "DB-07",
+      "priority": "P0",
+      "title": "Verify three named webshop matches",
+      "status": "open",
+      "store_ids": [
+        242,
+        203,
+        208
+      ],
+      "acceptance": "For Station 11 (242), Case Depart (203), and Dedale Bailli (208), check a publisher or official venue source and candidate first-party storefront evidence, archive the sources and outcome per store, and update verified matches only. Leave unverifiable matches under DB-07 with the specific evidence gap."
     }
   ],
   "completed": [
@@ -1202,7 +1215,7 @@
   "next_batch": [
     "ID-01",
     "ID-02",
-    "DB-07"
+    "DB-11"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -4678,10 +4691,23 @@
       "scope": [
         "ID-01",
         "ID-02",
-        "DB-07"
+        "DB-11"
       ],
-      "planned": "Verify product identifiers for the English 12-collector-booster box using publisher and merchant sources; distinguish GTIN/EAN from vendor-specific variant and product IDs. Resolve more unverified webshop records and repeat read-only checks, coverage and CI.",
-      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
+      "planned": "Complete a bounded set of product-identifier and named webshop checks using the closure criteria below.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "acceptance": [
+        "ID-01: Close only after recording a source-backed SKU for the English box of 12 Collector Boosters, with the issuer and product URL. Keep merchant variant IDs distinct from a publisher SKU.",
+        "ID-02: Close only after recording a valid EAN/GTIN for that exact box, supported by a publisher source or concordant first-party merchant sources. Exclude the single booster, regular display, and other languages.",
+        "DB-11: Resolve the assigned domain checks individually. Archive the checked URLs and evidence for each of the three stores. For an unverifiable match, document exactly what is missing and keep that store open under DB-07.",
+        "Report task IDs actually closed, the four backlog counts, and verified deliverables on still-open actions. Recheck the exact product and run CI."
+      ],
+      "planning_adjustment": {
+        "date": "2026-11-29",
+        "added_action_ids": [
+          "DB-11"
+        ],
+        "open_before_start": 124
+      }
     }
   ]
 }
