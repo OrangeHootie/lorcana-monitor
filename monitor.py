@@ -29,6 +29,7 @@ OTHER_LANGUAGE = re.compile(
     r"spanish|spanisch|espagnol)|DE|FR|JP|CN|ZH|IT|ES)\b"
 )
 LANGUAGE_FIELD = re.compile(r"\b(?:language|sprache|taal|langue)\s*:?\s*([\w-]+)", re.I)
+EXPLICIT_LANGUAGE_FIELD = re.compile(r"\b(?:language|sprache|taal|langue)\s*:\s*([\w-]+)", re.I)
 OTHER_PACKAGING = re.compile(
     r"\b(?:single|loose)[\s-]+(?:collector[\s-]+)?boosters?\b|"
     r"\b(?:sealed|master|shipping)[\s-]+case\b|"
@@ -57,7 +58,8 @@ def target_identity(title, description):
     primary = RELATED_PRODUCTS.split(description, maxsplit=1)[0]
     packs = list(PACKS.finditer(primary))
     snippets = [primary[max(0, pack.start() - 125):pack.end() + 125] for pack in packs]
-    language_labels = [language for snippet in snippets for language in LANGUAGE_FIELD.findall(snippet)]
+    language_labels = EXPLICIT_LANGUAGE_FIELD.findall(primary)
+    language_labels.extend(language for snippet in snippets for language in LANGUAGE_FIELD.findall(snippet))
     if any(OTHER_LANGUAGE.fullmatch(label) for label in language_labels):
         return False
     if any(OTHER_PACKAGING.search(snippet) for snippet in snippets):
@@ -65,7 +67,7 @@ def target_identity(title, description):
     if ENGLISH.search(title):
         return bool(packs or BOOSTER_QUANTITY.search(title))
     if any(ENGLISH.fullmatch(label) for label in language_labels):
-        return True
+        return bool(packs or BOOSTER_QUANTITY.search(title))
     return any(
         ENGLISH.search(primary[max(0, pack.start() - 30):pack.end() + 50])
         and not OTHER_LANGUAGE.search(primary[max(0, pack.start() - 30):pack.end() + 50])

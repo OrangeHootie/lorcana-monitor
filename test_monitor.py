@@ -29,6 +29,8 @@ class MonitorTests(unittest.TestCase):
         name = "Into the Inkdark Collector Booster Box"
         samples = [
             (name, "12 Collector Boosters. Taal: Engels.", True),
+            (name, "12 Collector Boosters. " + "Product release and shipping details. " * 5 + "Taal: Engels.", True),
+            (name, "Current product. Related products: 12 Collector Boosters. Taal: Engels.", False),
             (name + " - ENG", "12 Collector Boosters.", True),
             (name + " - DE", "Menu: English. 12 Collector Boosters.", False),
             (name, "English menu. " + "Shop category navigation. " * 3 + "12 Collector Boosters.", False),
