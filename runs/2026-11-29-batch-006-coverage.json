@@ -1,0 +1,360 @@
+{
+  "batch": "006",
+  "scope": "Targeted: five unresolved P0 domains and six exact product routes, plus independent source checks",
+  "metrics": {
+    "unique_domains_attempted": 11,
+    "unique_domains_reached": 6,
+    "p0_previous_failures_retested": 5,
+    "p0_recovered": 0,
+    "exact_product_routes_reached": 6,
+    "confirmed_orderable": 0
+  },
+  "observations": [
+    {
+      "url": "https://bumblebeez.nl/shop/",
+      "status": "technische_fout",
+      "poging": true,
+      "eigen_site": false,
+      "fouten": [
+        "Webshop bumblebeez.nl: HTTP Error 403: Forbidden",
+        "Webshop bumblebeez.nl: HTTP Error 403: Forbidden"
+      ],
+      "domain": "bumblebeez.nl",
+      "ids": [
+        21
+      ],
+      "ms": 6607
+    },
+    {
+      "url": "https://spelshop.be/",
+      "status": "technische_fout",
+      "poging": true,
+      "eigen_site": false,
+      "fouten": [
+        "Webshop spelshop.be: HTTP Error 502: Bad Gateway",
+        "Webshop spelshop.be: HTTP Error 502: Bad Gateway"
+      ],
+      "domain": "spelshop.be",
+      "ids": [
+        72
+      ],
+      "ms": 12659
+    },
+    {
+      "url": "https://startspeler.com/",
+      "status": "technische_fout",
+      "poging": true,
+      "eigen_site": false,
+      "fouten": [
+        "Browsercontrole",
+        "Browsercontrole"
+      ],
+      "domain": "startspeler.com",
+      "ids": [
+        74
+      ],
+      "ms": 9021
+    },
+    {
+      "url": "https://web.outpost.be/nl/lorcana/sealed",
+      "status": "technische_fout",
+      "poging": true,
+      "eigen_site": false,
+      "fouten": [
+        "Webshop web.outpost.be: HTTP Error 403: Forbidden",
+        "Webshop web.outpost.be: HTTP Error 403: Forbidden"
+      ],
+      "domain": "web.outpost.be",
+      "ids": [
+        70,
+        238,
+        241
+      ],
+      "ms": 11057
+    },
+    {
+      "url": "https://x-comics.de/",
+      "status": "technische_fout",
+      "poging": true,
+      "eigen_site": false,
+      "fouten": [
+        "Webshop x-comics.de: HTTP Error 403: Forbidden"
+      ],
+      "domain": "x-comics.de",
+      "ids": [
+        247
+      ],
+      "ms": 3365
+    },
+    {
+      "url": "https://cardcosmos.de/en-eu/products/disney-lorcana-into-the-inklands-collector-booster-box-english",
+      "status": "binnenkort",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "domain": "cardcosmos.de",
+      "ids": [
+        9
+      ],
+      "ms": 4583
+    },
+    {
+      "url": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng",
+      "status": "uitverkocht",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "domain": "card-knights.de",
+      "ids": [
+        168
+      ],
+      "ms": 3763
+    },
+    {
+      "url": "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1",
+      "status": "uitverkocht",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "domain": "feenturm.de",
+      "ids": [
+        55
+      ],
+      "ms": 5478
+    },
+    {
+      "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+      "status": "binnenkort",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "wachtlijst": true,
+      "domain": "keepseven.de",
+      "ids": [
+        7
+      ],
+      "ms": 4235
+    },
+    {
+      "url": "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/",
+      "status": "binnenkort",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "domain": "tbhstore.eu",
+      "ids": [
+        8
+      ],
+      "ms": 5903
+    },
+    {
+      "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+      "status": "binnenkort",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "domain": "tcggeek.nl",
+      "ids": [
+        173
+      ],
+      "ms": 7811
+    }
+  ],
+  "route_probes": [
+    {
+      "url": "https://bumblebeez.nl/speciale-filters/preorder-tcg/",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://bumblebeez.nl/wp-json/wc/store/v1/products?search=Into%20the%20Inkdark",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.spelshop.be/en/lorcana",
+      "error": "HTTP Error 502: Bad Gateway"
+    },
+    {
+      "url": "https://www.spelshop.be/nl/lorcana",
+      "error": "HTTP Error 502: Bad Gateway"
+    },
+    {
+      "url": "https://startspeler.com/trading-card-games/overig/disney-lorcana.html",
+      "final": "https://startspeler.com/trading-card-games/overig/disney-lorcana.html",
+      "title": "Human verification",
+      "challenge": true,
+      "box": false,
+      "terms": [],
+      "relevant_links": []
+    },
+    {
+      "url": "https://startspeler.com/trading-card-games/label_website_preorder-serie_disney.html?cat=769",
+      "final": "https://startspeler.com/trading-card-games/label_website_preorder-serie_disney.html?cat=769",
+      "title": "Human verification",
+      "challenge": true,
+      "box": false,
+      "terms": [],
+      "relevant_links": []
+    },
+    {
+      "url": "https://web.outpost.be/nl/pre-orders",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://web.outpost.be/trading-card-games/lorcana",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://web.outpost.be/nl/stores",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.x-comics.de/",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.comics-kaufen.de/haendler/181/X-Comics-GmbH.html",
+      "final": "https://www.comics-kaufen.de/haendler/181/X-Comics-GmbH.html",
+      "title": "X-Comics GmbH - comics-kaufen.de",
+      "challenge": false,
+      "box": false,
+      "terms": [
+        "X-Comics"
+      ],
+      "relevant_links": []
+    },
+    {
+      "url": "https://tcg.ravensburgerplay.com/events/729684",
+      "final": "https://tcg.ravensburgerplay.com/events/729684",
+      "title": "Event Details | Disney Lorcana Play Network",
+      "challenge": false,
+      "box": false,
+      "terms": [
+        "X-Comics",
+        "Lortzing"
+      ],
+      "relevant_links": [
+        "/stores/search",
+        "/stores/d06815ae-f0e9-4dcb-b74e-38f4e183efc9"
+      ]
+    },
+    {
+      "url": "https://tcg.ravensburgerplay.com/events/1233871",
+      "final": "https://tcg.ravensburgerplay.com/events/1233871",
+      "title": "Event Details | Disney Lorcana Play Network",
+      "challenge": false,
+      "box": false,
+      "terms": [
+        "Inkdark",
+        "Bumblebeez"
+      ],
+      "relevant_links": [
+        "/stores/search",
+        "/stores/d1fa1c22-c2f4-44fb-8218-a58bfdb4eafb"
+      ]
+    },
+    {
+      "url": "https://tcg.ravensburgerplay.com/events/1287006",
+      "error": "The read operation timed out"
+    },
+    {
+      "url": "https://tcg.ravensburgerplay.com/stores/21763701-7936-4acc-b6a8-e45f49925c1c",
+      "final": "https://tcg.ravensburgerplay.com/stores/21763701-7936-4acc-b6a8-e45f49925c1c",
+      "title": "Disney Lorcana Play Network",
+      "challenge": false,
+      "box": false,
+      "terms": [
+        "Station 11",
+        "Rue de la Station"
+      ],
+      "relevant_links": [
+        "/stores/search"
+      ]
+    },
+    {
+      "url": "https://www.wanna-play.be/fr/o/station-11/",
+      "final": "https://www.wanna-play.be/fr/o/station-11/",
+      "title": "Station 11",
+      "challenge": false,
+      "box": false,
+      "terms": [
+        "Station 11",
+        "Rue de la Station"
+      ],
+      "relevant_links": [
+        "https://www.facebook.com/p/Station-11-100083006328739/"
+      ]
+    }
+  ],
+  "station_11": {
+    "id": 242,
+    "physical_retail_verified": true,
+    "place": "Ans",
+    "webshop_verified": false,
+    "source_urls": [
+      "https://tcg.ravensburgerplay.com/stores/21763701-7936-4acc-b6a8-e45f49925c1c",
+      "https://www.wanna-play.be/fr/o/station-11/"
+    ]
+  },
+  "ci": {
+    "run": 46300982950,
+    "jobs_passed": 6,
+    "offline_tests": 101,
+    "snapshot_byte_comparison": "passed"
+  },
+  "browser_observations": [
+    {
+      "id": 7,
+      "requested_url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+      "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+      "http_status": "binnenkort",
+      "browser_observed": true,
+      "status": "binnenkort",
+      "active_order_button": false
+    },
+    {
+      "id": 55,
+      "requested_url": "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1",
+      "url": "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1",
+      "http_status": "uitverkocht",
+      "browser_observed": true,
+      "status": "uitverkocht",
+      "active_order_button": false
+    },
+    {
+      "id": 8,
+      "requested_url": "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/",
+      "url": "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/#description",
+      "http_status": "binnenkort",
+      "browser_observed": true,
+      "status": "binnenkort",
+      "active_order_button": false
+    },
+    {
+      "id": 9,
+      "requested_url": "https://cardcosmos.de/products/disney-lorcana-into-the-inkdark-collector-booster-box-englisch",
+      "url": "https://cardcosmos.de/products/disney-lorcana-into-the-inkdark-collector-booster-box-englisch",
+      "http_status": "binnenkort",
+      "browser_observed": true,
+      "status": "binnenkort",
+      "active_order_button": false
+    },
+    {
+      "id": 168,
+      "requested_url": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng",
+      "url": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng",
+      "http_status": "uitverkocht",
+      "browser_observed": true,
+      "status": "uitverkocht",
+      "active_order_button": false
+    },
+    {
+      "id": 173,
+      "requested_url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+      "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+      "http_status": "binnenkort",
+      "browser_observed": true,
+      "status": "binnenkort",
+      "active_order_button": false
+    }
+  ]
+}

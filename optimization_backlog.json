@@ -1,5 +1,5 @@
 {
-  "version": 61,
+  "version": 62,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -350,7 +350,7 @@
       "priority": "P0",
       "title": "Alternative routes",
       "status": "in_progress",
-      "progress": "Retested all five remaining P0 domains with 26 public route requests overall. No direct product observation recovered for those five. Direct P0 reach remained 48 of 53 against the 005U baseline."
+      "progress": "Retested all five prior failed P0 storefronts plus alternate catalog, API and publisher channels. Official event and directory routes were reachable for some stores. No direct storefront recovered."
     },
     {
       "id": "DB-04",
@@ -605,7 +605,7 @@
       "priority": "P0",
       "title": "Resolve missing webshop domains",
       "status": "in_progress",
-      "progress": "Matched Case Depart and Dédale Bailli to first-party webshops. Missing confirmed domains fell from 23 to 21. Station 11 is the sole P0 store without a confirmed webshop; its publisher profile and municipality-linked social channel were archived."
+      "progress": "Verified Station 11 as a physical retailer in Ans from the official Play Network profile and exact local listing. Its linked social presence does not provide verifiable e-commerce. 21 database records remain without a verified domain."
     },
     {
       "id": "SCAN-07",
@@ -667,7 +667,7 @@
       "title": "Verify remaining webshop and shipping evidence",
       "priority": "P0",
       "status": "in_progress",
-      "progress": "Recorded iDEAL for Dutch customers from Spelshop's public merchant terms and Dutch shipping from StartSpeler's public policy. No exact listing yielded a verifiable live checkout. Wero remains unverified for these shops."
+      "progress": "All six known exact product pages were observed via HTTP. None showed an order signal. Live item-level Dutch shipping and payment remain pending."
     },
     {
       "id": "DB-10",
@@ -1250,9 +1250,8 @@
     }
   ],
   "next_batch": [
-    "DB-03",
     "DB-07",
-    "DB-09"
+    "KPI-01"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -4974,13 +4973,61 @@
     },
     {
       "batch": "006",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "DB-03",
         "DB-07",
         "DB-09"
       ],
       "planned": "Verify alternative public routes for the five unresolved P0 hosts and recheck Station 11's domain evidence. Recheck the six exact box pages and keep live item-level delivery and payment pending unless evidenced.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-29",
+      "commits": [
+        "209d18d3d98b0bd7293fd98ab655da54fb557736"
+      ],
+      "closed_action_ids": [],
+      "added_action_ids": [],
+      "backlog": {
+        "open": 114,
+        "completed_total": 45,
+        "completed_this_batch": 0,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "unique_domains_attempted": 11,
+        "unique_domains_reached": 6,
+        "p0_previous_failures_retested": 5,
+        "p0_recovered": 0,
+        "exact_product_routes_reached": 6,
+        "confirmed_orderable": 0,
+        "evidence_path": "runs/2026-11-29-batch-006-coverage.json"
+      },
+      "database": {
+        "rows": 220,
+        "p0_ids": 59,
+        "missing_domains": 21,
+        "changed_records": 1,
+        "sha256": "fc3afb5bf8e50506510293f87bf6bc4b2eae94686f448346a7b866da6efdd33b"
+      },
+      "ci": {
+        "run": 46300982950,
+        "jobs_passed": 6,
+        "offline_tests": 101,
+        "snapshot_byte_comparison": "passed"
+      }
+    },
+    {
+      "batch": "007",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DB-07",
+        "KPI-01"
+      ],
+      "planned": "Verify first-party webshop links for five named unresolved records and publish a comparable coverage baseline for full-domain and targeted product scans.",
+      "acceptance": [
+        "DB-07: Check five existing records: The Game-Inn, Conflux, L’Autre Monde, London Parc and Njoy Games. Record first-party evidence or the remaining gap per store.",
+        "KPI-01: Archive a concise baseline with the full-domain and targeted scan denominators, P0 reach, product identity and orderability."
+      ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ]
