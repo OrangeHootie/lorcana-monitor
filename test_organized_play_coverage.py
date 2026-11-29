@@ -330,17 +330,19 @@ class CoverageTests(unittest.TestCase):
         store={"id":999,"domein":"example.org","fysieke_lgs_status":"ja","verzendclassificatie":"NL_bevestigd"}
         url="https://example.org/products/inkdark-collector-booster-box"
         row=monitor.apply_fetch(store,{"id":999,"status":"onbekend"},[{"url":url,"title":"Into the Inkdark Collector Booster Box","text":"English 12 Collector Boosters add to cart"}])
-        row.update(prijs="99.95",valuta="EUR",actieve_bestelknop=True,verzending_nederland_bevestigd=True,onafhankelijk_bevestigd=True)
+        row.update(prijs="99.95",valuta="EUR",actieve_bestelknop=True,verzending_nederland_bevestigd=True,onafhankelijk_bevestigd=True,shipping_evidence_url=url,shipping_evidence_scope="product_offer")
         self.assertEqual(monitor.finalize_order_status(row.copy(),store)["status"],"kans_open")
-        for key in ("eigen_site","product_title","product_identity_text","prijs","valuta","actieve_bestelknop","verzending_nederland_bevestigd","onafhankelijk_bevestigd"):
+        for key in ("eigen_site","product_title","product_identity_text","prijs","valuta","actieve_bestelknop","verzending_nederland_bevestigd","onafhankelijk_bevestigd","shipping_evidence_url","shipping_evidence_scope"):
             with self.subTest(key=key):
                 missing=row.copy()
                 del missing[key]
                 self.assertEqual(monitor.finalize_order_status(missing,store)["status"],"kans_onvolledig")
-        for key in ("bewijs_conflict","wachtlijst","verzendbeperking"):
+        for key in ("bewijs_conflict","wachtlijst","verzendbeperking","shipping_conflict"):
             self.assertEqual(monitor.finalize_order_status(row|{key:True},store)["status"],"kans_onvolledig")
         for key in ("fysieke_lgs_status","verzendclassificatie"):
             self.assertEqual(monitor.finalize_order_status(row.copy(),store|{key:"onbekend"})["status"],"kans_onvolledig")
+        for unsupported in ({"shipping_evidence_scope": "store_policy"}, {"shipping_evidence_url": url + "-other"}):
+            self.assertEqual(monitor.finalize_order_status(row | unsupported, store)["status"], "kans_onvolledig")
         for price in ("NaN","Infinity","0","-1"):
             self.assertEqual(monitor.finalize_order_status(row|{"prijs":price},store)["status"],"kans_onvolledig")
         with tempfile.TemporaryDirectory() as d:
@@ -380,7 +382,7 @@ class CoverageTests(unittest.TestCase):
         body="English 12 Collector Boosters add to cart"
         offer={"@type":"Offer","availability":"https://schema.org/InStock","price":"99.95","priceCurrency":"EUR","shippingDetails":{"shippingDestination":{"addressCountry":"NL"},"shippingRate":{"currency":"EUR","value":"5.95"}}}
         store={"id":999,"winkel":"Fixture","land":"NL","url":url,"domein":"example.org","fallback":[],"platform_checked":True,"fysieke_lgs_status":"ja","verzendclassificatie":"NL_bevestigd"}
-        for variant in ("positive","conflict","url_mismatch","disabled_button","missing_shipping","shipping_conflict"):
+        for variant in ("positive","conflict","url_mismatch","disabled_button","unrelated_button","ambiguous_forms","missing_shipping","shipping_conflict"):
             with self.subTest(variant=variant), tempfile.TemporaryDirectory() as d:
                 offers=[offer] if variant!="conflict" else [offer,offer|{"availability":"https://schema.org/OutOfStock"}]
                 if variant == "missing_shipping":
@@ -401,7 +403,9 @@ class CoverageTests(unittest.TestCase):
                 page.title.return_value=title
                 page.locator.return_value.inner_text.return_value=body
                 page.locator.return_value.all_text_contents.return_value=[title]
-                buttons=page.locator.return_value.get_by_role.return_value
+                forms = page.locator.return_value.locator.return_value
+                forms.count.return_value = {"unrelated_button": 0, "ambiguous_forms": 2}.get(variant, 1)
+                buttons = forms.get_by_role.return_value
                 buttons.count.return_value=1
                 buttons.nth.return_value.is_visible.return_value=True
                 buttons.nth.return_value.is_enabled.return_value=variant!="disabled_button"
@@ -419,6 +423,8 @@ class CoverageTests(unittest.TestCase):
                 self.assertFalse(row["onafhankelijk_bevestigd"])
                 if variant == "positive":
                     self.assertTrue(row["technisch_gecorroboreerd"])
+                if variant in {"disabled_button", "unrelated_button", "ambiguous_forms"}:
+                    self.assertFalse(row["actieve_bestelknop"])
                 self.assertEqual(json.loads(journal.read_text())["status"],row["status"])
                 self.assertEqual(page.goto.call_count,1)
                 page.click.assert_not_called()

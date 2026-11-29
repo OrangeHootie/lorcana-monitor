@@ -745,9 +745,22 @@ def browser_candidate(store, result):
             result=apply_fetch(store,result,[{"url":page.url,"title":title,"text":body}])
             result.pop("tinyfish_fetch",None)
             result["browser_poging"]=True
-            forms=page.locator("form[action*='/cart/add'], form.cart, form[action*='add-to-cart']")
-            buttons=forms.get_by_role("button",name=re.compile(r"add to cart|in winkelwagen|in den warenkorb|ajouter au panier|pre.?order|vorbestellen|bestellen",re.I))
-            result["actieve_bestelknop"]=target_identity(title, body) and any(buttons.nth(i).is_visible() and buttons.nth(i).is_enabled() for i in range(min(buttons.count(),30)))
+            product = page.locator(
+                ':is(.product, product-info, [data-product-root], [itemscope][itemtype$="/Product"]):has(h1)'
+            )
+            forms = product.locator(
+                ":is(form[action*='/cart/add'], form.cart, form[action*='add-to-cart'])"
+                ":not(:is(.related, .upsells, product-recommendations, [data-product-recommendations]) *)"
+            )
+            result["actieve_bestelknop"] = False
+            if target_identity(title, body) and forms.count() == 1:
+                buttons = forms.get_by_role("button", name=re.compile(
+                    r"add to cart|in winkelwagen|in den warenkorb|ajouter au panier|pre.?order|vorbestellen|bestellen", re.I
+                ))
+                result["actieve_bestelknop"] = any(
+                    buttons.nth(i).is_visible() and buttons.nth(i).is_enabled()
+                    for i in range(min(buttons.count(), 30))
+                )
             if result.get("wachtlijst"):
                 result["actieve_bestelknop"]=False
             if result["actieve_bestelknop"] and result["status"]=="kans_onvolledig":
@@ -882,11 +895,20 @@ def finalize_scan_evidence(row, store):
     # Same merchant, two technical routes: not independent external evidence.
     row["technisch_gecorroboreerd"] = bool(row.get("browser_positief") and row.get("http_offer_url") and row.get("http_offer_url") == row.get("browser_evidence_url") == row.get("url") and row.get("http_offer_availability") in OPEN and not row.get("bewijs_conflict"))
     row["onafhankelijk_bevestigd"] = False  # No validated independent stock source yet.
-    if row.get("shipping_evidence_url") != row.get("url") or row.get("shipping_conflict"):
+    if not has_product_shipping_evidence(row):
         row["verzending_nederland_bevestigd"] = False
     finalize_order_status(row, store)
     row["betrouwbaarheid"] = confidence_level(row)
     return row
+
+
+def has_product_shipping_evidence(result):
+    return (
+        result.get("shipping_evidence_scope") == "product_offer"
+        and bool(result.get("url"))
+        and result.get("shipping_evidence_url") == result["url"]
+        and not result.get("shipping_conflict")
+    )
 
 
 def finalize_order_status(result, store):
@@ -905,6 +927,7 @@ def finalize_order_status(result, store):
         and bool(EXACT.search(result.get("product_title", "")))
         and bool(COLLECTOR.search(result.get("product_title", "")))
         and result.get("product_identity_text") == "12 Collector Boosters English"
+        and has_product_shipping_evidence(result)
         and valid_price and result.get("valuta") == "EUR"
         and store.get("fysieke_lgs_status") == "ja"
         and store.get("verzendclassificatie") == "NL_bevestigd"
