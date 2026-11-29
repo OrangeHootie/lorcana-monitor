@@ -129,6 +129,8 @@ jobs:
 
           stores = {s["id"]: s for s in monitor.make_stores()}
           product_urls = {
+              7: stores[7]["url"],
+              55: monitor.FEENTURM_COLLECTOR_ROUTE,
               8: stores[8]["url"],
               9: "https://cardcosmos.de/products/disney-lorcana-into-the-inkdark-collector-booster-box-englisch",
               173: stores[173]["url"],

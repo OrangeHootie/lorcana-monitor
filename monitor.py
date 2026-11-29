@@ -15,6 +15,8 @@ from urllib.request import Request, urlopen, HTTPRedirectHandler, build_opener
 DATABASE = Path("lorcana_winkeldatabase.csv")
 TRIAL = Path("runs/2026-11-27-eenmalige-preorderproef.csv")
 LATEST = Path("runs/latest-direct.json")
+# The merchant's slug says 24, but the public product title identifies this exact 12-pack display.
+FEENTURM_COLLECTOR_ROUTE = "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1"
 EXACT = re.compile(r"inkdark|donkere[\s_-]+inkt|dunkeltinte|encre[\s_-]+sombre", re.I)
 COLLECTOR = re.compile(r"collector[\s_-]+(?:boosters?[\s_-]+)?(?:box|display)|(?:display|présentoir|bo[iî]te)[\s_-]+(?:de[\s_-]+)?(?:boosters?[\s_-]+)?collector", re.I)
 PACKS = re.compile(r"\b12\s*(?:x\s*)?(?:collector[\s-]+boosters?|boosters?[\s-]+collector|sammler[\s-]*boosters?)\b", re.I)
@@ -118,7 +120,10 @@ def safe_read_url(url):
 def product_url_allowed(url):
     try:
         safe_read_url(url)
-        return not bool(re.search(r"24[-_ ](?:boosters?|packs)",urlsplit(url).path,re.I))
+        parts = urlsplit(url)
+        return parts._replace(fragment="").geturl() == FEENTURM_COLLECTOR_ROUTE or not re.search(
+            r"24[-_ ](?:boosters?|packs)", parts.path, re.I
+        )
     except (ValueError, TypeError):
         return False
 
@@ -639,7 +644,13 @@ def search_fallback(store, result):
 
 
 def candidate_route(url):
-    return bool(url and product_url_allowed(url) and COLLECTOR.search(url) and EXACT.search(url) and "inklands" not in url.lower())
+    if not url or not product_url_allowed(url):
+        return False
+    parts = urlsplit(url)
+    if parts._replace(fragment="").geturl() == FEENTURM_COLLECTOR_ROUTE:
+        return True
+    path = parts.path
+    return bool(COLLECTOR.search(path) and EXACT.search(path) and "inklands" not in path.lower())
 
 def browser_candidate(store, result):
     if os.environ.get("ENABLE_BROWSER") != "1":

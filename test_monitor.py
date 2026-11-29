@@ -95,6 +95,12 @@ class MonitorTests(unittest.TestCase):
         for url in ["https://example.com/inkdark-booster-display-24-booster-en"]:
             self.assertFalse(m.product_url_allowed(url))
         self.assertTrue(m.product_url_allowed("https://example.com/inkdark-collector-display-12-boosters"))
+        url = m.FEENTURM_COLLECTOR_ROUTE
+        self.assertTrue(m.candidate_route(url))
+        self.assertFalse(m.candidate_route(url.replace("feenturm.de", "example.com")))
+        self.assertFalse(m.candidate_route(url.removesuffix("-1")))
+        self.assertFalse(m.candidate_route(url + "?add-to-cart=1"))
+        self.assertFalse(m.candidate_route("https://example.com/customer/register/?referer=/inkdark-collector-display"))
     def test_confidence_levels(self):
         self.assertEqual(m.confidence_level({"status":"kans_open"}),3)
         self.assertEqual(m.confidence_level({"status":"kans_onvolledig","actieve_bestelknop":True}),4)
@@ -282,9 +288,13 @@ class CardCosmosAliasTests(unittest.TestCase):
             store=list(m.make_stores())[0]
         self.assertTrue(any("inklands" in u for u in [store["url"],*store["fallback"]]))
     def test_direct_identity(self):
-        from unittest.mock import patch
         url="https://cardcosmos.de/en-eu/products/disney-lorcana-into-the-inklands-collector-booster-box-english"
-        store=dict(id=9,winkel="CardCosmos",land="DE",domein="cardcosmos.de",url=url,fallback=[],platform_checked=True)
+        self.assert_direct_identity(url, "cardcosmos.de")
+        self.assert_direct_identity(m.FEENTURM_COLLECTOR_ROUTE, "feenturm.de")
+
+    def assert_direct_identity(self, url, domain):
+        from unittest.mock import patch
+        store=dict(id=9,winkel="Fixture",land="DE",domein=domain,url=url,fallback=[],platform_checked=True)
         for title,body,expected in [("Into the Inkdark Collector Booster Box","12 Collector Boosters English","kans_onvolledig"),("Into the Inklands Collector Booster Box","12 Collector Boosters English","onbekend"),("Into the Inkdark Collector Booster Box","12 Collector Boosters German","onbekend"),("Into the Inkdark Collector Booster Box","24 Collector Boosters English","onbekend")]:
             page=m.ShopPage()
             page.feed("<title>"+title+"</title><body>"+body+"</body>")
