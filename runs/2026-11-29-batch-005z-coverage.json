@@ -1,0 +1,399 @@
+{
+  "batch": "005Z",
+  "scope": "Targeted six-store product retest, not a full database sweep",
+  "measurement": {
+    "started_utc": "2026-11-29T19:22:24Z",
+    "completed_utc": "2026-11-29T19:22:30Z",
+    "domain_ms_min": 4438,
+    "domain_ms_max": 6691,
+    "notification_latency_measured": false
+  },
+  "metrics": {
+    "attempted": 6,
+    "reached": 6,
+    "exact": 6,
+    "order_signals": 0,
+    "changed_status": [],
+    "wall_seconds": 6.799
+  },
+  "baseline": [
+    {
+      "url": "https://cardcosmos.de/en-eu/products/disney-lorcana-into-the-inklands-collector-booster-box-english",
+      "status": "binnenkort",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "domain": "cardcosmos.de",
+      "ids": [
+        9
+      ],
+      "ms": 6091
+    },
+    {
+      "url": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng",
+      "status": "uitverkocht",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "domain": "card-knights.de",
+      "ids": [
+        168
+      ],
+      "ms": 4031
+    },
+    {
+      "url": "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1",
+      "status": "uitverkocht",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "domain": "feenturm.de",
+      "ids": [
+        55
+      ],
+      "ms": 5772
+    },
+    {
+      "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+      "status": "binnenkort",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "wachtlijst": true,
+      "domain": "keepseven.de",
+      "ids": [
+        7
+      ],
+      "ms": 5422
+    },
+    {
+      "url": "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/",
+      "status": "binnenkort",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "domain": "tbhstore.eu",
+      "ids": [
+        8
+      ],
+      "ms": 7450
+    },
+    {
+      "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+      "status": "binnenkort",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "domain": "tcggeek.nl",
+      "ids": [
+        173
+      ],
+      "ms": 7191
+    }
+  ],
+  "initial_check": [
+    {
+      "url": "https://cardcosmos.de/en-eu/products/disney-lorcana-into-the-inklands-collector-booster-box-english",
+      "status": "binnenkort",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "domain": "cardcosmos.de",
+      "ids": [
+        9
+      ],
+      "ms": 5016
+    },
+    {
+      "url": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng",
+      "status": "uitverkocht",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "domain": "card-knights.de",
+      "ids": [
+        168
+      ],
+      "ms": 5188
+    },
+    {
+      "url": "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1",
+      "status": "uitverkocht",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "domain": "feenturm.de",
+      "ids": [
+        55
+      ],
+      "ms": 4832
+    },
+    {
+      "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+      "status": "binnenkort",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "wachtlijst": true,
+      "domain": "keepseven.de",
+      "ids": [
+        7
+      ],
+      "ms": 4858
+    },
+    {
+      "url": "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/",
+      "status": "binnenkort",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "domain": "tbhstore.eu",
+      "ids": [
+        8
+      ],
+      "ms": 6882
+    },
+    {
+      "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+      "status": "binnenkort",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "domain": "tcggeek.nl",
+      "ids": [
+        173
+      ],
+      "ms": 7290
+    }
+  ],
+  "repeat_check": [
+    {
+      "url": "https://cardcosmos.de/en-eu/products/disney-lorcana-into-the-inklands-collector-booster-box-english",
+      "status": "binnenkort",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "domain": "cardcosmos.de",
+      "ids": [
+        9
+      ],
+      "ms": 5234
+    },
+    {
+      "url": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng",
+      "status": "uitverkocht",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "domain": "card-knights.de",
+      "ids": [
+        168
+      ],
+      "ms": 5109
+    },
+    {
+      "url": "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1",
+      "status": "uitverkocht",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "domain": "feenturm.de",
+      "ids": [
+        55
+      ],
+      "ms": 4438
+    },
+    {
+      "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+      "status": "binnenkort",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "wachtlijst": true,
+      "domain": "keepseven.de",
+      "ids": [
+        7
+      ],
+      "ms": 4930
+    },
+    {
+      "url": "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/",
+      "status": "binnenkort",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "domain": "tbhstore.eu",
+      "ids": [
+        8
+      ],
+      "ms": 6691
+    },
+    {
+      "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+      "status": "binnenkort",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "domain": "tcggeek.nl",
+      "ids": [
+        173
+      ],
+      "ms": 5595
+    }
+  ],
+  "structured_product_offers": [
+    {
+      "id": 7,
+      "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+      "identity": true,
+      "offers": [
+        {
+          "availability": "outofstock",
+          "verzending_nederland_bevestigd": false,
+          "shipping_evidence_url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+          "shipping_evidence_scope": "product_offer",
+          "shipping_conflict": false
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "url": "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1",
+      "identity": true,
+      "offers": [
+        {
+          "availability": "http://schema.org/OutOfStock",
+          "verzending_nederland_bevestigd": false,
+          "shipping_evidence_url": "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1",
+          "shipping_evidence_scope": "product_offer",
+          "shipping_conflict": false
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "url": "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/",
+      "identity": true,
+      "offers": []
+    },
+    {
+      "id": 9,
+      "url": "https://cardcosmos.de/products/disney-lorcana-into-the-inkdark-collector-booster-box-englisch",
+      "identity": true,
+      "offers": [
+        {
+          "availability": "http://schema.org/OutOfStock",
+          "verzending_nederland_bevestigd": false,
+          "shipping_evidence_url": "https://cardcosmos.de/products/disney-lorcana-into-the-inkdark-collector-booster-box-englisch",
+          "shipping_evidence_scope": "product_offer",
+          "shipping_conflict": false
+        }
+      ]
+    },
+    {
+      "id": 168,
+      "url": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng",
+      "identity": true,
+      "offers": [
+        {
+          "availability": "http://schema.org/OutOfStock",
+          "verzending_nederland_bevestigd": false,
+          "shipping_evidence_url": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng",
+          "shipping_evidence_scope": "product_offer",
+          "shipping_conflict": false
+        }
+      ]
+    },
+    {
+      "id": 173,
+      "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+      "identity": true,
+      "offers": []
+    }
+  ],
+  "merchant_policy_sources": [
+    {
+      "url": "https://www.card-knights.de/pages/zahlung-und-versand",
+      "finding": "Germany only"
+    },
+    {
+      "url": "https://feenturm.de/policies/shipping-policy",
+      "finding": "EU-wide, EUR 16.99"
+    },
+    {
+      "url": "https://cardcosmos.de/policies/shipping-policy",
+      "finding": "Netherlands listed"
+    },
+    {
+      "url": "https://tbhstore.eu/c-7669243/tcg-order-terms-and-conditions/",
+      "finding": "iDEAL/Wero listed in general TCG conditions"
+    },
+    {
+      "url": "https://tcggeek.nl/verzending/",
+      "finding": "General shipping policy"
+    }
+  ],
+  "checkout_result": "No orderable box confirmed. Product-specific payment and delivery at checkout remain unverified.",
+  "ci": {
+    "run": 46300508798,
+    "jobs_passed": 6,
+    "offline_tests": 101,
+    "snapshot_byte_comparison": "passed"
+  },
+  "browser_observations": [
+    {
+      "id": 7,
+      "requested_url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+      "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+      "http_status": "binnenkort",
+      "browser_observed": true,
+      "status": "binnenkort",
+      "active_order_button": false
+    },
+    {
+      "id": 55,
+      "requested_url": "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1",
+      "url": "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1",
+      "http_status": "uitverkocht",
+      "browser_observed": true,
+      "status": "uitverkocht",
+      "active_order_button": false
+    },
+    {
+      "id": 8,
+      "requested_url": "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/",
+      "url": "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/#description",
+      "http_status": "binnenkort",
+      "browser_observed": true,
+      "status": "binnenkort",
+      "active_order_button": false
+    },
+    {
+      "id": 9,
+      "requested_url": "https://cardcosmos.de/products/disney-lorcana-into-the-inkdark-collector-booster-box-englisch",
+      "url": "https://cardcosmos.de/products/disney-lorcana-into-the-inkdark-collector-booster-box-englisch",
+      "http_status": "binnenkort",
+      "browser_observed": true,
+      "status": "binnenkort",
+      "active_order_button": false
+    },
+    {
+      "id": 168,
+      "requested_url": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng",
+      "url": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng",
+      "http_status": "uitverkocht",
+      "browser_observed": true,
+      "status": "uitverkocht",
+      "active_order_button": false
+    },
+    {
+      "id": 173,
+      "requested_url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+      "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+      "http_status": "technische_fout",
+      "browser_observed": false,
+      "status": "technische_fout",
+      "active_order_button": null
+    }
+  ]
+}

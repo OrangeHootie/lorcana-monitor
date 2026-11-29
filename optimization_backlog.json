@@ -1,5 +1,5 @@
 {
-  "version": 60,
+  "version": 61,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -334,20 +334,6 @@
       "status": "open"
     },
     {
-      "id": "ID-07",
-      "priority": "P0",
-      "title": "NL shipping",
-      "status": "in_progress",
-      "progress": "Seven shop policies explicitly confirm NL delivery, one limits delivery to Germany. Checkout-specific delivery and remaining shop policies are open."
-    },
-    {
-      "id": "ID-08",
-      "priority": "P0",
-      "title": "Checkout without purchase",
-      "status": "in_progress",
-      "progress": "Rechecked all six exact English 12-pack routes in HTTP and read-only Playwright. All six rendered; none included an active order control. Five public product endpoints were reached and showed no available stock. TBHstore iDEAL/Wero and TCG GEEK iDEAL are merchant policy only."
-    },
-    {
       "id": "DB-01",
       "priority": "P0",
       "title": "Preserve P0 stores",
@@ -594,12 +580,6 @@
       "id": "KPI-04",
       "priority": "P1",
       "title": "Discover new actions",
-      "status": "open"
-    },
-    {
-      "id": "KPI-05",
-      "priority": "P1",
-      "title": "Measure retest",
       "status": "open"
     },
     {
@@ -1237,12 +1217,42 @@
       "batch": "005Y",
       "commit": "2a9b521b3cabec8850a29af7d5d69a30234cc8da",
       "evidence_path": "runs/2026-11-29-batch-005y-coverage.json"
+    },
+    {
+      "id": "ID-07",
+      "priority": "P0",
+      "title": "NL shipping",
+      "status": "completed",
+      "progress": "Verified that a matching offer URL and product-offer scope are required; generic, conflicting and Germany-only evidence cannot promote a listing. Live item delivery remains unverified.",
+      "batch": "005Z",
+      "commit": "42d704c1eca630b155857a10a21fbb79be60b899",
+      "evidence_path": "runs/2026-11-29-batch-005z-coverage.json"
+    },
+    {
+      "id": "ID-08",
+      "priority": "P0",
+      "title": "Checkout without purchase",
+      "status": "completed",
+      "progress": "Scoped order controls to one recognized product form within the product heading container. Tests rejected disabled, unrelated and ambiguous controls. Live checkout and payment are pending until a box can be ordered.",
+      "batch": "005Z",
+      "commit": "42d704c1eca630b155857a10a21fbb79be60b899",
+      "evidence_path": "runs/2026-11-29-batch-005z-coverage.json"
+    },
+    {
+      "id": "KPI-05",
+      "priority": "P1",
+      "title": "Measure retest",
+      "status": "completed",
+      "batch": "005Z",
+      "commit": "42d704c1eca630b155857a10a21fbb79be60b899",
+      "evidence_path": "runs/2026-11-29-batch-005z-coverage.json",
+      "progress": "Archived six timed retests, status comparison and per-domain elapsed time; notification latency was not measured."
     }
   ],
   "next_batch": [
-    "ID-07",
-    "ID-08",
-    "KPI-05"
+    "DB-03",
+    "DB-07",
+    "DB-09"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -4916,7 +4926,7 @@
     },
     {
       "batch": "005Z",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "ID-07",
         "ID-08",
@@ -4928,6 +4938,49 @@
         "ID-08: Verify in read-only browser checks and tests that an active order control must belong to the exact product; keep live item-level shipping and payment pending when the box cannot be ordered.",
         "KPI-05: Run and archive a timed repeat check of the six exact product routes, with attempts, reach and status changes separated from notification latency."
       ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-29",
+      "commits": [
+        "42d704c1eca630b155857a10a21fbb79be60b899"
+      ],
+      "closed_action_ids": [
+        "ID-07",
+        "ID-08",
+        "KPI-05"
+      ],
+      "added_action_ids": [],
+      "backlog": {
+        "open": 114,
+        "completed_total": 45,
+        "completed_this_batch": 3,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "attempted": 6,
+        "reached": 6,
+        "exact": 6,
+        "order_signals": 0,
+        "changed_status": [],
+        "wall_seconds": 6.799,
+        "evidence_path": "runs/2026-11-29-batch-005z-coverage.json"
+      },
+      "ci": {
+        "run": 46300508798,
+        "jobs_passed": 6,
+        "offline_tests": 101,
+        "snapshot_byte_comparison": "passed"
+      },
+      "limitations": "Five of six product pages reached in CI browser. TCG GEEK was reached by direct HTTP only. No active order control seen and no product-level Dutch delivery or payment confirmed."
+    },
+    {
+      "batch": "006",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DB-03",
+        "DB-07",
+        "DB-09"
+      ],
+      "planned": "Verify alternative public routes for the five unresolved P0 hosts and recheck Station 11's domain evidence. Recheck the six exact box pages and keep live item-level delivery and payment pending unless evidenced.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ]
