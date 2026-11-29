@@ -1,5 +1,5 @@
 {
-  "version": 55,
+  "version": 56,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -394,7 +394,7 @@
       "priority": "P0",
       "title": "Alternative routes",
       "status": "in_progress",
-      "progress": "Two P0 merchant migrations were confirmed through real redirects and the new operators' official sites. Three category routes were added. Three of eight prior failed P0 hosts recovered, including Dobbel & Dwars without a URL change; five still fail direct observation."
+      "progress": "Retested all five remaining P0 domains with 26 public route requests overall. No direct product observation recovered for those five. Direct P0 reach remained 48 of 53 against the 005U baseline."
     },
     {
       "id": "DB-04",
@@ -654,7 +654,7 @@
       "priority": "P0",
       "title": "Resolve missing webshop domains",
       "status": "in_progress",
-      "progress": "Two additional verified shop domains linked to Boom’s BD and CTRL HUB’s documented webshop partner. The number of unconfirmed domains fell from 27 to 25; Station 11 remains unresolved."
+      "progress": "Linked the verified Hermelijn Odoo shop to existing store 214. Unconfirmed domains fell from 25 to 24. Station 11 remains the sole P0 record without a verified webshop."
     },
     {
       "id": "DB-08",
@@ -723,7 +723,7 @@
       "title": "Verify remaining webshop and shipping evidence",
       "priority": "P0",
       "status": "in_progress",
-      "progress": "MagicFranco lists Dutch delivery. CardCosmos advertised iDEAL/Wero in its terms, but varies by market and remains unverified for the target's checkout. Product-specific checkout remains open."
+      "progress": "Recorded iDEAL for Dutch customers from Spelshop's public merchant terms and Dutch shipping from StartSpeler's public policy. No exact listing yielded a verifiable live checkout. Wero remains unverified for these shops."
     },
     {
       "id": "DB-10",
@@ -1199,9 +1199,9 @@
     }
   ],
   "next_batch": [
-    "DB-03",
+    "DB-06",
     "DB-07",
-    "DB-09"
+    "ID-08"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -4504,13 +4504,98 @@
     },
     {
       "batch": "005V",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "DB-03",
         "DB-07",
         "DB-09"
       ],
       "planned": "Investigate the five remaining unreachable P0 storefronts using official sources and verified alternative public routes, resolve more missing webshop domains, verify Dutch delivery and iDEAL/Wero for exact listing candidates, and report comparable coverage and backlog counts.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-29",
+      "commits": [
+        "beaab597319b25eb86f0aa829bb3726fda367fb9"
+      ],
+      "database": {
+        "rows": 220,
+        "p0_ids": 59,
+        "changed_records": 3,
+        "missing_domains_before": 25,
+        "missing_domains_after": 24,
+        "sha256": "ae3c25dab2bfec0a170d63af4f9bd58f585412521ff4be9c182a8d05862ac6e5"
+      },
+      "coverage": {
+        "unique_domains_attempted": 188,
+        "unique_domains_reached": 161,
+        "unique_domains_with_verified_product": 6,
+        "unique_domains_with_order_signal": 0,
+        "p0_unique_domains_attempted": 53,
+        "p0_unique_domains_reached": 48,
+        "store_ids_with_attempted_domain": 197,
+        "store_ids_without_http_route": 22,
+        "median_shop_ms": 11712,
+        "p95_shop_ms": 20659,
+        "status_counts": {
+          "onbekend": 155,
+          "technische_fout": 27,
+          "uitverkocht": 2,
+          "binnenkort": 4
+        },
+        "baseline": {
+          "unique_domains_attempted": 187,
+          "unique_domains_reached": 168,
+          "unique_domains_with_verified_product": 6,
+          "unique_domains_with_order_signal": 0,
+          "p0_unique_domains_attempted": 53,
+          "p0_unique_domains_reached": 48,
+          "store_ids_with_attempted_domain": 196,
+          "store_ids_without_http_route": 23,
+          "median_shop_ms": 10870,
+          "p95_shop_ms": 19681,
+          "status_counts": {
+            "onbekend": 162,
+            "technische_fout": 19,
+            "uitverkocht": 2,
+            "binnenkort": 4
+          }
+        },
+        "evidence_path": "runs/2026-11-29-batch-005v-coverage.json"
+      },
+      "method_comparison": {
+        "merchant_http_exact": 6,
+        "api_endpoints_attempted": 5,
+        "api_endpoints_reached": 5,
+        "api_matching_listings": 5,
+        "api_in_stock": 0,
+        "browser_routes_attempted": 6,
+        "browser_pages_observed": 5,
+        "browser_active_order_buttons": 0,
+        "p0_failed_domains_retested": 5,
+        "p0_failed_domains_recovered": 0
+      },
+      "backlog": {
+        "open": 123,
+        "completed_total": 35,
+        "completed_this_batch": 0,
+        "added_this_batch": 0
+      },
+      "ci": {
+        "run": 46296813389,
+        "jobs_passed": 6,
+        "offline_tests": 98,
+        "snapshot_byte_comparison": "passed"
+      },
+      "limitations": "Merchant terms establish store-level policies only. Direct checks still failed for five P0 domains. TCG GEEK was observed via direct HTTP and WooCommerce; its CI browser route returned a technical failure."
+    },
+    {
+      "batch": "005W",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DB-06",
+        "DB-07",
+        "ID-08"
+      ],
+      "planned": "Verify official public channels and release announcements for the five inaccessible P0 shops and Station 11; verify additional missing webshop domains. Recheck the exact English 12-booster collector box and document Dutch delivery and iDEAL/Wero separately from actual product checkout. Compare like-for-like coverage and backlog counts.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ]
