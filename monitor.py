@@ -337,15 +337,17 @@ def inspect_store(store):
             errors.append("Browsercontrole")
             continue
         result |= {"eigen_site": True, "status": "onbekend", "url": final_url}
-        if EXACT.search(page.title) and COLLECTOR.search(page.title) and PACKS.search(visible) and ENGLISH.search(visible) and re.search(r"join (?:the )?waiting list|join waitlist|warteliste|wachtlijst",visible,re.I):
-            return result | {"status":"binnenkort","wachtlijst":True,"actieve_bestelknop":False}
-        if EXACT.search(page.title) and COLLECTOR.search(page.title) and PACKS.search(visible) and ENGLISH.search(visible):
-            if re.search(r"prijs en voorraad volgen|prijs en voorraad worden toegevoegd|preis und verfügbarkeit stehen noch nicht fest|bald verfügbar",visible,re.I):
-                return result | {"status":"binnenkort","actieve_bestelknop":False}
         identity = bool(EXACT.search(page.title) and COLLECTOR.search(page.title) and PACKS.search(visible) and ENGLISH.search(visible))
-        offers = list(offers_for(page)) if identity else []
         if identity:
             result.update(product_title=page.title, product_identity_text="12 Collector Boosters English")
+            if re.search(r"join (?:the )?waiting list|join waitlist|warteliste|wachtlijst", visible, re.I):
+                return result | {"status":"binnenkort","wachtlijst":True,"actieve_bestelknop":False}
+            if re.search(r"prijs en voorraad volgen|prijs en voorraad worden toegevoegd|preis und verfügbarkeit stehen noch nicht fest|bald verfügbar",visible,re.I):
+                return result | {"status":"binnenkort","actieve_bestelknop":False}
+        else:
+            result.pop("product_title", None)
+            result.pop("product_identity_text", None)
+        offers = list(offers_for(page)) if identity else []
         for offer in offers:
             availability = str(offer["availability"]).split("/")[-1].lower()
             price = offer.get("price")
@@ -1099,6 +1101,7 @@ def main():
         "einde_utc": datetime.now(timezone.utc).isoformat(),
         "totaal": len(results),
         "direct_geprobeerd": sum(row["poging"] for row in results),
+        "productidentiteit_geverifieerd": sum(row.get("product_identity_text") == "12 Collector Boosters English" for row in results),
         "eigen_sites": sum(row["eigen_site"] for row in results),
         "kansen_nader_verifieren": [row for row in results if row["status"].startswith("kans_")],
         "winkels": results,

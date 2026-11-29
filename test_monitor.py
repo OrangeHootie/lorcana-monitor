@@ -300,6 +300,12 @@ class CardCosmosAliasTests(unittest.TestCase):
             page.feed("<title>"+title+"</title><body>"+body+"</body>")
             with patch.object(m,"read_page",return_value=(url,page)), patch.object(m,"offers_for",return_value=[{"availability":"https://schema.org/InStock"}]), patch.object(m,"search_fallback",side_effect=lambda s,r:r):
                 self.assertEqual(m.inspect_store(store)["status"],expected)
+        page=m.ShopPage()
+        page.feed("<title>Into the Inkdark Collector Booster Box</title><p>12 Collector Boosters English. Join the waiting list.</p>")
+        with patch.object(m, "read_page", return_value=(url, page)):
+            result = m.inspect_store(store)
+        self.assertTrue(result["wachtlijst"])
+        self.assertEqual(result["product_identity_text"], "12 Collector Boosters English")
 
 class ShippingTests(unittest.TestCase):
     def test_negative_retains_lead(self):
