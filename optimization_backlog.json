@@ -1,5 +1,5 @@
 {
-  "version": 56,
+  "version": 57,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -375,7 +375,7 @@
       "priority": "P0",
       "title": "Checkout without purchase",
       "status": "in_progress",
-      "progress": "Rechecked six exact NL/DE listings using HTTP and read-only browser CI. Three external EU leads were also attempted. No confirmed qualifying preorder. Checkout-specific payment remains open."
+      "progress": "Rechecked all six exact English 12-pack routes in HTTP and read-only Playwright. All six rendered; none included an active order control. Five public product endpoints were reached and showed no available stock. TBHstore iDEAL/Wero and TCG GEEK iDEAL are merchant policy only."
     },
     {
       "id": "DB-01",
@@ -412,7 +412,8 @@
       "id": "DB-06",
       "priority": "P0",
       "title": "Public channels per store",
-      "status": "open"
+      "status": "in_progress",
+      "progress": "Checked public alternative channels for the five previously unreachable P0 domains and Station 11. Direct Ravensburger Play Network confirmed planned Into the Inkdark prereleases at Bumblebeez (1233871) and Outpost Ghent (1287006), not collector box allocation. Merchant index/publisher references recorded separately from direct product status."
     },
     {
       "id": "SCAN-01",
@@ -654,7 +655,7 @@
       "priority": "P0",
       "title": "Resolve missing webshop domains",
       "status": "in_progress",
-      "progress": "Linked the verified Hermelijn Odoo shop to existing store 214. Unconfirmed domains fell from 25 to 24. Station 11 remains the sole P0 record without a verified webshop."
+      "progress": "Added first-party e-commerce domain, catalogue URL, Dutch shipping and iDEAL evidence for Crach Card Club (205). Missing verified domains fell from 24 to 23. Station 11, Case Depart, and Dedale Bailli remain unresolved."
     },
     {
       "id": "DB-08",
@@ -1199,9 +1200,9 @@
     }
   ],
   "next_batch": [
-    "DB-06",
-    "DB-07",
-    "ID-08"
+    "ID-01",
+    "ID-02",
+    "DB-07"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -4589,13 +4590,97 @@
     },
     {
       "batch": "005W",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "DB-06",
         "DB-07",
         "ID-08"
       ],
       "planned": "Verify official public channels and release announcements for the five inaccessible P0 shops and Station 11; verify additional missing webshop domains. Recheck the exact English 12-booster collector box and document Dutch delivery and iDEAL/Wero separately from actual product checkout. Compare like-for-like coverage and backlog counts.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-29",
+      "commits": [
+        "bde4f0d1e3727e354a478f8b4410875a8e27b98b"
+      ],
+      "database": {
+        "rows": 220,
+        "p0_ids": 59,
+        "changed_records": 1,
+        "missing_domains_before": 24,
+        "missing_domains_after": 23,
+        "sha256": "d188882df2183ca4250f794e497ebfc30130562cac6264274eff0b2ad4f4a4af"
+      },
+      "coverage": {
+        "unique_domains_attempted": 189,
+        "unique_domains_reached": 170,
+        "unique_domains_with_verified_product": 6,
+        "unique_domains_with_order_signal": 0,
+        "p0_unique_domains_attempted": 53,
+        "p0_unique_domains_reached": 48,
+        "store_ids_with_attempted_domain": 198,
+        "store_ids_without_http_route": 21,
+        "median_shop_ms": 9190,
+        "p95_shop_ms": 15878,
+        "status_counts": {
+          "onbekend": 164,
+          "technische_fout": 19,
+          "uitverkocht": 2,
+          "binnenkort": 4
+        },
+        "baseline": {
+          "unique_domains_attempted": 188,
+          "unique_domains_reached": 161,
+          "unique_domains_with_verified_product": 6,
+          "unique_domains_with_order_signal": 0,
+          "p0_unique_domains_attempted": 53,
+          "p0_unique_domains_reached": 48,
+          "store_ids_with_attempted_domain": 197,
+          "store_ids_without_http_route": 22,
+          "median_shop_ms": 11712,
+          "p95_shop_ms": 20659,
+          "status_counts": {
+            "onbekend": 155,
+            "technische_fout": 27,
+            "uitverkocht": 2,
+            "binnenkort": 4
+          }
+        },
+        "evidence_path": "runs/2026-11-29-batch-005w-coverage.json"
+      },
+      "method_comparison": {
+        "merchant_http_exact": 6,
+        "api_endpoints_attempted": 5,
+        "api_endpoints_reached": 5,
+        "api_in_stock": 0,
+        "browser_routes_attempted": 6,
+        "browser_pages_observed": 6,
+        "browser_active_order_buttons": 0,
+        "announced_prerelease_events_verified": 2,
+        "p0_failed_domains_recovered": 0
+      },
+      "backlog": {
+        "open": 123,
+        "completed_total": 35,
+        "completed_this_batch": 0,
+        "added_this_batch": 0
+      },
+      "ci": {
+        "run": 46297367315,
+        "jobs_passed": 6,
+        "offline_tests": 98,
+        "snapshot_byte_comparison": "passed"
+      },
+      "limitations": "Five P0 domains could not be scanned directly for product stock; events and indexed pages were used for channel evidence only. No item-level checkout reached a verifiable payment or shipping choice."
+    },
+    {
+      "batch": "005X",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "ID-01",
+        "ID-02",
+        "DB-07"
+      ],
+      "planned": "Verify product identifiers for the English 12-collector-booster box using publisher and merchant sources; distinguish GTIN/EAN from vendor-specific variant and product IDs. Resolve more unverified webshop records and repeat read-only checks, coverage and CI.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ]
