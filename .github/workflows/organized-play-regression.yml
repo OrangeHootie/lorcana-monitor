@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/organized-play-regression.yml'
       - 'monitor.py'
+      - 'test_monitor.py'
       - 'p2-heartbeat.json'
       - 'organized_play*.py'
       - 'test_organized_play*.py'

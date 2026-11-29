@@ -46,8 +46,9 @@ class MonitorTests(unittest.TestCase):
             response.geturl.return_value="https://example.com/"
             response.read.return_value=json.dumps(data).encode()
             responses.append(response)
+        paths=("/search/suggest.json", "/products/inkdark.js", "/wp-json/wc/store/v1/products")
         opener=MagicMock()
-        opener.open.side_effect=responses
+        opener.open.side_effect=lambda request, **_: dict(zip(paths, responses))[m.urlsplit(request.full_url).path]
         with patch.object(m,"build_opener",return_value=opener):
             self.assertEqual(m.platform_routes({"domein":"example.com"}),(["https://example.com/products/inkdark","https://example.com/display"],[]))
     def test_platform_stock_signal(self):
@@ -61,8 +62,9 @@ class MonitorTests(unittest.TestCase):
             response.geturl.return_value="https://example.com/"
             response.read.return_value=json.dumps(data).encode()
             responses.append(response)
+        paths=("/search/suggest.json", "/wp-json/wc/store/v1/products")
         opener=MagicMock()
-        opener.open.side_effect=responses
+        opener.open.side_effect=lambda request, **_: dict(zip(paths, responses))[m.urlsplit(request.full_url).path]
         with patch.object(m,"build_opener",return_value=opener):
             routes,evidence=m.platform_routes({"domein":"example.com"})
         self.assertEqual(len(routes),2)
