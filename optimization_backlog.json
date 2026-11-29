@@ -375,7 +375,7 @@
       "priority": "P0",
       "title": "Checkout without purchase",
       "status": "in_progress",
-      "progress": "Public order-button checks extended to Keepseven and Feenturm. Product-specific shipping and iDEAL/Wero remain unconfirmed at those two shops. No cart or checkout state changed."
+      "progress": "Rechecked six exact NL/DE listings using HTTP and read-only browser CI. Three external EU leads were also attempted. No confirmed qualifying preorder. Checkout-specific payment remains open."
     },
     {
       "id": "DB-01",
@@ -659,14 +659,14 @@
       "priority": "P0",
       "title": "Resolve missing webshop domains",
       "status": "in_progress",
-      "progress": "Twelve previously empty official domains verified and recorded. Thirty-eight database rows still have no confirmed merchant domain; disambiguate them without treating directories as shops."
+      "progress": "Five previously empty merchant-domain fields now link to source-backed websites, including Gamelink as the operator of the existing Outpost shop. 33 rows remain unresolved, including Station 11, whose physical location is documented."
     },
     {
       "id": "DB-08",
       "priority": "P0",
       "title": "Link branches and shared webshops",
       "status": "in_progress",
-      "progress": "Candidate rows persisted and integration tests passed; verification and reconciliation pending."
+      "progress": "Matched shared-store evidence for five existing merchant groups. Outpost/Gamelink and Ludotrotter now use identical route sets; the scanner groups online requests and preserves every store ID. Spellenhuis retains a distinct recorded fallback."
     },
     {
       "id": "SCAN-07",
@@ -728,7 +728,7 @@
       "title": "Verify remaining webshop and shipping evidence",
       "priority": "P0",
       "status": "in_progress",
-      "progress": "Candidate rows persisted and integration tests passed; verification and reconciliation pending."
+      "progress": "Verified public Dutch shipping for Outpost, Spellenhuis, Golden Meeple, and Nerdgeek. Spellenhuis explicitly lists iDEAL. Policy and product-specific checkout evidence remain distinct."
     },
     {
       "id": "DB-10",
@@ -1197,7 +1197,7 @@
   "next_batch": [
     "DB-07",
     "DB-09",
-    "ID-08"
+    "KPI-03"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -3757,13 +3757,449 @@
     },
     {
       "batch": "005S",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "DB-07",
         "DB-09",
         "ID-08"
       ],
       "planned": "Prioritize empty and duplicate shop domains beginning with remaining P0 records, verify merchant shipping and iDEAL/Wero policies, and recheck exact Collector listings using read-only HTTP and browser checks. Archive only observed outcomes.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-29",
+      "commits": [
+        "cc63c307c96b0c3096e6dd8d7fac06e52b8dc770"
+      ],
+      "database": {
+        "records": 220,
+        "p0_ids": 59,
+        "changed_rows": 12,
+        "missing_domains_before": 38,
+        "missing_domains_after": 33,
+        "sha256": "aba3a0d9fd57a95369b0911eeae2ffb717ccfb6cdcf54ca97e732fa2583c1e87",
+        "changes": {
+          "6": {
+            "zoekroute_webshop": "https://www.spellenhuis.nl/trading-cards/lorcana/",
+            "verzending_nederland": "ja",
+            "verzendclassificatie": "NL_bevestigd",
+            "betaalmethoden_bevestigd": "iDEAL",
+            "betaalbewijs_url": "https://www.spellenhuis.nl/vragen/faq/",
+            "betaalbewijs_datum": "2026-11-29"
+          },
+          "70": {
+            "domein": "web.outpost.be",
+            "domein_bron": "https://web.outpost.be/nl/terms",
+            "webshop_id": "WEB-web.outpost.be",
+            "zoekroute_webshop": "https://web.outpost.be/nl/lorcana/sealed",
+            "verzending_nederland": "ja",
+            "verzendclassificatie": "NL_bevestigd"
+          },
+          "182": {
+            "zoekroute_webshop": "https://www.spellenhuis.nl/trading-cards/lorcana/",
+            "verzending_nederland": "ja",
+            "verzendclassificatie": "NL_bevestigd",
+            "betaalmethoden_bevestigd": "iDEAL",
+            "betaalbewijs_url": "https://www.spellenhuis.nl/vragen/faq/",
+            "betaalbewijs_datum": "2026-11-29"
+          },
+          "218": {
+            "domein": "la-guilde.be",
+            "domein_bron": "https://la-guilde.be/pages/a-propos-de-nous",
+            "webshop_id": "WEB-la-guilde.be",
+            "zoekroute_webshop": "https://la-guilde.be/collections/tcg?filter.p.m.my_fields.license=Disney"
+          },
+          "220": {
+            "domein": "latoupie.net",
+            "domein_bron": "https://www.latoupie.net/a-propos",
+            "webshop_id": "WEB-latoupie.net",
+            "zoekroute_webshop": "https://www.latoupie.net/lorcana-store"
+          },
+          "224": {
+            "domein": "goldenmeeple.be",
+            "domein_bron": "https://www.ludicorner.be/",
+            "webshop_id": "WEB-goldenmeeple.be",
+            "zoekroute_webshop": "https://www.goldenmeeple.be/",
+            "verzending_nederland": "ja",
+            "verzendclassificatie": "NL_bevestigd"
+          },
+          "227": {
+            "zoekroute_webshop": "https://jeux-de-societe.be/categorie-produit/magasin/cartes/lorcana/"
+          },
+          "228": {
+            "zoekroute_webshop": "https://jeux-de-societe.be/categorie-produit/magasin/cartes/lorcana/"
+          },
+          "230": {
+            "zoekroute_webshop": "https://jeux-de-societe.be/categorie-produit/magasin/cartes/lorcana/"
+          },
+          "233": {
+            "domein": "nerdgeek.eu",
+            "domein_bron": "https://www.nerdgeek.eu/contactus",
+            "webshop_id": "WEB-nerdgeek.eu",
+            "zoekroute_webshop": "https://www.nerdgeek.eu/shop/category/trading-card-games-disney-lorcana-2",
+            "verzending_nederland": "ja",
+            "verzendclassificatie": "NL_bevestigd"
+          },
+          "238": {
+            "zoekroute_webshop": "https://web.outpost.be/nl/lorcana/sealed",
+            "verzending_nederland": "ja",
+            "verzendclassificatie": "NL_bevestigd"
+          },
+          "241": {
+            "zoekroute_webshop": "https://web.outpost.be/nl/lorcana/sealed",
+            "verzending_nederland": "ja",
+            "verzendclassificatie": "NL_bevestigd"
+          }
+        }
+      },
+      "shared_shops": [
+        {
+          "name": "Outpost / Gamelink",
+          "ids": [
+            70,
+            238,
+            241
+          ],
+          "grouped": true,
+          "source": "https://web.outpost.be/nl/terms",
+          "shipping": "https://web.outpost.be/nl/shipping",
+          "payment": "https://web.outpost.be/nl/faq",
+          "ideal_wero_confirmed": false
+        },
+        {
+          "name": "Spellenhuis",
+          "ids": [
+            6,
+            182
+          ],
+          "grouped": false,
+          "reason": "One existing distinct fallback retained.",
+          "shipping": "https://www.spellenhuis.nl/bestellen/verzenden-afhalen/",
+          "payment": "https://www.spellenhuis.nl/vragen/faq/",
+          "ideal_wero_confirmed": true
+        },
+        {
+          "name": "Ludotrotter",
+          "ids": [
+            227,
+            228,
+            230
+          ],
+          "grouped": true,
+          "source": "https://jeux-de-societe.be/magasins/",
+          "shipping_nl_confirmed": false,
+          "ideal_wero_confirmed": false
+        },
+        {
+          "name": "Hasard Ludique",
+          "ids": [
+            211,
+            212,
+            213
+          ],
+          "grouped": true,
+          "source": "https://www.hasardludique.com/",
+          "shipping_nl_confirmed": false,
+          "ideal_wero_confirmed": false
+        },
+        {
+          "name": "Tabletop Kingdom",
+          "ids": [
+            5,
+            180,
+            181
+          ],
+          "grouped_ids": [
+            180,
+            181
+          ],
+          "source": "https://www.tabletopkingdom.nl/",
+          "official_site_type": "Branch and event directory; shared webshop not confirmed."
+        }
+      ],
+      "additional_shipping": [
+        {
+          "id": 224,
+          "url": "https://www.goldenmeeple.be/informations-sur-la-livraison/"
+        },
+        {
+          "id": 233,
+          "url": "https://www.nerdgeek.eu/privacy"
+        }
+      ],
+      "station_11": {
+        "id": 242,
+        "domain_confirmed": false,
+        "physical_event_url": "https://tcg.ravensburgerplay.com/events/778419",
+        "public_profile": "https://www.wanna-play.be/fr/o/station-11/"
+      },
+      "storefront_probes": [
+        {
+          "shop": "La Guilde",
+          "url": "https://la-guilde.be/pages/a-propos-de-nous",
+          "title": "À propos",
+          "target_links": []
+        },
+        {
+          "shop": "MiniHobby",
+          "url": "https://minihobby.nl/",
+          "error": "Unsafe redirect blocked before request"
+        },
+        {
+          "shop": "Outpost",
+          "url": "https://web.outpost.be/nl/lorcana/sealed",
+          "error": "HTTP Error 403: Forbidden"
+        },
+        {
+          "shop": "Spellenhuis",
+          "url": "https://www.spellenhuis.nl/",
+          "title": "Bordspellen Kopen | Spellenhuis – Den Haag, Rotterdam & Haarlem",
+          "target_links": []
+        },
+        {
+          "shop": "La Toupie",
+          "url": "https://www.latoupie.net/shop",
+          "title": "Jeux de société, cubes lefun, jouets en bois, Tamines, Sambreville",
+          "target_links": []
+        },
+        {
+          "shop": "Case Depart",
+          "url": "https://casedepart.be/",
+          "title": "Case départ",
+          "target_links": []
+        },
+        {
+          "shop": "Tabletop Kingdom",
+          "url": "https://www.tabletopkingdom.nl/",
+          "title": "Tabletop Kingdom",
+          "target_links": []
+        },
+        {
+          "shop": "Ludotrotter",
+          "url": "https://jeux-de-societe.be/",
+          "title": "Accueil - Jeux-de-Société - Ludotrotter",
+          "target_links": []
+        },
+        {
+          "shop": "Nerdgeek",
+          "url": "https://www.nerdgeek.eu/shop",
+          "title": "Products | nerdgeek",
+          "target_links": []
+        },
+        {
+          "shop": "Monsieur Sapin",
+          "url": "https://www.monsieursapin.be/jeux-boutique",
+          "title": "Jeux | monsieursapin",
+          "target_links": []
+        },
+        {
+          "shop": "Hasard Ludique",
+          "url": "https://www.hasardludique.com/",
+          "title": "Hasard Ludique eShop",
+          "target_links": []
+        },
+        {
+          "shop": "Station 11",
+          "url": "https://www.wanna-play.be/fr/o/station-11/",
+          "title": "Station 11enthousiasmecaféinepassionmagie",
+          "target_links": []
+        },
+        {
+          "shop": "Ludi Corner",
+          "url": "https://www.ludicorner.be/",
+          "title": "LudiCorner – Boutique De Jeux De Société à Gembloux - LudicornerShape",
+          "target_links": []
+        }
+      ],
+      "exact_product_and_external_checks": [
+        {
+          "id": "7",
+          "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+          "title": "Into the Inkdark Collector Booster Display Englisch | Lorcana",
+          "availability": [
+            "outofstock"
+          ],
+          "status": "binnenkort",
+          "labels": []
+        },
+        {
+          "id": "8",
+          "url": "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/",
+          "title": "(Pre-order) Disney Lorcana TCG - Into the Inkdark Collector Booster Box | Sealed Producten Lorcana TCG | TBHstore.nl",
+          "availability": [],
+          "status": "binnenkort",
+          "labels": [
+            "Coming soon"
+          ]
+        },
+        {
+          "id": "9",
+          "url": "https://cardcosmos.de/products/disney-lorcana-into-the-inkdark-collector-booster-box-englisch",
+          "title": "Lorcana Into the Inkdark Collector Booster Display Englisch kaufen",
+          "availability": [
+            "http://schema.org/OutOfStock"
+          ],
+          "status": "binnenkort",
+          "labels": [
+            "Sofort lieferbare Alternativen",
+            "Bitte beachte, dass wir die Lieferbarkeit zum Zeitpunkt deiner Vorbestellung nicht gewährleisten können. Der Zeitraum zwischen deiner Vorbestellung und der voraussichtlichen Lieferung kann mehrere Monate betragen, soweit nicht ausdrücklich abweichend angegeben.",
+            "Bereits geleistete Zahlungen für nicht lieferbare Artikel werden dir selbstverständlich unverzüglich zurückerstattet."
+          ]
+        },
+        {
+          "id": "55",
+          "url": "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1",
+          "title": "Disney Lorcana TCG - Into the Inkdark - Collector Booster Display (12 ",
+          "availability": [
+            "http://schema.org/OutOfStock"
+          ],
+          "status": "uitverkocht",
+          "labels": [
+            "❌ Aktuell nicht lieferbar"
+          ]
+        },
+        {
+          "id": "168",
+          "url": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng",
+          "title": "Disney Lorcana: Into the Inkdark – Collector Booster Display (ENG)",
+          "availability": [
+            "http://schema.org/OutOfStock"
+          ],
+          "status": "uitverkocht",
+          "labels": []
+        },
+        {
+          "id": "173",
+          "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+          "title": "Disney Lorcana Into the Inkdark Collector Booster Box kopen | TCG",
+          "availability": [],
+          "status": "binnenkort",
+          "labels": [
+            "UITVERKOCHT",
+            "UITVERKOCHT",
+            "UITVERKOCHT",
+            "UITVERKOCHT",
+            "UITVERKOCHT"
+          ]
+        },
+        {
+          "id": "Arte9",
+          "url": "https://arte9.com/producto/caja-de-sobres-collector-into-the-inkdark-disney-lorcana-ingles/",
+          "error": "The read operation timed out"
+        },
+        {
+          "id": "Universe TCG",
+          "url": "https://www.universetcg.com/products/lorcana-into-the-inkdark-collector-booster-display-en",
+          "title": "Disney Lorcana Into the Inkdark Collector Booster Display | Pre-orderVisaMastercardPayPalApple PayGoogle Pay",
+          "availability": [
+            "https://schema.org/PreOrder"
+          ],
+          "status": "external_reference",
+          "labels": [
+            "Sold Out",
+            "Sold Out",
+            "Sold Out",
+            "Sold Out",
+            "Discord: coming soon"
+          ]
+        },
+        {
+          "id": "Bangerpack",
+          "url": "https://bangerpack.com/nl/trading-card-games/disney-lorcana/disney-lorcana-into-the-inkdark-collector-booster-display",
+          "title": "Disney Lorcana Into the Inkdark – Collector Booster Display - Bangerpack.com",
+          "availability": [
+            "https://schema.org/OutOfStock"
+          ],
+          "status": "external_reference",
+          "labels": [
+            "Uitverkocht",
+            "Binnenkort leverbaar en uitverkocht",
+            "Dit product is helaas uitverkocht."
+          ]
+        }
+      ],
+      "eu_signal": {
+        "merchant": "Universe TCG",
+        "country": "ES",
+        "structured_availability": "PreOrder",
+        "price": 3000,
+        "currency": "EUR",
+        "pack_count_confirmed": false,
+        "ideal_wero_confirmed": false,
+        "payment_policy": "https://www.universetcg.com/pages/faq",
+        "shipping_policy": "https://www.universetcg.com/policies/shipping-policy"
+      },
+      "limitations": "Outpost live category returned HTTP 403; official indexed pages confirm the route and merchant policy, not product inventory. Station 11 remains the only P0 record without a verified merchant domain. Arte9 timed out on direct HTTP. None of the six in-scope product routes had a qualifying order signal.",
+      "browser_product_checks": [
+        {
+          "id": 7,
+          "requested_url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+          "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+          "http_status": "binnenkort",
+          "browser_observed": true,
+          "status": "binnenkort",
+          "active_order_button": false
+        },
+        {
+          "id": 55,
+          "requested_url": "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1",
+          "url": "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1",
+          "http_status": "uitverkocht",
+          "browser_observed": true,
+          "status": "uitverkocht",
+          "active_order_button": false
+        },
+        {
+          "id": 8,
+          "requested_url": "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/",
+          "url": "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/#description",
+          "http_status": "binnenkort",
+          "browser_observed": true,
+          "status": "binnenkort",
+          "active_order_button": false
+        },
+        {
+          "id": 9,
+          "requested_url": "https://cardcosmos.de/products/disney-lorcana-into-the-inkdark-collector-booster-box-englisch",
+          "url": "https://cardcosmos.de/products/disney-lorcana-into-the-inkdark-collector-booster-box-englisch",
+          "http_status": "binnenkort",
+          "browser_observed": true,
+          "status": "binnenkort",
+          "active_order_button": false
+        },
+        {
+          "id": 168,
+          "requested_url": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng",
+          "url": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng",
+          "http_status": "uitverkocht",
+          "browser_observed": true,
+          "status": "uitverkocht",
+          "active_order_button": false
+        },
+        {
+          "id": 173,
+          "requested_url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+          "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+          "http_status": "technische_fout",
+          "browser_observed": false,
+          "status": "technische_fout",
+          "active_order_button": null
+        }
+      ],
+      "ci": {
+        "run": 46295239783,
+        "offline_tests": 98,
+        "jobs_passed": 6,
+        "snapshot_byte_comparison": "passed"
+      }
+    },
+    {
+      "batch": "005T",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DB-07",
+        "DB-09",
+        "KPI-03"
+      ],
+      "planned": "Resolve more missing shop domains with official sources, verify shipping and payment for exact product candidates, and measure attempted, reached and product-verified shop coverage with evidence. Keep the separate hourly optimization paused.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ]
