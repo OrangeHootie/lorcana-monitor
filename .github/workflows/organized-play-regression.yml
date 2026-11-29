@@ -120,20 +120,35 @@ jobs:
         run: |
           python3 -m pip install playwright
           python3 -m playwright install chromium
-      - name: Read known public product page
+      - name: Observe public product pages without cart or checkout changes
         run: |
           python3 - <<'PY'
+          import json
           import monitor
-          url = "https://cardcosmos.de/products/disney-lorcana-into-the-inkdark-collector-booster-box-englisch"
-          store = next(s for s in monitor.make_stores() if monitor.same_site(s["domein"], monitor.host(url)))
-          store = dict(store, url=url, fallback=[], read_only_p2=True)
-          row = monitor.inspect_store(store)
-          print("LIVE_HTTP", row.get("status"), row.get("eigen_site"), row.get("fouten"))
-          row = monitor.browser_candidate(store, row)
-          row = monitor.finalize_scan_evidence(row, store)
-          print("LIVE_BROWSER", row.get("browser_poging"), row.get("status"), row.get("fouten"))
-          assert row.get("browser_poging") is True, "No successful browser observation"
-          assert row.get("onafhankelijk_bevestigd") is False
+
+          stores = {s["id"]: s for s in monitor.make_stores()}
+          product_urls = {
+              8: stores[8]["url"],
+              9: "https://cardcosmos.de/products/disney-lorcana-into-the-inkdark-collector-booster-box-englisch",
+              173: stores[173]["url"],
+          }
+          for store_id, url in product_urls.items():
+              store = dict(stores[store_id], url=url, fallback=[], read_only_p2=True)
+              row = monitor.inspect_store(store)
+              http_status = row["status"]
+              row = monitor.finalize_scan_evidence(monitor.browser_candidate(store, row), store)
+              print("LIVE_PRODUCT", json.dumps({
+                  "id": store_id,
+                  "requested_url": url,
+                  "url": row["url"],
+                  "http_status": http_status,
+                  "browser_observed": row.get("browser_poging") is True,
+                  "status": row["status"],
+                  "active_order_button": row.get("actieve_bestelknop"),
+              }))
+              if store_id == 9:
+                  assert row.get("browser_poging") is True, "No baseline browser observation"
+              assert row.get("onafhankelijk_bevestigd") is False
           PY
 
   comparator-live-readonly:
