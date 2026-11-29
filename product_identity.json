@@ -41,7 +41,7 @@
       }
     },
     "asmodee_canada": {
-      "url": "https://shop.asmodee.ca/en/rav12005116",
+      "url": "https://shop.asmodee.ca/en/into-the-inkdark/rav12005116",
       "confirms": {
         "product_type": "English Collector Booster Box",
         "distributor_code": "RAV12005116",
@@ -61,6 +61,21 @@
       "url": "https://www.southernhobby.com/ravensburger/m1429/",
       "distributor_code": "RAVS1505074"
     },
-    "market_scope": "Distributor identity and configuration references do not establish EU allocation or retailer stock."
+    "market_scope": "Distributor identity and configuration references do not establish EU allocation or retailer stock.",
+    "card_knights": {
+      "url": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng.js",
+      "confirms": {
+        "gtin": "4005555051169",
+        "merchant_sku": "4005555051169"
+      }
+    },
+    "cardcosmos": {
+      "url": "https://cardcosmos.de/products/disney-lorcana-into-the-inkdark-collector-booster-box-englisch.js",
+      "confirms": {
+        "merchant_sku": "LOR 15 Into the Inkdark CBB EN"
+      }
+    },
+    "identifier_scope": "Merchant SKUs are scoped to each seller; distributor codes remain issuer-specific. Storefront product and variant IDs are not manufacturer SKUs.",
+    "identifiers_verified_date": "2026-11-29"
   }
 }
