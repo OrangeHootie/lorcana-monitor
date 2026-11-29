@@ -1,0 +1,2581 @@
+{
+  "batch": "005U",
+  "observed_date": "2026-11-29",
+  "method": "Same bounded HTTP merchant-domain sweep as 005T, using up to two seed URLs, with P0 first and no external discovery per merchant. Public product API samples were measured separately.",
+  "metrics": {
+    "unique_domains_attempted": 187,
+    "unique_domains_reached": 168,
+    "unique_domains_with_verified_product": 6,
+    "unique_domains_with_order_signal": 0,
+    "p0_unique_domains_attempted": 53,
+    "p0_unique_domains_reached": 48,
+    "store_ids_with_attempted_domain": 196,
+    "store_ids_without_http_route": 23,
+    "median_shop_ms": 10870,
+    "p95_shop_ms": 19681,
+    "status_counts": {
+      "onbekend": 162,
+      "technische_fout": 19,
+      "uitverkocht": 2,
+      "binnenkort": 4
+    }
+  },
+  "baseline_metrics": {
+    "unique_domains_attempted": 185,
+    "unique_domains_reached": 163,
+    "unique_domains_with_verified_product": 6,
+    "unique_domains_with_order_signal": 0,
+    "p0_unique_domains_attempted": 53,
+    "p0_unique_domains_reached": 45,
+    "store_ids_with_attempted_domain": 194,
+    "store_ids_without_http_route": 25,
+    "median_shop_ms": 9784,
+    "p95_shop_ms": 17978,
+    "status_counts": {
+      "onbekend": 157,
+      "technische_fout": 22,
+      "uitverkocht": 2,
+      "binnenkort": 4
+    }
+  },
+  "p0_route_retests": [
+    {
+      "ids": [
+        21
+      ],
+      "previous_domain": "bumblebeez.nl",
+      "current_domain": "bumblebeez.nl",
+      "reached": false,
+      "status": "technische_fout",
+      "errors": [
+        "Webshop bumblebeez.nl: HTTP Error 403: Forbidden",
+        "Webshop bumblebeez.nl: HTTP Error 403: Forbidden"
+      ]
+    },
+    {
+      "ids": [
+        25
+      ],
+      "previous_domain": "dacardworld.eu",
+      "current_domain": "cardculture.com",
+      "reached": true,
+      "status": "onbekend",
+      "errors": []
+    },
+    {
+      "ids": [
+        33
+      ],
+      "previous_domain": "dobbelendwars.nl",
+      "current_domain": "dobbelendwars.nl",
+      "reached": true,
+      "status": "onbekend",
+      "errors": []
+    },
+    {
+      "ids": [
+        42
+      ],
+      "previous_domain": "labyrinth013.nl",
+      "current_domain": "labyrinth.shop",
+      "reached": true,
+      "status": "onbekend",
+      "errors": []
+    },
+    {
+      "ids": [
+        72
+      ],
+      "previous_domain": "spelshop.be",
+      "current_domain": "spelshop.be",
+      "reached": false,
+      "status": "technische_fout",
+      "errors": [
+        "Webshop spelshop.be: HTTP Error 502: Bad Gateway",
+        "Webshop spelshop.be: HTTP Error 502: Bad Gateway"
+      ]
+    },
+    {
+      "ids": [
+        74
+      ],
+      "previous_domain": "startspeler.com",
+      "current_domain": "startspeler.com",
+      "reached": false,
+      "status": "technische_fout",
+      "errors": [
+        "Browsercontrole",
+        "Browsercontrole"
+      ]
+    },
+    {
+      "ids": [
+        238,
+        241
+      ],
+      "previous_domain": "web.outpost.be",
+      "current_domain": "web.outpost.be",
+      "reached": false,
+      "status": "technische_fout",
+      "errors": [
+        "Webshop web.outpost.be: HTTP Error 403: Forbidden",
+        "Webshop web.outpost.be: HTTP Error 403: Forbidden"
+      ]
+    },
+    {
+      "ids": [
+        247
+      ],
+      "previous_domain": "x-comics.de",
+      "current_domain": "x-comics.de",
+      "reached": false,
+      "status": "technische_fout",
+      "errors": [
+        "Webshop x-comics.de: HTTP Error 403: Forbidden"
+      ]
+    }
+  ],
+  "route_probes": [
+    {
+      "id": "21",
+      "url": "https://bumblebeez.nl/shop/",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "21",
+      "url": "https://bumblebeez.nl/product-categorie/disney-lorcana/",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "21",
+      "url": "https://bumblebeez.nl/",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "238",
+      "url": "https://web.outpost.be/nl/lorcana/sealed",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "238",
+      "url": "https://web.outpost.be/nl/trading-card-games/lorcana",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "74",
+      "url": "https://startspeler.com/",
+      "final": "https://startspeler.com/",
+      "title": "Human verification",
+      "challenge": true,
+      "lorcana_links": []
+    },
+    {
+      "id": "72",
+      "url": "https://spelshop.be/",
+      "error": "HTTP Error 502: Bad Gateway"
+    },
+    {
+      "id": "42",
+      "url": "https://labyrinth.shop/vestiging/tilburg/",
+      "final": "https://labyrinth.shop/vestiging/tilburg/",
+      "title": "Labyrinth Tilburg – Spellenwinkel voor bordspellen, kaartspellen en Warhammer",
+      "challenge": false,
+      "lorcana_links": []
+    },
+    {
+      "id": "72",
+      "url": "https://www.spelshop.be/",
+      "error": "HTTP Error 502: Bad Gateway"
+    },
+    {
+      "id": "74",
+      "url": "https://www.startspeler.com/",
+      "final": "https://www.startspeler.com/",
+      "title": "Human verification",
+      "challenge": true,
+      "lorcana_links": []
+    },
+    {
+      "id": "206",
+      "url": "https://www.gamegear.be/en/ctrl-hub-zottegem",
+      "final": "https://www.gamegear.be/en/ctrl-hub-zottegem",
+      "title": "CTRL Hub Zottegem | Gamegear.be",
+      "challenge": false,
+      "lorcana_links": [
+        "https://www.gamegear.be/en/shop/category/tcg-tcg-disney-lorcana-386"
+      ]
+    },
+    {
+      "id": "206",
+      "url": "https://www.ctrlhub.be/",
+      "final": "https://www.ctrlhub.be/",
+      "title": "CTRL HUB",
+      "challenge": false,
+      "lorcana_links": []
+    },
+    {
+      "id": "238",
+      "url": "https://outpost.be/",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "25",
+      "url": "https://dacardworld.eu/",
+      "error": "Unsafe redirect blocked before request",
+      "observed_status": 301,
+      "location": "https://cardculture.com/"
+    },
+    {
+      "id": "247",
+      "url": "https://x-comics.de/",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "247",
+      "url": "https://www.x-comics.de/",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "25",
+      "url": "https://www.dacardworld.eu/",
+      "error": "Unsafe redirect blocked before request",
+      "observed_status": 301,
+      "location": "https://cardculture.com/"
+    },
+    {
+      "id": "42",
+      "url": "https://labyrinth013.nl/",
+      "error": "Unsafe redirect blocked before request",
+      "observed_status": 301,
+      "location": "https://labyrinth.shop/"
+    },
+    {
+      "id": "33",
+      "url": "https://www.dobbelendwars.nl/",
+      "error": "The read operation timed out"
+    },
+    {
+      "id": "33",
+      "url": "https://dobbelendwars.nl/",
+      "error": "The read operation timed out"
+    }
+  ],
+  "observations": [
+    {
+      "url": "https://4yourgames.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "4yourgames.nl",
+      "ids": [
+        14
+      ],
+      "ms": 7581
+    },
+    {
+      "url": "https://www.akumacgc.nl/disney-lorcana",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "akumacgc.nl",
+      "ids": [
+        15
+      ],
+      "ms": 11598
+    },
+    {
+      "url": "https://www.albiongames.com/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "fouten": [
+        "Webshop shop.albiongames.com: HTTP Error 403: Forbidden"
+      ],
+      "domain": "albiongames.com",
+      "ids": [
+        61
+      ],
+      "ms": 12155
+    },
+    {
+      "url": "https://amsterdam-toys.com/contact/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "amsterdam-toys.com",
+      "ids": [
+        13
+      ],
+      "ms": 10113
+    },
+    {
+      "url": "https://animerch.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "animerch.nl",
+      "ids": [
+        16
+      ],
+      "ms": 7358
+    },
+    {
+      "url": "https://arlytrading.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "arlytrading.nl",
+      "ids": [
+        17
+      ],
+      "ms": 10434
+    },
+    {
+      "url": "https://www.battle-bear.de/en/collections/disney-lorcana-displays",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "battle-bear.de",
+      "ids": [
+        56
+      ],
+      "ms": 10432
+    },
+    {
+      "url": "https://boardgameshop.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "fouten": [
+        "Webshop boardgameshop.nl: HTTP Error 520: Unknown"
+      ],
+      "domain": "boardgameshop.nl",
+      "ids": [
+        18
+      ],
+      "ms": 9245
+    },
+    {
+      "url": "https://www.boekhandelbroekhuis.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "boekhandelbroekhuis.nl",
+      "ids": [
+        137
+      ],
+      "ms": 17086
+    },
+    {
+      "url": "https://www.bonfirecollectibles.com/lorcana-boosterbox/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "bonfirecollectibles.com",
+      "ids": [
+        19
+      ],
+      "ms": 13597
+    },
+    {
+      "url": "https://www.boomsbd.com/",
+      "status": "technische_fout",
+      "poging": true,
+      "eigen_site": false,
+      "fouten": [
+        "Webshop boomsbd.com: HTTP Error 503: Service Unavailable",
+        "Webshop boomsbd.com: HTTP Error 503: Service Unavailable"
+      ],
+      "domain": "boomsbd.com",
+      "ids": [
+        201
+      ],
+      "ms": 10968
+    },
+    {
+      "url": "https://www.bruna.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "bruna.nl",
+      "ids": [
+        134
+      ],
+      "ms": 18695
+    },
+    {
+      "url": "https://bruxelles.ludotrotter.be/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "bruxelles.ludotrotter.be",
+      "ids": [
+        226
+      ],
+      "ms": 4948
+    },
+    {
+      "url": "https://bumblebeez.nl/shop/",
+      "status": "technische_fout",
+      "poging": true,
+      "eigen_site": false,
+      "fouten": [
+        "Webshop bumblebeez.nl: HTTP Error 403: Forbidden",
+        "Webshop bumblebeez.nl: HTTP Error 403: Forbidden"
+      ],
+      "domain": "bumblebeez.nl",
+      "ids": [
+        21
+      ],
+      "ms": 10522
+    },
+    {
+      "url": "https://card-invest.nl/b2b/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "card-invest.nl",
+      "ids": [
+        22
+      ],
+      "ms": 11447
+    },
+    {
+      "url": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng",
+      "status": "uitverkocht",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "domain": "card-knights.de",
+      "ids": [
+        168
+      ],
+      "ms": 5425
+    },
+    {
+      "url": "https://www.cardandcrunch.be/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "cardandcrunch.be",
+      "ids": [
+        62
+      ],
+      "ms": 22616
+    },
+    {
+      "url": "https://cardcosmos.de/products/disney-lorcana-into-the-inkdark-collector-booster-box-englisch",
+      "status": "binnenkort",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "domain": "cardcosmos.de",
+      "ids": [
+        9
+      ],
+      "ms": 7455
+    },
+    {
+      "url": "https://cardculture.com/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "cardculture.com",
+      "ids": [
+        25
+      ],
+      "ms": 9139
+    },
+    {
+      "url": "https://www.cardgameshop.be/nl",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "cardgameshop.be",
+      "ids": [
+        85
+      ],
+      "ms": 23900
+    },
+    {
+      "url": "https://www.cardinvestor.de/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "cardinvestor.de",
+      "ids": [
+        245
+      ],
+      "ms": 14062
+    },
+    {
+      "url": "https://www.cardport.de/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "cardport.de",
+      "ids": [
+        104
+      ],
+      "ms": 18736
+    },
+    {
+      "url": "https://www.carl-otto.com/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "carl-otto.com",
+      "ids": [
+        96
+      ],
+      "ms": 11589
+    },
+    {
+      "url": "https://ccgwinkel.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "ccgwinkel.nl",
+      "ids": [
+        179
+      ],
+      "ms": 7351
+    },
+    {
+      "url": "https://www.cishop.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "cishop.nl",
+      "ids": [
+        100
+      ],
+      "ms": 14841
+    },
+    {
+      "url": "https://codegeek.be/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "codegeek.be",
+      "ids": [
+        204
+      ],
+      "ms": 7777
+    },
+    {
+      "url": "https://www.collectorstore.nl/product-categorie/trading-cards/meer-tcg/lorcana1/lorcana-edities/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "fouten": [
+        "Webshop collectorstore.nl: HTTP Error 403: Forbidden"
+      ],
+      "domain": "collectorstore.nl",
+      "ids": [
+        23
+      ],
+      "ms": 9136
+    },
+    {
+      "url": "https://www.comicasa.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "comicasa.nl",
+      "ids": [
+        4
+      ],
+      "ms": 17242
+    },
+    {
+      "url": "https://www.craf10.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "craf10.nl",
+      "ids": [
+        138
+      ],
+      "ms": 14953
+    },
+    {
+      "url": "https://cultofthenew.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "cultofthenew.nl",
+      "ids": [
+        178
+      ],
+      "ms": 8014
+    },
+    {
+      "url": "https://daansshop.com/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "daansshop.com",
+      "ids": [
+        24
+      ],
+      "ms": 13677
+    },
+    {
+      "url": "https://de-dondersteen.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "de-dondersteen.nl",
+      "ids": [
+        1
+      ],
+      "ms": 10521
+    },
+    {
+      "url": "https://www.dedobbelkelder.be/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "dedobbelkelder.be",
+      "ids": [
+        207
+      ],
+      "ms": 14521
+    },
+    {
+      "url": "https://dedobbelsteen.com/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "dedobbelsteen.com",
+      "ids": [
+        26
+      ],
+      "ms": 15989
+    },
+    {
+      "url": "https://dedwalendedwerg.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "dedwalendedwerg.nl",
+      "ids": [
+        27
+      ],
+      "ms": 6886
+    },
+    {
+      "url": "https://defantasievaarder.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "defantasievaarder.nl",
+      "ids": [
+        28
+      ],
+      "ms": 12387
+    },
+    {
+      "url": "https://www.degrotespeelgoedwinkel.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "degrotespeelgoedwinkel.nl",
+      "ids": [
+        131
+      ],
+      "ms": 18112
+    },
+    {
+      "url": "https://deichcards.de/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "deichcards.de",
+      "ids": [
+        103
+      ],
+      "ms": 6185
+    },
+    {
+      "url": "https://dekolonisten.be/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "dekolonisten.be",
+      "ids": [
+        64
+      ],
+      "ms": 11672
+    },
+    {
+      "url": "https://www.demo-spel.be/nl/tcg/lorcana/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "demo-spel.be",
+      "ids": [
+        67
+      ],
+      "ms": 11112
+    },
+    {
+      "url": "https://deschildknaap.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "deschildknaap.nl",
+      "ids": [
+        29
+      ],
+      "ms": 6985
+    },
+    {
+      "url": "https://despelarena.be/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "despelarena.be",
+      "ids": [
+        65
+      ],
+      "ms": 11412
+    },
+    {
+      "url": "https://www.despellenhoorn.nl/winkel/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "despellenhoorn.nl",
+      "ids": [
+        30
+      ],
+      "ms": 10318
+    },
+    {
+      "url": "https://despellentoren.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "despellentoren.nl",
+      "ids": [
+        31
+      ],
+      "ms": 4345
+    },
+    {
+      "url": "https://despelletjesvrienden.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "despelletjesvrienden.nl",
+      "ids": [
+        175
+      ],
+      "ms": 9219
+    },
+    {
+      "url": "https://desprookjeswinkel.be/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "fouten": [
+        "Webshop desprookjeswinkel.be: HTTP Error 404: Not Found"
+      ],
+      "domain": "desprookjeswinkel.be",
+      "ids": [
+        237
+      ],
+      "ms": 15100
+    },
+    {
+      "url": "https://www.dezilverenvos.nl/en/event-details/lorcana-win-een-enchanted-elsa-toernooi",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "dezilverenvos.nl",
+      "ids": [
+        32
+      ],
+      "ms": 9845
+    },
+    {
+      "url": "https://dobbelendwars.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "dobbelendwars.nl",
+      "ids": [
+        33
+      ],
+      "ms": 9624
+    },
+    {
+      "url": "https://dracoon.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "dracoon.nl",
+      "ids": [
+        34
+      ],
+      "ms": 4388
+    },
+    {
+      "url": "https://www.dreamland.be/nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "dreamland.be",
+      "ids": [
+        124
+      ],
+      "ms": 15687
+    },
+    {
+      "url": "https://dutchopenseries.com/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "dutchopenseries.com",
+      "ids": [
+        139
+      ],
+      "ms": 6284
+    },
+    {
+      "url": "https://elbenwald.de/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "elbenwald.de",
+      "ids": [
+        87
+      ],
+      "ms": 6266
+    },
+    {
+      "url": "https://fantasywelt.de/",
+      "status": "technische_fout",
+      "poging": true,
+      "eigen_site": false,
+      "fouten": [
+        "Webshop fantasywelt.de: HTTP Error 403: Forbidden"
+      ],
+      "domain": "fantasywelt.de",
+      "ids": [
+        88
+      ],
+      "ms": 4420
+    },
+    {
+      "url": "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1",
+      "status": "uitverkocht",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "domain": "feenturm.de",
+      "ids": [
+        55
+      ],
+      "ms": 3925
+    },
+    {
+      "url": "https://figure-itout.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "figure-itout.nl",
+      "ids": [
+        101
+      ],
+      "ms": 4033
+    },
+    {
+      "url": "https://flash-cards.be/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "flash-cards.be",
+      "ids": [
+        68
+      ],
+      "ms": 5503
+    },
+    {
+      "url": "https://fusionforce.nl/",
+      "status": "technische_fout",
+      "poging": true,
+      "eigen_site": false,
+      "fouten": [
+        "Webshop fusionforce.nl: HTTP Error 502: Bad Gateway",
+        "Webshop fusionforce.nl: HTTP Error 502: Bad Gateway"
+      ],
+      "domain": "fusionforce.nl",
+      "ids": [
+        120
+      ],
+      "ms": 10045
+    },
+    {
+      "url": "https://www.game-shock.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "game-shock.nl",
+      "ids": [
+        176
+      ],
+      "ms": 18627
+    },
+    {
+      "url": "https://www.gameforce.nl/en/join-our-community-online/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "gameforce.nl",
+      "ids": [
+        2
+      ],
+      "ms": 24507
+    },
+    {
+      "url": "https://www.gamegear.be/en",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "gamegear.be",
+      "ids": [
+        206
+      ],
+      "ms": 29378
+    },
+    {
+      "url": "https://gamerzparadize.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "gamerzparadize.nl",
+      "ids": [
+        35
+      ],
+      "ms": 6826
+    },
+    {
+      "url": "https://games-greetings.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "games-greetings.nl",
+      "ids": [
+        36
+      ],
+      "ms": 12940
+    },
+    {
+      "url": "https://www.gate-to-the-games.de/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "fouten": [
+        "Webshop gate-to-the-games.de: Unsafe redirect blocked before request"
+      ],
+      "domain": "gate-to-the-games.de",
+      "ids": [
+        86
+      ],
+      "ms": 12067
+    },
+    {
+      "url": "https://www.geeksheaven.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "geeksheaven.nl",
+      "ids": [
+        102
+      ],
+      "ms": 15755
+    },
+    {
+      "url": "https://www.goldenmeeple.be/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "goldenmeeple.be",
+      "ids": [
+        224
+      ],
+      "ms": 16974
+    },
+    {
+      "url": "https://goosegames.de/",
+      "status": "technische_fout",
+      "poging": true,
+      "eigen_site": false,
+      "fouten": [
+        "Webshop goosegames.de: HTTP Error 503: Service Unavailable"
+      ],
+      "domain": "goosegames.de",
+      "ids": [
+        170
+      ],
+      "ms": 4980
+    },
+    {
+      "url": "https://halte13.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "halte13.nl",
+      "ids": [
+        37
+      ],
+      "ms": 6413
+    },
+    {
+      "url": "https://www.hasardludique.com/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "hasardludique.com",
+      "ids": [
+        212,
+        211,
+        213
+      ],
+      "ms": 8910
+    },
+    {
+      "url": "https://hetbeeldverhaal.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "hetbeeldverhaal.nl",
+      "ids": [
+        38
+      ],
+      "ms": 6147
+    },
+    {
+      "url": "https://www.hiroshop.be/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "hiroshop.be",
+      "ids": [
+        215
+      ],
+      "ms": 19331
+    },
+    {
+      "url": "https://www.hiveworld.de/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "fouten": [
+        "Webshop hiveworld.de: Unsafe redirect blocked before request"
+      ],
+      "domain": "hiveworld.de",
+      "ids": [
+        93
+      ],
+      "ms": 10909
+    },
+    {
+      "url": "https://hogeogen-alphen.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "hogeogen-alphen.nl",
+      "ids": [
+        39
+      ],
+      "ms": 5660
+    },
+    {
+      "url": "https://holotablehub.de/",
+      "status": "technische_fout",
+      "poging": true,
+      "eigen_site": false,
+      "fouten": [
+        "Webshop holotablehub.de: HTTP Error 503: Service Unavailable"
+      ],
+      "domain": "holotablehub.de",
+      "ids": [
+        171
+      ],
+      "ms": 4387
+    },
+    {
+      "url": "https://www.intertoys.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "intertoys.nl",
+      "ids": [
+        122
+      ],
+      "ms": 16067
+    },
+    {
+      "url": "https://itsallfunandgames.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "itsallfunandgames.nl",
+      "ids": [
+        40
+      ],
+      "ms": 13992
+    },
+    {
+      "url": "https://jeux-de-societe.be/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "jeux-de-societe.be",
+      "ids": [
+        227,
+        228,
+        230
+      ],
+      "ms": 9758
+    },
+    {
+      "url": "https://junksplayground.de/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "junksplayground.de",
+      "ids": [
+        114
+      ],
+      "ms": 5056
+    },
+    {
+      "url": "https://kaiofcards.com/products/disney-lorcana-the-great-hunny-rescue-illumineers-quest",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "kaiofcards.com",
+      "ids": [
+        41
+      ],
+      "ms": 9569
+    },
+    {
+      "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+      "status": "binnenkort",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "wachtlijst": true,
+      "domain": "keepseven.de",
+      "ids": [
+        7
+      ],
+      "ms": 5536
+    },
+    {
+      "url": "https://www.koffie-spel.be/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "koffie-spel.be",
+      "ids": [
+        216
+      ],
+      "ms": 17458
+    },
+    {
+      "url": "https://www.koningbordspel.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "koningbordspel.nl",
+      "ids": [
+        140
+      ],
+      "ms": 15182
+    },
+    {
+      "url": "https://la-guilde.be/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "la-guilde.be",
+      "ids": [
+        218
+      ],
+      "ms": 9322
+    },
+    {
+      "url": "https://labyrinth.shop/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "labyrinth.shop",
+      "ids": [
+        42
+      ],
+      "ms": 8579
+    },
+    {
+      "url": "https://www.latoupie.net/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "latoupie.net",
+      "ids": [
+        220
+      ],
+      "ms": 18606
+    },
+    {
+      "url": "https://www.lesnouveauxdisciples.be/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "fouten": [
+        "Webshop lesnouveauxdisciples.be: HTTP Error 503: Service Unavailable"
+      ],
+      "domain": "lesnouveauxdisciples.be",
+      "ids": [
+        222
+      ],
+      "ms": 12752
+    },
+    {
+      "url": "https://www.lobbes.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "lobbes.nl",
+      "ids": [
+        129
+      ],
+      "ms": 18691
+    },
+    {
+      "url": "https://lorcards.nl/",
+      "status": "technische_fout",
+      "poging": true,
+      "eigen_site": false,
+      "fouten": [
+        "Webshop lorcards.nl: HTTP Error 503: Service Unavailable"
+      ],
+      "domain": "lorcards.nl",
+      "ids": [
+        82
+      ],
+      "ms": 6472
+    },
+    {
+      "url": "https://www.lotana.be/nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "lotana.be",
+      "ids": [
+        84
+      ],
+      "ms": 15471
+    },
+    {
+      "url": "https://mabasso.com/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "mabasso.com",
+      "ids": [
+        240
+      ],
+      "ms": 5573
+    },
+    {
+      "url": "https://www.magicers.nl/home",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "magicers.nl",
+      "ids": [
+        20
+      ],
+      "ms": 20610
+    },
+    {
+      "url": "https://magictraders.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "magictraders.nl",
+      "ids": [
+        83
+      ],
+      "ms": 4643
+    },
+    {
+      "url": "https://www.magusgames.nl/winkel/nl/contact-opnemen",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "magusgames.nl",
+      "ids": [
+        141
+      ],
+      "ms": 10721
+    },
+    {
+      "url": "https://mandruasmagiccorner.eu/webshop/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "mandruasmagiccorner.eu",
+      "ids": [
+        92
+      ],
+      "ms": 14629
+    },
+    {
+      "url": "https://www.massamarkt.nl",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "massamarkt.nl",
+      "ids": [
+        126
+      ],
+      "ms": 9164
+    },
+    {
+      "url": "https://www.mediamarkt.nl/nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "mediamarkt.nl",
+      "ids": [
+        136
+      ],
+      "ms": 19702
+    },
+    {
+      "url": "https://meeplesbordspellen.nl/",
+      "status": "technische_fout",
+      "poging": true,
+      "eigen_site": false,
+      "fouten": [
+        "Webshop meeplesbordspellen.nl: HTTP Error 502: Bad Gateway"
+      ],
+      "domain": "meeplesbordspellen.nl",
+      "ids": [
+        177
+      ],
+      "ms": 7563
+    },
+    {
+      "url": "https://mijnspeeleiland.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "mijnspeeleiland.nl",
+      "ids": [
+        156
+      ],
+      "ms": 7468
+    },
+    {
+      "url": "https://mojocards.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "mojocards.nl",
+      "ids": [
+        121
+      ],
+      "ms": 3528
+    },
+    {
+      "url": "https://www.moxspellen.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "moxspellen.nl",
+      "ids": [
+        143
+      ],
+      "ms": 16108
+    },
+    {
+      "url": "https://namur.ludotrotter.be/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "namur.ludotrotter.be",
+      "ids": [
+        229
+      ],
+      "ms": 10321
+    },
+    {
+      "url": "https://www.nanis-kinderparadies.de/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "nanis-kinderparadies.de",
+      "ids": [
+        95
+      ],
+      "ms": 15485
+    },
+    {
+      "url": "https://www.nerdgeek.eu/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "nerdgeek.eu",
+      "ids": [
+        233
+      ],
+      "ms": 17440
+    },
+    {
+      "url": "https://neverland.be/home",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "neverland.be",
+      "ids": [
+        71
+      ],
+      "ms": 12490
+    },
+    {
+      "url": "https://nexusgames.be/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "fouten": [
+        "Webshop nexusgames.be: HTTP Error 404: Not Found"
+      ],
+      "domain": "nexusgames.be",
+      "ids": [
+        234
+      ],
+      "ms": 8526
+    },
+    {
+      "url": "https://ntradingcards.com/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "ntradingcards.com",
+      "ids": [
+        118
+      ],
+      "ms": 4310
+    },
+    {
+      "url": "https://www.oberonn.be/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "oberonn.be",
+      "ids": [
+        236
+      ],
+      "ms": 19809
+    },
+    {
+      "url": "https://orksendorks.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "orksendorks.nl",
+      "ids": [
+        145
+      ],
+      "ms": 7787
+    },
+    {
+      "url": "https://www.paaprika.nl/lorcana",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "paaprika.nl",
+      "ids": [
+        146
+      ],
+      "ms": 12558
+    },
+    {
+      "url": "https://www.paradisecardstcg.nl/playstore",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "paradisecardstcg.nl",
+      "ids": [
+        147
+      ],
+      "ms": 10649
+    },
+    {
+      "url": "https://pbcards.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "pbcards.nl",
+      "ids": [
+        54
+      ],
+      "ms": 7004
+    },
+    {
+      "url": "https://www.planethappy.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "planethappy.nl",
+      "ids": [
+        130
+      ],
+      "ms": 14512
+    },
+    {
+      "url": "https://www.playingcardshop.eu/",
+      "status": "technische_fout",
+      "poging": true,
+      "eigen_site": false,
+      "fouten": [
+        "Webshop playingcardshop.eu: HTTP Error 403: Forbidden",
+        "Webshop playingcardshop.eu: HTTP Error 403: Forbidden"
+      ],
+      "domain": "playingcardshop.eu",
+      "ids": [
+        113
+      ],
+      "ms": 12379
+    },
+    {
+      "url": "https://www.playourgames.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "playourgames.nl",
+      "ids": [
+        148
+      ],
+      "ms": 14214
+    },
+    {
+      "url": "https://poke-maat.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "poke-maat.nl",
+      "ids": [
+        149
+      ],
+      "ms": 8457
+    },
+    {
+      "url": "https://pokeca.nl/collections/disney-lorcana-tcg",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "pokeca.nl",
+      "ids": [
+        89
+      ],
+      "ms": 9473
+    },
+    {
+      "url": "https://pokefamily.nl/products/disney-lorcana-archazias-island-booster-box",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "pokefamily.nl",
+      "ids": [
+        150
+      ],
+      "ms": 9409
+    },
+    {
+      "url": "https://www.primera.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "primera.nl",
+      "ids": [
+        135
+      ],
+      "ms": 14820
+    },
+    {
+      "url": "https://prizecards.nl/",
+      "status": "technische_fout",
+      "poging": true,
+      "eigen_site": false,
+      "fouten": [
+        "Webshop prizecards.nl: HTTP Error 503: Service Unavailable"
+      ],
+      "domain": "prizecards.nl",
+      "ids": [
+        184
+      ],
+      "ms": 6591
+    },
+    {
+      "url": "https://www.purperendraak.nl/webshop/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "purperendraak.nl",
+      "ids": [
+        151
+      ],
+      "ms": 19942
+    },
+    {
+      "url": "https://rarecards.nl/en",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "rarecards.nl",
+      "ids": [
+        108
+      ],
+      "ms": 9046
+    },
+    {
+      "url": "https://www.renexx.nl/nl/trading-card-games/disney-lorcana/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "renexx.nl",
+      "ids": [
+        152
+      ],
+      "ms": 10870
+    },
+    {
+      "url": "https://shibetcg.com/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "shibetcg.com",
+      "ids": [
+        153
+      ],
+      "ms": 14388
+    },
+    {
+      "url": "https://www.shoguntcg.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "shoguntcg.nl",
+      "ids": [
+        97
+      ],
+      "ms": 12276
+    },
+    {
+      "url": "https://shop-funtainment.de/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "shop-funtainment.de",
+      "ids": [
+        244
+      ],
+      "ms": 13781
+    },
+    {
+      "url": "https://shop.magicfranco.be/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "shop.magicfranco.be",
+      "ids": [
+        231
+      ],
+      "ms": 11192
+    },
+    {
+      "url": "https://www.shopfriendsfoes.nl/shop-online/tcg/disney-lorcana",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "shopfriendsfoes.nl",
+      "ids": [
+        0
+      ],
+      "ms": 12759
+    },
+    {
+      "url": "https://side7.nl/collections/disney-lorcana",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "side7.nl",
+      "ids": [
+        154
+      ],
+      "ms": 10051
+    },
+    {
+      "url": "https://www.smythstoys.com/nl/nl-nl/speelgoed/actiespeelgoed/trading-cards/c/SM15010209",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "smythstoys.com",
+      "ids": [
+        127
+      ],
+      "ms": 12739
+    },
+    {
+      "url": "https://www.speedytoys.nl/trading-card-games/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "speedytoys.nl",
+      "ids": [
+        155
+      ],
+      "ms": 17773
+    },
+    {
+      "url": "https://www.speelgoedbezorgd.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "speelgoedbezorgd.nl",
+      "ids": [
+        119
+      ],
+      "ms": 16718
+    },
+    {
+      "url": "https://www.speelkaartenwinkel.nl/",
+      "status": "technische_fout",
+      "poging": true,
+      "eigen_site": false,
+      "fouten": [
+        "Webshop speelkaartenwinkel.nl: HTTP Error 403: Forbidden",
+        "Webshop speelkaartenwinkel.nl: HTTP Error 403: Forbidden"
+      ],
+      "domain": "speelkaartenwinkel.nl",
+      "ids": [
+        111
+      ],
+      "ms": 9079
+    },
+    {
+      "url": "https://speldorado.com/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "speldorado.com",
+      "ids": [
+        90
+      ],
+      "ms": 4596
+    },
+    {
+      "url": "https://spelenmeer.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "spelenmeer.nl",
+      "ids": [
+        157
+      ],
+      "ms": 15568
+    },
+    {
+      "url": "https://www.spelfanaat.be/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "spelfanaat.be",
+      "ids": [
+        66
+      ],
+      "ms": 14686
+    },
+    {
+      "url": "https://spelkwartier.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "spelkwartier.nl",
+      "ids": [
+        158
+      ],
+      "ms": 4716
+    },
+    {
+      "url": "https://www.spellcast.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "spellcast.nl",
+      "ids": [
+        43
+      ],
+      "ms": 13394
+    },
+    {
+      "url": "https://www.spellekijn.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "spellekijn.nl",
+      "ids": [
+        44
+      ],
+      "ms": 19681
+    },
+    {
+      "url": "https://spellen-direct.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "spellen-direct.nl",
+      "ids": [
+        172
+      ],
+      "ms": 11518
+    },
+    {
+      "url": "https://www.spellenhuis.nl/trading-cards/lorcana/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "spellenhuis.nl",
+      "ids": [
+        6,
+        182
+      ],
+      "ms": 12571
+    },
+    {
+      "url": "https://spellenpoort.com/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "spellenpoort.com",
+      "ids": [
+        45
+      ],
+      "ms": 5038
+    },
+    {
+      "url": "https://www.spellenrijk.nl/disney-lorcana",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "spellenrijk.nl",
+      "ids": [
+        3
+      ],
+      "ms": 15795
+    },
+    {
+      "url": "https://spellenvariant.nl/",
+      "status": "technische_fout",
+      "poging": true,
+      "eigen_site": false,
+      "fouten": [
+        "Browsercontrole"
+      ],
+      "domain": "spellenvariant.nl",
+      "ids": [
+        106
+      ],
+      "ms": 6012
+    },
+    {
+      "url": "https://www.spellenwinkel.nl/nl-NL/c/disney-lorcana-tcg/1000585",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "spellenwinkel.nl",
+      "ids": [
+        46
+      ],
+      "ms": 10806
+    },
+    {
+      "url": "https://spelmagazijn.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "fouten": [
+        "Webshop spelmagazijn.nl: HTTP Error 503: Service Unavailable"
+      ],
+      "domain": "spelmagazijn.nl",
+      "ids": [
+        53
+      ],
+      "ms": 10883
+    },
+    {
+      "url": "https://spelschuur.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "spelschuur.nl",
+      "ids": [
+        174
+      ],
+      "ms": 10221
+    },
+    {
+      "url": "https://spelshop.be/",
+      "status": "technische_fout",
+      "poging": true,
+      "eigen_site": false,
+      "fouten": [
+        "Webshop spelshop.be: HTTP Error 502: Bad Gateway",
+        "Webshop spelshop.be: HTTP Error 502: Bad Gateway"
+      ],
+      "domain": "spelshop.be",
+      "ids": [
+        72
+      ],
+      "ms": 12182
+    },
+    {
+      "url": "https://www.spelspul.nl/nl/343-spel",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "spelspul.nl",
+      "ids": [
+        47
+      ],
+      "ms": 13501
+    },
+    {
+      "url": "https://www.spiele-riese.de/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "spiele-riese.de",
+      "ids": [
+        115
+      ],
+      "ms": 12781
+    },
+    {
+      "url": "https://www.spieletastisch.de/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "spieletastisch.de",
+      "ids": [
+        246
+      ],
+      "ms": 13044
+    },
+    {
+      "url": "https://stacks.be/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "stacks.be",
+      "ids": [
+        73
+      ],
+      "ms": 4670
+    },
+    {
+      "url": "https://startspeler.com/",
+      "status": "technische_fout",
+      "poging": true,
+      "eigen_site": false,
+      "fouten": [
+        "Browsercontrole",
+        "Browsercontrole"
+      ],
+      "domain": "startspeler.com",
+      "ids": [
+        74
+      ],
+      "ms": 7936
+    },
+    {
+      "url": "https://supertcg.be/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "supertcg.be",
+      "ids": [
+        75
+      ],
+      "ms": 11635
+    },
+    {
+      "url": "https://tabletopkingdom.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "tabletopkingdom.nl",
+      "ids": [
+        5,
+        180,
+        181
+      ],
+      "ms": 12031
+    },
+    {
+      "url": "https://tawagold.store/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "tawagold.store",
+      "ids": [
+        109
+      ],
+      "ms": 6401
+    },
+    {
+      "url": "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/",
+      "status": "binnenkort",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "domain": "tbhstore.eu",
+      "ids": [
+        8
+      ],
+      "ms": 6698
+    },
+    {
+      "url": "https://tcg-ground.com/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "tcg-ground.com",
+      "ids": [
+        49
+      ],
+      "ms": 10968
+    },
+    {
+      "url": "https://www.tcgcenter.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "fouten": [
+        "Webshop tcgcenter.nl: HTTP Error 404: Not Found"
+      ],
+      "domain": "tcgcenter.nl",
+      "ids": [
+        160
+      ],
+      "ms": 18219
+    },
+    {
+      "url": "https://www.tcgfamily.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "tcgfamily.nl",
+      "ids": [
+        50
+      ],
+      "ms": 16601
+    },
+    {
+      "url": "https://tcgfanz.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "tcgfanz.nl",
+      "ids": [
+        48
+      ],
+      "ms": 7128
+    },
+    {
+      "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+      "status": "binnenkort",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "domain": "tcggeek.nl",
+      "ids": [
+        173
+      ],
+      "ms": 8531
+    },
+    {
+      "url": "https://tcglegends.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "tcglegends.nl",
+      "ids": [
+        110
+      ],
+      "ms": 4115
+    },
+    {
+      "url": "https://www.tcgshop.eu/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "tcgshop.eu",
+      "ids": [
+        76
+      ],
+      "ms": 9956
+    },
+    {
+      "url": "https://www.tcgshoppers.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "tcgshoppers.nl",
+      "ids": [
+        107
+      ],
+      "ms": 15918
+    },
+    {
+      "url": "https://tcgworld.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "tcgworld.nl",
+      "ids": [
+        99
+      ],
+      "ms": 5008
+    },
+    {
+      "url": "https://www.thegreatilluminary.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "thegreatilluminary.nl",
+      "ids": [
+        12
+      ],
+      "ms": 13300
+    },
+    {
+      "url": "https://thehappyhalfling.com/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "thehappyhalfling.com",
+      "ids": [
+        52
+      ],
+      "ms": 5521
+    },
+    {
+      "url": "https://www.titangames.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "titangames.nl",
+      "ids": [
+        159
+      ],
+      "ms": 17067
+    },
+    {
+      "url": "https://www.top1toys.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "top1toys.nl",
+      "ids": [
+        128
+      ],
+      "ms": 22984
+    },
+    {
+      "url": "https://tote-mo.nl/",
+      "status": "technische_fout",
+      "poging": true,
+      "eigen_site": false,
+      "fouten": [
+        "Webshop tote-mo.nl: HTTP Error 503: Service Unavailable"
+      ],
+      "domain": "tote-mo.nl",
+      "ids": [
+        91
+      ],
+      "ms": 4274
+    },
+    {
+      "url": "https://toychamp.nl/",
+      "status": "technische_fout",
+      "poging": true,
+      "eigen_site": false,
+      "fouten": [
+        "Webshop toychamp.nl: Unsafe redirect blocked before request"
+      ],
+      "domain": "toychamp.nl",
+      "ids": [
+        123
+      ],
+      "ms": 6363
+    },
+    {
+      "url": "https://www.toysplanets.be/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "toysplanets.be",
+      "ids": [
+        243
+      ],
+      "ms": 10612
+    },
+    {
+      "url": "https://tradingcardgamestore.com/into-the-inkdark/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "tradingcardgamestore.com",
+      "ids": [
+        77
+      ],
+      "ms": 11791
+    },
+    {
+      "url": "https://www.tradingcardgenie.com/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "tradingcardgenie.com",
+      "ids": [
+        161
+      ],
+      "ms": 18455
+    },
+    {
+      "url": "https://tspeelkot.be/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "tspeelkot.be",
+      "ids": [
+        58
+      ],
+      "ms": 6464
+    },
+    {
+      "url": "https://www.tspelgeweld.be/nl",
+      "status": "technische_fout",
+      "poging": true,
+      "eigen_site": false,
+      "fouten": [
+        "Webshop tspelgeweld.be: HTTP Error 403: Forbidden",
+        "Webshop tspelgeweld.be: HTTP Error 403: Forbidden"
+      ],
+      "domain": "tspelgeweld.be",
+      "ids": [
+        59
+      ],
+      "ms": 12182
+    },
+    {
+      "url": "https://urbancardhouse.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "urbancardhouse.nl",
+      "ids": [
+        162
+      ],
+      "ms": 4544
+    },
+    {
+      "url": "https://www.valhallaboardgames.nl/en/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "valhallaboardgames.nl",
+      "ids": [
+        163
+      ],
+      "ms": 12990
+    },
+    {
+      "url": "https://vendettaspellencentrum.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "vendettaspellencentrum.nl",
+      "ids": [
+        164
+      ],
+      "ms": 5965
+    },
+    {
+      "url": "https://vividnerd.nl/blogs/news/aangekondigd-disney-lorcana-set-15-into-the-inkdark",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "vividnerd.nl",
+      "ids": [
+        112
+      ],
+      "ms": 12547
+    },
+    {
+      "url": "https://web.outpost.be/nl/lorcana/sealed",
+      "status": "technische_fout",
+      "poging": true,
+      "eigen_site": false,
+      "fouten": [
+        "Webshop web.outpost.be: HTTP Error 403: Forbidden",
+        "Webshop web.outpost.be: HTTP Error 403: Forbidden"
+      ],
+      "domain": "web.outpost.be",
+      "ids": [
+        238,
+        241,
+        70
+      ],
+      "ms": 9557
+    },
+    {
+      "url": "https://webshop.gamevault.be/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "webshop.gamevault.be",
+      "ids": [
+        69
+      ],
+      "ms": 10090
+    },
+    {
+      "url": "https://welpietoys.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "welpietoys.nl",
+      "ids": [
+        165
+      ],
+      "ms": 13918
+    },
+    {
+      "url": "https://whiterabbit-cgs.de/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "whiterabbit-cgs.de",
+      "ids": [
+        57
+      ],
+      "ms": 5210
+    },
+    {
+      "url": "https://www.wildcards.be/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "wildcards.be",
+      "ids": [
+        239
+      ],
+      "ms": 14685
+    },
+    {
+      "url": "https://x-comics.de/",
+      "status": "technische_fout",
+      "poging": true,
+      "eigen_site": false,
+      "fouten": [
+        "Webshop x-comics.de: HTTP Error 403: Forbidden"
+      ],
+      "domain": "x-comics.de",
+      "ids": [
+        247
+      ],
+      "ms": 7048
+    },
+    {
+      "url": "https://www.y3cardpulls.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "y3cardpulls.nl",
+      "ids": [
+        98
+      ],
+      "ms": 12141
+    },
+    {
+      "url": "https://yu-gi-wang.nl/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "domain": "yu-gi-wang.nl",
+      "ids": [
+        166
+      ],
+      "ms": 5292
+    }
+  ],
+  "api_observations": [
+    {
+      "source": "CardCosmos Shopify detail",
+      "url": "https://cardcosmos.de/products/disney-lorcana-into-the-inkdark-collector-booster-box-englisch.js",
+      "http_status": 200,
+      "matching_products": [
+        {
+          "title": "Disney Lorcana - Into the Inkdark Collector Booster Box - EN",
+          "available": false,
+          "variants": [
+            {
+              "available": false,
+              "barcode": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "Feenturm Shopify detail",
+      "url": "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1.js",
+      "http_status": 200,
+      "matching_products": [
+        {
+          "title": "Disney Lorcana TCG - Into the Inkdark - Collector Booster Display (12 Booster) - EN",
+          "available": false,
+          "variants": [
+            {
+              "available": false,
+              "barcode": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "Card Knights Shopify detail",
+      "url": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng.js",
+      "http_status": 200,
+      "matching_products": [
+        {
+          "title": "Disney Lorcana: Into the Inkdark – Collector Booster Display (ENG)",
+          "available": false,
+          "variants": [
+            {
+              "available": false,
+              "barcode": "4005555051169"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "TCG GEEK WooCommerce",
+      "url": "https://tcggeek.nl/wp-json/wc/store/v1/products?search=Into+the+Inkdark&per_page=20",
+      "http_status": 200,
+      "matching_products": [
+        {
+          "name": "Disney Lorcana Into the Inkdark Collector Booster Box",
+          "permalink": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+          "is_in_stock": false,
+          "is_purchasable": false,
+          "is_on_backorder": false
+        }
+      ]
+    },
+    {
+      "source": "Keepseven WooCommerce",
+      "url": "https://keepseven.de/wp-json/wc/store/v1/products?search=Into+the+Inkdark&per_page=20",
+      "http_status": 200,
+      "matching_products": [
+        {
+          "name": "Disney Lorcana Into the Inkdark Collector Display (12 Boosters) Englisch",
+          "permalink": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+          "is_in_stock": false,
+          "is_purchasable": true,
+          "is_on_backorder": false
+        }
+      ]
+    }
+  ],
+  "detection_by_method": {
+    "merchant_http_exact": 6,
+    "api_endpoints_attempted": 5,
+    "api_endpoints_reached": 5,
+    "api_matching_listings": 5,
+    "browser_routes_attempted": 6,
+    "browser_pages_observed": 5,
+    "browser_active_order_buttons": 0,
+    "additional_eligible_listings_from_public_search": 0
+  },
+  "browser_observations": [
+    {
+      "id": 7,
+      "requested_url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+      "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+      "http_status": "binnenkort",
+      "browser_observed": true,
+      "status": "binnenkort",
+      "active_order_button": false
+    },
+    {
+      "id": 55,
+      "requested_url": "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1",
+      "url": "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1",
+      "http_status": "uitverkocht",
+      "browser_observed": true,
+      "status": "uitverkocht",
+      "active_order_button": false
+    },
+    {
+      "id": 8,
+      "requested_url": "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/",
+      "url": "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/#description",
+      "http_status": "binnenkort",
+      "browser_observed": true,
+      "status": "binnenkort",
+      "active_order_button": false
+    },
+    {
+      "id": 9,
+      "requested_url": "https://cardcosmos.de/products/disney-lorcana-into-the-inkdark-collector-booster-box-englisch",
+      "url": "https://cardcosmos.de/products/disney-lorcana-into-the-inkdark-collector-booster-box-englisch",
+      "http_status": "binnenkort",
+      "browser_observed": true,
+      "status": "binnenkort",
+      "active_order_button": false
+    },
+    {
+      "id": 168,
+      "requested_url": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng",
+      "url": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng",
+      "http_status": "uitverkocht",
+      "browser_observed": true,
+      "status": "uitverkocht",
+      "active_order_button": false
+    },
+    {
+      "id": 173,
+      "requested_url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+      "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+      "http_status": "technische_fout",
+      "browser_observed": false,
+      "status": "technische_fout",
+      "active_order_button": null
+    }
+  ]
+}

@@ -394,7 +394,7 @@
       "priority": "P0",
       "title": "Alternative routes",
       "status": "in_progress",
-      "progress": "Twelve source-backed category or shop routes recorded. One previously blocked, already catalogued exact Feenturm listing is now scanable; further merchant-specific routes remain open."
+      "progress": "Two P0 merchant migrations were confirmed through real redirects and the new operators' official sites. Three category routes were added. Three of eight prior failed P0 hosts recovered, including Dobbel & Dwars without a URL change; five still fail direct observation."
     },
     {
       "id": "DB-04",
@@ -644,12 +644,6 @@
       "status": "open"
     },
     {
-      "id": "KPI-06",
-      "priority": "P1",
-      "title": "Measure detection by API and search method",
-      "status": "open"
-    },
-    {
       "id": "OP-13",
       "priority": "P0",
       "title": "Assess five candidate stores for P0",
@@ -660,7 +654,7 @@
       "priority": "P0",
       "title": "Resolve missing webshop domains",
       "status": "in_progress",
-      "progress": "Six previously empty merchant domains verified and added. 27 records remain without a confirmed merchant domain."
+      "progress": "Two additional verified shop domains linked to Boom’s BD and CTRL HUB’s documented webshop partner. The number of unconfirmed domains fell from 27 to 25; Station 11 remains unresolved."
     },
     {
       "id": "DB-08",
@@ -1193,12 +1187,21 @@
       "progress": "All 20 event records are linked to unique store records and verified against official completed event pages with public ranked results.",
       "batch": "005Q",
       "commit": "cda07cf3738aa544f5aedccff92448f40dd68606"
+    },
+    {
+      "id": "KPI-06",
+      "priority": "P1",
+      "title": "Measure detection by API and search method",
+      "status": "completed",
+      "batch": "005U",
+      "progress": "Captured the method comparison and raw evidence for direct HTTP, five public merchant APIs, six browser probes and public product search. No qualifying stock signal was found.",
+      "commit": "acdcc6d6e5aedea78154798044b0b16fc706b5ea"
     }
   ],
   "next_batch": [
     "DB-03",
     "DB-07",
-    "KPI-06"
+    "DB-09"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -4373,13 +4376,141 @@
     },
     {
       "batch": "005U",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "DB-03",
         "DB-07",
         "KPI-06"
       ],
       "planned": "Diagnose failed P0 merchant checks, verify alternate direct or catalog routes and additional domains, and compare coverage and exact confirmed listings with the 005T round using the same reporting denominators. Keep read-only controls and the separate hourly optimization paused.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-29",
+      "commits": [
+        "acdcc6d6e5aedea78154798044b0b16fc706b5ea"
+      ],
+      "database": {
+        "rows": 220,
+        "p0_ids": 59,
+        "changed_records": 7,
+        "missing_domains_before": 27,
+        "missing_domains_after": 25,
+        "sha256": "743e6b8e1918b738bf6172634eaeded98a85c73f0ceede035d25ead110fd7c5c",
+        "verified_route_changes": {
+          "21": {
+            "zoekroute_webshop": "https://bumblebeez.nl/product-categorie/tcg-trading-card-games/disney-lorcana/"
+          },
+          "25": {
+            "domein": "cardculture.com",
+            "domein_bron": "https://cardculture.com/pages/contact",
+            "webshop_id": "WEB-cardculture.com",
+            "zoekroute_webshop": "https://cardculture.com/en-gb/collections/gaming"
+          },
+          "42": {
+            "domein": "labyrinth.shop",
+            "domein_bron": "https://labyrinth.shop/vestiging/tilburg/",
+            "webshop_id": "WEB-labyrinth.shop",
+            "zoekroute_webshop": "https://labyrinth.shop/releases/set-15-into-the-inkdark-retail-release/"
+          },
+          "72": {
+            "zoekroute_webshop": "https://www.spelshop.be/nl/lorcana",
+            "verzending_nederland": "ja",
+            "verzendclassificatie": "NL_bevestigd"
+          },
+          "74": {
+            "zoekroute_webshop": "https://startspeler.com/trading-card-games/overig/disney-lorcana.html"
+          },
+          "201": {
+            "domein": "boomsbd.com",
+            "domein_bron": "https://www.boomsbd.com/page/cgv",
+            "webshop_id": "WEB-boomsbd.com",
+            "zoekroute_webshop": "https://www.boomsbd.com/"
+          },
+          "206": {
+            "domein": "gamegear.be",
+            "domein_bron": "https://www.gamegear.be/en/ctrl-hub-zottegem",
+            "webshop_id": "WEB-gamegear.be",
+            "zoekroute_webshop": "https://www.gamegear.be/en/shop/category/tcg-tcg-disney-lorcana-386"
+          }
+        }
+      },
+      "coverage": {
+        "unique_domains_attempted": 187,
+        "unique_domains_reached": 168,
+        "unique_domains_with_verified_product": 6,
+        "unique_domains_with_order_signal": 0,
+        "p0_unique_domains_attempted": 53,
+        "p0_unique_domains_reached": 48,
+        "store_ids_with_attempted_domain": 196,
+        "store_ids_without_http_route": 23,
+        "median_shop_ms": 10870,
+        "p95_shop_ms": 19681,
+        "status_counts": {
+          "onbekend": 162,
+          "technische_fout": 19,
+          "uitverkocht": 2,
+          "binnenkort": 4
+        },
+        "baseline": {
+          "unique_domains_attempted": 185,
+          "unique_domains_reached": 163,
+          "unique_domains_with_verified_product": 6,
+          "unique_domains_with_order_signal": 0,
+          "p0_unique_domains_attempted": 53,
+          "p0_unique_domains_reached": 45,
+          "store_ids_with_attempted_domain": 194,
+          "store_ids_without_http_route": 25,
+          "median_shop_ms": 9784,
+          "p95_shop_ms": 17978,
+          "status_counts": {
+            "onbekend": 157,
+            "technische_fout": 22,
+            "uitverkocht": 2,
+            "binnenkort": 4
+          }
+        },
+        "evidence_path": "runs/2026-11-29-batch-005u-coverage.json"
+      },
+      "method_comparison": {
+        "merchant_http_exact": 6,
+        "api_endpoints_attempted": 5,
+        "api_endpoints_reached": 5,
+        "api_matching_listings": 5,
+        "browser_routes_attempted": 6,
+        "browser_pages_observed": 5,
+        "browser_active_order_buttons": 0,
+        "additional_eligible_listings_from_public_search": 0
+      },
+      "shipping_evidence": [
+        {
+          "id": 72,
+          "url": "https://www.spelshop.be/nl/content/verzendkosten",
+          "nl_shipping": true,
+          "ideal_wero": "unverified"
+        }
+      ],
+      "announcement_only": [
+        {
+          "id": 42,
+          "url": "https://labyrinth.shop/releases/set-15-into-the-inkdark-retail-release/"
+        }
+      ],
+      "ci": {
+        "run": 46296385864,
+        "jobs_passed": 6,
+        "offline_tests": 98,
+        "snapshot_byte_comparison": "passed"
+      },
+      "limitations": "Five P0 hosts still had technical errors. TCG GEEK was verified in direct HTTP and WooCommerce but remained unreachable in the CI browser. The elapsed HTTP durations do not measure purchase or notification latency."
+    },
+    {
+      "batch": "005V",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DB-03",
+        "DB-07",
+        "DB-09"
+      ],
+      "planned": "Investigate the five remaining unreachable P0 storefronts using official sources and verified alternative public routes, resolve more missing webshop domains, verify Dutch delivery and iDEAL/Wero for exact listing candidates, and report comparable coverage and backlog counts.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ]
