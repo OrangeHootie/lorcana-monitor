@@ -375,7 +375,7 @@
       "priority": "P0",
       "title": "Checkout without purchase",
       "status": "in_progress",
-      "progress": "Public product pages and advertised payment methods checked without changing cart or checkout state. Product-specific checkout confirmation remains open while no qualifying listing is orderable."
+      "progress": "Public order-button checks extended to Keepseven and Feenturm. Product-specific shipping and iDEAL/Wero remain unconfirmed at those two shops. No cart or checkout state changed."
     },
     {
       "id": "DB-01",
@@ -393,7 +393,8 @@
       "id": "DB-03",
       "priority": "P0",
       "title": "Alternative routes",
-      "status": "open"
+      "status": "in_progress",
+      "progress": "Twelve source-backed category or shop routes recorded. One previously blocked, already catalogued exact Feenturm listing is now scanable; further merchant-specific routes remain open."
     },
     {
       "id": "DB-04",
@@ -657,7 +658,8 @@
       "id": "DB-07",
       "priority": "P0",
       "title": "Resolve missing webshop domains",
-      "status": "open"
+      "status": "in_progress",
+      "progress": "Twelve previously empty official domains verified and recorded. Thirty-eight database rows still have no confirmed merchant domain; disambiguate them without treating directories as shops."
     },
     {
       "id": "DB-08",
@@ -1193,8 +1195,8 @@
     }
   ],
   "next_batch": [
-    "DB-03",
     "DB-07",
+    "DB-09",
     "ID-08"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
@@ -3307,13 +3309,461 @@
     },
     {
       "batch": "005R",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "DB-03",
         "DB-07",
         "ID-08"
       ],
       "planned": "Find and validate direct product or search routes for inconclusive stores, resolve missing merchant domains using official sources, and repeat public order-button and shipping/payment checks on new exact product listings.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-29",
+      "commits": [
+        "d97fcb770a925549819a0f6c7a0b9264b55672cf"
+      ],
+      "database": {
+        "records": 220,
+        "p0_ids": 59,
+        "rows_updated": 17,
+        "missing_domains_before": 50,
+        "missing_domains_after": 38,
+        "confirmed_domains_added": 12,
+        "category_and_shop_routes_updated": 12,
+        "sha256": "56cbe8f1c23fb8c24c6876525208628f44fb84f0dff285fe2521a78700879ad9"
+      },
+      "sources": [
+        {
+          "id": 0,
+          "official_domain_source": null,
+          "shop_or_category_route": "https://www.shopfriendsfoes.nl/shop-online/tcg/disney-lorcana"
+        },
+        {
+          "id": 3,
+          "official_domain_source": null,
+          "shop_or_category_route": "https://www.spellenrijk.nl/disney-lorcana"
+        },
+        {
+          "id": 36,
+          "official_domain_source": null,
+          "shop_or_category_route": "https://games-greetings.nl/product-categorie/disney-lorcana/into-the-inkdark/"
+        },
+        {
+          "id": 55,
+          "official_domain_source": null,
+          "shop_or_category_route": "https://feenturm.de/collections/disney-lorcana-in-die-dunkeltinte-into-the-inkdark"
+        },
+        {
+          "id": 75,
+          "official_domain_source": "https://www.supertcg.be/",
+          "shop_or_category_route": "https://www.supertcg.be/shop"
+        },
+        {
+          "id": 77,
+          "official_domain_source": null,
+          "shop_or_category_route": "https://tradingcardgamestore.com/into-the-inkdark/"
+        },
+        {
+          "id": 120,
+          "official_domain_source": "https://fusionforce.nl/",
+          "shop_or_category_route": "https://fusionforce.nl/lorcana-producten-kopen/"
+        },
+        {
+          "id": 127,
+          "official_domain_source": "https://www.smythstoys.com/nl/nl-nl/vind-een-winkel",
+          "shop_or_category_route": "https://www.smythstoys.com/nl/nl-nl/speelgoed/actiespeelgoed/trading-cards/c/SM15010209"
+        },
+        {
+          "id": 137,
+          "official_domain_source": "https://www.boekhandelbroekhuis.nl/onze-winkels/hengelo",
+          "shop_or_category_route": null
+        },
+        {
+          "id": 138,
+          "official_domain_source": "https://www.craf10.nl/",
+          "shop_or_category_route": null
+        },
+        {
+          "id": 150,
+          "official_domain_source": "https://pokefamily.nl/pages/onze-winkel",
+          "shop_or_category_route": null
+        },
+        {
+          "id": 152,
+          "official_domain_source": "https://www.renexx.nl/nl/trading-card-games/disney-lorcana/",
+          "shop_or_category_route": "https://www.renexx.nl/nl/trading-card-games/disney-lorcana/"
+        },
+        {
+          "id": 154,
+          "official_domain_source": "https://side7.nl/",
+          "shop_or_category_route": "https://side7.nl/collections/disney-lorcana"
+        },
+        {
+          "id": 159,
+          "official_domain_source": "https://www.titangames.nl/",
+          "shop_or_category_route": null
+        },
+        {
+          "id": 164,
+          "official_domain_source": "https://vendettaspellencentrum.nl/",
+          "shop_or_category_route": null
+        },
+        {
+          "id": 215,
+          "official_domain_source": "https://www.hiroshop.be/fysieke-winkel/",
+          "shop_or_category_route": "https://www.hiroshop.be/product-category/trading-cards/disney-lorcana/"
+        },
+        {
+          "id": 216,
+          "official_domain_source": "https://www.koffie-spel.be/",
+          "shop_or_category_route": "https://www.koffie-spel.be/product-categorie/tcg/lorcana/"
+        }
+      ],
+      "http_observations": [
+        {
+          "id": 127,
+          "url": "https://www.smythstoys.com/nl/nl-nl/",
+          "final": "https://www.smythstoys.com/nl/nl-nl/",
+          "exact_title": false,
+          "pack_count": false,
+          "english": false,
+          "availability": [],
+          "waitlist": false
+        },
+        {
+          "id": 3,
+          "url": "https://www.spellenrijk.nl/disney-lorcana",
+          "final": "https://www.spellenrijk.nl/disney-lorcana",
+          "exact_title": false,
+          "pack_count": false,
+          "english": true,
+          "availability": [],
+          "waitlist": false
+        },
+        {
+          "id": 77,
+          "url": "https://tradingcardgamestore.com/into-the-inkdark/",
+          "final": "https://tradingcardgamestore.com/into-the-inkdark/",
+          "exact_title": false,
+          "pack_count": false,
+          "english": true,
+          "availability": [],
+          "waitlist": true
+        },
+        {
+          "id": 215,
+          "url": "https://www.hiroshop.be/fysieke-winkel/",
+          "final": "https://www.hiroshop.be/fysieke-winkel/",
+          "exact_title": false,
+          "pack_count": false,
+          "english": true,
+          "availability": [],
+          "waitlist": false
+        },
+        {
+          "id": 120,
+          "url": "https://fusionforce.nl/",
+          "error": "HTTP Error 502: Bad Gateway"
+        },
+        {
+          "id": 137,
+          "url": "https://www.boekhandelbroekhuis.nl/onze-winkels/hengelo",
+          "final": "https://www.boekhandelbroekhuis.nl/onze-winkels/hengelo",
+          "exact_title": false,
+          "pack_count": false,
+          "english": true,
+          "availability": [],
+          "waitlist": false
+        },
+        {
+          "id": 154,
+          "url": "https://side7.nl/collections/disney-lorcana",
+          "final": "https://side7.nl/collections/disney-lorcana",
+          "exact_title": false,
+          "pack_count": false,
+          "english": false,
+          "availability": [],
+          "waitlist": false
+        },
+        {
+          "id": 0,
+          "url": "https://www.shopfriendsfoes.nl/shop-online/tcg/disney-lorcana",
+          "final": "https://www.shopfriendsfoes.nl/shop-online/tcg/disney-lorcana",
+          "exact_title": false,
+          "pack_count": false,
+          "english": true,
+          "availability": [],
+          "waitlist": false
+        },
+        {
+          "id": 216,
+          "url": "https://www.koffie-spel.be/",
+          "final": "https://www.koffie-spel.be/",
+          "exact_title": false,
+          "pack_count": false,
+          "english": true,
+          "availability": [],
+          "waitlist": false
+        },
+        {
+          "id": 36,
+          "url": "https://games-greetings.nl/product-categorie/disney-lorcana/into-the-inkdark/",
+          "final": "https://games-greetings.nl/product-categorie/disney-lorcana/into-the-inkdark/",
+          "exact_title": false,
+          "pack_count": false,
+          "english": true,
+          "availability": [],
+          "waitlist": false
+        },
+        {
+          "id": 138,
+          "url": "https://www.craf10.nl/",
+          "final": "https://www.craf10.nl/",
+          "exact_title": false,
+          "pack_count": false,
+          "english": true,
+          "availability": [],
+          "waitlist": false
+        },
+        {
+          "id": 75,
+          "url": "https://www.supertcg.be/shop",
+          "final": "https://www.supertcg.be/shop",
+          "exact_title": false,
+          "pack_count": false,
+          "english": true,
+          "availability": [],
+          "waitlist": false
+        },
+        {
+          "id": 9,
+          "url": "https://cardcosmos.de/products/disney-lorcana-into-the-inkdark-collector-booster-box-englisch",
+          "final": "https://cardcosmos.de/products/disney-lorcana-into-the-inkdark-collector-booster-box-englisch",
+          "exact_title": true,
+          "pack_count": true,
+          "english": true,
+          "availability": [
+            "http://schema.org/OutOfStock"
+          ],
+          "waitlist": false
+        },
+        {
+          "id": 7,
+          "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+          "final": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+          "exact_title": true,
+          "pack_count": true,
+          "english": true,
+          "availability": [
+            "outofstock"
+          ],
+          "waitlist": true
+        },
+        {
+          "id": 159,
+          "url": "https://www.titangames.nl/",
+          "final": "https://www.titangames.nl/",
+          "exact_title": false,
+          "pack_count": false,
+          "english": true,
+          "availability": [],
+          "waitlist": false
+        },
+        {
+          "id": 8,
+          "url": "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/",
+          "final": "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/",
+          "exact_title": true,
+          "pack_count": true,
+          "english": true,
+          "availability": [],
+          "waitlist": false
+        },
+        {
+          "id": 173,
+          "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+          "final": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+          "exact_title": true,
+          "pack_count": true,
+          "english": true,
+          "availability": [],
+          "waitlist": false
+        },
+        {
+          "id": 168,
+          "url": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng",
+          "final": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng",
+          "exact_title": true,
+          "pack_count": true,
+          "english": true,
+          "availability": [
+            "http://schema.org/OutOfStock"
+          ],
+          "waitlist": false
+        }
+      ],
+      "merchant_category_recheck": [
+        {
+          "id": 0,
+          "url": "https://www.shopfriendsfoes.nl/shop-online/tcg/disney-lorcana",
+          "usable_title": true,
+          "exact_links": []
+        },
+        {
+          "id": 3,
+          "url": "https://www.spellenrijk.nl/disney-lorcana",
+          "usable_title": true,
+          "exact_links": []
+        },
+        {
+          "id": 36,
+          "url": "https://games-greetings.nl/product-categorie/disney-lorcana/into-the-inkdark/",
+          "usable_title": true,
+          "exact_links": []
+        },
+        {
+          "id": 77,
+          "url": "https://tradingcardgamestore.com/into-the-inkdark/",
+          "usable_title": true,
+          "exact_links": []
+        },
+        {
+          "id": 120,
+          "url": "https://fusionforce.nl/lorcana-producten-kopen/",
+          "error": "HTTP Error 502: Bad Gateway",
+          "usable_title": false
+        },
+        {
+          "id": 127,
+          "url": "https://www.smythstoys.com/nl/nl-nl/speelgoed/actiespeelgoed/trading-cards/c/SM15010209",
+          "usable_title": false,
+          "exact_links": []
+        },
+        {
+          "id": 152,
+          "url": "https://www.renexx.nl/nl/",
+          "usable_title": true,
+          "exact_links": []
+        },
+        {
+          "id": 154,
+          "url": "https://side7.nl/collections/disney-lorcana",
+          "usable_title": true,
+          "exact_links": []
+        },
+        {
+          "id": 215,
+          "url": "https://www.hiroshop.be/product-category/trading-cards/disney-lorcana/",
+          "usable_title": true,
+          "exact_links": []
+        },
+        {
+          "id": 216,
+          "url": "https://www.koffie-spel.be/product-categorie/tcg/lorcana/",
+          "usable_title": true,
+          "exact_links": []
+        }
+      ],
+      "feenturm": {
+        "id": 55,
+        "product_url": "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1",
+        "observed_status": "uitverkocht",
+        "listed_price_eur": 419.88,
+        "packs": 12,
+        "language": "English",
+        "shipping_policy": "https://feenturm.de/policies/shipping-policy",
+        "public_payment_policy": "https://feenturm.de/policies/terms-of-service",
+        "payment_ideal_wero_confirmed": false
+      },
+      "kept_unresolved": [
+        {
+          "id": 51,
+          "reason": "Historical merchant URL returned HTTP 404."
+        },
+        {
+          "id": 60,
+          "reason": "Store and public social accounts identified, but no verified merchant webshop."
+        },
+        {
+          "id": 63,
+          "reason": "Same-city GameVault result does not establish a match."
+        },
+        {
+          "id": 70,
+          "reason": "Outpost's own terms identify Gamelink as operator. Check shared-shop grouping before assigning an additional route."
+        },
+        {
+          "id": 144,
+          "reason": "No official operating webshop established."
+        },
+        {
+          "id": 242,
+          "reason": "Event listing and social profile only; no own webshop verified."
+        }
+      ],
+      "limitations": "No eligible orderable listing confirmed. Public webshop evidence does not establish product-specific checkout compatibility. Fusion Force and Smyths live category probes had limited content; official indexed pages corroborate the category routes. No production deployment.",
+      "browser_product_checks": [
+        {
+          "id": 7,
+          "requested_url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+          "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+          "http_status": "binnenkort",
+          "browser_observed": true,
+          "status": "binnenkort",
+          "active_order_button": false
+        },
+        {
+          "id": 55,
+          "requested_url": "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1",
+          "url": "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1",
+          "http_status": "uitverkocht",
+          "browser_observed": true,
+          "status": "uitverkocht",
+          "active_order_button": false
+        },
+        {
+          "id": 8,
+          "requested_url": "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/",
+          "url": "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/#description",
+          "http_status": "binnenkort",
+          "browser_observed": true,
+          "status": "binnenkort",
+          "active_order_button": false
+        },
+        {
+          "id": 9,
+          "requested_url": "https://cardcosmos.de/products/disney-lorcana-into-the-inkdark-collector-booster-box-englisch",
+          "url": "https://cardcosmos.de/products/disney-lorcana-into-the-inkdark-collector-booster-box-englisch",
+          "http_status": "binnenkort",
+          "browser_observed": true,
+          "status": "binnenkort",
+          "active_order_button": false
+        },
+        {
+          "id": 173,
+          "requested_url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+          "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+          "http_status": "binnenkort",
+          "browser_observed": true,
+          "status": "binnenkort",
+          "active_order_button": false
+        }
+      ],
+      "ci": {
+        "run": 46238307097,
+        "offline_tests": 98,
+        "jobs_passed": 6,
+        "snapshot_byte_comparison": "passed"
+      }
+    },
+    {
+      "batch": "005S",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DB-07",
+        "DB-09",
+        "ID-08"
+      ],
+      "planned": "Prioritize empty and duplicate shop domains beginning with remaining P0 records, verify merchant shipping and iDEAL/Wero policies, and recheck exact Collector listings using read-only HTTP and browser checks. Archive only observed outcomes.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ]
