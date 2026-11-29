@@ -616,7 +616,8 @@
       "id": "KPI-03",
       "priority": "P1",
       "title": "Latency coverage",
-      "status": "open"
+      "status": "in_progress",
+      "progress": "Measured one bounded HTTP round across 185 unique domains with 163 reached and six target identities verified. Direct reports now count verified identities even when the route goes straight to a waitlist or placeholder. Production and notification latency remain unmeasured."
     },
     {
       "id": "KPI-04",
@@ -659,7 +660,7 @@
       "priority": "P0",
       "title": "Resolve missing webshop domains",
       "status": "in_progress",
-      "progress": "Five previously empty merchant-domain fields now link to source-backed websites, including Gamelink as the operator of the existing Outpost shop. 33 rows remain unresolved, including Station 11, whose physical location is documented."
+      "progress": "Six previously empty merchant domains verified and added. 27 records remain without a confirmed merchant domain."
     },
     {
       "id": "DB-08",
@@ -728,7 +729,7 @@
       "title": "Verify remaining webshop and shipping evidence",
       "priority": "P0",
       "status": "in_progress",
-      "progress": "Verified public Dutch shipping for Outpost, Spellenhuis, Golden Meeple, and Nerdgeek. Spellenhuis explicitly lists iDEAL. Policy and product-specific checkout evidence remain distinct."
+      "progress": "MagicFranco lists Dutch delivery. CardCosmos advertised iDEAL/Wero in its terms, but varies by market and remains unverified for the target's checkout. Product-specific checkout remains open."
     },
     {
       "id": "DB-10",
@@ -1195,9 +1196,9 @@
     }
   ],
   "next_batch": [
+    "DB-03",
     "DB-07",
-    "DB-09",
-    "KPI-03"
+    "KPI-06"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -4193,13 +4194,192 @@
     },
     {
       "batch": "005T",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "DB-07",
         "DB-09",
         "KPI-03"
       ],
       "planned": "Resolve more missing shop domains with official sources, verify shipping and payment for exact product candidates, and measure attempted, reached and product-verified shop coverage with evidence. Keep the separate hourly optimization paused.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-29",
+      "commits": [
+        "56ded8058cd09d61d761ed5dd21d01b9fcc2c518"
+      ],
+      "database": {
+        "rows": 220,
+        "p0_ids": 59,
+        "missing_domains_before": 33,
+        "missing_domains_after": 27,
+        "sha256": "3efa4414daa90390d81c8970a8a914b76239b9ecd4af7ade4060ed2daef42a09",
+        "verified_domain_sources": {
+          "95": [
+            "https://www.nanis-kinderparadies.de/",
+            "https://www.nanis-kinderparadies.de/shop/"
+          ],
+          "96": [
+            "https://www.carl-otto.com/pages/impressum",
+            "https://www.carl-otto.com/collections/lorcana"
+          ],
+          "166": [
+            "https://yu-gi-wang.nl/contact",
+            "https://yu-gi-wang.nl/"
+          ],
+          "204": [
+            "https://codegeek.be/contact",
+            "https://codegeek.be/"
+          ],
+          "222": [
+            "https://www.lesnouveauxdisciples.be/",
+            "https://www.lesnouveauxdisciples.be/"
+          ],
+          "231": [
+            "https://shop.magicfranco.be/magasins",
+            "https://shop.magicfranco.be/nl/88-lorcana"
+          ]
+        }
+      },
+      "coverage": {
+        "unique_domains_attempted": 185,
+        "unique_domains_reached": 163,
+        "unique_domains_with_verified_product": 6,
+        "unique_domains_with_order_signal": 0,
+        "p0_unique_domains_attempted": 53,
+        "p0_unique_domains_reached": 45,
+        "store_ids_with_attempted_domain": 194,
+        "store_ids_without_http_route": 25,
+        "median_shop_ms": 9784,
+        "p95_shop_ms": 17978,
+        "status_counts": {
+          "onbekend": 157,
+          "technische_fout": 22,
+          "uitverkocht": 2,
+          "binnenkort": 4
+        },
+        "evidence_path": "runs/2026-11-29-batch-005t-coverage.json"
+      },
+      "policy_evidence": [
+        {
+          "id": 7,
+          "shipping": "https://keepseven.de/versand-lieferung/",
+          "payment": "https://keepseven.de/kaufen-bezahlen/",
+          "nl_shipping": true,
+          "ideal_wero": "not_confirmed"
+        },
+        {
+          "id": 8,
+          "shipping": "https://tbhstore.eu/c-7669243/tcg-order-terms-and-conditions/",
+          "payment": "https://tbhstore.eu/c-7669243/tcg-order-terms-and-conditions/",
+          "nl_shipping": true,
+          "ideal_wero": "public_terms"
+        },
+        {
+          "id": 9,
+          "shipping": "https://cardcosmos.de/policies/shipping-policy",
+          "payment": "https://cardcosmos.nl/policies/terms-of-service",
+          "nl_shipping": true,
+          "ideal_wero": "listed_subject_to_country_or_market"
+        },
+        {
+          "id": 55,
+          "shipping": "https://feenturm.de/policies/shipping-policy",
+          "payment": "https://feenturm.de/policies/terms-of-service",
+          "nl_shipping": true,
+          "ideal_wero": "not_confirmed"
+        },
+        {
+          "id": 168,
+          "shipping": "https://www.card-knights.de/pages/zahlung-und-versand",
+          "nl_shipping": false,
+          "ideal_wero": "not_confirmed"
+        },
+        {
+          "id": 173,
+          "shipping": "https://tcggeek.nl/verzending/",
+          "payment": "https://tcggeek.nl/",
+          "nl_shipping": true,
+          "ideal_wero": "public_site"
+        },
+        {
+          "id": 231,
+          "shipping": "https://shop.magicfranco.be/magasins",
+          "nl_shipping": true,
+          "ideal_wero": "not_confirmed"
+        }
+      ],
+      "browser_product_checks": [
+        {
+          "id": 7,
+          "requested_url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+          "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+          "http_status": "binnenkort",
+          "browser_observed": true,
+          "status": "binnenkort",
+          "active_order_button": false
+        },
+        {
+          "id": 55,
+          "requested_url": "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1",
+          "url": "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1",
+          "http_status": "uitverkocht",
+          "browser_observed": true,
+          "status": "uitverkocht",
+          "active_order_button": false
+        },
+        {
+          "id": 8,
+          "requested_url": "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/",
+          "url": "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/#description",
+          "http_status": "binnenkort",
+          "browser_observed": true,
+          "status": "binnenkort",
+          "active_order_button": false
+        },
+        {
+          "id": 9,
+          "requested_url": "https://cardcosmos.de/products/disney-lorcana-into-the-inkdark-collector-booster-box-englisch",
+          "url": "https://cardcosmos.de/products/disney-lorcana-into-the-inkdark-collector-booster-box-englisch",
+          "http_status": "binnenkort",
+          "browser_observed": true,
+          "status": "binnenkort",
+          "active_order_button": false
+        },
+        {
+          "id": 168,
+          "requested_url": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng",
+          "url": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng",
+          "http_status": "uitverkocht",
+          "browser_observed": true,
+          "status": "uitverkocht",
+          "active_order_button": false
+        },
+        {
+          "id": 173,
+          "requested_url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+          "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+          "http_status": "technische_fout",
+          "browser_observed": false,
+          "status": "technische_fout",
+          "active_order_button": null
+        }
+      ],
+      "ci": {
+        "run": 46295687010,
+        "jobs_passed": 6,
+        "offline_tests": 98,
+        "snapshot_byte_comparison": "passed"
+      },
+      "limitations": "No confirmed orderable product. TCG GEEK had a CI transport error and was reached over direct HTTP. Domain count is unique merchant host, not branches. The read-only round uses a bounded route set and does not test notification or true checkout latency."
+    },
+    {
+      "batch": "005U",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DB-03",
+        "DB-07",
+        "KPI-06"
+      ],
+      "planned": "Diagnose failed P0 merchant checks, verify alternate direct or catalog routes and additional domains, and compare coverage and exact confirmed listings with the 005T round using the same reporting denominators. Keep read-only controls and the separate hourly optimization paused.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ]
