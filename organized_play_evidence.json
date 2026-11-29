@@ -199,7 +199,7 @@
       "event_date": "2026-09-25",
       "evidence_url": "https://tcg.ravensburgerplay.com/events/775378",
       "allocation": "unknown",
-      "shipping_nl": "unknown",
+      "shipping_nl": "confirmed_policy",
       "priority": "P0_candidate",
       "official_event_verified": true,
       "event_verification_status": "official_event_verified",
@@ -211,7 +211,8 @@
       "official_name": "Spelshop.be",
       "official_event_title": "Friday Evening Attack of the Vine! Set Championship",
       "official_event_address": "11 A. Van Looplein, Westmeerbeek, Vlaams Gewest, 2235, BE",
-      "held_evidence_url": "https://tcg.ravensburgerplay.com/events/775378"
+      "held_evidence_url": "https://tcg.ravensburgerplay.com/events/775378",
+      "shipping_evidence_url": "https://www.spelshop.be/nl/content/verzendkosten"
     },
     {
       "country": "BE",
