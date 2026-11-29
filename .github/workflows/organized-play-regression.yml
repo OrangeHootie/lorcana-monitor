@@ -133,6 +133,7 @@ jobs:
               55: monitor.FEENTURM_COLLECTOR_ROUTE,
               8: stores[8]["url"],
               9: "https://cardcosmos.de/products/disney-lorcana-into-the-inkdark-collector-booster-box-englisch",
+              168: stores[168]["url"],
               173: stores[173]["url"],
           }
           for store_id, url in product_urls.items():

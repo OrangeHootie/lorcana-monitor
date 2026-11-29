@@ -48,7 +48,7 @@
       "event_date": "2026-09-12",
       "evidence_url": "https://tcg.ravensburgerplay.com/events/777758",
       "allocation": "unknown",
-      "shipping_nl": "unknown",
+      "shipping_nl": "confirmed_policy",
       "priority": "P0_candidate",
       "official_event_verified": true,
       "event_verification_status": "official_event_verified",
@@ -60,7 +60,8 @@
       "official_name": "Outpost Ghent",
       "official_event_title": "Lorcana Set Championship | Attack of the Vine",
       "official_event_address": "13 Ottergemsesteenweg, Ghent, Vlaams Gewest, 9000, BE",
-      "held_evidence_url": "https://tcg.ravensburgerplay.com/events/777758"
+      "held_evidence_url": "https://tcg.ravensburgerplay.com/events/777758",
+      "shipping_evidence_url": "https://web.outpost.be/nl/shipping"
     },
     {
       "country": "BE",
@@ -68,7 +69,7 @@
       "event_date": "2026-09-12",
       "evidence_url": "https://tcg.ravensburgerplay.com/events/843371",
       "allocation": "unknown",
-      "shipping_nl": "unknown",
+      "shipping_nl": "confirmed_policy",
       "priority": "P0_candidate",
       "official_event_verified": true,
       "event_verification_status": "official_event_verified",
