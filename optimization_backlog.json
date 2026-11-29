@@ -1,5 +1,5 @@
 {
-  "version": 59,
+  "version": 60,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -334,24 +334,6 @@
       "status": "open"
     },
     {
-      "id": "ID-03",
-      "priority": "P0",
-      "title": "English language",
-      "status": "open"
-    },
-    {
-      "id": "ID-05",
-      "priority": "P0",
-      "title": "12-pack vs single",
-      "status": "open"
-    },
-    {
-      "id": "ID-06",
-      "priority": "P0",
-      "title": "Title over slug",
-      "status": "open"
-    },
-    {
       "id": "ID-07",
       "priority": "P0",
       "title": "NL shipping",
@@ -644,13 +626,6 @@
       "title": "Resolve missing webshop domains",
       "status": "in_progress",
       "progress": "Matched Case Depart and Dédale Bailli to first-party webshops. Missing confirmed domains fell from 23 to 21. Station 11 is the sole P0 store without a confirmed webshop; its publisher profile and municipality-linked social channel were archived."
-    },
-    {
-      "id": "DB-08",
-      "priority": "P0",
-      "title": "Link branches and shared webshops",
-      "status": "in_progress",
-      "progress": "Dédale Bailli (208) now has a verified public Ludotrotter webshop route and the same Rue du Bailli 61 address as Ludotrotter Ixelles (228). Retain both store IDs. Reconcile the canonical route across the two records using first-party evidence."
     },
     {
       "id": "SCAN-07",
@@ -1222,13 +1197,52 @@
       "commit": "b3f0cc5f5f55b1131d4e6586df2a08b978cfb873",
       "evidence_path": "runs/2026-11-29-batch-005x-coverage.json",
       "progress": "Archived three named merchant outcomes. Case Depart and Dédale Bailli were matched to first-party shops using publisher profiles and confirmed street addresses. Station 11 has an official venue profile and municipality-linked social channel; its webshop remains unresolved under DB-07."
+    },
+    {
+      "id": "ID-03",
+      "priority": "P0",
+      "title": "English language",
+      "status": "completed",
+      "batch": "005Y",
+      "commit": "2a9b521b3cabec8850a29af7d5d69a30234cc8da",
+      "evidence_path": "runs/2026-11-29-batch-005y-coverage.json",
+      "progress": "HTTP, platform and rendered checks require explicit English product evidence. Regression fixtures reject language-menu text, Dutch conjunction ambiguity and mixed or non-English offers. A live TBHstore recheck verified an explicit language field located after the product contents."
+    },
+    {
+      "id": "ID-05",
+      "priority": "P0",
+      "title": "12-pack vs single",
+      "status": "completed",
+      "batch": "005Y",
+      "commit": "2a9b521b3cabec8850a29af7d5d69a30234cc8da",
+      "evidence_path": "runs/2026-11-29-batch-005y-coverage.json",
+      "progress": "Verified distinction between the English 12-Collector-Booster box and single boosters, 24-pack displays and shipping cases. The normal HTTP and rendered paths passed positive and negative fixtures; six live exact product pages were observed."
+    },
+    {
+      "id": "ID-06",
+      "priority": "P0",
+      "title": "Title over slug",
+      "status": "completed",
+      "batch": "005Y",
+      "commit": "2a9b521b3cabec8850a29af7d5d69a30234cc8da",
+      "evidence_path": "runs/2026-11-29-batch-005y-coverage.json",
+      "progress": "Verified the scoped CardCosmos and Feenturm aliases against current first-party product content. A regression fixture confirms that the exact English 12-pack merchant heading wins over the known misleading slug, while a regular 24-pack heading prevents an upgrade."
+    },
+    {
+      "id": "DB-08",
+      "priority": "P0",
+      "title": "Link branches and shared webshops",
+      "status": "completed",
+      "progress": "Verified and aligned Dédale Bailli (208) and Ludotrotter Ixelles (228) to a single Brussels Lorcana webshop route. Confirmed identical group membership, retained all 220 store IDs and preserved P0 and verification priorities.",
+      "batch": "005Y",
+      "commit": "2a9b521b3cabec8850a29af7d5d69a30234cc8da",
+      "evidence_path": "runs/2026-11-29-batch-005y-coverage.json"
     }
   ],
   "next_batch": [
-    "ID-03",
-    "ID-05",
-    "ID-06",
-    "DB-08"
+    "ID-07",
+    "ID-08",
+    "KPI-05"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -4816,7 +4830,7 @@
     },
     {
       "batch": "005Y",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "ID-03",
         "ID-05",
@@ -4829,6 +4843,90 @@
         "ID-05: With tests, verify that the exact English 12-Collector-Booster box can be distinguished from single Collector Boosters, regular displays, and shipping cases.",
         "ID-06: With tests, verify that authoritative product content and identifiers prevail when a URL slug conflicts with the exact item.",
         "DB-08: Document which merchant routes and IDs represent the Ixelles location and update only links supported by first-party evidence. Preserve store IDs and branch priorities."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-29",
+      "commits": [
+        "2e35c93725f5407aa6c130fa7a1889a352277973",
+        "2a9b521b3cabec8850a29af7d5d69a30234cc8da"
+      ],
+      "closed_action_ids": [
+        "ID-03",
+        "ID-05",
+        "ID-06",
+        "DB-08"
+      ],
+      "added_action_ids": [],
+      "backlog": {
+        "open": 117,
+        "completed_total": 42,
+        "completed_this_batch": 4,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "unique_domains_attempted": 190,
+        "unique_domains_reached": 170,
+        "unique_domains_with_verified_product": 6,
+        "unique_domains_with_order_signal": 0,
+        "p0_unique_domains_attempted": 53,
+        "p0_unique_domains_reached": 48,
+        "store_ids_with_attempted_domain": 200,
+        "store_ids_without_http_route": 19,
+        "median_shop_ms": 9327,
+        "p95_shop_ms": 15862,
+        "status_counts": {
+          "onbekend": 164,
+          "technische_fout": 20,
+          "uitverkocht": 2,
+          "binnenkort": 4
+        },
+        "baseline": {
+          "unique_domains_attempted": 190,
+          "unique_domains_reached": 170,
+          "unique_domains_with_verified_product": 6,
+          "unique_domains_with_order_signal": 0,
+          "p0_unique_domains_attempted": 53,
+          "p0_unique_domains_reached": 47,
+          "store_ids_with_attempted_domain": 200,
+          "store_ids_without_http_route": 19,
+          "median_shop_ms": 9670,
+          "p95_shop_ms": 17706,
+          "status_counts": {
+            "onbekend": 164,
+            "technische_fout": 20,
+            "uitverkocht": 2,
+            "binnenkort": 4
+          }
+        },
+        "evidence_path": "runs/2026-11-29-batch-005y-coverage.json"
+      },
+      "database": {
+        "rows": 220,
+        "p0_ids": 59,
+        "missing_domains": 21,
+        "changed_records": 1,
+        "sha256": "42b216f5d9dbc58d07015612e75433ce0a87c43d774163e353c7e77c3770d2e1"
+      },
+      "ci": {
+        "run": 46298960539,
+        "jobs_passed": 6,
+        "offline_tests": 101,
+        "snapshot_byte_comparison": "passed"
+      }
+    },
+    {
+      "batch": "005Z",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "ID-07",
+        "ID-08",
+        "KPI-05"
+      ],
+      "planned": "Verify Dutch delivery and checkout evidence gates and measure repeat-check coverage and latency for the six exact product pages.",
+      "acceptance": [
+        "ID-07: Validate that exact offer or checkout evidence for NL delivery is required and that generic, conflicting or Germany-only policies cannot upgrade a listing.",
+        "ID-08: Verify in read-only browser checks and tests that an active order control must belong to the exact product; keep live item-level shipping and payment pending when the box cannot be ordered.",
+        "KPI-05: Run and archive a timed repeat check of the six exact product routes, with attempts, reach and status changes separated from notification latency."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
