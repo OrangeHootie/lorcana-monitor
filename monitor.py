@@ -18,11 +18,63 @@ LATEST = Path("runs/latest-direct.json")
 # The merchant's slug says 24, but the public product title identifies this exact 12-pack display.
 FEENTURM_COLLECTOR_ROUTE = "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1"
 EXACT = re.compile(r"inkdark|donkere[\s_-]+inkt|dunkeltinte|encre[\s_-]+sombre", re.I)
-COLLECTOR = re.compile(r"collector[\s_-]+(?:boosters?[\s_-]+)?(?:box|display)|(?:display|présentoir|bo[iî]te)[\s_-]+(?:de[\s_-]+)?(?:boosters?[\s_-]+)?collector", re.I)
-PACKS = re.compile(r"\b12\s*(?:x\s*)?(?:collector[\s-]+boosters?|boosters?[\s-]+collector|sammler[\s-]*boosters?)\b", re.I)
-ENGLISH = re.compile(r"\b(?:engels(?:talig)?|english|englisch|anglais|EN)\b", re.I)
 OPEN = {"instock", "preorder", "limitedavailability", "onlineonly"}
 CLOSED = {"outofstock", "soldout", "discontinued"}
+COLLECTOR = re.compile(r"collector[\s_-]+(?:boosters?[\s_-]+)?(?:box|display)|(?:display|présentoir|bo[iî]te)[\s_-]+(?:de[\s_-]+)?(?:boosters?[\s_-]+)?collector", re.I)
+PACKS = re.compile(r"\b12\s*(?:x\s*)?(?:collector[\s-]+boosters?|boosters?[\s-]+collector|sammler[\s-]*boosters?)\b", re.I)
+ENGLISH = re.compile(r"\b(?:(?i:engels(?:talig)?|english|englisch(?:e[nsrm]?)?|anglais)|EN|ENG)\b")
+OTHER_LANGUAGE = re.compile(
+    r"\b(?:(?i:german|deutsch|duits|allemand|french|fran[çc]ais|frans|"
+    r"japanese|japanisch|japonais|chinees|chinese|chinesisch|italian|italienisch|"
+    r"spanish|spanisch|espagnol)|DE|FR|JP|CN|ZH|IT|ES)\b"
+)
+LANGUAGE_FIELD = re.compile(r"\b(?:language|sprache|taal|langue)\s*:?\s*([\w-]+)", re.I)
+OTHER_PACKAGING = re.compile(
+    r"\b(?:single|loose)[\s-]+(?:collector[\s-]+)?boosters?\b|"
+    r"\b(?:sealed|master|shipping)[\s-]+case\b|"
+    r"\bcase\s+of\s+\d+\s+(?:collector[\s-]+(?:booster[\s-]+)?)?(?:displays?|box(?:es)?)\b|"
+    r"\b(?:[2-9]|[1-9]\d+)\s*(?:[x×]\s*)?(?:collector[\s-]+(?:booster[\s-]+)?)?(?:displays?|box(?:es)?)\b",
+    re.I,
+)
+BOOSTER_QUANTITY = re.compile(r"\b(\d+)\s*(?:[x×]\s*)?(?:collector[\s-]+)?(?:boosters?|packs?)\b", re.I)
+RELATED_PRODUCTS = re.compile(
+    r"\b(?:gerelateerde producten|related products|ähnliche produkte|"
+    r"kunden kauften auch|produits associés)\b", re.I,
+)
+
+
+def collector_title(title):
+    return (
+        EXACT.search(title) and COLLECTOR.search(title)
+        and not OTHER_LANGUAGE.search(title) and not OTHER_PACKAGING.search(title)
+        and all(int(qty) == 12 for qty in BOOSTER_QUANTITY.findall(title))
+    )
+
+
+def target_identity(title, description):
+    if not collector_title(title):
+        return False
+    primary = RELATED_PRODUCTS.split(description, maxsplit=1)[0]
+    packs = list(PACKS.finditer(primary))
+    snippets = [primary[max(0, pack.start() - 125):pack.end() + 125] for pack in packs]
+    language_labels = [language for snippet in snippets for language in LANGUAGE_FIELD.findall(snippet)]
+    if any(OTHER_LANGUAGE.fullmatch(label) for label in language_labels):
+        return False
+    if any(OTHER_PACKAGING.search(snippet) for snippet in snippets):
+        return False
+    if ENGLISH.search(title):
+        return bool(packs or BOOSTER_QUANTITY.search(title))
+    if any(ENGLISH.fullmatch(label) for label in language_labels):
+        return True
+    return any(
+        ENGLISH.search(primary[max(0, pack.start() - 30):pack.end() + 50])
+        and not OTHER_LANGUAGE.search(primary[max(0, pack.start() - 30):pack.end() + 50])
+        for pack in packs
+    )
+
+
+def preferred_product_title(title, heading):
+    return heading if EXACT.search(heading) or COLLECTOR.search(heading) else title
 
 
 class ShopPage(HTMLParser):
@@ -32,6 +84,8 @@ class ShopPage(HTMLParser):
         self.structured = []
         self.visible = []
         self.title = ''
+        self.heading = ''
+        self.in_heading = False
         self.in_title = False
         self.script = False
         self.json_script = False
@@ -39,7 +93,8 @@ class ShopPage(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         fields = dict(attrs)
-        if tag == 'title': self.in_title = True
+        if tag == 'title' and not self.title: self.in_title = True
+        if tag == 'h1' and not self.heading: self.in_heading = True
         if tag == "a" and fields.get("href"):
             self.links.append(fields["href"])
         if tag == "script":
@@ -50,6 +105,7 @@ class ShopPage(HTMLParser):
 
     def handle_endtag(self, tag):
         if tag == 'title': self.in_title = False
+        if tag == 'h1': self.in_heading = False
         if tag == "script":
             self.script = self.json_script = False
         if tag == "style":
@@ -57,6 +113,7 @@ class ShopPage(HTMLParser):
 
     def handle_data(self, data):
         if self.in_title: self.title += data
+        if self.in_heading: self.heading += data
         if self.json_script:
             try:
                 self.structured.append(json.loads(data))
@@ -90,7 +147,8 @@ def offers_for(page):
         kind = value.get("@type", [])
         if isinstance(kind, str):
             kind = [kind]
-        if "Product" in kind and isinstance(name, str) and EXACT.search(name) and COLLECTOR.search(name):
+        sku = str(value.get("sku", "")).strip().upper()
+        if "Product" in kind and isinstance(name, str) and collector_title(name) and sku != "RAVS1505074":
             for offer in records(value.get("offers", [])):
                 if "availability" in offer:
                     yield offer
@@ -151,27 +209,20 @@ def read_page(url):
 def shopify_variant_evidence(product, url):
     title=str(product.get("title",""))
     description=" ".join(str(product.get(k,"")) for k in ("title","description","body_html"))
-    if not (EXACT.search(title) and COLLECTOR.search(title) and PACKS.search(description)):
+    if not collector_title(title) or not PACKS.search(description) or OTHER_PACKAGING.search(description):
         return []
     variants=product.get("variants",[])
     result=[]
     for v in variants:
         label=" ".join(str(v.get(k,"")) for k in ("title","option1","option2","option3"))
         if v.get("available") is not True: continue
-        if re.search(r"\b(?:german|deutsch|french|français|japanese|japanisch)\b",label,re.I): continue
+        if OTHER_LANGUAGE.search(label) or OTHER_PACKAGING.search(label):
+            continue
         if str(v.get("sku", "")).strip().upper() == "RAVS1505074":
             continue
-        if re.search(r"\b(?:single|loose)[\s-]+(?:collector[\s-]+)?booster\b|\b(?:sealed|master)[\s-]+case\b", label, re.I):
+        if any(int(quantity) != 12 for quantity in BOOSTER_QUANTITY.findall(label)):
             continue
-        quantities = re.findall(
-            r"\b(\d+)\s*(?:[x×]\s*)?(?:collector[\s-]+)?(?:boosters?|packs?)\b",
-            label, re.I,
-        )
-        if any(int(quantity) != 12 for quantity in quantities) or re.search(
-            r"\b(?:[2-9]|[1-9]\d+)\s*(?:[x×]\s*)?(?:displays?|box(?:es)?)\b", label, re.I
-        ):
-            continue
-        if not (ENGLISH.search(label) or (len(variants)==1 and ENGLISH.search(description))): continue
+        if not (ENGLISH.search(label) or (len(variants) == 1 and target_identity(title, description))): continue
         result.append({"url":url,"status":"kans_onvolledig","prijs":v.get("price"),"bron":"shopify_variant","sku":v.get("sku"),"barcode":v.get("barcode"),"variant_id":v.get("id")})
     return result
 
@@ -251,7 +302,7 @@ def platform_routes(store):
                             except Exception:
                                 pass
                         description = " ".join(str(item.get(k,"")) for k in ("name","title","description","short_description","body"))
-                        if PACKS.search(description) and ENGLISH.search(description) and not re.search(r"\b(?:german|deutsch|french|français|japanese|japanisch|wachtlijst|waitlist|waiting list|warteliste)\b", description, re.I):
+                        if target_identity(title, description) and not OTHER_LANGUAGE.search(description) and not re.search(r"\b(?:wachtlijst|waitlist|waiting list|warteliste)\b", description, re.I):
                             available = False if kind=="shopify" else (item.get("is_purchasable") is True and item.get("is_in_stock") is True and item.get("is_on_backorder") is not True)
                             if available is True:
                                 evidence.append({"url":url,"status":"kans_onvolledig","prijs":None,"bron":kind+"_api"})
@@ -337,9 +388,10 @@ def inspect_store(store):
             errors.append("Browsercontrole")
             continue
         result |= {"eigen_site": True, "status": "onbekend", "url": final_url}
-        identity = bool(EXACT.search(page.title) and COLLECTOR.search(page.title) and PACKS.search(visible) and ENGLISH.search(visible))
+        title = preferred_product_title(page.title, page.heading)
+        identity = target_identity(title, visible)
         if identity:
-            result.update(product_title=page.title, product_identity_text="12 Collector Boosters English")
+            result.update(product_title=title, product_identity_text="12 Collector Boosters English")
             if re.search(r"join (?:the )?waiting list|join waitlist|warteliste|wachtlijst", visible, re.I):
                 return result | {"status":"binnenkort","wachtlijst":True,"actieve_bestelknop":False}
             if re.search(r"prijs en voorraad volgen|prijs en voorraad worden toegevoegd|preis und verfügbarkeit stehen noch nicht fest|bald verfügbar",visible,re.I):
@@ -357,11 +409,10 @@ def inspect_store(store):
                 if any(str(other["availability"]).split("/")[-1].lower() not in OPEN for other in offers):
                     result["bewijs_conflict"] = True
                 return result | {"status": status, "prijs": price, "valuta": currency, "http_offer_url": final_url, "http_offer_availability": availability} | offer_shipping_evidence(offer, final_url)
-        if offers and PACKS.search(visible) and ENGLISH.search(visible) and all(str(item["availability"]).split("/")[-1].lower() in CLOSED for item in offers):
+        if offers and all(str(item["availability"]).split("/")[-1].lower() in CLOSED for item in offers):
             return result | {"status": "uitverkocht"}
-        if EXACT.search(visible) and COLLECTOR.search(visible) and PACKS.search(visible):
-            if EXACT.search(page.title) and COLLECTOR.search(page.title) and ENGLISH.search(visible) and re.search(r"coming soon|binnenkort beschikbaar|preis und verfügbarkeit stehen noch nicht fest|bald verfügbar", visible, re.I):
-                return result | {"status": "binnenkort"}
+        if identity and re.search(r"coming soon|binnenkort beschikbaar|preis und verfügbarkeit stehen noch nicht fest|bald verfügbar", visible, re.I):
+            return result | {"status": "binnenkort"}
         candidates = [
             urljoin(final_url, href)
             for href in page.links
@@ -447,10 +498,10 @@ def apply_fetch(store, result, hits):
         primary = re.split(r"(?im)^#{1,3} .*?(?:gerelateerde|related|ähnliche|kunden kauften auch|produits associés)",visible)[0]
         if not product_url_allowed(url):
             continue
-        if EXACT.search(title) and COLLECTOR.search(title) and PACKS.search(primary) and ENGLISH.search(primary):
+        if target_identity(title, primary):
             result["url"] = url
             result["product_title"] = title
-            result["product_identity_text"] = "12 Collector Boosters English" if PACKS.search(primary) and ENGLISH.search(primary) else ""
+            result["product_identity_text"] = "12 Collector Boosters English"
             positive = re.search(r"add to cart|in winkelwagen|in den warenkorb|ajouter au panier|pre.?order now|jetzt vorbestellen|nu bestellen",primary,re.I)
             negative = re.search(r"uitverkocht|sold out|ausverkauft|épuisé|out of stock|nicht verfügbar",primary,re.I)
             soon = re.search(r"prijs en voorraad volgen|coming soon|binnenkort beschikbaar|notify me|benachrichtigen|join (?:the )?waiting list|join waitlist|warteliste|wachtlijst",primary,re.I)
@@ -545,11 +596,13 @@ def search_fallback(store, result):
                     final, page = read_page(candidate)
                     result.update(url=final, eigen_site=True)
                     visible = " ".join(page.visible)
+                    if not target_identity(preferred_product_title(page.title, page.heading), visible):
+                        continue
                     for offer in offers_for(page):
                         availability = str(offer["availability"]).split("/")[-1].lower()
                         if availability in OPEN:
                             return result | {"status":"kans_onvolledig","prijs":offer.get("price")}
-                        if availability in CLOSED and PACKS.search(visible) and ENGLISH.search(visible):
+                        if availability in CLOSED:
                             return result | {"status":"uitverkocht"}
                 except Exception as error:
                     result.setdefault("fouten", []).append(type(error).__name__)
@@ -579,11 +632,13 @@ def search_fallback(store, result):
                     final, page = read_page(candidate)
                     result.update(url=final, eigen_site=True)
                     visible = " ".join(page.visible)
+                    if not target_identity(preferred_product_title(page.title, page.heading), visible):
+                        continue
                     for offer in offers_for(page):
                         availability = str(offer["availability"]).split("/")[-1].lower()
                         if availability in OPEN:
                             return result | {"status":"kans_onvolledig","prijs":offer.get("price"),"poging":True}
-                        if availability in CLOSED and PACKS.search(visible) and ENGLISH.search(visible):
+                        if availability in CLOSED:
                             return result | {"status":"uitverkocht","poging":True}
                 except Exception as error:
                     result.setdefault("fouten", []).append(type(error).__name__)
@@ -682,14 +737,15 @@ def browser_candidate(store, result):
             page.goto(candidate,wait_until="domcontentloaded",timeout=12000)
             if not product_url_allowed(page.url) or not same_site(store["domein"],host(page.url)):
                 return result
-            title=page.title()
+            headings = page.locator("h1").all_text_contents()
+            title = preferred_product_title(page.title(), headings[0] if headings else "")
             body=page.locator("body").inner_text(timeout=5000)
             result=apply_fetch(store,result,[{"url":page.url,"title":title,"text":body}])
             result.pop("tinyfish_fetch",None)
             result["browser_poging"]=True
             forms=page.locator("form[action*='/cart/add'], form.cart, form[action*='add-to-cart']")
             buttons=forms.get_by_role("button",name=re.compile(r"add to cart|in winkelwagen|in den warenkorb|ajouter au panier|pre.?order|vorbestellen|bestellen",re.I))
-            result["actieve_bestelknop"]=bool(EXACT.search(title) and COLLECTOR.search(title) and PACKS.search(body) and ENGLISH.search(body)) and any(buttons.nth(i).is_visible() and buttons.nth(i).is_enabled() for i in range(min(buttons.count(),30)))
+            result["actieve_bestelknop"]=target_identity(title, body) and any(buttons.nth(i).is_visible() and buttons.nth(i).is_enabled() for i in range(min(buttons.count(),30)))
             if result.get("wachtlijst"):
                 result["actieve_bestelknop"]=False
             if result["actieve_bestelknop"] and result["status"]=="kans_onvolledig":
@@ -994,7 +1050,7 @@ def follow_comparator_leads(stores, discovery, diagnostics=None, rendered_links=
                         visible = " ".join(product.visible)
                         if not any(same_site(h, host(target)) for h in known) or not same_site(host(link), host(target)):
                             continue
-                        if not (EXACT.search(product.title) and COLLECTOR.search(product.title) and PACKS.search(visible) and ENGLISH.search(visible)):
+                        if not target_identity(preferred_product_title(product.title, product.heading), visible):
                             note(source, 'identity_rejected')
                             continue
                         if any(x["url"] == target for x in leads):

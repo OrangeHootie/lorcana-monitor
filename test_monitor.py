@@ -22,6 +22,71 @@ class MonitorTests(unittest.TestCase):
         self.assertEqual(m.apply_fetch(store,result.copy(),[hit])["status"],"binnenkort")
         hit["text"]="12 cards English"
         self.assertEqual(m.apply_fetch(store,result.copy(),[hit])["status"],"onbekend")
+    def test_direct_and_rendered_identity_reject_ambiguous_offers(self):
+        url = "https://example.com/products/into-the-inkdark-collector-booster-box"
+        store = dict(id=1, winkel="Fixture", land="NL", domein="example.com",
+                     url=url, fallback=[], platform_checked=True)
+        name = "Into the Inkdark Collector Booster Box"
+        samples = [
+            (name, "12 Collector Boosters. Taal: Engels.", True),
+            (name + " - ENG", "12 Collector Boosters.", True),
+            (name + " - DE", "Menu: English. 12 Collector Boosters.", False),
+            (name, "English menu. " + "Shop category navigation. " * 3 + "12 Collector Boosters.", False),
+            (name, "12 Collector Boosters en 12 kaarten per booster.", False),
+            (name, "12 Collector Boosters English. Taal: Duits.", False),
+            (name, "12 kaarten per booster. Related products: 12 Collector Boosters English.", False),
+            (name, "24 Collector Boosters English.", False),
+            (name, "Sealed case of 4 collector booster boxes, each with 12 Collector Boosters English.", False),
+            ("Into the Inkdark Single Collector Booster", "12 cards English.", False),
+            ("Into the Inkdark Booster Display - EN", "24 boosters. Related products: 12 Collector Boosters English.", False),
+        ]
+        for title, body, expected in samples:
+            with self.subTest(title=title, body=body):
+                page = m.ShopPage()
+                page.feed(f"<title>{title}</title><p>{body}</p>")
+                page.structured.append({"@type": "Product", "name": title,
+                                        "offers": {"availability": "https://schema.org/InStock"}})
+                with patch.object(m, "read_page", return_value=(url, page)), patch.object(
+                    m, "search_fallback", side_effect=lambda _store, result: result,
+                ):
+                    direct = m.inspect_store(store)
+                rendered = m.apply_fetch(store, {"status": "onbekend"}, [
+                    {"url": url, "title": title, "text": body + " Pre-order now."},
+                ])
+                for observed in (direct, rendered):
+                    self.assertEqual(observed["status"], "kans_onvolledig" if expected else "onbekend")
+                    self.assertEqual("product_identity_text" in observed, expected)
+
+    def test_heading_is_authoritative_for_known_misleading_slug(self):
+        url = m.FEENTURM_COLLECTOR_ROUTE
+        store = dict(id=55, winkel="Fixture", land="DE", domein="feenturm.de",
+                     url=url, fallback=[], platform_checked=True)
+        document_title = "Into the Inkdark Collector Booster Box - EN"
+        for heading, expected in [
+            ("Into the Inkdark Collector Booster Display (12 Booster) - EN", True),
+            ("Into the Inkdark Booster Display (24 Booster) - EN", False),
+        ]:
+            with self.subTest(heading=heading):
+                page = m.ShopPage()
+                page.feed(f"<title>{document_title}</title><h1>{heading}</h1>")
+                page.structured.append({"@type": "Product", "name": document_title,
+                                        "offers": {"availability": "OutOfStock"}})
+                with patch.object(m, "read_page", return_value=(url, page)), patch.object(
+                    m, "search_fallback", side_effect=lambda _store, result: result,
+                ):
+                    result = m.inspect_store(store)
+                self.assertEqual(result["status"], "uitverkocht" if expected else "onbekend")
+                self.assertEqual("product_identity_text" in result, expected)
+
+    def test_in_stock_german_structured_product_does_not_upgrade_english_page(self):
+        name = "Into the Inkdark Collector Booster Box"
+        page = m.ShopPage()
+        page.structured = [
+            {"@type": "Product", "name": name + " Deutsch", "offers": {"availability": "InStock"}},
+            {"@type": "Product", "name": name + " English", "offers": {"availability": "OutOfStock"}},
+        ]
+        self.assertEqual(list(m.offers_for(page)), [{"availability": "OutOfStock"}])
+
     def test_purchase_evidence(self):
         store={"domein":"example.com"}
         hit={"url":"https://example.com/product","title":"Into the Inkdark Collector Booster Box","text":"12 Collector Boosters English. Product information."}
@@ -54,7 +119,7 @@ class MonitorTests(unittest.TestCase):
     def test_platform_stock_signal(self):
         from unittest.mock import patch, MagicMock
         import json
-        items=[{"name":"Into the Inkdark Collector Display","permalink":"https://example.com/display","description":"12 Collector Boosters English","is_in_stock":True,"is_purchasable":True},{"name":"Into the Inkdark Collector Display","permalink":"https://example.com/other","description":"12 Collector Boosters German","is_in_stock":True}]
+        items=[{"name":"Into the Inkdark Collector Display","permalink":"https://example.com/display","description":"12 Collector Boosters English","is_in_stock":True,"is_purchasable":True},{"name":"Into the Inkdark Collector Display - DE","permalink":"https://example.com/other","description":"12 Collector Boosters English","is_in_stock":True,"is_purchasable":True}]
         responses=[]
         for data in [{"resources":{"results":{"products":[]}}},items]:
             response=MagicMock()
@@ -128,6 +193,8 @@ class MonitorTests(unittest.TestCase):
             ("English Single Collector Booster", "SINGLE"),
             ("English 1 Collector Booster", "SINGLE"),
             ("English 4 displays", "CASE"),
+            ("EN / DE", "MIXED"),
+            ("en", "AMBIGUOUS"),
             ("English 24 packs", "REGULAR"),
             ("English", "RAVS1505074"),
         ]:

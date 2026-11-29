@@ -400,6 +400,7 @@ class CoverageTests(unittest.TestCase):
                 page.url=url if variant!="url_mismatch" else url+"-other"
                 page.title.return_value=title
                 page.locator.return_value.inner_text.return_value=body
+                page.locator.return_value.all_text_contents.return_value=[title]
                 buttons=page.locator.return_value.get_by_role.return_value
                 buttons.count.return_value=1
                 buttons.nth.return_value.is_visible.return_value=True
@@ -459,7 +460,7 @@ class CoverageTests(unittest.TestCase):
         internal = "https://tcgping.com/product/into-the-inkdark-collector-booster-box"
         merchant = "https://example.org/products/into-the-inkdark-collector-booster-box"
         bad = merchant+"?add-to-cart=1"
-        pages = {internal: SimpleNamespace(links=[bad, "https://unknown.org/products/into-the-inkdark-collector-booster-box"]), merchant: SimpleNamespace(title="Into the Inkdark Collector Booster Box", visible=["English 12 Collector Boosters"])}
+        pages = {internal: SimpleNamespace(links=[bad, "https://unknown.org/products/into-the-inkdark-collector-booster-box"]), merchant: SimpleNamespace(title="Into the Inkdark Collector Booster Box", heading="", visible=["English 12 Collector Boosters"])}
         with patch.object(monitor,"read_page",side_effect=lambda u:(u,pages[u])) as read:
             diagnostics = {}
             rows=monitor.follow_comparator_leads([{"domein":"example.org"}],[{"source_url":source,"kandidaat_urls":[internal,internal]}], diagnostics, rendered_links={internal:[merchant, merchant, "mailto:shop@example.org"]})
