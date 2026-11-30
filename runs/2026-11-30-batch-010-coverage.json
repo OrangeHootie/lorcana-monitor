@@ -1,0 +1,409 @@
+{
+  "batch": "010",
+  "scope": "Five ambiguous database records classified and six exact product domains checked read-only.",
+  "metrics": {
+    "product_domains_attempted": 6,
+    "product_domains_reached": 5,
+    "exact_verified": 4,
+    "order_signals": 0,
+    "merchant_records_classified": 5,
+    "domains_added": 0,
+    "http_requests_to_domains_including_retries": 8,
+    "product_domains_reached_after_retries": 6,
+    "exact_verified_after_retries": 6
+  },
+  "exact_product_rechecks": [
+    {
+      "url": "https://cardcosmos.de/en-eu/products/disney-lorcana-into-the-inklands-collector-booster-box-english",
+      "status": "technische_fout",
+      "poging": true,
+      "eigen_site": false,
+      "fouten": [
+        "Webshop cardcosmos.de: <urlopen error timed out>",
+        "Webshop cardcosmos.de: <urlopen error timed out>"
+      ],
+      "attempted_at_utc": "2026-11-30T06:19:28.459433+00:00",
+      "observed_at_utc": "2026-11-30T06:19:44.492527+00:00",
+      "domain": "cardcosmos.de",
+      "ids": [
+        9
+      ],
+      "ms": 16033
+    },
+    {
+      "url": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng",
+      "status": "uitverkocht",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "attempted_at_utc": "2026-11-30T06:19:28.460446+00:00",
+      "observed_at_utc": "2026-11-30T06:19:36.815954+00:00",
+      "domain": "card-knights.de",
+      "ids": [
+        168
+      ],
+      "ms": 8356
+    },
+    {
+      "url": "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1",
+      "status": "uitverkocht",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "attempted_at_utc": "2026-11-30T06:19:28.461473+00:00",
+      "observed_at_utc": "2026-11-30T06:19:36.361996+00:00",
+      "domain": "feenturm.de",
+      "ids": [
+        55
+      ],
+      "ms": 7901
+    },
+    {
+      "url": "https://keepseven.de/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "fouten": [
+        "Webshop keepseven.de: <urlopen error timed out>"
+      ],
+      "attempted_at_utc": "2026-11-30T06:19:28.462487+00:00",
+      "observed_at_utc": "2026-11-30T06:19:37.585860+00:00",
+      "domain": "keepseven.de",
+      "ids": [
+        7
+      ],
+      "ms": 9123
+    },
+    {
+      "url": "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/",
+      "status": "binnenkort",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "attempted_at_utc": "2026-11-30T06:19:28.463262+00:00",
+      "observed_at_utc": "2026-11-30T06:19:38.006416+00:00",
+      "domain": "tbhstore.eu",
+      "ids": [
+        8
+      ],
+      "ms": 9543
+    },
+    {
+      "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+      "status": "binnenkort",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "attempted_at_utc": "2026-11-30T06:19:28.464592+00:00",
+      "observed_at_utc": "2026-11-30T06:19:37.223704+00:00",
+      "domain": "tcggeek.nl",
+      "ids": [
+        173
+      ],
+      "ms": 8759
+    }
+  ],
+  "route_probes": [
+    {
+      "id": 51,
+      "url": "https://www.game-inn.nl/",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": 51,
+      "url": "https://game-inn.nl/",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": 139,
+      "url": "https://dutchopenseries.com/",
+      "final": "https://dutchopenseries.com/",
+      "title": "Home - Dutch Open Series",
+      "matches": [
+        "Dutch Open Series"
+      ],
+      "links": [
+        "https://dutchopenseries.com/contact"
+      ]
+    },
+    {
+      "id": 139,
+      "url": "https://dutchopenseries.com/lorcana-sealed",
+      "final": "https://dutchopenseries.com/lorcana-sealed",
+      "title": "Lorcana Sealed - Dutch Open Series",
+      "matches": [
+        "Dutch Open Series"
+      ],
+      "links": [
+        "https://dutchopenseries.com/contact"
+      ]
+    },
+    {
+      "id": 139,
+      "url": "https://tcg.ravensburgerplay.com/stores/7c8ce6f2-c152-4269-9244-114ea7ecad3c",
+      "final": "https://tcg.ravensburgerplay.com/stores/7c8ce6f2-c152-4269-9244-114ea7ecad3c",
+      "title": "Disney Lorcana Play Network",
+      "matches": [
+        "Dutch Open Series"
+      ],
+      "links": []
+    },
+    {
+      "id": 142,
+      "url": "https://minihobby.nl/",
+      "error": "Unsafe redirect blocked before request"
+    },
+    {
+      "id": 142,
+      "url": "https://www.minihobby.nl/",
+      "final": "https://www.minihobby.nl/",
+      "title": "Site is created successfully!",
+      "matches": [],
+      "links": []
+    },
+    {
+      "id": 142,
+      "url": "https://www.claimsagent.nl/nl/Insolvencies/Details/28841",
+      "final": "https://www.claimsagent.nl/nl/Insolvencies/Details/28841",
+      "title": "Faillissement M. Wouden | ClaimsAgent.nl",
+      "matches": [
+        "MiniHobby"
+      ],
+      "links": []
+    },
+    {
+      "id": 144,
+      "url": "https://www.oozo.nl/bedrijven/steenwijkerland/stad-steenwijk/centrum-steenwijk/2843417/near-mint-gaming",
+      "final": "https://www.oozo.nl/bedrijven/steenwijkerland/stad-steenwijk/centrum-steenwijk/2843417/near-mint-gaming",
+      "title": "Near Mint Gaming, Steenwijk | Oozo",
+      "matches": [
+        "Near Mint Gaming",
+        "opgeheven"
+      ],
+      "links": [
+        "https://bedrijvenmonitor.info/bedrijf/groot-en-detailhandel/near-mint-gaming/6119490"
+      ]
+    },
+    {
+      "id": 144,
+      "url": "https://dutchopenseries.com/latest-news",
+      "final": "https://dutchopenseries.com/latest-news",
+      "title": "Latest news - Dutch Open Series",
+      "matches": [
+        "Dutch Open Series",
+        "Near Mint Gaming"
+      ],
+      "links": [
+        "https://dutchopenseries.com/contact",
+        "https://dutchopenseries.com/dutch-open-series-lorcana"
+      ]
+    },
+    {
+      "id": 144,
+      "url": "https://nearmintgaming.nl/",
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "id": 221,
+      "url": "https://bottin.marche.be/fiche/le-nexus",
+      "final": "https://bottin.marche.be/fiche/le-nexus",
+      "title": "LE NEXUS",
+      "matches": [
+        "Marche-en-Famenne",
+        "Le Nexus"
+      ],
+      "links": [
+        "mailto:info.lenexus@gmail.com",
+        "https://lenexus.be/"
+      ]
+    },
+    {
+      "id": 221,
+      "url": "https://lenexus.be/fr/boutique",
+      "final": "https://lenexus.be/fr/boutique",
+      "title": "Boutique TCG, Manga, Jeux de société, JDR & Échecs | Le Nexus Marche-en-Famenne",
+      "matches": [
+        "Marche-en-Famenne",
+        "Le Nexus"
+      ],
+      "links": [
+        "https://lenexus.be/fr/contact",
+        "https://lenexus.be/boutique/tcg",
+        "https://lenexus.be/boutique/jdr",
+        "https://lenexus.be/boutique/mangas",
+        "https://lenexus.be/boutique/boardgames",
+        "https://lenexus.be/boutique/chess",
+        "https://lenexus.be/contact",
+        "https://lenexus.be/fr/boutique",
+        "https://lenexus.be/fr/boutique/tcg",
+        "https://lenexus.be/fr/boutique/jdr",
+        "https://lenexus.be/fr/boutique/mangas",
+        "https://lenexus.be/fr/boutique/boardgames",
+        "https://lenexus.be/fr/boutique/chess",
+        "mailto:info.lenexus@gmail.com"
+      ]
+    },
+    {
+      "id": 221,
+      "url": "https://www.lenexus.be/fr/cgv",
+      "final": "https://www.lenexus.be/fr/cgv",
+      "title": "Conditions Générales de Vente | Le Nexus | Le Nexus Marche-en-Famenne",
+      "matches": [
+        "Marche-en-Famenne",
+        "Le Nexus",
+        "formulaire de contact",
+        "pré-commande"
+      ],
+      "links": [
+        "https://www.lenexus.be/fr/contact",
+        "mailto:info.lenexus@gmail.com",
+        "https://www.lenexus.be/fr/boutique",
+        "https://www.lenexus.be/fr/boutique/tcg",
+        "https://www.lenexus.be/fr/boutique/jdr",
+        "https://www.lenexus.be/fr/boutique/mangas",
+        "https://www.lenexus.be/fr/boutique/boardgames",
+        "https://www.lenexus.be/fr/boutique/chess"
+      ]
+    }
+  ],
+  "nexus_catalogue": {
+    "url": "https://lenexus.be/fr/boutique/tcg",
+    "final": "https://lenexus.be/fr/boutique/tcg",
+    "title": "Le Nexus - Boutique Jeux de Cartes, JDR & Mangas | Marche-en-Famenne",
+    "matches": [
+      "Lorcana",
+      "contact"
+    ],
+    "product_links": [
+      "/fr/contact",
+      "/contact?subject=preorder&brand=Pok%C3%A9mon+TCG",
+      "/contact?subject=preorder&brand=Magic%3A+The+Gathering",
+      "/contact?subject=preorder&brand=Yu-Gi-Oh%21",
+      "/contact?subject=preorder&brand=Disney+Lorcana",
+      "/contact?subject=preorder&brand=Star+Wars%3A+Unlimited",
+      "/contact?subject=preorder&brand=Riftbound",
+      "/contact",
+      "/fr/contact"
+    ]
+  },
+  "ci": {
+    "run": 46365654348,
+    "jobs_passed": 6,
+    "offline_tests": 101,
+    "snapshot_byte_comparison": "passed"
+  },
+  "store_findings": [
+    {
+      "id": 51,
+      "result": "active_status_uncertain",
+      "finding": "Historical storefront responds 404; directory lists contradictory closure and hours. No active merchant confirmed."
+    },
+    {
+      "id": 139,
+      "result": "event_organiser",
+      "finding": "Official event site and Lorcana Play Network profile verified; no independent online Lorcana catalogue. Event homepage removed from product-route field."
+    },
+    {
+      "id": 142,
+      "result": "historical_store",
+      "finding": "No e-commerce verified. Prior bare domain redirects away and www host displays a hosting placeholder. Insolvency case concerns the historical operator; no current trading status inferred for other entities."
+    },
+    {
+      "id": 144,
+      "result": "historical_store",
+      "finding": "Historic venue in event organiser archive. Third-party company register mirror reports closure; no active shop independently verified."
+    },
+    {
+      "id": 221,
+      "result": "physical_store_with_contact_orders",
+      "finding": "Municipal and first-party sources agree on the store; TCG catalogue links to a contact-form preorder request. Direct orderable exact product page, NL delivery and payment are unverified."
+    }
+  ],
+  "browser_observations": [
+    {
+      "id": 7,
+      "requested_url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+      "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+      "http_status": "binnenkort",
+      "browser_observed": true,
+      "status": "binnenkort",
+      "active_order_button": false
+    },
+    {
+      "id": 55,
+      "requested_url": "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1",
+      "url": "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1",
+      "http_status": "uitverkocht",
+      "browser_observed": true,
+      "status": "uitverkocht",
+      "active_order_button": false
+    },
+    {
+      "id": 8,
+      "requested_url": "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/",
+      "url": "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/#description",
+      "http_status": "binnenkort",
+      "browser_observed": true,
+      "status": "binnenkort",
+      "active_order_button": false
+    },
+    {
+      "id": 9,
+      "requested_url": "https://cardcosmos.de/products/disney-lorcana-into-the-inkdark-collector-booster-box-englisch",
+      "url": "https://cardcosmos.de/products/disney-lorcana-into-the-inkdark-collector-booster-box-englisch",
+      "http_status": "binnenkort",
+      "browser_observed": true,
+      "status": "binnenkort",
+      "active_order_button": false
+    },
+    {
+      "id": 168,
+      "requested_url": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng",
+      "url": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng",
+      "http_status": "uitverkocht",
+      "browser_observed": true,
+      "status": "uitverkocht",
+      "active_order_button": false
+    },
+    {
+      "id": 173,
+      "requested_url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+      "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+      "http_status": "binnenkort",
+      "browser_observed": true,
+      "status": "binnenkort",
+      "active_order_button": false
+    }
+  ],
+  "targeted_http_retries": [
+    {
+      "url": "https://cardcosmos.de/en-eu/products/disney-lorcana-into-the-inklands-collector-booster-box-english",
+      "status": "binnenkort",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "attempted_at_utc": "2026-11-30T06:21:43.952408+00:00",
+      "observed_at_utc": "2026-11-30T06:21:50.101137+00:00",
+      "domain": "cardcosmos.de",
+      "ids": [
+        9
+      ],
+      "ms": 6149
+    },
+    {
+      "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+      "status": "binnenkort",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "wachtlijst": true,
+      "attempted_at_utc": "2026-11-30T06:21:43.953686+00:00",
+      "observed_at_utc": "2026-11-30T06:21:48.630321+00:00",
+      "domain": "keepseven.de",
+      "ids": [
+        7
+      ],
+      "ms": 4677
+    }
+  ]
+}

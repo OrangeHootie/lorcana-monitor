@@ -1,5 +1,5 @@
 {
-  "version": 65,
+  "version": 66,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -340,12 +340,6 @@
       "status": "open"
     },
     {
-      "id": "DB-02",
-      "priority": "P0",
-      "title": "Undecided records",
-      "status": "open"
-    },
-    {
       "id": "DB-03",
       "priority": "P0",
       "title": "Alternative routes",
@@ -586,7 +580,7 @@
       "priority": "P0",
       "title": "Resolve missing webshop domains",
       "status": "in_progress",
-      "progress": "Five named records investigated. Confirmed Maximus as MP Trade's Belgian webshop and removed unrelated Zwolle URL from the Den Helder record. Four webshop domains remain unresolved among the checked records; 18 unresolved domains overall."
+      "progress": "Batch 010 reviewed five ambiguous records, verified no active webshop for direct product monitoring, and documented each remaining evidence gap. 18 records still lack a confirmed webshop domain."
     },
     {
       "id": "SCAN-07",
@@ -1258,11 +1252,21 @@
       "commit": "dc9b9133922730f22cb8461262402461338a6e21",
       "evidence_path": "runs/2026-11-30-batch-009-coverage.json",
       "progress": "Audited six exact-box records with per-request UTC timestamps. Updated success timestamps only for first-party observations of the exact English 12-collector-booster product with directly observed availability status. Before/after values archived."
+    },
+    {
+      "id": "DB-02",
+      "priority": "P0",
+      "title": "Undecided records",
+      "status": "completed",
+      "batch": "010",
+      "commit": "5a46fa25f960587d94946b35401bf9f2dd7cfe6f",
+      "evidence_path": "runs/2026-11-30-batch-010-coverage.json",
+      "progress": "Scoped review classified the five remaining ambiguous records assigned to 010: conflicting closure evidence, event organiser, historical business, or physical store with contact-form requests. Removed two non-product routes and retained attribution and open webshop gaps."
     }
   ],
   "next_batch": [
-    "DB-02",
-    "DB-07"
+    "DB-07",
+    "DB-10"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -5244,7 +5248,7 @@
     },
     {
       "batch": "010",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "DB-02",
         "DB-07"
@@ -5253,6 +5257,60 @@
       "acceptance": [
         "DB-02: Classify The Game-Inn, Dutch Open Series, Near Mint Gaming, MiniHobby and le Nexus using first-party or official venue evidence, with closure, event-only or storefront status distinguished.",
         "DB-07: Link only verified webshop matches and archive evidence gaps; recheck the exact product pages and report coverage and CI."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "commits": [
+        "5a46fa25f960587d94946b35401bf9f2dd7cfe6f"
+      ],
+      "closed_action_ids": [
+        "DB-02"
+      ],
+      "added_action_ids": [],
+      "coverage": {
+        "product_domains_attempted": 6,
+        "product_domains_reached": 5,
+        "exact_verified": 4,
+        "order_signals": 0,
+        "merchant_records_classified": 5,
+        "domains_added": 0,
+        "evidence_path": "runs/2026-11-30-batch-010-coverage.json",
+        "http_requests_to_domains_including_retries": 8,
+        "product_domains_reached_after_retries": 6,
+        "exact_verified_after_retries": 6
+      },
+      "backlog": {
+        "open": 110,
+        "completed_total": 49,
+        "completed_this_batch": 1,
+        "added_this_batch": 0
+      },
+      "database": {
+        "rows": 220,
+        "p0_ids": 59,
+        "changed_records": 5,
+        "missing_domains_before": 18,
+        "missing_domains_after": 18,
+        "sha256": "8807a7ab88e0976b96fe6bdcd113fedb6766d867a73deb1c89de3199a7fcbc22"
+      },
+      "ci": {
+        "run": 46365654348,
+        "jobs_passed": 6,
+        "offline_tests": 101,
+        "snapshot_byte_comparison": "passed"
+      }
+    },
+    {
+      "batch": "011",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DB-07",
+        "DB-10"
+      ],
+      "planned": "Verify selected remaining storefront identities and distinguish local pickup stock from central online availability.",
+      "acceptance": [
+        "DB-07: Verify or record gaps for Steinefuchs, Conflux and 2k Company TCG; keep namesakes separate.",
+        "DB-10: Audit the six exact product routes for location-level versus online stock evidence, verify the distinction in existing offer handling or tests, and document unresolved signals."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
