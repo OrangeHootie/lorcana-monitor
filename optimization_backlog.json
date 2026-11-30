@@ -1,5 +1,5 @@
 {
-  "version": 103,
+  "version": 104,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -84,12 +84,6 @@
       "id": "AL-06",
       "priority": "P0",
       "title": "B2B catalogs",
-      "status": "open"
-    },
-    {
-      "id": "AL-07",
-      "priority": "P0",
-      "title": "Ravensburger Disney stores",
       "status": "open"
     },
     {
@@ -281,8 +275,8 @@
       "priority": "P0",
       "title": "Dynamic P0+",
       "status": "in_progress",
-      "evidence_path": "runs/2026-11-30-batch-047-coverage.json",
-      "progress": "All 59 P0 IDs retained in 56 webshop groups, and scoring respects source verification. Only 8 P0 stores are marked physically verified in this development snapshot. Dynamic P0+ admission and the unverified classifications remain open."
+      "evidence_path": "runs/2026-11-30-batch-048-coverage.json",
+      "progress": "Five P0 storefront records verified using public business or municipality pages. Exact P0 IDs retained, raising physical evidence coverage from 8 to 13 of 59; 46 still unverified."
     },
     {
       "id": "SCAN-02",
@@ -483,8 +477,8 @@
       "title": "Verify remaining webshop and shipping evidence",
       "priority": "P0",
       "status": "in_progress",
-      "progress": "Batch 029 reviewed three P0 shops with archived Netherlands shipping policy. Two public catalogues were inspectable and yielded no English 12-pack Collector Booster Box. StartSpeler's current catalogue was blocked. No confirmed checkout or orderability signal; broader action remains open.",
-      "evidence_path": "runs/2026-11-30-batch-029-coverage.json"
+      "progress": "ID 73 (Stacks Brugge) currently points at a beer retailer. Verify the intended TCG location and official domain before changing routing.",
+      "evidence_path": "runs/2026-11-30-batch-048-coverage.json"
     },
     {
       "id": "QA-16",
@@ -1412,11 +1406,20 @@
       "batch": "047",
       "evidence_path": "runs/2026-11-30-batch-047-coverage.json",
       "progress": "Retail distribution prioritizes Play Hub stores plus limited stock through named official channels. Quantities depend on region, available supply and product; tier status does not establish a store quantity or date."
+    },
+    {
+      "id": "AL-07",
+      "priority": "P0",
+      "title": "Ravensburger Disney stores",
+      "status": "completed",
+      "batch": "048",
+      "evidence_path": "runs/2026-11-30-batch-048-coverage.json",
+      "progress": "Official channels and their geographic scope verified. Dutch Ravensburger Lorcana catalog registered for discovery. No exact Dutch/EU listing or product-specific shipping verified."
     }
   ],
   "next_batch": [
-    "SCAN-01",
-    "AL-07"
+    "DB-07",
+    "DB-09"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -7592,7 +7595,7 @@
     },
     {
       "batch": "048",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "SCAN-01",
         "AL-07"
@@ -7600,6 +7603,84 @@
       "planned": "Verify selected high-priority physical shop classifications and official Ravensburger/Disney consumer routes.",
       "acceptance": [
         "Use public primary evidence for a bounded set of unverified P0 IDs. Verify official sales/discovery URLs and their geographic scope, keep phases separate, and close only proven actions. Run CI for any scanner or operational data changes."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "closed_action_ids": [
+        "AL-07"
+      ],
+      "implemented_action_ids": [
+        "AL-07",
+        "SCAN-01"
+      ],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "success",
+        "code_commit": "e9f2c862a8d7609152d625f3c5bbe40a4dbe54bd",
+        "github_run_id": 46495141956,
+        "github_run_attempt": 1,
+        "jobs": [
+          {
+            "id": 142117905347,
+            "name": "changes",
+            "conclusion": "success"
+          },
+          {
+            "id": 142117970054,
+            "name": "comparator-live-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142117970124,
+            "name": "offline-tests",
+            "conclusion": "success"
+          },
+          {
+            "id": 142117970168,
+            "name": "p2-offline",
+            "conclusion": "success"
+          },
+          {
+            "id": 142117970218,
+            "name": "p2-live-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142117970270,
+            "name": "live-browser-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142117970284,
+            "name": "comparator-browser-readonly",
+            "conclusion": "success"
+          }
+        ],
+        "local_tests": 5,
+        "ci_unit_tests": 129,
+        "full_product_scan": "not_run"
+      },
+      "backlog": {
+        "open": 79,
+        "completed_total": 83,
+        "completed_this_batch": 1,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-11-30-batch-048-coverage.json"
+      }
+    },
+    {
+      "batch": "049",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DB-07",
+        "DB-09"
+      ],
+      "planned": "Verify and correct mislabeled or missing P0 domains, starting with Stacks Brugge (ID 73).",
+      "acceptance": [
+        "Resolve ownership and identity using primary business/Play Hub evidence. Check similar-name businesses and a bounded set of missing domains. Preserve all IDs and unrelated evidence; run CI for operational data changes."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
