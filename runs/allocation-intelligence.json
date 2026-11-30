@@ -58,5 +58,34 @@
     "reported_update": "2026-11-20",
     "conflicting_pack_count": true,
     "stock_confirmation": false
-  }
+  },
+  "official_channel_routes": [
+    {
+      "type": "set_information",
+      "url": "https://disneylorcana.com/en/product/into-the-inkdark/",
+      "scope": "international release information",
+      "prerelease": "2027-02-05",
+      "general_release": "2027-02-12"
+    },
+    {
+      "type": "retailer_directory",
+      "url": "https://tcg.ravensburgerplay.com/",
+      "scope": "Play Hub lookup; retailer discovery"
+    },
+    {
+      "type": "direct_catalog",
+      "url": "https://www.ravensburger.nl/nl-NL/ravensburger/products/disney-lorcana",
+      "scope": "Dutch storefront",
+      "shipping_nl_policy_url": "https://www.ravensburger.nl/nl-NL/common_/service_/faqs",
+      "exact_product_listing_verified": false
+    },
+    {
+      "type": "regional_storefront_review",
+      "url": "https://www.disneystore.eu/",
+      "scope": "EU general shipping includes Netherlands; no applicable Collector Booster Box listing verified",
+      "shipping_nl_policy_url": "https://support.disneystore.eu/hc/en-150/articles/21759567582995-Delivery-Methods-and-Prices",
+      "exact_product_listing_verified": false
+    }
+  ],
+  "official_channel_routes_checked_at": "2026-11-30"
 }
