@@ -696,7 +696,10 @@ class CoverageTests(unittest.TestCase):
 
         ids = {1, 21, 238}
         sources = json.loads(Path("organized_play_evidence.json").read_text())["stores"]
-        by_id = {record["database_id"]: record for record in sources if record.get("database_id") in ids}
+        by_id = {
+            record["database_id"]: record for record in sources
+            if record.get("database_id") in ids and record.get("held_result_verified") is True
+        }
         first, other, unrelated = (by_id[store_id] for store_id in (1, 21, 238))
         wrong_held_link = first | {"held_evidence_url": other["held_evidence_url"]}
         competing_owner = other | {"evidence_url": first["evidence_url"], "event_id": first["event_id"]}
