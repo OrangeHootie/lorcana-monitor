@@ -1,5 +1,5 @@
 {
-  "version": 99,
+  "version": 100,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -221,12 +221,6 @@
       "progress": "Bounded public search and source read did not verify a merchant newsletter archive. CardCosmos and Spellenrijk describe mailbox newsletters and signup; The Great Illuminary publishes a public preorder update. No subscription or archive registration."
     },
     {
-      "id": "API-10",
-      "priority": "P0",
-      "title": "Public product APIs",
-      "status": "open"
-    },
-    {
       "id": "DISC-01",
       "priority": "P0",
       "title": "TCGSniper",
@@ -354,7 +348,9 @@
       "id": "MSG-01",
       "priority": "P0",
       "title": "Early warning",
-      "status": "open"
+      "status": "in_progress",
+      "evidence_path": "runs/2026-11-30-batch-044-coverage.json",
+      "progress": "Development report exposes deduplicated exact-product early warnings separately from stock and delivery candidates. Actual chat delivery remains unverified."
     },
     {
       "id": "MSG-02",
@@ -1394,11 +1390,20 @@
       "batch": "043",
       "evidence_path": "runs/2026-11-30-batch-043-coverage.json",
       "progress": "Fixed a reproduced route selection defect where a news article whose slug looked like the target product could become the direct scan URL. The regression proves that only the same-site product link is attached, repeat attachment is a no-op, and the final report follows the directly read offer: sold out or provisional."
+    },
+    {
+      "id": "API-10",
+      "priority": "P0",
+      "title": "Public product APIs",
+      "status": "completed",
+      "batch": "044",
+      "evidence_path": "runs/2026-11-30-batch-044-coverage.json",
+      "progress": "Public Shopify and WooCommerce product API responses at CardCosmos NL and KeepSeven returned exact English 12-pack identities and negative stock. Other endpoint outcomes were recorded separately."
     }
   ],
   "next_batch": [
-    "API-10",
-    "MSG-01"
+    "MSG-01",
+    "MSG-02"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -7311,7 +7316,7 @@
     },
     {
       "batch": "044",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "API-10",
         "MSG-01"
@@ -7319,6 +7324,83 @@
       "planned": "Verify additional free public product API coverage and early-warning evidence in the development report.",
       "acceptance": [
         "Identify verifiable read-only product endpoints and test exact English 12-pack handling. Verify early discovery is exposed for follow-up without claiming checkout. Close only independently proven actions, and run CI for scanner changes."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "closed_action_ids": [
+        "API-10"
+      ],
+      "implemented_action_ids": [
+        "MSG-01"
+      ],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "success",
+        "code_commit": "2cfde48938b17d5b65194d3d6d97fdef0a6bd695",
+        "github_run_id": 46492546682,
+        "github_run_attempt": 1,
+        "jobs": [
+          {
+            "id": 142108684058,
+            "name": "changes",
+            "conclusion": "success"
+          },
+          {
+            "id": 142108806784,
+            "name": "p2-live-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142108806798,
+            "name": "live-browser-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142108806883,
+            "name": "offline-tests",
+            "conclusion": "success"
+          },
+          {
+            "id": 142108806886,
+            "name": "comparator-live-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142108807002,
+            "name": "comparator-browser-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142108807138,
+            "name": "p2-offline",
+            "conclusion": "success"
+          }
+        ],
+        "local_tests": 13,
+        "ci_unit_tests": 126,
+        "full_product_scan": "not_run"
+      },
+      "backlog": {
+        "open": 81,
+        "completed_total": 81,
+        "completed_this_batch": 1,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-11-30-batch-044-coverage.json"
+      }
+    },
+    {
+      "batch": "045",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "MSG-01",
+        "MSG-02"
+      ],
+      "planned": "Verify distinguishable scheduled-opening evidence and early warning handoff without sending production notifications.",
+      "acceptance": [
+        "Test explicit announced times, missing time zones and vague dates. Record only verifiable schedule evidence, distinguish it from stock, and verify output via the report and a simulated consumer. Close only independently proven actions."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
