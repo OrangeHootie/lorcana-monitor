@@ -1,5 +1,5 @@
 {
-  "version": 108,
+  "version": 109,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -221,12 +221,6 @@
       "status": "open"
     },
     {
-      "id": "DISC-03",
-      "priority": "P0",
-      "title": "CardCosmos routes",
-      "status": "open"
-    },
-    {
       "id": "DISC-04",
       "priority": "P0",
       "title": "Keepseven routes",
@@ -267,8 +261,8 @@
       "priority": "P0",
       "title": "Alternative routes",
       "status": "in_progress",
-      "progress": "Batch 029 checked alternative routes at Friends & Foes, StartSpeler and TCGStore. The existing StartSpeler category still returned HTTP 403 and the indexed copy was four months old. Friends & Foes catalogue/search were reachable and the Into the Inkdark search returned zero hits. TCGStore's merchant category and product page disambiguate the regular 24-pack box. No verified exact fallback was added. Other blocked P0 routes remain open.",
-      "evidence_path": "runs/2026-11-30-batch-029-coverage.json"
+      "progress": "Added verified CardCosmos alternate route. No matching route found on the inspected De Dondersteen, Comicasa, Stacks and TCGStore entry pages; additional stores remain open.",
+      "evidence_path": "runs/2026-11-30-batch-053-coverage.json"
     },
     {
       "id": "SCAN-01",
@@ -431,8 +425,8 @@
       "priority": "P1",
       "title": "Audit existing functionality against backlog",
       "status": "in_progress",
-      "progress": "Batch 052 validated product and Organized Play classifiers through normal scanner paths. Broader audit remains open for pending live coverage and delivery evidence.",
-      "evidence_path": "runs/2026-11-30-batch-052-coverage.json"
+      "progress": "Real CardCosmos pages exposed a pack badge parsing gap. Fix passed wrong language/count and unrelated-host regressions, and live-page replay preserves waitlist status.",
+      "evidence_path": "runs/2026-11-30-batch-053-coverage.json"
     },
     {
       "id": "DB-07",
@@ -1424,11 +1418,20 @@
       "batch": "052",
       "evidence_path": "runs/2026-11-30-batch-052-coverage.json",
       "progress": "Seventeen targeted tests validate product identity and order-status classification through direct scan, browser/journal and combined report, plus Organized Play classification and source gating in the scanner."
+    },
+    {
+      "id": "DISC-03",
+      "priority": "P0",
+      "title": "CardCosmos routes",
+      "status": "completed",
+      "batch": "053",
+      "evidence_path": "runs/2026-11-30-batch-053-coverage.json",
+      "progress": "Both same-merchant locale URLs resolved to the exact English 12-pack. The alternate route and exact pack badge were integrated. The live variant API reported unavailable and replayed pages retained waitlist status."
     }
   ],
   "next_batch": [
-    "DB-03",
-    "QA-07"
+    "DISC-04",
+    "DISC-08"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -7959,14 +7962,93 @@
     },
     {
       "batch": "053",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "DB-03",
-        "QA-07"
+        "QA-07",
+        "DISC-03"
       ],
       "planned": "Verify alternative product discovery routes for a bounded set of priority stores with low product-status coverage.",
       "acceptance": [
         "Check public merchant-owned category, product and feed routes without bypassing restrictions; require exact product identity and record blocked or unrelated URLs separately. Update verified fallbacks and run CI for operational changes."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "closed_action_ids": [
+        "DISC-03"
+      ],
+      "implemented_action_ids": [
+        "DISC-03",
+        "DB-03"
+      ],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "success",
+        "code_commit": "1227691f4d890bb8071c50d8f7c20a21ba79b00a",
+        "github_run_id": 46498965967,
+        "github_run_attempt": 1,
+        "jobs": [
+          {
+            "id": 142131394407,
+            "name": "changes",
+            "conclusion": "success"
+          },
+          {
+            "id": 142131459948,
+            "name": "p2-offline",
+            "conclusion": "success"
+          },
+          {
+            "id": 142131459965,
+            "name": "live-browser-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142131459982,
+            "name": "offline-tests",
+            "conclusion": "success"
+          },
+          {
+            "id": 142131460037,
+            "name": "comparator-browser-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142131460044,
+            "name": "p2-live-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142131460045,
+            "name": "comparator-live-readonly",
+            "conclusion": "success"
+          }
+        ],
+        "local_tests": 4,
+        "ci_unit_tests": 130,
+        "full_product_scan": "not_run"
+      },
+      "backlog": {
+        "open": 75,
+        "completed_total": 87,
+        "completed_this_batch": 1,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-11-30-batch-053-coverage.json"
+      }
+    },
+    {
+      "batch": "054",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DISC-04",
+        "DISC-08"
+      ],
+      "planned": "Verify Keepseven scan paths and the usefulness of public search-index results for finding exact product routes.",
+      "acceptance": [
+        "Compare the Keepseven product URL, category and same-merchant API with current scanner results. Independently validate a bounded set of search-index leads against merchant pages, preserving the difference between stale snippets, verified product routes and confirmed orderability. Run CI for scanner changes."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
