@@ -1,0 +1,77 @@
+{
+  "batch": "039",
+  "date": "2026-11-30",
+  "base_revision": "89d3d48a9dcb5fab37547d452502324f94d49bdd",
+  "scope": [
+    "ST-03",
+    "ST-04"
+  ],
+  "verification": {
+    "validation": "verified",
+    "ci": "success",
+    "code_commit": "70f76ac8a4b0c3f1bc10e5144d50e06493d31ccb",
+    "github_run_id": 46488874872,
+    "github_run_attempt": 1,
+    "jobs": [
+      {
+        "id": 142095710087,
+        "name": "changes",
+        "conclusion": "success"
+      },
+      {
+        "id": 142095801252,
+        "name": "comparator-live-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 142095801317,
+        "name": "comparator-browser-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 142095801376,
+        "name": "offline-tests",
+        "conclusion": "success"
+      },
+      {
+        "id": 142095801381,
+        "name": "p2-live-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 142095801388,
+        "name": "live-browser-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 142095801645,
+        "name": "p2-offline",
+        "conclusion": "success"
+      }
+    ],
+    "local_tests": 10,
+    "ci_unit_tests": 122,
+    "full_product_scan": "not_run"
+  },
+  "findings": [
+    {
+      "scenario": "Child process killed after record_signal returned",
+      "result": "Previously synced record and next append survived; recovered IDs 1, 2, 3."
+    },
+    {
+      "scenario": "Child process killed after a deliberately incomplete, synced record exceeding one repair block and ending in incomplete UTF-8",
+      "before_fix": "Appending a new signal produced an invalid JSONL line.",
+      "after_fix": "Only the unfinished suffix was discarded; prior and subsequent complete records survived; recovered IDs 1, 3."
+    }
+  ],
+  "limitations": [
+    "Local process kills on Linux. Power-loss behavior and live notification delivery were not part of this test."
+  ],
+  "backlog": {
+    "open": 89,
+    "completed_total": 73,
+    "completed_this_batch": 2,
+    "added_this_batch": 0
+  },
+  "hourly_optimization": "paused"
+}
