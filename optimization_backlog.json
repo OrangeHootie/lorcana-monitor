@@ -1,5 +1,5 @@
 {
-  "version": 123,
+  "version": 124,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -14,7 +14,9 @@
       "id": "OP-02",
       "priority": "P0",
       "title": "Set 13 BE",
-      "status": "open"
+      "status": "open",
+      "evidence_path": "runs/2026-11-30-batch-067-coverage.json",
+      "progress": "19 official Belgian IDs, 17 linked, 15 recorded as held (two earlier confirmations not reproduced in this audit). National completeness unverified."
     },
     {
       "id": "OP-03",
@@ -443,6 +445,13 @@
       "title": "Synchronize batch versions with the hourly preorder report",
       "progress": "Existing development CI updates version_sync in runs/latest-report.json on backlog pushes. The hourly report generator uses the same producer after an authorized release. Only a matching CI-validated commit with an explicit main release record and matching production scan ancestry can count as operational. Current implementation is on the development branch.",
       "evidence_path": "runs/2026-11-30-batch-025-coverage.json"
+    },
+    {
+      "id": "DB-BE-SET13-STORE-LINKS",
+      "title": "Resolve store identities for Panterland and Smartoys/Gamecash Uccle",
+      "priority": "P0",
+      "status": "open",
+      "evidence_path": "runs/2026-11-30-batch-067-coverage.json"
     }
   ],
   "completed": [
@@ -1481,7 +1490,7 @@
     }
   ],
   "next_batch": [
-    "OP-02"
+    "DB-BE-SET13-STORE-LINKS"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -8640,13 +8649,49 @@
     },
     {
       "batch": "067",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "OP-02"
       ],
       "planned": "Reconcile Belgian Set 13 Championships against Play Hub and the existing evidence ledger.",
       "acceptance": [
         "Review known Belgian event IDs and search for missing entries in the set window. Preserve held versus announced status, test any linked evidence changes and close only supported scope."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "closed_action_ids": [],
+      "implemented_action_ids": [],
+      "added_action_ids": [
+        "DB-BE-SET13-STORE-LINKS"
+      ],
+      "verification": {
+        "validation": "verified",
+        "ci": "not_observed",
+        "code_commit": "b47d3ba158f8ea5f57347d3f75eaba1d4992f56e",
+        "local_tests_passed": 112,
+        "scanner_stores": 221,
+        "p0_stores": 59,
+        "unresolved_match_records": 0
+      },
+      "backlog": {
+        "open": 64,
+        "completed_total": 100,
+        "completed_this_batch": 0,
+        "added_this_batch": 1
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-11-30-batch-067-coverage.json"
+      }
+    },
+    {
+      "batch": "068",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DB-BE-SET13-STORE-LINKS"
+      ],
+      "planned": "Verify Panterland Mol and Smartoys/Gamecash Uccle identities and link their Belgian Set 13 Play Hub records.",
+      "acceptance": [
+        "Cross-check physical store identity and official storefront against existing records, preserve held status, add only reliable links, and validate database cardinality and priority behavior."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
