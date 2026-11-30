@@ -1,5 +1,5 @@
 {
-  "version": 92,
+  "version": 93,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -411,8 +411,8 @@
       "priority": "P1",
       "title": "Dedup recovery",
       "status": "in_progress",
-      "progress": "Report state survives a JSON reload and preserves retry IDs. Live acknowledgement and recovery across the actual notification boundary remain open.",
-      "evidence_path": "runs/2026-11-30-batch-036-coverage.json"
+      "progress": "Reload and replay after a simulated interruption use the same event ID. Actual receiver integration, hard-crash and concurrent-writer behavior remain unverified.",
+      "evidence_path": "runs/2026-11-30-batch-037-coverage.json"
     },
     {
       "id": "MSG-01",
@@ -437,8 +437,8 @@
       "priority": "P0",
       "title": "Dedup restocks",
       "status": "in_progress",
-      "progress": "The development report now holds durable offer episodes, retry IDs, and simulated acceptance. Production Preorderchat acknowledgement and consumption are still unverified.",
-      "evidence_path": "runs/2026-11-30-batch-036-coverage.json"
+      "progress": "Batch 037 simulated failed delivery and replay after an interruption. Persisted acceptance suppresses repeats; duplicate prevention before persistence requires receiver-side idempotency, which actual Preorderchat has not yet been verified to support.",
+      "evidence_path": "runs/2026-11-30-batch-037-coverage.json"
     },
     {
       "id": "MSG-05",
@@ -1361,6 +1361,7 @@
   ],
   "next_batch": [
     "MSG-04",
+    "MSG-05",
     "ST-05"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
@@ -6892,7 +6893,7 @@
     },
     {
       "batch": "037",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "MSG-04",
         "ST-05"
@@ -6900,6 +6901,41 @@
       "planned": "Verify acknowledgement and recovery at the report consumer boundary using simulated Preorderchat delivery.",
       "acceptance": [
         "Validate durable acknowledgement after successful delivery, replay after failed delivery and recovery across a restart. Preserve development-only validation until explicit release authorization."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "closed_action_ids": [],
+      "implemented_action_ids": [],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "not_required_archive_only",
+        "code_commit": "3c3000c8aabc28945108d821ad0c4ba6f813c9b5",
+        "local_tests": 4,
+        "offline_scenarios": 2,
+        "full_product_scan": "not_run"
+      },
+      "backlog": {
+        "open": 93,
+        "completed_total": 69,
+        "completed_this_batch": 0,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-11-30-batch-037-coverage.json"
+      }
+    },
+    {
+      "batch": "038",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "MSG-04",
+        "MSG-05",
+        "ST-05"
+      ],
+      "planned": "Verify whether the existing Preorderchat consumer supports stable event IDs and durable delivery acknowledgement.",
+      "acceptance": [
+        "Inspect the existing consumer and its interfaces. Record whether it can suppress replay by notification ID and persist acknowledgement. If supported, exercise the interface with fixtures without real notifications or a production release."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
