@@ -1,0 +1,95 @@
+{
+  "batch": "064",
+  "date": "2026-11-30",
+  "scope": [
+    "DB-09"
+  ],
+  "reviewed_stores": 11,
+  "confirmed_shipping_nl": [
+    {
+      "store_id": 16,
+      "store": "Animerch",
+      "source": "https://animerch.nl/policies/shipping-policy",
+      "scope": "merchant_shipping_policy",
+      "target_box_checkout": "unverified"
+    },
+    {
+      "store_id": 17,
+      "store": "ArlyToys",
+      "source": "https://arlytrading.nl/levertijd-en-verzendkosten/",
+      "scope": "merchant_shipping_policy",
+      "target_box_checkout": "unverified"
+    },
+    {
+      "store_id": 153,
+      "store": "ShibeTCG",
+      "source": "https://shibetcg.com/help/",
+      "scope": "merchant_shipping_policy",
+      "target_box_checkout": "unverified"
+    },
+    {
+      "store_id": 239,
+      "store": "WildCards",
+      "source": "https://www.wildcards.be/FAQ/",
+      "scope": "merchant_shipping_policy",
+      "target_box_checkout": "unverified"
+    }
+  ],
+  "unresolved": [
+    {
+      "store": "Station 11",
+      "source": "https://www.wanna-play.be/fr/o/station-11/",
+      "observation": "Venue profile points to Facebook. No official transactional domain or Dutch shipping policy verified."
+    },
+    {
+      "store": "GameForce",
+      "source": "https://store.gameforce.nl/postage.php?show_text=390",
+      "observation": "Merchant storefront and generic shipping options verified; country-specific tariff not visible in indexed form."
+    },
+    {
+      "store": "De Dondersteen",
+      "source": "https://de-dondersteen.nl/",
+      "observation": "Official domain and general mention of shipping verified; Netherlands-specific terms not established."
+    },
+    {
+      "store": "Comicasa",
+      "source": "https://www.comicasa.nl/",
+      "observation": "Official site reviewed; Netherlands-specific shipping policy not established."
+    },
+    {
+      "store": "flash-cards",
+      "source": "https://flash-cards.be/en/algemene-voorwaarden/",
+      "observation": "Dutch mention applies to grading return shipment insurance; sealed product shipping remains unverified."
+    },
+    {
+      "store": "Nexus Games",
+      "source": "https://nexusgames.be/algemene-voorwaarden/",
+      "observation": "Official storefront and policy reviewed; Dutch delivery not established."
+    },
+    {
+      "store": "CollectorStore",
+      "source": "https://www.collectorstore.nl/verzending-betaling/",
+      "observation": "General dispatch page verified; no explicit Dutch destination found."
+    }
+  ],
+  "p0_confirmed_nl_shipping": {
+    "before": 9,
+    "after": 13,
+    "total": 59
+  },
+  "verification": {
+    "validation": "verified",
+    "ci": "not_observed",
+    "code_commit": "e2225f2fd023e3dffca836b503f80cb0d3cdbe62",
+    "local_tests_passed": 112,
+    "scanner_stores": 221,
+    "p0_stores": 59,
+    "unresolved_match_records": 0
+  },
+  "backlog": {
+    "open": 63,
+    "completed_total": 100,
+    "completed_this_batch": 0,
+    "added_this_batch": 0
+  }
+}
