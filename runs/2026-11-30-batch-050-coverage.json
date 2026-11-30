@@ -1,0 +1,109 @@
+{
+  "batch": "050",
+  "date": "2026-11-30",
+  "base_revision": "05cb645dc8103c36f5e33fb1cd5192cb782a45c0",
+  "scope": [
+    "DB-07",
+    "DB-09"
+  ],
+  "verification": {
+    "validation": "verified",
+    "ci": "success",
+    "code_commit": "52fe26aca7e6ff2cf9938977836f75c22ac787d5",
+    "github_run_id": 46497345276,
+    "github_run_attempt": 1,
+    "jobs": [
+      {
+        "id": 142125663314,
+        "name": "changes",
+        "conclusion": "success"
+      },
+      {
+        "id": 142125751321,
+        "name": "comparator-live-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 142125751356,
+        "name": "p2-live-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 142125751387,
+        "name": "offline-tests",
+        "conclusion": "success"
+      },
+      {
+        "id": 142125751409,
+        "name": "live-browser-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 142125751578,
+        "name": "p2-offline",
+        "conclusion": "success"
+      },
+      {
+        "id": 142125751608,
+        "name": "comparator-browser-readonly",
+        "conclusion": "success"
+      }
+    ],
+    "local_tests": 7,
+    "ci_unit_tests": 129,
+    "full_product_scan": "not_run"
+  },
+  "database": {
+    "rows": 222,
+    "p0_ids": 59,
+    "missing_domains_before": 15,
+    "missing_domains_after": 14,
+    "changed_ids": [
+      202,
+      244,
+      245
+    ],
+    "shipping_policy_changes": 2
+  },
+  "findings": [
+    {
+      "id": 202,
+      "store": "Brood en Spelen",
+      "kind": "merchant information and events site",
+      "domain": "brood-en-spelen.be",
+      "sources": [
+        "https://brood-en-spelen.be/",
+        "https://www.ontdeksintniklaas.be/nl/winkelen/winkels-de-kijker/brood-en-spelen",
+        "https://tcg.ravensburgerplay.com/stores/6c96952d-7ae4-4765-997c-095ded8cf410"
+      ]
+    },
+    {
+      "id": 244,
+      "store": "FUNtainment Berlin",
+      "scope": "merchant policy on store-linked domain",
+      "nl": "restricted",
+      "source": "https://www.shop-funtainment.de/page/cms/018eb37b2af07202af64ed9ec8c4ae3e",
+      "identity_source": "https://funtainmentberlin.de/"
+    },
+    {
+      "id": 245,
+      "store": "Cardinvestor Düsseldorf",
+      "scope": "general EU merchant policy, including NL",
+      "nl": "confirmed_policy",
+      "source": "https://www.cardinvestor.de/zahlung-versand"
+    }
+  ],
+  "other_checks": [
+    "2k Company and Conflux profiles link only to social pages; Conflux's listed locality differs from the event locality. Dutch Open Series has an organizer site and ticket routes, not a verified retail webshop. Steinefuchs was found on a marketplace, without a verified dedicated domain. Flash-Cards grading returns and GameVault generic terms were insufficient for product retail shipping to NL."
+  ],
+  "limitations": [
+    "No current Collector Booster Box orderability, product-level shipping, checkout or production release verified."
+  ],
+  "backlog": {
+    "open": 79,
+    "completed_total": 83,
+    "completed_this_batch": 0,
+    "added_this_batch": 0
+  },
+  "hourly_optimization": "paused"
+}
