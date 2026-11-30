@@ -473,48 +473,61 @@ def inspect_store(store):
     return search_fallback(store, result) if result["status"] in {"onbekend", "technische_fout"} else result
 
 
+def optional_call_budget(name):
+    try:
+        return max(0, int(os.environ.get(name, "0")))
+    except ValueError:
+        return 0
+
+
+STOP_OPTIONAL_HTTP = {401, 402, 403, 429}
+
+
 tiny_lock = threading.Lock()
 tiny_next = 0
-tiny_stopped = False
+tiny_budget = optional_call_budget("TINYFISH_MAX_CALLS")
+
+
+def tinyfish_request(endpoint, key, timeout, *, query=None, urls=None):
+    global tiny_next, tiny_budget
+    with tiny_lock:
+        if tiny_budget <= 0:
+            return None
+        if urls is not None:
+            batch = urls[:min(10, tiny_budget)]
+            if not batch:
+                return None
+            payload = json.dumps({"urls": batch, "format": "markdown", "links": True, "ttl": 0}).encode()
+            request = Request(endpoint, data=payload, headers={"X-API-Key": key, "Content-Type": "application/json"})
+            tiny_budget -= len(batch)
+        else:
+            request = Request(endpoint + "?" + urlencode(query), headers={"X-API-Key": key})
+            tiny_budget -= 1
+        time.sleep(max(0, tiny_next - time.monotonic()))
+        tiny_next = time.monotonic() + 2.2
+        try:
+            with urlopen(request, timeout=timeout) as response:
+                return json.load(response).get("results", [])
+        except HTTPError as error:
+            if error.code in STOP_OPTIONAL_HTTP:
+                tiny_budget = 0
+            raise
+
 
 def tinyfish_search(query, land):
-    global tiny_next, tiny_stopped
     key = os.environ.get("TINYFISH_API_KEY", "").strip()
     if not key:
         return None
-    with tiny_lock:
-        if tiny_stopped:
-            return None
-        time.sleep(max(0, tiny_next - time.monotonic()))
-        tiny_next = time.monotonic() + 2.2
-        req = Request("https://api.search.tinyfish.ai?" + urlencode({"query":query,"location":land}), headers={"X-API-Key":key})
-        try:
-            with urlopen(req, timeout=15) as response:
-                return json.load(response).get("results", [])
-        except HTTPError as error:
-            if error.code in {401,403,429}:
-                tiny_stopped = True
-            raise
+    return tinyfish_request("https://api.search.tinyfish.ai", key, 15,
+                            query={"query": query, "location": land})
 
-fetch_lock = threading.Lock()
-fetch_stopped = False
 
 def tinyfish_fetch(urls):
-    global fetch_stopped
     key = os.environ.get("TINYFISH_API_KEY", "").strip()
-    if not key or fetch_stopped:
+    if not key:
         return []
-    with fetch_lock:
-        if fetch_stopped:
-            return []
-        req = Request("https://api.fetch.tinyfish.ai", data=json.dumps({"urls":urls[:10],"format":"markdown","links":True,"ttl":0}).encode(), headers={"X-API-Key":key,"Content-Type":"application/json"})
-        try:
-            with urlopen(req, timeout=40) as response:
-                return json.load(response).get("results", [])
-        except HTTPError as error:
-            if error.code in {401,403,429}:
-                fetch_stopped = True
-            raise
+    return tinyfish_request("https://api.fetch.tinyfish.ai", key, 40, urls=urls) or []
+
 
 def apply_fetch(store, result, hits):
     if result.get("afhaalvoorraad_only"):
@@ -552,51 +565,41 @@ def apply_fetch(store, result, hits):
             return result
     return result
 
-fire_stopped = False
 fire_lock = threading.Lock()
-fire_budget = int(os.environ.get('FIRECRAWL_MAX_CALLS','0'))
-budget_lock = threading.Lock()
+fire_budget = optional_call_budget("FIRECRAWL_MAX_CALLS")
 
-def take_fire_budget():
+
+def firecrawl_request(endpoint, payload, timeout):
     global fire_budget
-    with budget_lock:
-        if fire_stopped or fire_budget <= 0:
-            return False
-        fire_budget -= 1
-        return True
-
-def firecrawl_scrape(url):
-    global fire_stopped
     key = os.environ.get("FIRECRAWL_API_KEY", "").strip()
-    if not key or not take_fire_budget():
-        return []
+    if not key or os.environ.get("ENABLE_PAID_FALLBACK") != "1":
+        return {}
     with fire_lock:
-        if fire_stopped:
-            return []
-        req = Request("https://api.firecrawl.dev/v2/scrape", data=json.dumps({"url":url,"formats":["markdown"],"maxAge":0}).encode(), headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"})
+        if fire_budget <= 0:
+            return {}
+        fire_budget -= 1
+        request = Request("https://api.firecrawl.dev/v2/" + endpoint, data=json.dumps(payload).encode(),
+                          headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
         try:
-            with urlopen(req, timeout=40) as response:
-                data = json.load(response).get("data",{})
-                meta = data.get("metadata",{})
-                return [{"url":url,"final_url":meta.get("sourceURL") or url,"title":meta.get("title",""),"text":data.get("markdown","")}]
+            with urlopen(request, timeout=timeout) as response:
+                return json.load(response).get("data", {})
         except HTTPError as error:
-            if error.code in {401,402,403,429}:
-                fire_stopped = True
+            if error.code in STOP_OPTIONAL_HTTP:
+                fire_budget = 0
             raise
 
-def firecrawl_search(query):
-    global fire_stopped
-    key = os.environ.get("FIRECRAWL_API_KEY", "").strip()
-    if not key or not take_fire_budget():
+
+def firecrawl_scrape(url):
+    data = firecrawl_request("scrape", {"url": url, "formats": ["markdown"], "maxAge": 0}, 40)
+    if not data:
         return []
-    req = Request("https://api.firecrawl.dev/v2/search", data=json.dumps({"query":query,"limit":3}).encode(), headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"})
-    try:
-        with urlopen(req, timeout=15) as response:
-            return json.load(response).get("data", {}).get("web", [])
-    except HTTPError as error:
-        if error.code in {401,402,403,429}:
-            fire_stopped = True
-        raise
+    meta = data.get("metadata", {})
+    return [{"url": url, "final_url": meta.get("sourceURL") or url,
+             "title": meta.get("title", ""), "text": data.get("markdown", "")}]
+
+
+def firecrawl_search(query):
+    return firecrawl_request("search", {"query": query, "limit": 3}, 15).get("web", [])
 
 
 google_lock = threading.Lock()
@@ -656,7 +659,7 @@ def search_fallback(store, result):
     except Exception as error:
         result.setdefault("fouten", []).append("TinyFetch: " + type(error).__name__)
     # Search index is discovery only; never infer stock from snippets.
-    if store["domein"] and os.environ.get("FIRECRAWL_API_KEY", "").strip() and os.environ.get("ENABLE_PAID_FALLBACK") == "1":
+    if store["domein"] and fire_budget > 0 and os.environ.get("FIRECRAWL_API_KEY", "").strip() and os.environ.get("ENABLE_PAID_FALLBACK") == "1":
         try:
             hits = firecrawl_search(query)
             result["firecrawl_poging"] = True
@@ -686,7 +689,7 @@ def search_fallback(store, result):
                     result.setdefault("fouten", []).append(type(error).__name__)
         except Exception as error:
             result.setdefault("fouten", []).append("Firecrawl: " + type(error).__name__)
-    if os.environ.get("ENABLE_PAID_FALLBACK") == "1" and not fire_stopped:
+    if os.environ.get("ENABLE_PAID_FALLBACK") == "1" and fire_budget > 0:
         candidate = next((u for u in (result.get("kandidaat_url"),result.get("url"),store["url"]) if u and candidate_route(u)), "")
         if candidate and product_url_allowed(candidate) and store["domein"] and same_site(store["domein"],host(candidate)) and EXACT.search(candidate):
             try:

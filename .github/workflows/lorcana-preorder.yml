@@ -35,6 +35,7 @@ jobs:
           TINYFISH_API_KEY: ${{ secrets.TINYFISH_API_KEY }}
           FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
           ENABLE_PRIORITY_TINYFISH: ${{ vars.ENABLE_PRIORITY_TINYFISH }}
+          TINYFISH_MAX_CALLS: ${{ vars.TINYFISH_MAX_CALLS }}
           ENABLE_PAID_FALLBACK: '0'
           FIRECRAWL_MAX_CALLS: '0'
           ENABLE_BROWSER: '1'

@@ -865,3 +865,129 @@ class CoverageTests(unittest.TestCase):
             records = [json.loads(line) for line in journal.read_text().splitlines()]
             self.assertEqual([item["status"] for item in records], ["kans_onvolledig"] * 2)
             browser_page.click.assert_not_called()
+
+    def test_optional_provider_budgets_are_shared_and_default_to_zero(self):
+        import io
+        from urllib.error import HTTPError
+        from unittest.mock import patch
+
+        import monitor
+
+        simulated_keys = {"TINYFISH_API_KEY": "fixture", "FIRECRAWL_API_KEY": "fixture"}
+        urls = [f"https://example.org/product/{number}" for number in range(5)]
+
+        def answer(request, timeout):
+            return io.BytesIO(b'{"results":[],"data":{"web":[],"markdown":"fixture"}}')
+
+        with patch.dict("os.environ", {"UNCONFIGURED_TEST_QUOTA": "", "INVALID_TEST_QUOTA": "invalid"}):
+            self.assertEqual(monitor.optional_call_budget("UNCONFIGURED_TEST_QUOTA"), 0)
+            self.assertEqual(monitor.optional_call_budget("INVALID_TEST_QUOTA"), 0)
+        with (
+            patch.dict("os.environ", simulated_keys | {"ENABLE_PAID_FALLBACK": "0"}),
+            patch.object(monitor, "tiny_budget", 3),
+            patch.object(monitor, "tiny_next", 0),
+            patch.object(monitor, "fire_budget", 2),
+            patch.object(monitor.time, "sleep"),
+            patch.object(monitor, "urlopen", side_effect=answer) as request,
+        ):
+            monitor.firecrawl_search("target")
+            monitor.firecrawl_scrape(urls[0])
+            request.assert_not_called()
+            monitor.tinyfish_search("target", "NL")
+            monitor.tinyfish_fetch(urls)
+            self.assertIsNone(monitor.tinyfish_search("target", "NL"))
+            self.assertEqual(monitor.tinyfish_fetch(urls), [])
+            self.assertEqual(request.call_count, 2)
+            self.assertEqual(json.loads(request.call_args.args[0].data)["urls"], urls[:2])
+
+        with (
+            patch.dict("os.environ", simulated_keys | {"ENABLE_PAID_FALLBACK": "1"}),
+            patch.object(monitor, "fire_budget", 1),
+            patch.object(monitor, "urlopen", side_effect=answer) as request,
+        ):
+            monitor.firecrawl_search("target")
+            self.assertEqual(monitor.firecrawl_scrape(urls[0]), [])
+            request.assert_called_once()
+
+        quota_error = HTTPError("https://api.firecrawl.dev/v2/search", 402, "quota", {}, None)
+        with (
+            patch.dict("os.environ", simulated_keys | {"ENABLE_PAID_FALLBACK": "1"}),
+            patch.object(monitor, "fire_budget", 3),
+            patch.object(monitor, "urlopen", side_effect=quota_error) as request,
+        ):
+            with self.assertRaises(HTTPError):
+                monitor.firecrawl_search("target")
+            self.assertEqual(monitor.firecrawl_scrape(urls[0]), [])
+            self.assertEqual(monitor.firecrawl_search("target"), [])
+            request.assert_called_once()
+
+    def test_optional_429_preserves_primary_scan_and_partial_report(self):
+        import csv
+        import tempfile
+        from threading import Event
+        from urllib.error import HTTPError
+        from unittest.mock import patch
+
+        import combine_report
+        import monitor
+
+        ids = {0, 9, 74}
+        stores = [s | {"platform_checked": True, "fallback": []}
+                  for s in monitor.make_stores() if s["id"] in ids]
+        database_rows = [r for r in monitor.read_csv(monitor.DATABASE) if int(r["winkel_id"]) in ids]
+        successful = next(s for s in stores if s["id"] == 9)
+        limited = Event()
+        title = "Into the Inkdark Collector Booster Box - English"
+        offer = {"@type": "Product", "name": title,
+                 "offers": {"@type": "Offer", "availability": "https://schema.org/OutOfStock"}}
+        product = monitor.ShopPage()
+        product.feed(f'<title>{title}</title><body>12 Collector Boosters English</body>'
+                     f'<script type="application/ld+json">{json.dumps(offer)}</script>')
+
+        def optional_request(request, timeout):
+            self.assertIn("api.search.tinyfish.ai", request.full_url)
+            limited.set()
+            raise HTTPError(request.full_url, 429, "fixture rate limit", {}, None)
+
+        def read(url):
+            if url == successful["url"]:
+                self.assertTrue(limited.wait(timeout=3))
+                return url, product
+            if monitor.host(url) == "google.com":
+                raise HTTPError(url, 429, "fixture search backoff", {}, None)
+            raise OSError("fixture unavailable")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            database = Path(tmp) / "database.csv"
+            latest = Path(tmp) / "latest-direct.json"
+            with database.open("w", newline="", encoding="utf-8") as handle:
+                writer = csv.DictWriter(handle, fieldnames=list(database_rows[0]))
+                writer.writeheader()
+                writer.writerows(database_rows)
+            with (
+                patch.object(monitor, "DATABASE", database),
+                patch.object(monitor, "LATEST", latest),
+                patch.object(monitor, "make_stores", return_value=stores),
+                patch.object(monitor, "scan_discovery_sources", return_value=[]),
+                patch.object(monitor, "follow_comparator_leads", return_value=[]),
+                patch.object(monitor, "tiny_budget", 10),
+                patch.object(monitor, "tiny_next", 0),
+                patch.object(monitor, "fire_budget", 2),
+                patch.object(monitor, "google_blocked_until", 0),
+                patch.object(monitor, "read_page", side_effect=read) as pages,
+                patch.object(monitor, "urlopen", side_effect=optional_request) as optional,
+                patch.object(monitor, "record_signal"),
+                patch.object(monitor, "update_route_cache"),
+                patch("supabase_storage.persist", return_value={"status": "disabled"}),
+                patch.dict("os.environ", {"TINYFISH_API_KEY": "fixture", "FIRECRAWL_API_KEY": "fixture",
+                                          "ENABLE_PAID_FALLBACK": "0", "ENABLE_BROWSER": "0",
+                                          "ENABLE_PRIORITY_TINYFISH": "0"}),
+            ):
+                monitor.main()
+            report = combine_report.merge(json.loads(latest.read_text()), {}, "fixture")
+        optional.assert_called_once()
+        self.assertEqual(sum(monitor.host(call.args[0]) == "google.com" for call in pages.call_args_list), 1)
+        self.assertEqual({r["id"]: r["status"] for r in report["winkels"]},
+                         {0: "technische_fout", 9: "uitverkocht", 74: "technische_fout"})
+        self.assertEqual(report["productstatus_bekend"], 1)
+        self.assertEqual(report["onbeslist"], 2)
