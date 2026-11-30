@@ -1,5 +1,5 @@
 {
-  "version": 62,
+  "version": 63,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -558,12 +558,6 @@
       "status": "open"
     },
     {
-      "id": "KPI-01",
-      "priority": "P1",
-      "title": "Baseline dashboard",
-      "status": "open"
-    },
-    {
       "id": "KPI-02",
       "priority": "P1",
       "title": "Missed sale review",
@@ -605,7 +599,7 @@
       "priority": "P0",
       "title": "Resolve missing webshop domains",
       "status": "in_progress",
-      "progress": "Verified Station 11 as a physical retailer in Ans from the official Play Network profile and exact local listing. Its linked social presence does not provide verifiable e-commerce. 21 database records remain without a verified domain."
+      "progress": "Five named records checked. London Parc linked to verified shared MagicFranco storefront. The Game-Inn, Conflux, L’Autre Monde and Njoy Games remain unverified with gaps documented. 20 missing verified domains overall."
     },
     {
       "id": "SCAN-07",
@@ -1247,11 +1241,21 @@
       "commit": "42d704c1eca630b155857a10a21fbb79be60b899",
       "evidence_path": "runs/2026-11-29-batch-005z-coverage.json",
       "progress": "Archived six timed retests, status comparison and per-domain elapsed time; notification latency was not measured."
+    },
+    {
+      "id": "KPI-01",
+      "priority": "P1",
+      "title": "Baseline dashboard",
+      "status": "completed",
+      "batch": "007",
+      "commit": "3d7c7de9ea3e96065b04203a6203549aff5f6f78",
+      "evidence_path": "runs/2026-11-30-batch-007-coverage.json",
+      "progress": "Archived comparable full-domain and targeted product scan counts with scope, P0 coverage, exact product verification, and order signals."
     }
   ],
   "next_batch": [
     "DB-07",
-    "KPI-01"
+    "KPI-03"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -5018,7 +5022,7 @@
     },
     {
       "batch": "007",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "DB-07",
         "KPI-01"
@@ -5027,6 +5031,102 @@
       "acceptance": [
         "DB-07: Check five existing records: The Game-Inn, Conflux, L’Autre Monde, London Parc and Njoy Games. Record first-party evidence or the remaining gap per store.",
         "KPI-01: Archive a concise baseline with the full-domain and targeted scan denominators, P0 reach, product identity and orderability."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "commits": [
+        "3d7c7de9ea3e96065b04203a6203549aff5f6f78"
+      ],
+      "closed_action_ids": [
+        "KPI-01"
+      ],
+      "added_action_ids": [],
+      "coverage": {
+        "comparison": [
+          {
+            "batch": "005Y",
+            "scope": "full_domain_sweep",
+            "attempted": 190,
+            "reached": 170,
+            "p0_attempted": 53,
+            "p0_reached": 48,
+            "verified_exact": 6,
+            "order_signals": 0
+          },
+          {
+            "batch": "005Z",
+            "scope": "exact_product_routes",
+            "attempted": 6,
+            "reached": 6,
+            "p0_attempted": 1,
+            "p0_reached": 1,
+            "verified_exact": 6,
+            "order_signals": 0
+          },
+          {
+            "batch": "006",
+            "scope": "failed_p0_and_exact_product_routes",
+            "attempted": 11,
+            "reached": 6,
+            "p0_attempted": 6,
+            "p0_reached": 1,
+            "verified_exact": 6,
+            "order_signals": 0
+          },
+          {
+            "batch": "007",
+            "scope": "full_domain_sweep",
+            "attempted": 190,
+            "reached": 174,
+            "p0_attempted": 53,
+            "p0_reached": 49,
+            "verified_exact": 6,
+            "order_signals": 0
+          },
+          {
+            "batch": "007",
+            "scope": "exact_product_routes",
+            "attempted": 6,
+            "reached": 6,
+            "p0_attempted": 1,
+            "p0_reached": 1,
+            "verified_exact": 6,
+            "order_signals": 0
+          }
+        ],
+        "evidence_path": "runs/2026-11-30-batch-007-coverage.json"
+      },
+      "backlog": {
+        "open": 113,
+        "completed_total": 46,
+        "completed_this_batch": 1,
+        "added_this_batch": 0
+      },
+      "database": {
+        "rows": 220,
+        "p0_ids": 59,
+        "missing_domains_before": 21,
+        "missing_domains_after": 20,
+        "sha256": "71a6c62df67f1bb56f317b28c7284d6adde03abcbec42086e40b32b390f31380"
+      },
+      "ci": {
+        "run": 46363971664,
+        "jobs_passed": 6,
+        "offline_tests": 101,
+        "snapshot_byte_comparison": "passed"
+      }
+    },
+    {
+      "batch": "008",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DB-07",
+        "KPI-03"
+      ],
+      "planned": "Verify the webshop identity for Au Bazar de Yiruld, Brood en Spelen, Dés Tour, La Parenthèse and Ludicolor. Compare full-domain and exact-product elapsed times and log HTTP reach or errors separately from notification latency.",
+      "acceptance": [
+        "DB-07: Archive official identity links or the evidence gap for each named record and write only verified storefront associations.",
+        "KPI-03: Archive comparable elapsed-time metrics for the bounded full-domain and exact-product scans with attempt and reach denominators."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
