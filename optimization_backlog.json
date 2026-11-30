@@ -1,5 +1,5 @@
 {
-  "version": 101,
+  "version": 102,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -298,7 +298,9 @@
       "id": "SCAN-03",
       "priority": "P0",
       "title": "Sale-time frequency",
-      "status": "open"
+      "status": "in_progress",
+      "evidence_path": "runs/2026-11-30-batch-046-coverage.json",
+      "progress": "Development scanner prioritizes the matched route in its existing tier near an explicit opening. P0 remains first. No increased frequency or schedule was authorized or tested."
     },
     {
       "id": "INF-01",
@@ -364,7 +366,9 @@
       "id": "MSG-03",
       "priority": "P0",
       "title": "Confirmed opportunities",
-      "status": "open"
+      "status": "in_progress",
+      "evidence_path": "runs/2026-11-30-batch-046-coverage.json",
+      "progress": "Existing HTTP/browser/shipping fixtures validated complete read-only confirmation and rejection of missing or conflicting evidence. Live availability and delivery not verified."
     },
     {
       "id": "MSG-04",
@@ -1404,8 +1408,8 @@
     }
   ],
   "next_batch": [
-    "MSG-03",
-    "SCAN-03"
+    "SCAN-01",
+    "SCAN-02"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -7470,7 +7474,7 @@
     },
     {
       "batch": "046",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "MSG-03",
         "SCAN-03"
@@ -7478,6 +7482,81 @@
       "planned": "Verify confirmed-order evidence and whether explicit sale times can inform targeted scanning without changing schedules.",
       "acceptance": [
         "Exercise exact identity, read-only orderability and NL shipping gates with fixtures. Verify the sale-time planning inputs and separate unsupported live scheduling from proven detection. Fix reproducible gaps and run CI for scanner changes."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "closed_action_ids": [],
+      "implemented_action_ids": [
+        "SCAN-03"
+      ],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "success",
+        "code_commit": "36419b7519af8ab2da594a655fadd67da8d3dd44",
+        "github_run_id": 46493798561,
+        "github_run_attempt": 2,
+        "jobs": [
+          {
+            "id": 142114144963,
+            "name": "comparator-browser-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142114147645,
+            "name": "changes",
+            "conclusion": "success"
+          },
+          {
+            "id": 142114148634,
+            "name": "offline-tests",
+            "conclusion": "success"
+          },
+          {
+            "id": 142114229217,
+            "name": "comparator-live-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142114231276,
+            "name": "p2-offline",
+            "conclusion": "success"
+          },
+          {
+            "id": 142114236561,
+            "name": "p2-live-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142114256361,
+            "name": "live-browser-readonly",
+            "conclusion": "success"
+          }
+        ],
+        "local_tests": 16,
+        "ci_unit_tests": 129,
+        "full_product_scan": "not_run"
+      },
+      "backlog": {
+        "open": 81,
+        "completed_total": 81,
+        "completed_this_batch": 0,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-11-30-batch-046-coverage.json"
+      }
+    },
+    {
+      "batch": "047",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "SCAN-01",
+        "SCAN-02"
+      ],
+      "planned": "Verify dynamic P0 prioritization and attribution of public allocation evidence in the development scanner.",
+      "acceptance": [
+        "Verify existing P0 coverage, scan ordering and evidence provenance using reproducible data. Distinguish allocation from stock and preserve the current schedule. Close independently proven actions, and run CI for scanner changes."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
