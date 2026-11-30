@@ -1,0 +1,560 @@
+{
+  "batch": "017",
+  "scope": "Five shop priority assessments and a targeted seven-domain rerun",
+  "metrics": {
+    "attempted": 7,
+    "reached": 7,
+    "exact_verified": 7,
+    "order_signals": 0,
+    "store_assessments": 5,
+    "priority_changes": 0
+  },
+  "findings": [
+    {
+      "id": 205,
+      "shop": "Crach Card Club",
+      "decision": "strong P0 candidate; review priority separately",
+      "why": "Official Set 13 page displays historical participation/elimination and Set 14 official registration is open. Merchant records confirm retail pickup. Exact box allocation remains unverified.",
+      "evidence": [
+        742029,
+        1233921
+      ]
+    },
+    {
+      "id": 248,
+      "shop": "Retro Game Collector",
+      "decision": "retain verification priority",
+      "why": "Official older Championship with participants and scheduled Set 14 promotion evidence. A Set 13 lead was found via a secondary index but not corroborated by a matching official event page in this batch.",
+      "evidence": [
+        601386,
+        1240362,
+        992719
+      ]
+    },
+    {
+      "id": 249,
+      "shop": "MagicVortex",
+      "decision": "retain verification priority",
+      "why": "Official future Set 14 and prerelease are verified; secondary index mentions historical Set 13, without a matched primary event in this batch.",
+      "evidence": [
+        1259532,
+        1259542
+      ]
+    },
+    {
+      "id": 223,
+      "shop": "London Parc",
+      "decision": "retain verification priority",
+      "why": "Official older Set Championship and Play Network venue linking shared MagicFranco. No recent Set 13/14 event verified.",
+      "evidence": [
+        303783
+      ]
+    },
+    {
+      "id": 183,
+      "shop": "Maximus",
+      "decision": "retain verification priority",
+      "why": "First-party physical location and webshop confirmed. No official matching Set 13/14 championship verified.",
+      "evidence": []
+    }
+  ],
+  "observations": [
+    {
+      "url": "https://cardcosmos.de/en-eu/products/disney-lorcana-into-the-inklands-collector-booster-box-english",
+      "status": "binnenkort",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "attempted_at_utc": "2026-11-30T06:52:49.231074+00:00",
+      "observed_at_utc": "2026-11-30T06:52:53.647595+00:00",
+      "domain": "cardcosmos.de",
+      "ids": [
+        9
+      ],
+      "ms": 4417
+    },
+    {
+      "url": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng",
+      "status": "uitverkocht",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "attempted_at_utc": "2026-11-30T06:52:49.231795+00:00",
+      "observed_at_utc": "2026-11-30T06:52:53.966781+00:00",
+      "domain": "card-knights.de",
+      "ids": [
+        168
+      ],
+      "ms": 4735
+    },
+    {
+      "url": "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1",
+      "status": "uitverkocht",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "attempted_at_utc": "2026-11-30T06:52:49.232354+00:00",
+      "observed_at_utc": "2026-11-30T06:52:53.730395+00:00",
+      "domain": "feenturm.de",
+      "ids": [
+        55
+      ],
+      "ms": 4498
+    },
+    {
+      "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+      "status": "binnenkort",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "wachtlijst": true,
+      "attempted_at_utc": "2026-11-30T06:52:49.232783+00:00",
+      "observed_at_utc": "2026-11-30T06:52:54.032013+00:00",
+      "domain": "keepseven.de",
+      "ids": [
+        7
+      ],
+      "ms": 4799
+    },
+    {
+      "url": "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/",
+      "status": "binnenkort",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "attempted_at_utc": "2026-11-30T06:52:49.233253+00:00",
+      "observed_at_utc": "2026-11-30T06:52:56.296907+00:00",
+      "domain": "tbhstore.eu",
+      "ids": [
+        8
+      ],
+      "ms": 7064
+    },
+    {
+      "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+      "status": "binnenkort",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "attempted_at_utc": "2026-11-30T06:52:49.234261+00:00",
+      "observed_at_utc": "2026-11-30T06:52:55.790541+00:00",
+      "domain": "tcggeek.nl",
+      "ids": [
+        173
+      ],
+      "ms": 6556
+    },
+    {
+      "url": "https://www.toysplanets.be/disney-lorcana-tcg-chapitre-15-entrez-en-encresombre-booster-display-25.html",
+      "status": "binnenkort",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "attempted_at_utc": "2026-11-30T06:52:49.235022+00:00",
+      "observed_at_utc": "2026-11-30T06:52:54.007515+00:00",
+      "domain": "toysplanets.be",
+      "ids": [
+        243
+      ],
+      "ms": 4773
+    }
+  ],
+  "primary_events": [
+    {
+      "id": 601386,
+      "url": "https://tcg.ravensburgerplay.com/events/601386",
+      "heading": "Sunday Afternoon Wilds Unknown Set Championship",
+      "event_description": "Event Details | Disney Lorcana Play Network events stores Toggle navigation menu Login Sunday Afternoon Wilds Unknown Set Championship Jun 21, 2026 Retro Game Collector 233 Brusselbaan, Hekelgem, Vlaams Gewest, 1790, BE Starts at 1:00 PM (GMT+2) 15 players ",
+      "championship": true,
+      "has_round_section": false,
+      "has_standings_section": false,
+      "has_points_label": false,
+      "eliminated_count": 9,
+      "signups_open": false
+    },
+    {
+      "id": 742029,
+      "url": "https://tcg.ravensburgerplay.com/events/742029",
+      "heading": "Saturday Afternoon Attack of the Vine! Set Championship",
+      "event_description": "Event Details | Disney Lorcana Play Network events stores Toggle navigation menu Login Saturday Afternoon Attack of the Vine! Set Championship Sep 5, 2026 Crach Card Club 9 Benedenplein, Kessel-Lo, Vlaams Gewest, 3010, BE Starts at 1:30 PM (GMT+2) 10 players ",
+      "championship": true,
+      "has_round_section": false,
+      "has_standings_section": false,
+      "has_points_label": false,
+      "eliminated_count": 9,
+      "signups_open": false
+    },
+    {
+      "id": 303783,
+      "url": "https://tcg.ravensburgerplay.com/events/303783",
+      "heading": "Set Championship lueurs des profondeurs @  London parc",
+      "event_description": "Event Details | Disney Lorcana Play Network events stores Toggle navigation menu Login Set Championship lueurs des profondeurs @  London parc Jan 11, 2026 London Parc 8, Rue de la Taverne de Maire, Tournai, Région wallonne, 7503, BE Starts at 10:00 AM (GMT+1) 18 players ",
+      "championship": true,
+      "has_round_section": false,
+      "has_standings_section": false,
+      "has_points_label": false,
+      "eliminated_count": 9,
+      "signups_open": false
+    },
+    {
+      "id": 1259532,
+      "url": "https://tcg.ravensburgerplay.com/events/1259532",
+      "heading": "Saturday Morning Hyperia City Set Championship",
+      "event_description": "Event Details | Disney Lorcana Play Network events stores Toggle navigation menu Login Saturday Morning Hyperia City Set Championship Jan 9, 2027 Magicvortex 26 Molenstraat, Bret, Vlaams Gewest, 3600, BE Starts at 11:00 AM (GMT+1) 5/40 players €15.00 Log In to Join ",
+      "championship": true,
+      "has_round_section": false,
+      "has_standings_section": false,
+      "has_points_label": false,
+      "eliminated_count": 0,
+      "signups_open": true
+    },
+    {
+      "id": 1233921,
+      "url": "https://tcg.ravensburgerplay.com/events/1233921",
+      "heading": "Saturday Afternoon Hyperia City Set Championship",
+      "event_description": "Event Details | Disney Lorcana Play Network events stores Toggle navigation menu Login Saturday Afternoon Hyperia City Set Championship Jan 9, 2027 Crach Card Club 9 Benedenplein, Kessel-Lo, Vlaams Gewest, 3010, BE Starts at 1:30 PM (GMT+1) 6/16 players Free Event Log In to Join ",
+      "championship": true,
+      "has_round_section": false,
+      "has_standings_section": false,
+      "has_points_label": false,
+      "eliminated_count": 0,
+      "signups_open": true
+    },
+    {
+      "id": 1240362,
+      "url": "https://tcg.ravensburgerplay.com/events/1240362",
+      "heading": "Sunday Night Hyperia City Set Championship",
+      "event_description": "Event Details | Disney Lorcana Play Network events stores Toggle navigation menu Login Sunday Night Hyperia City Set Championship Jan 17, 2027 Retro Game Collector 233 Brusselbaan, Hekelgem, Vlaams Gewest, 1790, BE Starts at 11:00 PM (GMT+1) 0/20 players €20.00 Log In to Join ",
+      "championship": true,
+      "has_round_section": false,
+      "has_standings_section": false,
+      "has_points_label": false,
+      "eliminated_count": 0,
+      "signups_open": true
+    },
+    {
+      "id": 992719,
+      "url": "https://tcg.ravensburgerplay.com/events/992719",
+      "heading": "Friday Evening Into the Inkdark Prerelease (Pack Rush)",
+      "event_description": "Event Details | Disney Lorcana Play Network events stores Toggle navigation menu Login Friday Evening Into the Inkdark Prerelease (Pack Rush) Feb 5, 2027 Retro Game Collector 233 Brusselbaan, Hekelgem, Vlaams Gewest, 1790, BE Starts at 7:00 PM (GMT+1) 0/16 players Log In to Join ",
+      "championship": false,
+      "has_round_section": false,
+      "has_standings_section": false,
+      "has_points_label": false,
+      "eliminated_count": 0,
+      "signups_open": true
+    },
+    {
+      "id": 1259542,
+      "url": "https://tcg.ravensburgerplay.com/events/1259542",
+      "heading": "Friday Evening Into the Inkdark Prerelease (Sealed)",
+      "event_description": "Event Details | Disney Lorcana Play Network events stores Toggle navigation menu Login Friday Evening Into the Inkdark Prerelease (Sealed) Feb 5, 2027 Magicvortex 26 Molenstraat, Bret, Vlaams Gewest, 3600, BE Starts at 8:00 PM (GMT+1) 0/20 players €35.00 Log In to Join ",
+      "championship": false,
+      "has_round_section": false,
+      "has_standings_section": false,
+      "has_points_label": false,
+      "eliminated_count": 0,
+      "signups_open": true
+    }
+  ],
+  "discovery_probes": [
+    {
+      "store": "Retro Game Collector",
+      "url": "https://lorcanahunter.com/store/retro-game-collector-134",
+      "final": "https://lorcanahunter.com/store/retro-game-collector-134",
+      "title": "Retro Game Collector - Stores - Lorcanahunter",
+      "heading": "Retro Game Collector",
+      "events": [
+        "https://tcg.ravensburgerplay.com/events/1259290",
+        "https://tcg.ravensburgerplay.com/events/1259291",
+        "https://tcg.ravensburgerplay.com/events/1240362",
+        "https://tcg.ravensburgerplay.com/events/992719"
+      ],
+      "held": {
+        "standings": false,
+        "ranked_results": false,
+        "pairings": false,
+        "eliminated": false
+      }
+    },
+    {
+      "store": "MagicVortex",
+      "url": "https://lorcanahunter.com/store/magicvortex-138",
+      "final": "https://lorcanahunter.com/store/magicfranco-138",
+      "title": "MagicFranco - Stores - Lorcanahunter",
+      "heading": "MagicFranco",
+      "events": [
+        "https://tcg.ravensburgerplay.com/events/1216158",
+        "https://tcg.ravensburgerplay.com/events/1216159",
+        "https://tcg.ravensburgerplay.com/events/1226397",
+        "https://tcg.ravensburgerplay.com/events/1236915",
+        "https://tcg.ravensburgerplay.com/events/1247180",
+        "https://tcg.ravensburgerplay.com/events/1259095",
+        "https://tcg.ravensburgerplay.com/events/1268813",
+        "https://tcg.ravensburgerplay.com/events/1216147",
+        "https://tcg.ravensburgerplay.com/events/1285776"
+      ],
+      "held": {
+        "standings": false,
+        "ranked_results": false,
+        "pairings": false,
+        "eliminated": false
+      }
+    },
+    {
+      "store": "MagicVortex",
+      "url": "https://lorcanahunter.com/store/magicvortex-154",
+      "final": "https://lorcanahunter.com/store/magicvortex-154",
+      "title": "Magicvortex - Stores - Lorcanahunter",
+      "heading": "Magicvortex",
+      "events": [
+        "https://tcg.ravensburgerplay.com/events/1247566",
+        "https://tcg.ravensburgerplay.com/events/1270443",
+        "https://tcg.ravensburgerplay.com/events/1259532",
+        "https://tcg.ravensburgerplay.com/events/1259542",
+        "https://tcg.ravensburgerplay.com/events/1259543"
+      ],
+      "held": {
+        "standings": false,
+        "ranked_results": false,
+        "pairings": false,
+        "eliminated": false
+      }
+    },
+    {
+      "store": "Crach Card Club",
+      "url": "https://tcg.ravensburgerplay.com/events/742029",
+      "final": "https://tcg.ravensburgerplay.com/events/742029",
+      "title": "Event Details | Disney Lorcana Play Network",
+      "heading": "Saturday Afternoon Attack of the Vine! Set Championship",
+      "events": [
+        "/stores/b2eae5a8-edef-4674-9eb4-6034988fdce5"
+      ],
+      "held": {
+        "standings": true,
+        "ranked_results": false,
+        "pairings": true,
+        "eliminated": true
+      }
+    },
+    {
+      "store": "London Parc",
+      "url": "https://tcg.ravensburgerplay.com/events/303783",
+      "final": "https://tcg.ravensburgerplay.com/events/303783",
+      "title": "Event Details | Disney Lorcana Play Network",
+      "heading": "Set Championship lueurs des profondeurs @  London parc",
+      "events": [
+        "/stores/a9688d7c-9bdd-425a-939c-f036f9289d1a"
+      ],
+      "held": {
+        "standings": true,
+        "ranked_results": false,
+        "pairings": true,
+        "eliminated": true
+      }
+    },
+    {
+      "store": "Maximus",
+      "url": "https://maximus.be/over-ons/",
+      "final": "https://maximus.be/over-ons/",
+      "title": "Over ons - Maximus",
+      "heading": "",
+      "events": [],
+      "held": {
+        "standings": false,
+        "ranked_results": false,
+        "pairings": false,
+        "eliminated": false
+      }
+    },
+    {
+      "store": "Crach Card Club",
+      "url": "https://www.crachcardclub.be/nl/service/shipping-returns/",
+      "final": "https://www.crachcardclub.be/nl/service/shipping-returns/",
+      "title": "Verzenden & retourneren - Crach Card Club",
+      "heading": "Winkelwagen",
+      "events": [],
+      "held": {
+        "standings": false,
+        "ranked_results": false,
+        "pairings": false,
+        "eliminated": false
+      }
+    },
+    {
+      "store": "calendar",
+      "url": "https://lorcanaspelen.nl/rph-events?type=championship",
+      "final": "https://lorcanaspelen.nl/rph-events?type=championship",
+      "title": "\n    LorcanaSpelen.nl\n     - Evenementen",
+      "heading": "Evenementen - Ravensburger PLAY HUB",
+      "events": [
+        "https://tcg.ravensburgerplay.com/events/1125679",
+        "https://tcg.ravensburgerplay.com/events/1125680",
+        "https://tcg.ravensburgerplay.com/events/1080286",
+        "https://tcg.ravensburgerplay.com/events/1268162",
+        "https://tcg.ravensburgerplay.com/events/1280413",
+        "https://tcg.ravensburgerplay.com/events/1280436",
+        "https://tcg.ravensburgerplay.com/events/1284560",
+        "https://tcg.ravensburgerplay.com/events/1284569",
+        "https://tcg.ravensburgerplay.com/events/1125681",
+        "https://tcg.ravensburgerplay.com/events/1092089",
+        "https://tcg.ravensburgerplay.com/events/1223343",
+        "https://tcg.ravensburgerplay.com/events/1100426",
+        "https://tcg.ravensburgerplay.com/events/1241127",
+        "https://tcg.ravensburgerplay.com/events/1258211",
+        "https://tcg.ravensburgerplay.com/events/1265979",
+        "https://tcg.ravensburgerplay.com/events/1267234",
+        "https://tcg.ravensburgerplay.com/events/1090992",
+        "https://tcg.ravensburgerplay.com/events/1102495",
+        "https://tcg.ravensburgerplay.com/events/1241131",
+        "https://tcg.ravensburgerplay.com/events/1262552",
+        "https://tcg.ravensburgerplay.com/events/1115784",
+        "https://tcg.ravensburgerplay.com/events/1125682",
+        "https://tcg.ravensburgerplay.com/events/1258246",
+        "https://tcg.ravensburgerplay.com/events/1104953",
+        "https://tcg.ravensburgerplay.com/events/1116002",
+        "https://tcg.ravensburgerplay.com/events/1221497",
+        "https://tcg.ravensburgerplay.com/events/1258212",
+        "https://tcg.ravensburgerplay.com/events/1267960",
+        "https://tcg.ravensburgerplay.com/events/847683",
+        "https://tcg.ravensburgerplay.com/events/1000624",
+        "https://tcg.ravensburgerplay.com/events/1218558",
+        "https://tcg.ravensburgerplay.com/events/657621",
+        "https://tcg.ravensburgerplay.com/events/1125683",
+        "https://tcg.ravensburgerplay.com/events/1122277",
+        "https://tcg.ravensburgerplay.com/events/1123631",
+        "https://tcg.ravensburgerplay.com/events/1122333",
+        "https://tcg.ravensburgerplay.com/events/1123243",
+        "https://tcg.ravensburgerplay.com/events/1134376",
+        "https://tcg.ravensburgerplay.com/events/1207805",
+        "https://tcg.ravensburgerplay.com/events/1241367",
+        "https://tcg.ravensburgerplay.com/events/1253812",
+        "https://tcg.ravensburgerplay.com/events/1254611",
+        "https://tcg.ravensburgerplay.com/events/1258213",
+        "https://tcg.ravensburgerplay.com/events/1259290",
+        "https://tcg.ravensburgerplay.com/events/1274923",
+        "https://tcg.ravensburgerplay.com/events/1121931",
+        "https://tcg.ravensburgerplay.com/events/1136632",
+        "https://tcg.ravensburgerplay.com/events/1216235",
+        "https://tcg.ravensburgerplay.com/events/1265230",
+        "https://tcg.ravensburgerplay.com/events/1289015",
+        "https://tcg.ravensburgerplay.com/events/936205",
+        "https://tcg.ravensburgerplay.com/events/1120102",
+        "https://tcg.ravensburgerplay.com/events/1247566",
+        "https://tcg.ravensburgerplay.com/events/1254194",
+        "https://tcg.ravensburgerplay.com/events/1270443",
+        "https://tcg.ravensburgerplay.com/events/1118339",
+        "https://tcg.ravensburgerplay.com/events/1131346",
+        "https://tcg.ravensburgerplay.com/events/1260455",
+        "https://tcg.ravensburgerplay.com/events/1126506",
+        "https://tcg.ravensburgerplay.com/events/1133720",
+        "https://tcg.ravensburgerplay.com/events/1218730",
+        "https://tcg.ravensburgerplay.com/events/1221639",
+        "https://tcg.ravensburgerplay.com/events/1258214",
+        "https://tcg.ravensburgerplay.com/events/1286827",
+        "https://tcg.ravensburgerplay.com/events/1127226",
+        "https://tcg.ravensburgerplay.com/events/1129248",
+        "https://tcg.ravensburgerplay.com/events/1116294",
+        "https://tcg.ravensburgerplay.com/events/1147388",
+        "https://tcg.ravensburgerplay.com/events/1197105",
+        "https://tcg.ravensburgerplay.com/events/1230697",
+        "https://tcg.ravensburgerplay.com/events/1218731",
+        "https://tcg.ravensburgerplay.com/events/1229697",
+        "https://tcg.ravensburgerplay.com/events/1258237",
+        "https://tcg.ravensburgerplay.com/events/1235570",
+        "https://tcg.ravensburgerplay.com/events/1265872",
+        "https://tcg.ravensburgerplay.com/events/1218732",
+        "https://tcg.ravensburgerplay.com/events/1218733",
+        "https://tcg.ravensburgerplay.com/events/1165030",
+        "https://tcg.ravensburgerplay.com/events/1268163",
+        "https://tcg.ravensburgerplay.com/events/1289478"
+      ],
+      "held": {
+        "standings": false,
+        "ranked_results": false,
+        "pairings": false,
+        "eliminated": false
+      },
+      "candidate_rows": [
+        {
+          "event": "1080286",
+          "text": "December 01, 2026 Locals di 01-12-2026 19:00 Crach Card Club Kessel-Lo 0"
+        },
+        {
+          "event": "1259290",
+          "text": "Friday Evening Unstructured / Player List Only vr 04-12-2026 19:00 Retro Game Collector Affligem 17"
+        },
+        {
+          "event": "1247566",
+          "text": "Friday Evening World Championship Celebration: Infinity vr 04-12-2026 20:00 Magicvortex Bret 0"
+        },
+        {
+          "event": "1270443",
+          "text": "Friday Evening Weekly Play (Constructed) vr 04-12-2026 20:00 Magicvortex Bret 0"
+        },
+        {
+          "event": "1165030",
+          "text": "December 08, 2026 Locals di 08-12-2026 19:00 Crach Card Club Kessel-Lo 0"
+        },
+        {
+          "event": "1220944",
+          "text": "December 15, 2026 Locals di 15-12-2026 19:00 Crach Card Club Kessel-Lo 0"
+        },
+        {
+          "event": "1259291",
+          "text": "Friday Evening Unstructured / Player List Only vr 18-12-2026 19:00 Retro Game Collector Affligem 2"
+        },
+        {
+          "event": "1231998",
+          "text": "December 22, 2026 Locals di 22-12-2026 19:00 Crach Card Club Kessel-Lo 0"
+        },
+        {
+          "event": "1242351",
+          "text": "December 29, 2026 Locals di 29-12-2026 19:00 Crach Card Club Kessel-Lo 0"
+        },
+        {
+          "event": "1253605",
+          "text": "January 05, 2027 Locals di 05-01-2027 19:00 Crach Card Club Kessel-Lo 0"
+        },
+        {
+          "event": "1259532",
+          "text": "Saturday Morning Hyperia City Set Championship za 09-01-2027 11:00 Magicvortex Bret 5"
+        },
+        {
+          "event": "1233921",
+          "text": "Saturday Afternoon Hyperia City Set Championship za 09-01-2027 13:30 Crach Card Club Kessel-Lo 6"
+        },
+        {
+          "event": "1263701",
+          "text": "January 12, 2027 Locals di 12-01-2027 19:00 Crach Card Club Kessel-Lo 0"
+        },
+        {
+          "event": "1240362",
+          "text": "Sunday Night Hyperia City Set Championship zo 17-01-2027 23:00 Retro Game Collector Affligem 0"
+        },
+        {
+          "event": "1279301",
+          "text": "January 19, 2027 Locals di 19-01-2027 19:00 Crach Card Club Kessel-Lo 0"
+        },
+        {
+          "event": "992719",
+          "text": "Friday Evening Into the Inkdark Prerelease (Pack Rush) vr 05-02-2027 19:00 Retro Game Collector Affligem 0"
+        },
+        {
+          "event": "1259542",
+          "text": "Friday Evening Into the Inkdark Prerelease (Sealed) vr 05-02-2027 20:00 Magicvortex Bret 0"
+        },
+        {
+          "event": "1259543",
+          "text": "Friday Evening Into the Inkdark Prerelease (Sealed) vr 12-02-2027 20:00 Magicvortex Bret 0"
+        }
+      ]
+    }
+  ],
+  "ci": {
+    "status": "not_triggered",
+    "reason": "Archive-only update; scanner, live-monitor configuration and store CSV unchanged",
+    "last_relevant_run": 46369279912,
+    "archive_checks": "JSON and remote commit readback"
+  }
+}

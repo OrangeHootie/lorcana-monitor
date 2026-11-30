@@ -1,5 +1,5 @@
 {
-  "version": 72,
+  "version": 73,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -551,12 +551,6 @@
       "status": "open"
     },
     {
-      "id": "OP-13",
-      "priority": "P0",
-      "title": "Assess five candidate stores for P0",
-      "status": "open"
-    },
-    {
       "id": "DB-07",
       "priority": "P0",
       "title": "Resolve missing webshop domains",
@@ -623,7 +617,7 @@
       "title": "Verify remaining webshop and shipping evidence",
       "priority": "P0",
       "status": "in_progress",
-      "progress": "Verified general Toysplanets payment terms (Visa, Mastercard, bank transfer). Standard public delivery policy names Belgium and mainland France; Dutch eligibility and iDEAL/Wero remain unverified. All seven known exact pages reached without an order signal."
+      "progress": "Seven scoped exact product routes rechecked; no order signal. Shipping policy and product-level checkout continue to require distinct evidence."
     },
     {
       "id": "QA-16",
@@ -1288,11 +1282,20 @@
       "batch": "015",
       "commit": "19a59e5a9f3156f5629e5a408ee440f5ee3f00b8",
       "evidence_path": "runs/2026-11-30-batch-015-coverage.json"
+    },
+    {
+      "id": "OP-13",
+      "priority": "P0",
+      "title": "Assess five candidate stores for P0",
+      "status": "completed",
+      "batch": "017",
+      "evidence_path": "runs/2026-11-30-batch-017-coverage.json",
+      "progress": "Assessed five named retailers using merchant and publisher records. Crach is the best-evidenced P0 candidate. Priorities were not changed as this batch was a review."
     }
   ],
   "next_batch": [
-    "OP-13",
-    "DB-09"
+    "OP-14",
+    "OP-15"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -5645,7 +5648,7 @@
     },
     {
       "batch": "017",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "OP-13",
         "DB-09"
@@ -5655,7 +5658,56 @@
         "OP-13: Evaluate Retro Game Collector, MagicVortex, Maximus, London Parc and Crach Card Club for P0 using checkable physical-store and official championship evidence; retain scope where evidence is incomplete.",
         "DB-09: Recheck the seven exact listings and keep product-level shipping, payment and order availability separate."
       ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "closed_action_ids": [
+        "OP-13"
+      ],
+      "added_action_ids": [],
+      "coverage": {
+        "attempted": 7,
+        "reached": 7,
+        "exact_verified": 7,
+        "order_signals": 0,
+        "store_assessments": 5,
+        "priority_changes": 0,
+        "evidence_path": "runs/2026-11-30-batch-017-coverage.json"
+      },
+      "backlog": {
+        "open": 105,
+        "completed_total": 55,
+        "completed_this_batch": 1,
+        "added_this_batch": 0
+      },
+      "ci": {
+        "status": "not_triggered",
+        "reason": "Archive-only update; scanner, live-monitor configuration and store CSV unchanged",
+        "last_relevant_run": 46369279912,
+        "archive_checks": "JSON and remote commit readback"
+      }
+    },
+    {
+      "batch": "018",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "OP-14",
+        "OP-15"
+      ],
+      "planned": "Resolve three shortlisted identity-matching edge cases using saved evidence and narrowly targeted primary-source checks.",
+      "acceptance": [
+        "OP-14: Verify aliases and official source mapping for Crach Card Club, MagicVortex/Bret and Retro Game Collector/Hekelgem. Update confirmed aliases only where scanner matching needs them.",
+        "OP-15: Save any unresolved ambiguity once with its evidence gap. Reuse existing coverage and run only checks warranted by changed inputs."
+      ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
-  ]
+  ],
+  "execution_policy": {
+    "purpose": "Reduce Work consumption while preserving evidence and useful checks.",
+    "scope": "One bounded batch per activation; resume from its latest saved checkpoint after interruptions.",
+    "reuse": "Carry forward verified IDs, stable merchant attributes and past-event evidence by referencing the archived source; recheck only conflicting, stale or time-sensitive evidence relevant to the batch.",
+    "evidence": "Use targeted scans by default. Reserve full scans for a changed coverage denominator, suspected regression or requested baseline. Batch independent reads and store raw observations outside the chat; use concise summaries.",
+    "verification": "Run CI when changes touch scanner code, workflows or operational data, or when explicitly requested. For archive-only changes verify the archived artifact and commit readback and cite earlier CI only for unchanged inputs if useful.",
+    "checks": "Avoid duplicate code/connector/browser checks that answer the same question. Retry only material failures with a bounded targeted retry. Keep time-sensitive exact availability observations distinct from reused policy evidence.",
+    "reporting": "Report actual denominators, closed or added actions, exceptions and a single next-batch button. Keep hourly optimization paused."
+  }
 }
