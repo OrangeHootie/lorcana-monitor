@@ -707,6 +707,34 @@
       "registered_players": 21,
       "held_evidence_url": "https://tcg.ravensburgerplay.com/events/757822",
       "held_evidence_detail": "Official roster records player eliminations."
+    },
+    {
+      "country": "NL",
+      "name": "Spellenwinkel Delft",
+      "event_date": "2026-09-06",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/742048",
+      "allocation": "unknown",
+      "shipping_nl": "confirmed_policy",
+      "priority": "P0_candidate",
+      "official_event_verified": true,
+      "event_verification_status": "official_event_verified",
+      "event_id": "742048",
+      "event_held_status": "confirmed",
+      "audit_date": "2026-11-30",
+      "held_result_verified": true,
+      "database_id": 46,
+      "official_name": "Bazaar of Magic",
+      "official_event_title": "Sunday Morning Attack of the Vine! Set Championship",
+      "official_event_address": "370A9 Rotterdamseweg, Delft, ZH, 2629 HG, NL",
+      "registered_players": 31,
+      "held_evidence_url": "https://tcg.ravensburgerplay.com/events/742048",
+      "held_evidence_detail": "Official roster records player eliminations.",
+      "shipping_evidence_url": "https://www.spellenwinkel.nl/nl-NL/helpdesk/klantenservice/verzending-en-levering/232",
+      "identity_evidence_urls": [
+        "https://www.spellenwinkel.nl/nl-NL/store",
+        "https://www.bazaarofmagic.eu/nl-NL/store",
+        "https://www.bazaarofmagic.eu/nl-NL/events/gezelschapsspellen-bordspelavond-store-event-2026-11-18/2531"
+      ]
     }
   ]
 }
