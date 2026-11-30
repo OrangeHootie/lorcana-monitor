@@ -1,5 +1,5 @@
 {
-  "version": 128,
+  "version": 129,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -30,7 +30,9 @@
       "id": "OP-04",
       "priority": "P0",
       "title": "Set 14 NL",
-      "status": "open"
+      "status": "open",
+      "evidence_path": "runs/2026-11-30-batch-072-coverage.json",
+      "progress": "31 Dutch Set 14 announcements linked from official event detail pages out of 38 Dutch directory candidates. Six direct pages unverified and one event date conflict remains."
     },
     {
       "id": "OP-05",
@@ -8844,13 +8846,50 @@
     },
     {
       "batch": "072",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "OP-04"
       ],
       "planned": "Verify Dutch Set 14 Hyperia City Championship listings and link official Play Hub event IDs to known stores.",
       "acceptance": [
         "Use official event IDs and deduplicate listings. Track the relevant set and season with observed dates and keep announced competitions separate from held results. Test any data changes."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "closed_action_ids": [],
+      "implemented_action_ids": [],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "not_observed",
+        "code_commit": "943670303b521ed6313ccb00dc475e25302658e8",
+        "local_tests_passed": 112,
+        "scanner_stores": 235,
+        "p0_stores": 59,
+        "unresolved_match_records": 0,
+        "standalone_announced_weights": {
+          "5": 31
+        }
+      },
+      "backlog": {
+        "open": 63,
+        "completed_total": 102,
+        "completed_this_batch": 0,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-11-30-batch-072-coverage.json"
+      }
+    },
+    {
+      "batch": "073",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "OP-04"
+      ],
+      "planned": "Resolve the seven pending Dutch Set 14 listings, including the conflicting date for Purperen Draak and Welpie Toys branch identity.",
+      "acceptance": [
+        "Cross-check visible official Play Hub details and primary organizer evidence. Close the published discovery scope when all current candidates have a supported disposition. Keep held status unknown for future events."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
