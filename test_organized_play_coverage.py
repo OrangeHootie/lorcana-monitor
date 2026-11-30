@@ -570,11 +570,14 @@ class CoverageTests(unittest.TestCase):
         )
         self.assertEqual(rows[70]["organized_play_evidence"], [])
         for store_id, event_id in ((238, "777758"), (241, "843371")):
-            event, = rows[store_id]["organized_play_evidence"]
-            self.assertEqual(event["event_id"], event_id)
-            self.assertEqual(event["evidence_url"], f"https://tcg.ravensburgerplay.com/events/{event_id}")
-            self.assertNotIn("shipping_nl", event)
-            self.assertNotIn("allocation", event)
+            reported = {event["event_id"]: event for event in rows[store_id]["organized_play_evidence"]}
+            venue = next(store for store in stores if store["id"] == store_id)
+            expected_ids = {event["event_id"] for event in venue["organized_play_evidence"] if "event_id" in event}
+            self.assertEqual(set(reported), expected_ids)
+            self.assertEqual(reported[event_id]["evidence_url"], f"https://tcg.ravensburgerplay.com/events/{event_id}")
+            for event in reported.values():
+                self.assertNotIn("shipping_nl", event)
+                self.assertNotIn("allocation", event)
 
     def test_vercel_shared_url_keeps_one_webshop_candidate_and_safety_gates(self):
         from datetime import datetime, timedelta, timezone
