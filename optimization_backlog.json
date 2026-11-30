@@ -1,5 +1,5 @@
 {
-  "version": 66,
+  "version": 67,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -580,7 +580,7 @@
       "priority": "P0",
       "title": "Resolve missing webshop domains",
       "status": "in_progress",
-      "progress": "Batch 010 reviewed five ambiguous records, verified no active webshop for direct product monitoring, and documented each remaining evidence gap. 18 records still lack a confirmed webshop domain."
+      "progress": "Steinefuchs seller channels on shared marketplaces, Belgian Conflux event organisation, and 2k Company TCG venue in Mons were verified or documented. No independent webshop associated. 18 unresolved domains remain."
     },
     {
       "id": "SCAN-07",
@@ -643,12 +643,6 @@
       "priority": "P0",
       "status": "in_progress",
       "progress": "All six known exact product pages were observed via HTTP. None showed an order signal. Live item-level Dutch shipping and payment remain pending."
-    },
-    {
-      "id": "DB-10",
-      "title": "Separate local stock from central warehouse stock",
-      "priority": "P0",
-      "status": "open"
     },
     {
       "id": "QA-16",
@@ -1262,11 +1256,21 @@
       "commit": "5a46fa25f960587d94946b35401bf9f2dd7cfe6f",
       "evidence_path": "runs/2026-11-30-batch-010-coverage.json",
       "progress": "Scoped review classified the five remaining ambiguous records assigned to 010: conflicting closure evidence, event organiser, historical business, or physical store with contact-form requests. Removed two non-product routes and retained attribution and open webshop gaps."
+    },
+    {
+      "id": "DB-10",
+      "title": "Separate local stock from central warehouse stock",
+      "priority": "P0",
+      "status": "completed",
+      "batch": "011",
+      "commit": "da47d7d55edcf11a30e75fbe4f89fc7908b27ac8",
+      "evidence_path": "runs/2026-11-30-batch-011-coverage.json",
+      "progress": "Distinguished structured pickup-only offers from online order signals, including mixed offers and false shipping claims. Audited the six exact-box pages and recorded no confirmed location inventory."
     }
   ],
   "next_batch": [
-    "DB-07",
-    "DB-10"
+    "DB-04",
+    "DB-07"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -5302,7 +5306,7 @@
     },
     {
       "batch": "011",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "DB-07",
         "DB-10"
@@ -5311,6 +5315,58 @@
       "acceptance": [
         "DB-07: Verify or record gaps for Steinefuchs, Conflux and 2k Company TCG; keep namesakes separate.",
         "DB-10: Audit the six exact product routes for location-level versus online stock evidence, verify the distinction in existing offer handling or tests, and document unresolved signals."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "commits": [
+        "da47d7d55edcf11a30e75fbe4f89fc7908b27ac8"
+      ],
+      "closed_action_ids": [
+        "DB-10"
+      ],
+      "added_action_ids": [],
+      "coverage": {
+        "target_domains_attempted": 6,
+        "target_domains_reached": 6,
+        "exact_verified": 6,
+        "location_stock_confirmed": 0,
+        "confirmed_orderable": 0,
+        "merchant_records_examined": 3,
+        "domains_added": 0,
+        "evidence_path": "runs/2026-11-30-batch-011-coverage.json",
+        "domains_with_structured_availability": 4
+      },
+      "backlog": {
+        "open": 109,
+        "completed_total": 50,
+        "completed_this_batch": 1,
+        "added_this_batch": 0
+      },
+      "database": {
+        "rows": 220,
+        "p0_ids": 59,
+        "changed_records": 3,
+        "missing_domains": 18,
+        "sha256": "a34251b6bbdf1363d89c97dcca64284333a81a3333b6bfe77d432a757f9387fe"
+      },
+      "ci": {
+        "run": 46366160670,
+        "jobs_passed": 6,
+        "offline_tests": 102,
+        "snapshot_byte_comparison": "passed"
+      }
+    },
+    {
+      "batch": "012",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DB-04",
+        "DB-07"
+      ],
+      "planned": "Discover documented webshop candidates from official Play Network and merchant directories and resolve a bounded subset of missing webshop records.",
+      "acceptance": [
+        "DB-04: Perform a bounded candidate discovery round using official Play Network and merchant sources; document each candidate's identity and ordering surface.",
+        "DB-07: Recheck Njoy Games, L’Autre Monde, Games Trotters and Station 11, assigning only verified webshop domains. Recheck exact product routes and run CI."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
