@@ -1,5 +1,5 @@
 {
-  "version": 79,
+  "version": 80,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -536,8 +536,8 @@
       "priority": "P1",
       "title": "Audit existing functionality against backlog",
       "status": "in_progress",
-      "progress": "Batch 023 checked the three merchant decisions against first-party sources and confirmed that no speculative domain entered the working scanner. Broader audit remains open.",
-      "evidence_path": "runs/2026-11-30-batch-023-coverage.json"
+      "progress": "Batch 024 verified Organized Play scoring plus curated P0 and P2 ordering end to end, and closed SCAN-07 and SCAN-08. Broader audit remains open.",
+      "evidence_path": "runs/2026-11-30-batch-024-coverage.json"
     },
     {
       "id": "API-11",
@@ -552,18 +552,6 @@
       "status": "in_progress",
       "progress": "Batch 023 reviewed Station 11 (242), The Game-Inn (51) and 2k Company TCG (60). No operational checkout route confirmed. Station 11 and 2k Company TCG have official venue listings; the alternate Game-Inn domain served a country restriction and its older domain returned HTTP 404. The CSV still has 18 blank domains and the primary scan has 16 stores without a configured route.",
       "evidence_path": "runs/2026-11-30-batch-023-coverage.json"
-    },
-    {
-      "id": "SCAN-07",
-      "priority": "P0",
-      "title": "Include Organized Play evidence in priority",
-      "status": "open"
-    },
-    {
-      "id": "SCAN-08",
-      "priority": "P0",
-      "title": "Honor curated control priority",
-      "status": "open"
     },
     {
       "id": "QA-12",
@@ -1316,11 +1304,28 @@
       "progress": "Full database execution verified offline via monitor.main: all 221 primary IDs (59 P0) survived 213 groups, including 197 groups with configured routes, plus one independent P2 record. All 20 official event records were linked to their expected store IDs. Known aliases and town-only matches retained separately; see audited exceptions.",
       "batch": "022",
       "evidence_path": "runs/2026-11-30-batch-022-coverage.json"
+    },
+    {
+      "id": "SCAN-07",
+      "priority": "P0",
+      "title": "Include Organized Play evidence in priority",
+      "status": "completed",
+      "batch": "024",
+      "evidence_path": "runs/2026-11-30-batch-024-coverage.json",
+      "progress": "Confirmed with the checked-in 221-store primary set that 20 verified event records change scheduling order. Unverified records and forged source hosts do not boost priority. Isolated cases distinguish the +5 listing bonus from +15 with a verified result for the same official event ID."
+    },
+    {
+      "id": "SCAN-08",
+      "priority": "P0",
+      "title": "Honor curated control priority",
+      "status": "completed",
+      "batch": "024",
+      "evidence_path": "runs/2026-11-30-batch-024-coverage.json",
+      "progress": "Confirmed via monitor.main with a real thread pool and simulated reads that all 56 P0-bearing groups (59 curated P0 stores) are submitted before the other 157 groups. The P2 record retains its separate read-only path."
     }
   ],
   "next_batch": [
-    "SCAN-07",
-    "SCAN-08",
+    "SCAN-04",
     "QA-07"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
@@ -6009,7 +6014,7 @@
     },
     {
       "batch": "024",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "SCAN-07",
         "SCAN-08",
@@ -6020,6 +6025,47 @@
         "Compare runtime ordering with verified Organized Play event evidence present and absent. Confirm that unverified records do not raise priority.",
         "Confirm curated P0 stores precede other stores in scheduled primary scan groups and that P2 remains separate.",
         "Close SCAN-07 and SCAN-08 only if verified end to end; record the bounded audit under QA-07."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "closed_action_ids": [
+        "SCAN-07",
+        "SCAN-08"
+      ],
+      "added_action_ids": [],
+      "backlog": {
+        "open": 98,
+        "completed_total": 63,
+        "completed_this_batch": 2,
+        "added_this_batch": 0
+      },
+      "verification": {
+        "ci": "not_triggered",
+        "reason": "Only backlog and audit evidence changed; scanner, workflow and data paths match the last tested revision.",
+        "prior_ci_run_id": 46457255558,
+        "prior_ci_code_commit": "69943e44f22fe5fb84575c70334c061fac6c6923",
+        "full_product_scan": "not_run"
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-11-30-batch-024-coverage.json",
+        "primary_records": 221,
+        "curated_p0_records": 59,
+        "p0_groups": 56,
+        "verified_events": 20
+      }
+    },
+    {
+      "batch": "025",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "SCAN-04",
+        "QA-07"
+      ],
+      "planned": "Verify existing scanner parallelism with bounded offline I/O fixtures, building on the batch 024 production entry-point audit.",
+      "acceptance": [
+        "Exercise concurrent webshop groups and independent API/sitemap reads through normal scanner entry points, with deterministic synchronization.",
+        "Verify shared webshop groups issue one merchant job and useful reports survive a single job error. Close SCAN-04 only if demonstrated.",
+        "Record the bounded audit under QA-07; run regression CI if operational code or data changes."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
