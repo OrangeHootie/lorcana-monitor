@@ -6,7 +6,7 @@ import threading
 from urllib.error import HTTPError
 import re
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, urlencode, parse_qsl, urlunsplit
@@ -1203,8 +1203,38 @@ def allocation_score(store):
             + 10 * (store.get("verzendclassificatie") == "NL_bevestigd"))
 
 
-def store_priority(store):
-    return (store.get("prioriteit") != "P0", -allocation_score(store))
+def sale_time_routes(discovery, started):
+    """Prioritize known product routes near an unambiguous announced opening."""
+    times_by_route = {}
+    for source in discovery:
+        for announcement in source.get("aankondigingen", []):
+            if announcement["signal"] != "verify_announcement":
+                continue
+            url = announcement["url"]
+            # Feed product links identify their own route. Only a single matching
+            # product link can associate an article's opening time to a product.
+            candidates = ([url] if announcement_product_route(url) else [
+                route for route in source.get("kandidaat_urls", [])
+                if announcement_product_route(route) and same_site(host(url), host(route))
+            ])
+            if len(candidates) == 1:
+                key = candidates[0].rstrip("/")
+                times_by_route.setdefault(key, set()).update(announcement.get("opening_times_utc", []))
+
+    ready = set()
+    for route, times in times_by_route.items():
+        if len(times) != 1:
+            continue
+        opening = datetime.fromisoformat(next(iter(times)))
+        until_opening = opening - started
+        if -timedelta(hours=1) <= until_opening <= timedelta(minutes=15):
+            ready.add(route)
+    return ready
+
+
+def store_priority(store, sale_routes=()):
+    due = any(url.rstrip("/") in sale_routes for url in [store.get("url", ""), *store.get("fallback", [])])
+    return (store.get("prioriteit") != "P0", not due, -allocation_score(store))
 
 
 def follow_comparator_leads(stores, discovery, diagnostics=None, rendered_links=None):
@@ -1323,7 +1353,8 @@ def main():
     discovery = scan_discovery_sources()
     discovery.extend(follow_comparator_leads(stores, discovery))
     linked = attach_discovered_routes(stores, discovery)
-    stores.sort(key=store_priority)
+    sale_routes = sale_time_routes(discovery, started)
+    stores.sort(key=lambda store: store_priority(store, sale_routes))
     def safe_inspect(store):
         try:
             result=inspect_store(store)

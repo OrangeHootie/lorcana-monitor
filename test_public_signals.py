@@ -170,3 +170,36 @@ class PublicSignalsTests(unittest.TestCase):
         self.assertTrue(conflict["opening_time_conflict"])
         self.assertNotIn("opening_at_utc", conflict)
         self.assertNotIn("opening_at_utc", consume(vague))
+
+    def test_sale_time_prioritizes_only_matching_routes_within_existing_tiers(self):
+        from datetime import datetime, timezone
+        from unittest.mock import patch
+        from monitor import sale_time_routes, store_priority
+
+        due = "https://example.org/products/into-the-inkdark-collector-booster-box"
+        ordinary = "https://elsewhere.org/products/into-the-inkdark-collector-booster-box"
+        article = "https://example.org/blogs/news/preorder"
+        start = datetime(2027, 1, 8, 18, 0, tzinfo=timezone.utc)
+
+        def source(*times, candidates=(due,)):
+            return {"kandidaat_urls": list(candidates), "aankondigingen": [{
+                "url": article, "signal": "verify_announcement", "opening_times_utc": list(times),
+            }]}
+
+        imminent = source("2027-01-08T18:15:00+00:00")
+        self.assertEqual(sale_time_routes([imminent], start), {due})
+        self.assertEqual(sale_time_routes([source("2027-01-08T17:00:00+00:00")], start), {due})
+        self.assertEqual(sale_time_routes([source()], start), set())
+        self.assertEqual(sale_time_routes([source("2027-01-08T18:16:00+00:00")], start), set())
+        self.assertEqual(sale_time_routes([imminent, source("2027-01-08T18:10:00+00:00")], start), set())
+        self.assertEqual(sale_time_routes([source("2027-01-08T18:15:00+00:00", candidates=(ordinary,))], start), set())
+        self.assertEqual(sale_time_routes([source("2027-01-08T18:15:00+00:00", candidates=(due, due + "-alt"))], start), set())
+
+        stores = [
+            {"id": 1, "url": ordinary, "prioriteit": "P0"},
+            {"id": 2, "url": due, "prioriteit": "verificatie"},
+            {"id": 3, "url": due, "prioriteit": "P0"},
+        ]
+        with patch("monitor.allocation_score", return_value=0):
+            ordered = sorted(stores, key=lambda shop: store_priority(shop, {due}))
+        self.assertEqual([store["id"] for store in ordered], [3, 1, 2])
