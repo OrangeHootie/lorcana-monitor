@@ -1,5 +1,5 @@
 {
-  "version": 104,
+  "version": 105,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -457,8 +457,8 @@
       "priority": "P0",
       "title": "Resolve missing webshop domains",
       "status": "in_progress",
-      "progress": "Batch 023 reviewed Station 11 (242), The Game-Inn (51) and 2k Company TCG (60). No operational checkout route confirmed. Station 11 and 2k Company TCG have official venue listings; the alternate Game-Inn domain served a country restriction and its older domain returned HTTP 404. The CSV still has 18 blank domains and the primary scan has 16 stores without a configured route.",
-      "evidence_path": "runs/2026-11-30-batch-023-coverage.json"
+      "progress": "Verified official web presences for Games Trotters, Le Nexus and Monsieur Sapin. Missing domains 18 to 15. Station 11 has confirmed physical retail but no dedicated merchant domain verified.",
+      "evidence_path": "runs/2026-11-30-batch-049-coverage.json"
     },
     {
       "id": "INF-07",
@@ -477,8 +477,8 @@
       "title": "Verify remaining webshop and shipping evidence",
       "priority": "P0",
       "status": "in_progress",
-      "progress": "ID 73 (Stacks Brugge) currently points at a beer retailer. Verify the intended TCG location and official domain before changing routing.",
-      "evidence_path": "runs/2026-11-30-batch-048-coverage.json"
+      "progress": "Corrected Stacks Brugge ID 73 from the beer catalogue to the TCG site linked on its official Play Hub profile. No product-specific NL shipping or checkout verified.",
+      "evidence_path": "runs/2026-11-30-batch-049-coverage.json"
     },
     {
       "id": "QA-16",
@@ -7673,7 +7673,7 @@
     },
     {
       "batch": "049",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "DB-07",
         "DB-09"
@@ -7681,6 +7681,82 @@
       "planned": "Verify and correct mislabeled or missing P0 domains, starting with Stacks Brugge (ID 73).",
       "acceptance": [
         "Resolve ownership and identity using primary business/Play Hub evidence. Check similar-name businesses and a bounded set of missing domains. Preserve all IDs and unrelated evidence; run CI for operational data changes."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "closed_action_ids": [],
+      "implemented_action_ids": [
+        "DB-07",
+        "DB-09"
+      ],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "success",
+        "code_commit": "7cd6953ac6c1051ff7e2037a9e94491cffe5aa66",
+        "github_run_id": 46496389765,
+        "github_run_attempt": 1,
+        "jobs": [
+          {
+            "id": 142122325827,
+            "name": "changes",
+            "conclusion": "success"
+          },
+          {
+            "id": 142122400675,
+            "name": "comparator-live-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142122400719,
+            "name": "p2-live-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142122400748,
+            "name": "live-browser-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142122400783,
+            "name": "offline-tests",
+            "conclusion": "success"
+          },
+          {
+            "id": 142122400787,
+            "name": "p2-offline",
+            "conclusion": "success"
+          },
+          {
+            "id": 142122400802,
+            "name": "comparator-browser-readonly",
+            "conclusion": "success"
+          }
+        ],
+        "local_tests": 4,
+        "ci_unit_tests": 129,
+        "full_product_scan": "not_run"
+      },
+      "backlog": {
+        "open": 79,
+        "completed_total": 83,
+        "completed_this_batch": 0,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-11-30-batch-049-coverage.json"
+      }
+    },
+    {
+      "batch": "050",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DB-07",
+        "DB-09"
+      ],
+      "planned": "Verify remaining domain candidates and Dutch-shipping evidence for a bounded set of priority stores.",
+      "acceptance": [
+        "Record which domains are reachable merchant sites, catalogue-only or social-only; remove unsupported routes and add only attributable primary links. Verify shipping independently, preserve all store IDs and run CI for data changes."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
