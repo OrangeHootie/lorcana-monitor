@@ -1,5 +1,5 @@
 {
-  "version": 93,
+  "version": 94,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -383,18 +383,6 @@
       "status": "open"
     },
     {
-      "id": "ST-01",
-      "priority": "P1",
-      "title": "Supabase adapter",
-      "status": "open"
-    },
-    {
-      "id": "ST-02",
-      "priority": "P1",
-      "title": "REST success failure",
-      "status": "open"
-    },
-    {
       "id": "ST-03",
       "priority": "P1",
       "title": "Hard crash",
@@ -411,8 +399,8 @@
       "priority": "P1",
       "title": "Dedup recovery",
       "status": "in_progress",
-      "progress": "Reload and replay after a simulated interruption use the same event ID. Actual receiver integration, hard-crash and concurrent-writer behavior remain unverified.",
-      "evidence_path": "runs/2026-11-30-batch-037-coverage.json"
+      "progress": "Existing hourly task and recorded chat result inspected. No notification-ID acknowledgement, write-back or receiver-side deduplication interface was exposed. Real delivery status is unknown.",
+      "evidence_path": "runs/2026-11-30-batch-038-coverage.json"
     },
     {
       "id": "MSG-01",
@@ -437,14 +425,16 @@
       "priority": "P0",
       "title": "Dedup restocks",
       "status": "in_progress",
-      "progress": "Batch 037 simulated failed delivery and replay after an interruption. Persisted acceptance suppresses repeats; duplicate prevention before persistence requires receiver-side idempotency, which actual Preorderchat has not yet been verified to support.",
-      "evidence_path": "runs/2026-11-30-batch-037-coverage.json"
+      "progress": "Existing hourly task and recorded chat result inspected. No notification-ID acknowledgement, write-back or receiver-side deduplication interface was exposed. Real delivery status is unknown.",
+      "evidence_path": "runs/2026-11-30-batch-038-coverage.json"
     },
     {
       "id": "MSG-05",
       "priority": "P0",
       "title": "Preorderchat only",
-      "status": "open"
+      "status": "in_progress",
+      "evidence_path": "runs/2026-11-30-batch-038-coverage.json",
+      "progress": "Existing hourly task and recorded chat result inspected. No notification-ID acknowledgement, write-back or receiver-side deduplication interface was exposed. Real delivery status is unknown."
     },
     {
       "id": "QA-01",
@@ -1357,12 +1347,29 @@
       "batch": "033",
       "evidence_path": "runs/2026-11-30-batch-033-coverage.json",
       "progress": "Four combined-report cases verify that sibling and generic stock cannot override the English 12-pack status. Shopify tests bind availability to the matching variant. WooCommerce variable parents do not supply checkout evidence."
+    },
+    {
+      "id": "ST-01",
+      "priority": "P1",
+      "title": "Supabase adapter",
+      "status": "completed",
+      "batch": "038",
+      "evidence_path": "runs/2026-11-30-batch-038-coverage.json",
+      "progress": "Optional adapter verified for both supported tables and disabled by default. Offline validation."
+    },
+    {
+      "id": "ST-02",
+      "priority": "P1",
+      "title": "REST success failure",
+      "status": "completed",
+      "batch": "038",
+      "evidence_path": "runs/2026-11-30-batch-038-coverage.json",
+      "progress": "Mocked HTTP 201 and 503 verified for both tables, with POST/upsert request assertions and existing timeout coverage."
     }
   ],
   "next_batch": [
-    "MSG-04",
-    "MSG-05",
-    "ST-05"
+    "ST-03",
+    "ST-04"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -6927,15 +6934,54 @@
     },
     {
       "batch": "038",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "MSG-04",
         "MSG-05",
-        "ST-05"
+        "ST-05",
+        "ST-01",
+        "ST-02"
       ],
       "planned": "Verify whether the existing Preorderchat consumer supports stable event IDs and durable delivery acknowledgement.",
       "acceptance": [
         "Inspect the existing consumer and its interfaces. Record whether it can suppress replay by notification ID and persist acknowledgement. If supported, exercise the interface with fixtures without real notifications or a production release."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "closed_action_ids": [
+        "ST-01",
+        "ST-02"
+      ],
+      "implemented_action_ids": [],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "not_required_archive_only",
+        "code_commit": "3c3000c8aabc28945108d821ad0c4ba6f813c9b5",
+        "local_tests": 5,
+        "mocked_rest_cases": 4,
+        "full_product_scan": "not_run"
+      },
+      "backlog": {
+        "open": 91,
+        "completed_total": 71,
+        "completed_this_batch": 2,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-11-30-batch-038-coverage.json"
+      }
+    },
+    {
+      "batch": "039",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "ST-03",
+        "ST-04"
+      ],
+      "planned": "Verify signal durability under a real local process termination, without network delivery.",
+      "acceptance": [
+        "Terminate a child process after a confirmed journal write and verify recovery of all complete records. Test interruption around the write boundary, fix recoverable defects and run regression CI if code changes. Close each storage action only to the extent its acceptance is proven."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
@@ -6948,6 +6994,7 @@
     "verification": "Run CI when changes touch scanner code, workflows or operational data, or when explicitly requested. For archive-only changes verify the archived artifact and commit readback and cite earlier CI only for unchanged inputs if useful.",
     "checks": "Avoid duplicate code/connector/browser checks that answer the same question. Retry only material failures with a bounded targeted retry. Keep time-sensitive exact availability observations distinct from reused policy evidence.",
     "reporting": "Report actual denominators, closed or added actions, exceptions and a single next-batch button. Keep hourly optimization paused.",
-    "version_sync": "Record completed batch and exact verification metadata in batch_history. Use implemented_action_ids for code changes; audit-only closures are separate. Archive pushes refresh the development report automatically. The existing hourly workflow reads only backlog data from development. Production releases require explicit authorization and a batch plus implementation_commit entry in runs/operational-release.json on main. Do not create additional schedules or count unapproved changes as operational."
+    "version_sync": "Record completed batch and exact verification metadata in batch_history. Use implemented_action_ids for code changes; audit-only closures are separate. Archive pushes refresh the development report automatically. The existing hourly workflow reads only backlog data from development. Production releases require explicit authorization and a batch plus implementation_commit entry in runs/operational-release.json on main. Do not create additional schedules or count unapproved changes as operational.",
+    "closure_focus": "Prioritize work by preorder impact and likelihood of evidence-backed closure. Start each batch with explicit action IDs, completion criteria, and a feasible validation method. Fix and retest within the same batch where feasible, and independently validate related actions that can be closed with the same evidence. Record the exact blocker for each unfinished action and advance another in-scope, closable action when a dependency blocks progress. Never close an action on a simulation alone when its acceptance requires live evidence."
   }
 }
