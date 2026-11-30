@@ -1,0 +1,57 @@
+{
+  "batch": "065",
+  "date": "2026-11-30",
+  "scope": [
+    "DB-09"
+  ],
+  "reviewed_stores": 3,
+  "confirmed_shipping_nl": [
+    {
+      "id": 4,
+      "store": "Comicasa",
+      "source": "https://www.comicasa.nl/verzendkosten",
+      "method": "live_navigation",
+      "scope": "merchant_standard_shipping",
+      "observation": "Domestic PostNL tariffs explicitly exclude preorders.",
+      "target_box_checkout": "unverified"
+    },
+    {
+      "id": 2,
+      "store": "GameForce",
+      "source": "https://store.gameforce.nl/postage.php?show_text=390",
+      "method": "live_country_tariff_selector",
+      "scope": "merchant_shipping_tariff",
+      "observation": "Netherlands selected; economy parcel up to 10 kg EUR 8.95, registered EUR 9.80.",
+      "target_box_checkout": "unverified"
+    }
+  ],
+  "unresolved": [
+    {
+      "id": 1,
+      "store": "De Dondersteen",
+      "source": "https://de-dondersteen.nl/products/mew-figure-collection",
+      "secondary_source": "https://de-dondersteen.nl/collections/lorcana",
+      "observation": "Other collectible specifies insured shipping but no delivery country. Netherlands storefront selector is localization. No available Lorcana test item observed in the checked collection."
+    }
+  ],
+  "p0_confirmed_nl_shipping": {
+    "before": 13,
+    "after": 15,
+    "total": 59
+  },
+  "verification": {
+    "validation": "verified",
+    "ci": "not_observed",
+    "code_commit": "3ca4e30f7d5fb4830f9f5206cf3b04a819bcf2fa",
+    "local_tests_passed": 112,
+    "scanner_stores": 221,
+    "p0_stores": 59,
+    "unresolved_match_records": 0
+  },
+  "backlog": {
+    "open": 63,
+    "completed_total": 100,
+    "completed_this_batch": 0,
+    "added_this_batch": 0
+  }
+}
