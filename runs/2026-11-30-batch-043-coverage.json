@@ -1,0 +1,78 @@
+{
+  "batch": "043",
+  "date": "2026-11-30",
+  "base_revision": "f1c0f2a0c8a921f7c84ee5b8ce834253259af946",
+  "scope": [
+    "API-06",
+    "API-08"
+  ],
+  "verification": {
+    "validation": "verified",
+    "ci": "success",
+    "code_commit": "bcf6a0f197168addb37926a53f0e51204d9fea58",
+    "github_run_id": 46491926118,
+    "github_run_attempt": 1,
+    "jobs": [
+      {
+        "id": 142106493883,
+        "name": "changes",
+        "conclusion": "success"
+      },
+      {
+        "id": 142106585806,
+        "name": "live-browser-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 142106585853,
+        "name": "p2-offline",
+        "conclusion": "success"
+      },
+      {
+        "id": 142106585889,
+        "name": "offline-tests",
+        "conclusion": "success"
+      },
+      {
+        "id": 142106585920,
+        "name": "comparator-browser-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 142106585943,
+        "name": "p2-live-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 142106586045,
+        "name": "comparator-live-readonly",
+        "conclusion": "success"
+      }
+    ],
+    "local_tests": 11,
+    "ci_unit_tests": 125,
+    "full_product_scan": "not_run"
+  },
+  "findings": [
+    {
+      "id": "API-06",
+      "result": "Bounded public search and source read did not verify a merchant newsletter archive. CardCosmos and Spellenrijk describe mailbox newsletters and signup; The Great Illuminary publishes a public preorder update. No subscription or archive registration.",
+      "sources": [
+        "https://cardcosmos.de/en/pages/cardcosmos-newsletter",
+        "https://www.spellenrijk.nl/",
+        "https://www.thegreatilluminary.nl/en"
+      ]
+    },
+    {
+      "id": "API-08",
+      "result": "Fixed a reproduced route selection defect where a news article whose slug looked like the target product could become the direct scan URL. The regression proves that only the same-site product link is attached, repeat attachment is a no-op, and the final report follows the directly read offer: sold out or provisional."
+    }
+  ],
+  "backlog": {
+    "open": 82,
+    "completed_total": 80,
+    "completed_this_batch": 1,
+    "added_this_batch": 0
+  },
+  "hourly_optimization": "paused"
+}
