@@ -51,7 +51,7 @@ def merge_vercel(by_url, vercel, now, direct_time):
     candidates, shared_evidence = [], []
     for url, records in findings.items():
         shops = by_url[url]
-        if any(shop.get("wachtlijst") for shop in shops):
+        if any(shop.get("wachtlijst") or shop.get("variantvoorraad_gemengd") for shop in shops):
             continue
         positive = next((record for record in records if any(
             signal.rsplit("/", 1)[-1].lower() in {"instock", "preorder"}
@@ -137,6 +137,8 @@ def merge(direct, vercel, run_id, render=None):
             if not same_site(host(url),host(shop.get("url",""))): continue
             shop["render_bewijs"]=evidence
             render_count+=1
+            if shop.get("variantvoorraad_gemengd"):
+                continue
             if shop.get("status") in {"onbekend","technische_fout","geen_route"} and evidence.get("eigen_site") and evidence.get("status") in {"uitverkocht","binnenkort"}:
                 shop.update(status=evidence["status"], url=url, status_bron="render", betrouwbaarheid=2,
                             productstatus_bereik=merchant_status_scope(evidence))

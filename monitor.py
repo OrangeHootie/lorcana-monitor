@@ -161,7 +161,33 @@ def offers_for(page):
         if "Product" in kind and isinstance(name, str) and collector_title(name) and sku != "RAVS1505074":
             for offer in records(value.get("offers", [])):
                 if "availability" in offer:
-                    yield offer
+                    if value.get("inLanguage") and not offer.get("inLanguage"):
+                        yield offer | {"inLanguage": value["inLanguage"]}
+                    else:
+                        yield offer
+
+
+def target_stock_offers(page, result):
+    offers = list(offers_for(page))
+    labelled = []
+    for offer in offers:
+        language = str(offer.get("inLanguage", ""))
+        language_code = language.strip().lower().replace("_", "-").split("-", 1)[0]
+        label = " ".join((str(offer.get("name", "")), language))
+        sku = str(offer.get("sku", "")).strip().upper()
+        incompatible = (
+            bool(OTHER_LANGUAGE.search(label) or OTHER_PACKAGING.search(label))
+            or language_code in {"de", "fr", "ja", "jp", "zh", "cn", "it", "es"}
+            or any(int(quantity) != 12 for quantity in BOOSTER_QUANTITY.findall(label))
+            or sku == "RAVS1505074"
+        )
+        labelled.append((offer, incompatible, language_code == "en" or bool(ENGLISH.search(label))))
+    if not any(incompatible for _, incompatible, _ in labelled):
+        return offers
+    result["variantvoorraad_gemengd"] = True
+    # Once the offers disagree on edition, generic availability cannot identify the target.
+    return [offer for offer, incompatible, english in labelled if english and not incompatible]
+
 
 
 def safe_read_url(url):
@@ -316,8 +342,9 @@ def platform_routes(store):
                         description = RELATED_PRODUCTS.split(description, maxsplit=1)[0]
                         if target_identity(title, description) and not OTHER_LANGUAGE.search(description) and not WAITLIST.search(description):
                             available = (
-                                kind == "woo" and item.get("is_purchasable") is True
-                                and item.get("is_in_stock") is True and item.get("is_on_backorder") is not True
+                                kind == "woo" and item.get("type") != "variable" and not item.get("variations")
+                                and item.get("is_purchasable") is True and item.get("is_in_stock") is True
+                                and item.get("is_on_backorder") is not True
                                 and str(item.get("sku", "")).strip().upper() != "RAVS1505074"
                             )
                             if available is True:
@@ -430,7 +457,7 @@ def inspect_store(store):
         else:
             result.pop("product_title", None)
             result.pop("product_identity_text", None)
-        offers = list(offers_for(page)) if identity else []
+        offers = target_stock_offers(page, result) if identity else []
         pickup_only = [offer for offer in offers if offer_pickup_only(offer)]
         offers = [offer for offer in offers if not offer_pickup_only(offer)]
         if pickup_only and not any(str(offer["availability"]).rsplit("/", 1)[-1].lower() in OPEN for offer in offers):
@@ -541,7 +568,7 @@ def tinyfish_fetch(urls):
 
 
 def apply_fetch(store, result, hits):
-    if result.get("afhaalvoorraad_only"):
+    if result.get("afhaalvoorraad_only") or result.get("variantvoorraad_gemengd"):
         return result
     for hit in hits:
         url = hit.get("final_url") or hit.get("url","")
@@ -646,7 +673,7 @@ def search_fallback(store, result):
                     visible = " ".join(page.visible)
                     if not target_identity(preferred_product_title(page.title, page.heading), visible):
                         continue
-                    offers = list(offers_for(page))
+                    offers = target_stock_offers(page, result)
                     online = [offer for offer in offers if not offer_pickup_only(offer)]
                     if offers and not online:
                         return result | {"afhaalvoorraad_only": True, "actieve_bestelknop": False}
@@ -686,7 +713,7 @@ def search_fallback(store, result):
                     visible = " ".join(page.visible)
                     if not target_identity(preferred_product_title(page.title, page.heading), visible):
                         continue
-                    offers = list(offers_for(page))
+                    offers = target_stock_offers(page, result)
                     online = [offer for offer in offers if not offer_pickup_only(offer)]
                     if offers and not online:
                         return result | {"afhaalvoorraad_only": True, "actieve_bestelknop": False}
@@ -766,7 +793,7 @@ def candidate_route(url):
     return bool(COLLECTOR.search(path) and EXACT.search(path) and "inklands" not in path.lower())
 
 def browser_candidate(store, result):
-    if result.get("afhaalvoorraad_only") or os.environ.get("ENABLE_BROWSER") != "1":
+    if result.get("afhaalvoorraad_only") or result.get("variantvoorraad_gemengd") or os.environ.get("ENABLE_BROWSER") != "1":
         return result
     candidate = next((u for u in (result.get("kandidaat_url"),result.get("url"),store["url"]) if u and candidate_route(u)), "")
     if not candidate or not candidate_route(candidate):

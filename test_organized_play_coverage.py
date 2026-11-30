@@ -1013,6 +1013,7 @@ class CoverageTests(unittest.TestCase):
             valid_woo | {"permalink": woo_exact + "-notify", "description": details + " Notify me when available"},
             valid_woo | {"permalink": woo_exact + "-backorder", "is_on_backorder": True},
             valid_woo | {"permalink": woo_exact + "-wrong-sku", "sku": "RAVS1505074"},
+            valid_woo | {"permalink": woo_exact + "-mixed", "type": "variable", "variations": [41, 42]},
         ]
         shopify_index = {"resources": {"results": {"products": [
             {"title": title, "url": shopify_exact}, {"title": title, "url": shopify_other},
@@ -1120,3 +1121,95 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(checked["url"], alternate)
         self.assertEqual(checked["status"], "uitverkocht")
         self.assertNotIn("bron", checked)
+
+    def test_mixed_variant_inventory_preserves_the_english_status_in_final_report(self):
+        import csv
+        import sys
+        import tempfile
+        import types
+        from datetime import datetime, timezone
+        from unittest.mock import Mock, patch
+
+        import combine_report
+        import monitor
+
+        selected = next(s for s in monitor.make_stores() if s["id"] == 9)
+        store = selected | {"url": "https://example.org/products/into-the-inkdark-collector-booster-box",
+                            "domein": "example.org", "fallback": [], "platform_checked": True}
+        database_row = next(r for r in monitor.read_csv(monitor.DATABASE) if r["winkel_id"] == "9")
+        title = "Into the Inkdark Collector Booster Box - English"
+        details = "12 Collector Boosters English"
+        english = {"inLanguage": "en-GB", "name": "12 Collector Boosters",
+                   "availability": "https://schema.org/OutOfStock"}
+        german = {"inLanguage": "de-DE", "name": "12 Collector Boosters",
+                  "availability": "https://schema.org/InStock"}
+        loose = {"name": "English single Collector Booster", "availability": "https://schema.org/InStock"}
+        regular = {"name": "English 24 packs", "availability": "https://schema.org/InStock"}
+        generic = {"availability": "https://schema.org/InStock"}
+        english_open = english | {"availability": "https://schema.org/InStock",
+                                  "price": "145.99", "priceCurrency": "EUR"}
+        cases = [
+            ([german, loose, regular, generic, english], "uitverkocht", False),
+            ([german, loose, generic], "onbekend", False),
+            ([german, english_open], "kans_onvolledig", False),
+            ([german, english_open, english], "kans_onvolledig", True),
+        ]
+        staged = {"title": title, "description": details, "variants": [
+            {"title": "German", "available": True, "id": 81},
+            {"title": "English 12 packs", "available": False, "id": 82},
+        ]}
+        self.assertEqual(monitor.shopify_variant_evidence(staged, store["url"]), [])
+        staged["variants"][1]["available"] = True
+        self.assertEqual([r["variant_id"] for r in monitor.shopify_variant_evidence(staged, store["url"])], [82])
+
+        playwright = types.ModuleType("playwright.sync_api")
+        playwright.sync_playwright = Mock(side_effect=AssertionError("Browser disabled in offline fixture"))
+        with tempfile.TemporaryDirectory() as tmp:
+            database = Path(tmp) / "database.csv"
+            latest = Path(tmp) / "latest-direct.json"
+            with database.open("w", newline="", encoding="utf-8") as handle:
+                writer = csv.DictWriter(handle, fieldnames=list(database_row))
+                writer.writeheader()
+                writer.writerow(database_row)
+            with (
+                patch.object(monitor, "DATABASE", database),
+                patch.object(monitor, "LATEST", latest),
+                patch.object(monitor, "make_stores", return_value=[store]),
+                patch.object(monitor, "scan_discovery_sources", return_value=[]),
+                patch.object(monitor, "follow_comparator_leads", return_value=[]),
+                patch.object(monitor, "search_fallback", side_effect=lambda _, row: row),
+                patch.object(monitor, "record_signal"),
+                patch.object(monitor, "update_route_cache"),
+                patch("supabase_storage.persist", return_value={"status": "disabled"}),
+                patch.dict(sys.modules, {"playwright.sync_api": playwright}),
+                patch.dict("os.environ", {"ENABLE_PRIORITY_TINYFISH": "0", "ENABLE_BROWSER": "1"}),
+            ):
+                for offers, status, conflict in cases:
+                    with self.subTest(offers=offers):
+                        page = monitor.ShopPage()
+                        ld = json.dumps([
+                            {"@type": "Product", "name": title, "offers": offers},
+                            {"@type": "Product", "name": title, "inLanguage": "de-DE", "offers": generic},
+                        ])
+                        page.feed(f'<title>{title}</title><body>{details} Add to cart</body>'
+                                  f'<script type="application/ld+json">{ld}</script>')
+                        with patch.object(monitor, "read_page", return_value=(store["url"], page)):
+                            monitor.main()
+                        now = datetime.now(timezone.utc).isoformat()
+                        vercel = {"status": "ok", "data": {"checked_at": now, "results": [
+                            {"url": store["url"], "identity": True, "signals": ["https://schema.org/InStock"]},
+                        ]}}
+                        render = {"status": "ok", "einde_utc": now, "winkels": [
+                            {"id": store["id"], "winkel": store["winkel"], "land": store["land"],
+                             "url": store["url"], "status": "kans_open", "eigen_site": True},
+                        ]}
+                        report = combine_report.merge(json.loads(latest.read_text()), vercel, "fixture", render)
+                        row, = report["winkels"]
+                        self.assertEqual(row["status"], status)
+                        self.assertTrue(row["variantvoorraad_gemengd"])
+                        self.assertFalse(row.get("actieve_bestelknop", False))
+                        self.assertFalse(row.get("browser_poging", False))
+                        self.assertFalse(row["verzending_nederland_bevestigd"])
+                        self.assertEqual(bool(row.get("bewijs_conflict")), conflict)
+                        self.assertEqual(len(report["kansen_nader_verifieren"]), int(status == "kans_onvolledig"))
+            playwright.sync_playwright.assert_not_called()
