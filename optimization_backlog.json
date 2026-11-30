@@ -1,5 +1,5 @@
 {
-  "version": 127,
+  "version": 128,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -23,8 +23,8 @@
       "priority": "P0",
       "title": "Set 13 DE",
       "status": "open",
-      "evidence_path": "runs/2026-11-30-batch-070-coverage.json",
-      "progress": "11 of 18 known German Set 13 Championships are now linked to store IDs. Seven store identities remain and nationwide completeness is unverified."
+      "evidence_path": "runs/2026-11-30-batch-071-coverage.json",
+      "progress": "All 18 known German Set 13 Championships are now linked to store IDs. National completeness remains unverified. Heldenwelt held status still unknown."
     },
     {
       "id": "OP-04",
@@ -1503,7 +1503,7 @@
     }
   ],
   "next_batch": [
-    "OP-03"
+    "OP-04"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -8810,13 +8810,47 @@
     },
     {
       "batch": "071",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "OP-03"
       ],
       "planned": "Verify remaining known German Set 13 store identities outside North Rhine-Westphalia and link the official Play Hub records.",
       "acceptance": [
         "Cross-check physical and webshop identities for remaining IDs. Preserve held versus listing status and existing priority behavior. Test data changes and record national coverage limits."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "closed_action_ids": [],
+      "implemented_action_ids": [],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "not_observed",
+        "code_commit": "46ee7c71c2eaa425397dcd95ecb77646481577ae",
+        "local_tests_passed": 112,
+        "scanner_stores": 235,
+        "p0_stores": 59,
+        "unresolved_match_records": 0
+      },
+      "backlog": {
+        "open": 63,
+        "completed_total": 102,
+        "completed_this_batch": 0,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-11-30-batch-071-coverage.json"
+      }
+    },
+    {
+      "batch": "072",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "OP-04"
+      ],
+      "planned": "Verify Dutch Set 14 Hyperia City Championship listings and link official Play Hub event IDs to known stores.",
+      "acceptance": [
+        "Use official event IDs and deduplicate listings. Track the relevant set and season with observed dates and keep announced competitions separate from held results. Test any data changes."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
