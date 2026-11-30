@@ -1,5 +1,5 @@
 {
-  "version": 69,
+  "version": 70,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -334,12 +334,6 @@
       "status": "open"
     },
     {
-      "id": "DB-01",
-      "priority": "P0",
-      "title": "Preserve P0 stores",
-      "status": "open"
-    },
-    {
       "id": "DB-03",
       "priority": "P0",
       "title": "Alternative routes",
@@ -636,7 +630,7 @@
       "title": "Verify remaining webshop and shipping evidence",
       "priority": "P0",
       "status": "in_progress",
-      "progress": "Verified public first-party NL delivery and iDEAL policies for Retro Game Collector and MagicVortex. Exact set searches did not show an eligible product; checkout-specific availability, shipping and payment remain unresolved."
+      "progress": "Rechecked all six exact-box routes and both new storefronts. Revalidated public general shipping or payment policies. No eligible order controls for the exact box and no item-specific checkout evidence."
     },
     {
       "id": "QA-16",
@@ -1281,11 +1275,21 @@
       "commit": "2300b5b9117a8da3e44865c960f5083187ab3878",
       "evidence_path": "runs/2026-11-30-batch-013-coverage.json",
       "progress": "Admitted Retro Game Collector (248) and MagicVortex (249) with distinct venue and merchant identities. Existing 220 rows and 59 P0 priorities preserved. First-party general NL delivery and iDEAL policies verified for both; SKU-level checkout remains pending."
+    },
+    {
+      "id": "DB-01",
+      "priority": "P0",
+      "title": "Preserve P0 stores",
+      "status": "completed",
+      "batch": "014",
+      "commit": "6d33a234dfcb266b7a3f0544512c7071c4a30d09",
+      "evidence_path": "runs/2026-11-30-batch-014-coverage.json",
+      "progress": "Compared exact P0 IDs and ordered P0 sequence before and after store additions: all 59 retained. Routed P0 scope remains 53 unique domains, 58 store IDs. Added group-order assertions and ran a 194-domain bounded scan."
     }
   ],
   "next_batch": [
-    "DB-01",
-    "DB-09"
+    "DB-03",
+    "DB-06"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -5484,7 +5488,7 @@
     },
     {
       "batch": "014",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "DB-01",
         "DB-09"
@@ -5493,6 +5497,61 @@
       "acceptance": [
         "DB-01: Verify all 59 P0 IDs still exist and are prioritized in the normal scanner; compare unique P0 denominators after adding the two stores.",
         "DB-09: Recheck the six known routes plus the two new shops, and publish verified changes only."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "commits": [
+        "6d33a234dfcb266b7a3f0544512c7071c4a30d09"
+      ],
+      "closed_action_ids": [
+        "DB-01"
+      ],
+      "added_action_ids": [],
+      "coverage": {
+        "full": {
+          "domains_attempted": 194,
+          "domains_reached": 169,
+          "p0_attempted": 53,
+          "p0_reached": 41,
+          "exact_verified": 4,
+          "order_signals": 0,
+          "median_domain_ms": 10547.5
+        },
+        "targeted": {
+          "domains_attempted": 8,
+          "domains_reached": 8,
+          "p0_attempted": 1,
+          "p0_reached": 1,
+          "exact_verified": 6,
+          "order_signals": 0,
+          "median_domain_ms": 6183.5
+        },
+        "evidence_path": "runs/2026-11-30-batch-014-coverage.json"
+      },
+      "backlog": {
+        "open": 107,
+        "completed_total": 53,
+        "completed_this_batch": 1,
+        "added_this_batch": 0
+      },
+      "ci": {
+        "run": 46367990745,
+        "jobs_passed": 6,
+        "offline_tests": 102,
+        "snapshot_byte_comparison": "passed"
+      }
+    },
+    {
+      "batch": "015",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DB-03",
+        "DB-06"
+      ],
+      "planned": "Investigate the P0 storefront failures observed in the latest full sweep using official sources and public category or product alternatives.",
+      "acceptance": [
+        "DB-03: Recheck each failed P0 host from 014 against official alternate product, catalogue or API routes; archive the cause and verified usable routes.",
+        "DB-06: Confirm an official public release or event channel where available and keep announcement evidence distinct from live box stock. Recheck the six exact routes and report CI."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
