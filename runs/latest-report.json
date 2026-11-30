@@ -6250,5 +6250,27 @@
   "rapport_utc": "2026-11-28T19:08:41.745205+00:00",
   "code_commit": "85a278f1b87519cd9c0a02e98890c8bdd795b6aa",
   "productstatusdekking": 0.0189,
-  "bereikdekking": 0.6792
+  "bereikdekking": 0.6792,
+  "version_sync": {
+    "schema_version": 1,
+    "latest_completed_batch": "025",
+    "latest_validated_batch": "025",
+    "latest_released_batch": null,
+    "scanner_commit": "85a278f1b87519cd9c0a02e98890c8bdd795b6aa",
+    "database_sha256": "4fb078325ced004414374c468c25bb5da8a54bead5a9a850ff9d937b0df05853",
+    "configuration_version": "9892c3701cb19edd9871a662b96983e9d45715afa6a78bb75224b270f8ec7dd9",
+    "ci": {
+      "latest_batch_status": "success",
+      "last_successful_batch": "025",
+      "last_successful_run_id": 46460631617,
+      "last_successful_commit": "1e53f286df53294e29f59abbd887b6ae415e1b36"
+    },
+    "operational_optimizations": [],
+    "not_operational_optimizations": [
+      "OP-18",
+      "QA-SHARED-WEBSHOP-VERCEL",
+      "VERSION-01"
+    ],
+    "sync_status": "current"
+  }
 }
