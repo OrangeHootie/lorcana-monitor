@@ -1,0 +1,98 @@
+{
+  "batch": "048",
+  "date": "2026-11-30",
+  "base_revision": "f70879df631c0634c97d24db96ac8c73f66bc3ed",
+  "scope": [
+    "SCAN-01",
+    "AL-07"
+  ],
+  "verification": {
+    "validation": "verified",
+    "ci": "success",
+    "code_commit": "e9f2c862a8d7609152d625f3c5bbe40a4dbe54bd",
+    "github_run_id": 46495141956,
+    "github_run_attempt": 1,
+    "jobs": [
+      {
+        "id": 142117905347,
+        "name": "changes",
+        "conclusion": "success"
+      },
+      {
+        "id": 142117970054,
+        "name": "comparator-live-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 142117970124,
+        "name": "offline-tests",
+        "conclusion": "success"
+      },
+      {
+        "id": 142117970168,
+        "name": "p2-offline",
+        "conclusion": "success"
+      },
+      {
+        "id": 142117970218,
+        "name": "p2-live-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 142117970270,
+        "name": "live-browser-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 142117970284,
+        "name": "comparator-browser-readonly",
+        "conclusion": "success"
+      }
+    ],
+    "local_tests": 5,
+    "ci_unit_tests": 129,
+    "full_product_scan": "not_run"
+  },
+  "p0_measured": {
+    "database_rows": 222,
+    "p0_ids": 59,
+    "physical_verified_before": 8,
+    "physical_verified_after": 13,
+    "physical_unverified_after": 46,
+    "verified_ids": [
+      0,
+      4,
+      9,
+      74,
+      234
+    ],
+    "names": [
+      "Friends & Foes",
+      "Comicasa",
+      "CardCosmos",
+      "StartSpeler",
+      "Nexus Games"
+    ],
+    "only_physical_evidence_fields_changed": true
+  },
+  "official_routes": {
+    "record": "runs/allocation-intelligence.json",
+    "registered_catalog": "https://www.ravensburger.nl/nl-NL/ravensburger/products/disney-lorcana",
+    "exact_product_listing_verified": false,
+    "geo_scope": "The Dutch Ravensburger catalog and Disney Store EU general delivery are verifiable. D23 names select Disney locations; no specific Dutch or European Disney listing for the exact box was verified."
+  },
+  "new_finding": {
+    "id": 73,
+    "store": "Stacks Brugge",
+    "current_domain": "stacks.be",
+    "source": "https://stacks.be/",
+    "finding": "The current domain displays beer retail in Brugge. The intended TCG-store domain is unresolved; existing ID retained for follow-up."
+  },
+  "backlog": {
+    "open": 79,
+    "completed_total": 83,
+    "completed_this_batch": 1,
+    "added_this_batch": 0
+  },
+  "hourly_optimization": "paused"
+}
