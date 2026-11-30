@@ -1,5 +1,5 @@
 {
-  "version": 94,
+  "version": 95,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -380,18 +380,6 @@
       "id": "INF-06",
       "priority": "P1",
       "title": "Render recovery",
-      "status": "open"
-    },
-    {
-      "id": "ST-03",
-      "priority": "P1",
-      "title": "Hard crash",
-      "status": "open"
-    },
-    {
-      "id": "ST-04",
-      "priority": "P1",
-      "title": "Durable signals",
       "status": "open"
     },
     {
@@ -1365,11 +1353,29 @@
       "batch": "038",
       "evidence_path": "runs/2026-11-30-batch-038-coverage.json",
       "progress": "Mocked HTTP 201 and 503 verified for both tables, with POST/upsert request assertions and existing timeout coverage."
+    },
+    {
+      "id": "ST-03",
+      "priority": "P1",
+      "title": "Hard crash",
+      "status": "completed",
+      "batch": "039",
+      "evidence_path": "runs/2026-11-30-batch-039-coverage.json",
+      "progress": "Actual SIGKILL tests after committed and interrupted appends passed on Linux locally and in CI."
+    },
+    {
+      "id": "ST-04",
+      "priority": "P1",
+      "title": "Durable signals",
+      "status": "completed",
+      "batch": "039",
+      "evidence_path": "runs/2026-11-30-batch-039-coverage.json",
+      "progress": "Previously committed and subsequently written positive signals remain readable after repair of an incomplete final record."
     }
   ],
   "next_batch": [
-    "ST-03",
-    "ST-04"
+    "API-01",
+    "API-02"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -6974,7 +6980,7 @@
     },
     {
       "batch": "039",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "ST-03",
         "ST-04"
@@ -6982,6 +6988,85 @@
       "planned": "Verify signal durability under a real local process termination, without network delivery.",
       "acceptance": [
         "Terminate a child process after a confirmed journal write and verify recovery of all complete records. Test interruption around the write boundary, fix recoverable defects and run regression CI if code changes. Close each storage action only to the extent its acceptance is proven."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "closed_action_ids": [
+        "ST-03",
+        "ST-04"
+      ],
+      "implemented_action_ids": [
+        "ST-03",
+        "ST-04"
+      ],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "success",
+        "code_commit": "70f76ac8a4b0c3f1bc10e5144d50e06493d31ccb",
+        "github_run_id": 46488874872,
+        "github_run_attempt": 1,
+        "jobs": [
+          {
+            "id": 142095710087,
+            "name": "changes",
+            "conclusion": "success"
+          },
+          {
+            "id": 142095801252,
+            "name": "comparator-live-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142095801317,
+            "name": "comparator-browser-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142095801376,
+            "name": "offline-tests",
+            "conclusion": "success"
+          },
+          {
+            "id": 142095801381,
+            "name": "p2-live-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142095801388,
+            "name": "live-browser-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142095801645,
+            "name": "p2-offline",
+            "conclusion": "success"
+          }
+        ],
+        "local_tests": 10,
+        "ci_unit_tests": 122,
+        "full_product_scan": "not_run"
+      },
+      "backlog": {
+        "open": 89,
+        "completed_total": 73,
+        "completed_this_batch": 2,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-11-30-batch-039-coverage.json"
+      }
+    },
+    {
+      "batch": "040",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "API-01",
+        "API-02"
+      ],
+      "planned": "Verify operational scanner entry points for Shopify and WooCommerce feeds against exact English 12-pack identity and negative stock cases.",
+      "acceptance": [
+        "Verify both feed entry points independently using bounded fixtures and archived evidence. Fix any reproducible gaps and run regression CI if code changes. Close each action when its path is proven, and document merchant access limitations separately."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
