@@ -5,6 +5,7 @@ on:
     - cron: '17 * * * *'
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - '.github/workflows/lorcana-preorder.yml'
 
@@ -17,6 +18,7 @@ concurrency:
 
 jobs:
   shop-check:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -52,7 +54,11 @@ jobs:
           VERCEL_FALLBACK_URL: ${{ vars.VERCEL_FALLBACK_URL }}
         run: python3 vercel_fallback.py
       - name: Combineer rapportage
-        run: python3 combine_report.py
+        run: |
+          if ! git fetch --no-tags origin +refs/heads/intelligence-3-public-signals:refs/remotes/origin/intelligence-3-public-signals; then
+            echo '::warning::Using the checkout version of the development ref for version metadata'
+          fi
+          python3 combine_report.py
       - name: Publiceer gecombineerde kwaliteitsmeting
         env:
           ENABLE_POSTHOG: ${{ vars.ENABLE_POSTHOG }}

@@ -1,0 +1,102 @@
+import json
+import os
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import report_version as version
+
+
+class ReportVersionTests(unittest.TestCase):
+    def setUp(self):
+        workspace = tempfile.TemporaryDirectory()
+        self.addCleanup(workspace.cleanup)
+        previous = Path.cwd()
+        os.chdir(workspace.name)
+        self.addCleanup(os.chdir, previous)
+        self.git("init", "-q")
+        self.git("config", "user.name", "Fixture")
+        self.git("config", "user.email", "fixture@example.com")
+        Path("runs").mkdir()
+        Path(version.DATABASE).write_bytes(b"original database bytes\n")
+        Path(version.CONFIG_FILES[-1]).write_text('{"routes":[]}', encoding="utf-8")
+        self.git("add", ".")
+        self.git("commit", "-qm", "Scanner fixture")
+        self.scanner = self.git("rev-parse", "HEAD")
+        self.report = {"code_commit": self.scanner, "winkels": [{"id": 1}], "rapport_utc": "existing timestamp"}
+
+    def git(self, *args):
+        return subprocess.check_output(["git", *args], text=True).strip()
+
+    def backlog(self):
+        return {"batch_history": [
+            {"batch": "025", "status": "completed", "implemented_action_ids": ["VERSION-01"],
+             "verification": {"ci": "success", "github_run_id": 123, "code_commit": self.scanner}},
+            {"batch": "026", "status": "completed", "verification": {"ci": "not_triggered"}},
+            {"batch": "027", "status": "ready_for_manual_start"},
+        ]}
+
+    def test_archive_then_hourly_scan_use_same_batches_and_input_bytes(self):
+        path = Path(version.BACKLOG)
+        path.write_text(json.dumps(self.backlog()), encoding="utf-8")
+        self.git("add", ".")
+        self.git("commit", "-qm", "Archive a completed batch")
+        self.git("update-ref", version.DEVELOPMENT, "HEAD")
+        self.git("update-ref", version.PRODUCTION, self.scanner)
+        Path(version.DATABASE).write_bytes(b"post-scan mutations")
+
+        saved = Path("runs/latest-report.json")
+        archive = self.report.copy()
+        version.add_version_overview(archive)
+        version.write_report(saved, archive)
+        hourly = self.report.copy()
+        version.add_version_overview(hourly, hourly=True)
+        synced = json.loads(saved.read_text(encoding="utf-8"))
+        self.assertEqual(synced, hourly)
+        self.assertEqual(synced["winkels"], self.report["winkels"])
+        self.assertEqual(synced["rapport_utc"], self.report["rapport_utc"])
+        meta = synced["version_sync"]
+        self.assertEqual(meta["latest_completed_batch"], "026")
+        self.assertEqual(meta["latest_validated_batch"], "025")
+        self.assertIsNone(meta["latest_released_batch"])
+        self.assertEqual(meta["ci"]["latest_batch_status"], "not_triggered")
+        self.assertEqual(meta["ci"]["last_successful_run_id"], 123)
+        self.assertEqual(meta["database_sha256"], version.sha256(b"original database bytes\n"))
+        self.assertEqual(meta["not_operational_optimizations"], ["VERSION-01"])
+        self.assertEqual(meta["sync_status"], "current")
+
+    def test_release_needs_main_ledger_and_scanner_ancestry(self):
+        # A hypothetical development release declaration takes no effect until on main.
+        Path(version.BACKLOG).write_text(json.dumps(self.backlog()), encoding="utf-8")
+        ledger = {"releases": [{"batch": "025", "implementation_commit": self.scanner}]}
+        Path(version.RELEASES).write_text(json.dumps(ledger), encoding="utf-8")
+        self.git("add", ".")
+        self.git("commit", "-qm", "Add release fixture")
+        self.git("update-ref", version.PRODUCTION, self.scanner)
+        report = self.report.copy()
+        version.add_version_overview(report)
+        self.assertEqual(report["version_sync"]["operational_optimizations"], [])
+
+        self.git("update-ref", version.PRODUCTION, "HEAD")
+        with patch.object(version, "git_json", wraps=version.git_json) as read:
+            version.add_version_overview(report)
+        read.assert_any_call(version.PRODUCTION, version.RELEASES)
+        self.assertIsNone(report["version_sync"]["latest_released_batch"])
+
+        report["code_commit"] = self.git("rev-parse", "HEAD")
+        accepted = version.version_overview(report, self.backlog(), ledger, {}, hourly=True)
+        self.assertEqual(accepted["latest_released_batch"], "025")
+        self.assertEqual(accepted["operational_optimizations"], ["VERSION-01"])
+        missing_commit = report | {"code_commit": "0" * 40}
+        rejected = version.version_overview(missing_commit, self.backlog(), ledger, {}, hourly=True)
+        self.assertIsNone(rejected["latest_released_batch"])
+        self.assertEqual(rejected["not_operational_optimizations"], ["VERSION-01"])
+
+    def test_missing_development_ref_does_not_interrupt_hourly_report(self):
+        report = self.report.copy()
+        version.add_version_overview(report, hourly=True)
+        self.assertEqual(report["version_sync"]["sync_status"], "backlog_unavailable")
+        self.assertEqual(report["version_sync"]["scanner_commit"], self.scanner)
+        self.assertIsNone(report["version_sync"]["latest_completed_batch"])

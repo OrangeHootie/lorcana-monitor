@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 from urllib.parse import urlsplit
 from urllib.request import build_opener, Request, HTTPRedirectHandler
+from report_version import add_version_overview, write_report
 from monitor import product_url_allowed, candidate_route, same_site, host, EXACT, COLLECTOR, PACKS, ENGLISH, apply_shipping, merchant_status_scope
 
 class NoRedirect(HTTPRedirectHandler):
@@ -171,7 +172,6 @@ def merge(direct, vercel, run_id, render=None):
 if __name__=="__main__":
     p=Path("runs")
     result=merge(json.loads((p/"latest-direct.json").read_text()),json.loads((p/"latest-vercel.json").read_text()),os.environ["GITHUB_RUN_ID"],fetch_render())
-    tmp=p/"latest-report.tmp"
-    tmp.write_text(json.dumps(result,ensure_ascii=False,indent=2))
-    tmp.replace(p/"latest-report.json")
+    add_version_overview(result, hourly=True)
+    write_report(p/"latest-report.json", result)
     print("Combined report:",result["github_run_id"],result["totaal"],"candidates",len(result["kansen_nader_verifieren"]))

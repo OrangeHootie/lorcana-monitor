@@ -638,3 +638,51 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(candidate["winkel"], stores[0]["name"])
         self.assertEqual(combined["winkels"][0]["vercel_bewijs"], evidence)
         self.assertEqual(combined["vercel_gedeeld_webshop_bewijs"], [])
+
+    def test_parallel_shop_report_survives_one_inspection_failure(self):
+        import csv
+        import tempfile
+        from threading import Barrier
+        from unittest.mock import patch
+
+        import monitor
+
+        stores = [store for store in monitor.make_stores()
+                  if store["id"] in {1, 70, 238, 241}]
+        database_rows = [row for row in monitor.read_csv(monitor.DATABASE)
+                         if int(row["winkel_id"]) in {1, 70, 238, 241}]
+        concurrent_jobs = Barrier(2)
+
+        def inspect(store):
+            concurrent_jobs.wait(timeout=3)
+            if store["id"] == 1:
+                raise OSError("fixture failure")
+            return {"url": store["url"], "status": "uitverkocht",
+                    "poging": True, "eigen_site": True}
+
+        with tempfile.TemporaryDirectory() as tmp:
+            database = Path(tmp) / "database.csv"
+            latest = Path(tmp) / "latest-direct.json"
+            with database.open("w", newline="", encoding="utf-8") as handle:
+                writer = csv.DictWriter(handle, fieldnames=list(database_rows[0]))
+                writer.writeheader()
+                writer.writerows(database_rows)
+            with (
+                patch.object(monitor, "DATABASE", database),
+                patch.object(monitor, "LATEST", latest),
+                patch.object(monitor, "make_stores", return_value=stores),
+                patch.object(monitor, "scan_discovery_sources", return_value=[]),
+                patch.object(monitor, "follow_comparator_leads", return_value=[]),
+                patch.object(monitor, "inspect_store", side_effect=inspect) as inspections,
+                patch.object(monitor, "record_signal"),
+                patch.object(monitor, "update_route_cache"),
+                patch("supabase_storage.persist", return_value={"status": "disabled"}),
+            ):
+                monitor.main()
+            report = json.loads(latest.read_text(encoding="utf-8"))
+        self.assertEqual(inspections.call_count, 2)
+        self.assertFalse(concurrent_jobs.broken)
+        self.assertEqual({r["id"]: r["status"] for r in report["winkels"]},
+                         {1: "technische_fout", 70: "uitverkocht",
+                          238: "uitverkocht", 241: "uitverkocht"})
+        self.assertEqual(report["direct_geprobeerd"], 3)
