@@ -1,0 +1,904 @@
+{
+  "batch": "012",
+  "scope": "Bounded calendar discovery, four existing retailer records, six exact product routes",
+  "metrics": {
+    "product_domains_attempted": 6,
+    "product_domains_reached": 6,
+    "http_exact_on_initial_check": 1,
+    "http_exact_after_rechecks": 6,
+    "browser_product_routes_observed": 6,
+    "confirmed_orderable": 0,
+    "existing_records_reviewed": 4,
+    "publisher_calendar_hosts": 20,
+    "new_candidates": 3,
+    "candidates_with_confirmed_webshops": 2,
+    "domains_added_to_database": 0
+  },
+  "calendar_candidates": [
+    {
+      "shop": "Speldorado",
+      "city": "Delft",
+      "event": "Into the Inkdark Prerelease (Sealed)",
+      "date": "vr 05-02-2027 18:00",
+      "ids": [
+        "1008144"
+      ],
+      "match": [
+        [
+          "90",
+          "Speldorado",
+          "speldorado.com"
+        ]
+      ]
+    },
+    {
+      "shop": "Pawntheon",
+      "city": "Ieper",
+      "event": "Into the Inkdark Prerelease",
+      "date": "vr 05-02-2027 18:30",
+      "ids": [
+        "1007178"
+      ],
+      "match": []
+    },
+    {
+      "shop": "Retro Game Collector",
+      "city": "Affligem",
+      "event": "Friday Evening Into the Inkdark Prerelease (Pack Rush)",
+      "date": "vr 05-02-2027 19:00",
+      "ids": [
+        "992719"
+      ],
+      "match": []
+    },
+    {
+      "shop": "It's all Fun and Games",
+      "city": "Hoogeveen",
+      "event": "Vrijdagavond Prerelease Into the Inkdark (Sealed)",
+      "date": "vr 05-02-2027 19:00",
+      "ids": [
+        "1207776"
+      ],
+      "match": [
+        [
+          "40",
+          "It’s all Fun and Games",
+          "itsallfunandgames.nl"
+        ]
+      ]
+    },
+    {
+      "shop": "GameForce",
+      "city": "Eindhoven",
+      "event": "Friday Evening - Into the Inkdark Prerelease (Sealed)",
+      "date": "vr 05-02-2027 19:00",
+      "ids": [
+        "1216229",
+        "11a25653-65ef-47ff-b3b6-b0d122f7d64b"
+      ],
+      "match": [
+        [
+          "2",
+          "GameForce",
+          "gameforce.nl"
+        ]
+      ]
+    },
+    {
+      "shop": "TCGStore",
+      "city": "Geel",
+      "event": "Into the Inkdark Prerelease (Sealed) Sessie 1",
+      "date": "vr 05-02-2027 19:00",
+      "ids": [
+        "1238752"
+      ],
+      "match": [
+        [
+          "77",
+          "TCGStore",
+          "tradingcardgamestore.com"
+        ]
+      ]
+    },
+    {
+      "shop": "De Fantasievaarder",
+      "city": "Nunspeet",
+      "event": "Into the Inkdark Prerelease (Sealed)",
+      "date": "vr 05-02-2027 19:00",
+      "ids": [
+        "1284276"
+      ],
+      "match": [
+        [
+          "28",
+          "De Fantasievaarder",
+          "defantasievaarder.nl"
+        ]
+      ]
+    },
+    {
+      "shop": "Magus Games",
+      "city": "Elsloo (Meers)",
+      "event": "Into the Inkdark Prerelease (Sealed)",
+      "date": "vr 05-02-2027 19:30",
+      "ids": [
+        "1257968",
+        "fc24b30c-f407-475d-a463-325e18171bf4"
+      ],
+      "match": [
+        [
+          "141",
+          "Magus Games",
+          "magusgames.nl"
+        ]
+      ]
+    },
+    {
+      "shop": "Games & greetings",
+      "city": "Bladel",
+      "event": "Vrijdag - Into the Inkdark Prerelease (Sealed)",
+      "date": "vr 05-02-2027 20:00",
+      "ids": [
+        "993491"
+      ],
+      "match": [
+        [
+          "36",
+          "Games & Greetings",
+          "games-greetings.nl"
+        ]
+      ]
+    },
+    {
+      "shop": "Magicvortex",
+      "city": "Bret",
+      "event": "Friday Evening Into the Inkdark Prerelease (Sealed)",
+      "date": "vr 05-02-2027 20:00",
+      "ids": [
+        "1259542",
+        "a8c2676d-7da2-4202-940e-59d56ab2f6e9"
+      ],
+      "match": []
+    },
+    {
+      "shop": "De Spellenhoorn",
+      "city": "Hoorn",
+      "event": "Saturday Afternoon Into the Inkdark Prerelease (Sealed)",
+      "date": "za 06-02-2027 12:00",
+      "ids": [
+        "1232376"
+      ],
+      "match": [
+        [
+          "30",
+          "De Spellenhoorn",
+          "despellenhoorn.nl"
+        ]
+      ]
+    },
+    {
+      "shop": "Outpost Ghent",
+      "city": "Ghent",
+      "event": "Lorcana Prerelease | Into the Inkdark",
+      "date": "za 06-02-2027 13:00",
+      "ids": [
+        "1287006"
+      ],
+      "match": [
+        [
+          "238",
+          "Outpost Ghent",
+          "web.outpost.be"
+        ]
+      ]
+    },
+    {
+      "shop": "Purperen Draak",
+      "city": "Groningen",
+      "event": "Saturday into the Inkdark Prerelease (Sealed)",
+      "date": "za 06-02-2027 23:00",
+      "ids": [
+        "1044893"
+      ],
+      "match": [
+        [
+          "151",
+          "Purperen Draak",
+          "purperendraak.nl"
+        ]
+      ]
+    },
+    {
+      "shop": "De Dobbelsteen",
+      "city": "Den Bosch",
+      "event": "Into the Inkdark Prerelease (Sealed)",
+      "date": "za 06-02-2027 23:30",
+      "ids": [
+        "1258244"
+      ],
+      "match": [
+        [
+          "26",
+          "De Dobbelsteen",
+          "dedobbelsteen.com"
+        ]
+      ]
+    },
+    {
+      "shop": "Paradisecards TCG",
+      "city": "Groningen",
+      "event": "Sunday Night Into the Inkdark Prerelease (Sealed)",
+      "date": "zo 07-02-2027 10:00",
+      "ids": [
+        "1044857"
+      ],
+      "match": [
+        [
+          "147",
+          "Paradisecards TCG",
+          "paradisecardstcg.nl"
+        ]
+      ]
+    },
+    {
+      "shop": "Card&Crunch",
+      "city": "Brasschaat",
+      "event": "Sunday Morning Into the Inkdark Prerelease (Sealed)",
+      "date": "zo 07-02-2027 11:00",
+      "ids": [
+        "1291326"
+      ],
+      "match": [
+        [
+          "62",
+          "Card&Crunch",
+          "cardandcrunch.be"
+        ]
+      ]
+    },
+    {
+      "shop": "Welpie Toys 2",
+      "city": "Heerlen",
+      "event": "Welpie Toys -- Sunday Afternoon Into the Inkdark Prerelease (Sealed)",
+      "date": "zo 07-02-2027 12:00",
+      "ids": [
+        "1116289"
+      ],
+      "match": []
+    },
+    {
+      "shop": "De Spellentoren",
+      "city": "Alkmaar",
+      "event": "Sunday Afternoon Into the Inkdark Prerelease (Sealed)",
+      "date": "zo 07-02-2027 13:00",
+      "ids": [
+        "1241215"
+      ],
+      "match": [
+        [
+          "31",
+          "De Spellentoren",
+          "despellentoren.nl"
+        ]
+      ]
+    },
+    {
+      "shop": "flash-cards",
+      "city": "Hoogstraten",
+      "event": "Sunday Evening Into the Inkdark Prerelease (Pack Rush)",
+      "date": "ma 08-02-2027 18:00",
+      "ids": [
+        "1226653",
+        "88e8c892-0ca9-4165-8cc2-2ba5cb3641ce"
+      ],
+      "match": [
+        [
+          "68",
+          "flash-cards",
+          "flash-cards.be"
+        ]
+      ]
+    },
+    {
+      "shop": "Bumblebeez Spellenwinkel",
+      "city": "Bergen op Zoom",
+      "event": "Prerelease Into the Inkdark",
+      "date": "do 11-02-2027 19:00",
+      "ids": [
+        "1233871",
+        "d1fa1c22-c2f4-44fb-8218-a58bfdb4eafb"
+      ],
+      "match": []
+    }
+  ],
+  "source_probes": [
+    {
+      "id": "235",
+      "url": "https://www.monscentreville.be/commerces/njoy-games/",
+      "final": "https://www.monscentreville.be/commerces/njoy-games/",
+      "title": "NJOY GAMES - Agence de développement centre-ville de Mons",
+      "matched": [
+        "Njoy Games"
+      ],
+      "links": [
+        "https://www.facebook.com/monscentreville",
+        "https://www.facebook.com/Njoygamestaverne/"
+      ]
+    },
+    {
+      "id": "235",
+      "url": "https://tcg.ravensburgerplay.com/stores/cc75e89d-2a67-4c6d-ac2b-b7dacb45721d",
+      "final": "https://tcg.ravensburgerplay.com/stores/cc75e89d-2a67-4c6d-ac2b-b7dacb45721d",
+      "title": "Disney Lorcana Play Network",
+      "matched": [
+        "Njoy Games",
+        "Lorcana"
+      ],
+      "links": [
+        "https://www.facebook.com/Njoygamestaverne/"
+      ]
+    },
+    {
+      "id": "217",
+      "url": "https://festivalenjeux.be/boutiques/l-autre-monde",
+      "final": "https://festivalenjeux.be/boutiques/l-autre-monde",
+      "title": "L'Autre Monde | Boutiques | Festival en Jeux",
+      "matched": [
+        "Hors Château",
+        "Lorcana"
+      ],
+      "links": [
+        "https://www.facebook.com/festivalenjeux",
+        "https://www.facebook.com/Magasin.L.Autre.Monde/"
+      ]
+    },
+    {
+      "id": "217",
+      "url": "https://www.lautremonde.be/",
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "id": "210",
+      "url": "https://www.gamestrotters.be/",
+      "final": "https://www.gamestrotters.be/",
+      "title": "Games Trotters | Jeux de société & soirées jeux à Baelen",
+      "matched": [
+        "Games Trotters"
+      ],
+      "links": [
+        "https://www.facebook.com/GamesTrotters/"
+      ]
+    },
+    {
+      "id": "242",
+      "url": "https://tcg.ravensburgerplay.com/stores/21763701-7936-4acc-b6a8-e45f49925c1c",
+      "final": "https://tcg.ravensburgerplay.com/stores/21763701-7936-4acc-b6a8-e45f49925c1c",
+      "title": "Disney Lorcana Play Network",
+      "matched": [
+        "Station 11",
+        "Lorcana"
+      ],
+      "links": []
+    },
+    {
+      "id": "242",
+      "url": "https://www.wanna-play.be/fr/o/station-11/",
+      "final": "https://www.wanna-play.be/fr/o/station-11/",
+      "title": "Station 11",
+      "matched": [
+        "Station 11"
+      ],
+      "links": [
+        "https://www.facebook.com/p/Station-11-100083006328739/",
+        "https://www.facebook.com/WannaPlayBE/"
+      ]
+    },
+    {
+      "id": "Pawntheon",
+      "url": "https://tcg.ravensburgerplay.com/events/1007178",
+      "final": "https://tcg.ravensburgerplay.com/events/1007178",
+      "title": "Event Details | Disney Lorcana Play Network",
+      "matched": [
+        "Pawntheon",
+        "Ieper",
+        "Lorcana"
+      ],
+      "links": [
+        "https://tcg.ravensburgerplay.com/stores/f40057fd-28ee-4c8b-9ac8-40db54530994"
+      ]
+    },
+    {
+      "id": "Pawntheon",
+      "url": "https://www.pawntheon.be/",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "id": "Retro Game Collector",
+      "url": "https://tcg.ravensburgerplay.com/events/992719",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "id": "Retro Game Collector",
+      "url": "https://retrogamecollector.be/contact/",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "id": "Retro Game Collector",
+      "url": "https://retrogamecollector.be/",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "id": "Magicvortex",
+      "url": "https://tcg.ravensburgerplay.com/events/1259542",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "id": "Magicvortex",
+      "url": "https://www.magicvortex.be/",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "id": "Welpie Toys 2",
+      "url": "https://tcg.ravensburgerplay.com/events/1116289",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "id": "Welpie Toys 2",
+      "url": "https://welpietoys.nl/label/tcg/",
+      "error": "<urlopen error timed out>"
+    }
+  ],
+  "source_retries": [
+    {
+      "id": "235",
+      "url": "https://www.monscentreville.be/commerces/njoy-games/",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "id": "235",
+      "url": "https://tcg.ravensburgerplay.com/stores/cc75e89d-2a67-4c6d-ac2b-b7dacb45721d",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "id": "217",
+      "url": "https://festivalenjeux.be/boutiques/l-autre-monde",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "id": "217",
+      "url": "https://www.lautremonde.be/",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "id": "210",
+      "url": "https://www.gamestrotters.be/",
+      "final": "https://www.gamestrotters.be/",
+      "title": "Games Trotters | Jeux de société & soirées jeux à Baelen",
+      "matched": [
+        "Games Trotters"
+      ],
+      "links": [
+        "https://www.facebook.com/GamesTrotters/"
+      ]
+    },
+    {
+      "id": "242",
+      "url": "https://tcg.ravensburgerplay.com/stores/21763701-7936-4acc-b6a8-e45f49925c1c",
+      "final": "https://tcg.ravensburgerplay.com/stores/21763701-7936-4acc-b6a8-e45f49925c1c",
+      "title": "Disney Lorcana Play Network",
+      "matched": [
+        "Station 11",
+        "Lorcana"
+      ],
+      "links": []
+    },
+    {
+      "id": "242",
+      "url": "https://www.wanna-play.be/fr/o/station-11/",
+      "final": "https://www.wanna-play.be/fr/o/station-11/",
+      "title": "Station 11",
+      "matched": [
+        "Station 11"
+      ],
+      "links": [
+        "https://www.facebook.com/p/Station-11-100083006328739/",
+        "https://www.facebook.com/WannaPlayBE/"
+      ]
+    },
+    {
+      "id": "Pawntheon",
+      "url": "https://tcg.ravensburgerplay.com/events/1007178",
+      "final": "https://tcg.ravensburgerplay.com/events/1007178",
+      "title": "Event Details | Disney Lorcana Play Network",
+      "matched": [
+        "Pawntheon",
+        "Ieper",
+        "Lorcana"
+      ],
+      "links": [
+        "https://tcg.ravensburgerplay.com/stores/f40057fd-28ee-4c8b-9ac8-40db54530994"
+      ]
+    },
+    {
+      "id": "Pawntheon",
+      "url": "https://www.pawntheon.be/",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "Retro Game Collector",
+      "url": "https://tcg.ravensburgerplay.com/events/992719",
+      "final": "https://tcg.ravensburgerplay.com/events/992719",
+      "title": "Event Details | Disney Lorcana Play Network",
+      "matched": [
+        "Lorcana"
+      ],
+      "links": [
+        "https://tcg.ravensburgerplay.com/stores/cd186006-dcd5-463e-a18b-c00fba826da1"
+      ]
+    },
+    {
+      "id": "Retro Game Collector",
+      "url": "https://retrogamecollector.be/contact/",
+      "final": "https://retrogamecollector.be/contact/",
+      "title": "Contact – Retro Game Collector",
+      "matched": [
+        "Affligem",
+        "Lorcana"
+      ],
+      "links": [
+        "https://www.facebook.com/retrogamecollector.be",
+        "https://retrogamecollector.be/product-category/trading-cards/lorcana/",
+        "https://retrogamecollector.be/shop/"
+      ]
+    },
+    {
+      "id": "Retro Game Collector",
+      "url": "https://retrogamecollector.be/",
+      "final": "https://retrogamecollector.be/",
+      "title": "Retro Game Collector – The shop to buy unique retro games",
+      "matched": [
+        "Lorcana"
+      ],
+      "links": [
+        "https://www.facebook.com/retrogamecollector.be",
+        "https://retrogamecollector.be/product-category/trading-cards/lorcana/",
+        "https://retrogamecollector.be/shop/",
+        "https://retrogamecollector.be/shop"
+      ]
+    },
+    {
+      "id": "Magicvortex",
+      "url": "https://tcg.ravensburgerplay.com/events/1259542",
+      "final": "https://tcg.ravensburgerplay.com/events/1259542",
+      "title": "Event Details | Disney Lorcana Play Network",
+      "matched": [
+        "Lorcana"
+      ],
+      "links": [
+        "https://tcg.ravensburgerplay.com/stores/a8c2676d-7da2-4202-940e-59d56ab2f6e9"
+      ]
+    },
+    {
+      "id": "Magicvortex",
+      "url": "https://www.magicvortex.be/",
+      "final": "https://www.magicvortex.be/",
+      "title": "About",
+      "matched": [
+        "Genk",
+        "Online winkel"
+      ],
+      "links": [
+        "https://shop.magicvortex.be/",
+        "https://www.facebook.com/profile.php?id=100091644250243",
+        "https://www.cardmarket.com/en/Magic/Users/MagicVortex"
+      ]
+    },
+    {
+      "id": "Welpie Toys 2",
+      "url": "https://tcg.ravensburgerplay.com/events/1116289",
+      "final": "https://tcg.ravensburgerplay.com/events/1116289",
+      "title": "Event Details | Disney Lorcana Play Network",
+      "matched": [
+        "Heerlen",
+        "Lorcana"
+      ],
+      "links": [
+        "https://tcg.ravensburgerplay.com/stores/60015e5a-1cd8-425f-9fcc-ebec78d6bb0d"
+      ]
+    },
+    {
+      "id": "Welpie Toys 2",
+      "url": "https://welpietoys.nl/label/tcg/",
+      "final": "https://welpietoys.nl/label/tcg/",
+      "title": "TCG – Welpie Toys Heerlen",
+      "matched": [
+        "Heerlen",
+        "Lorcana",
+        "winkelwagen"
+      ],
+      "links": [
+        "https://welpietoys.nl/pc/disney-lorcana/",
+        "https://welpietoys.nl/p/lorcana-sunday-afternoon-wilds-unknown-set-championship/",
+        "https://welpietoys.nl/p/lorcana-gateway/",
+        "https://www.facebook.com/WelpieToys/"
+      ]
+    }
+  ],
+  "magicvortex_storefront": {
+    "url": "https://shop.magicvortex.be/service/about/",
+    "final": "https://shop.magicvortex.be/service/about/",
+    "title": "About Us - MagicVortex",
+    "matches": [
+      "MagicVortex",
+      "Lorcana",
+      "Genk"
+    ],
+    "links": [
+      "https://shop.magicvortex.be/trading-card-games/lorcana/",
+      "https://shop.magicvortex.be/service/shipping-returns/"
+    ]
+  },
+  "candidates": [
+    {
+      "shop": "Retro Game Collector",
+      "city": "Affligem",
+      "event": "https://tcg.ravensburgerplay.com/events/992719",
+      "publisher": "https://tcg.ravensburgerplay.com/stores/cd186006-dcd5-463e-a18b-c00fba826da1",
+      "webshop": "https://retrogamecollector.be/product-category/trading-cards/lorcana/",
+      "result": "Verified first-party Lorcana storefront candidate for admission. Specific box and NL shipping/payment not proven."
+    },
+    {
+      "shop": "MagicVortex",
+      "city": "Genk",
+      "event": "https://tcg.ravensburgerplay.com/events/1259542",
+      "publisher": "https://tcg.ravensburgerplay.com/stores/a8c2676d-7da2-4202-940e-59d56ab2f6e9",
+      "webshop": "https://shop.magicvortex.be/trading-card-games/lorcana/",
+      "result": "First-party Genk operator links own webshop, which links to Lorcana category. Specific box and NL shipping/payment not proven."
+    },
+    {
+      "shop": "Pawntheon",
+      "city": "Ieper",
+      "event": "https://tcg.ravensburgerplay.com/events/1007178",
+      "webshop": null,
+      "result": "Official source verifies prerelease and venue. Merchant catalogue/transaction flow not verified."
+    },
+    {
+      "shop": "Welpie Toys 2",
+      "city": "Heerlen",
+      "event": "https://tcg.ravensburgerplay.com/events/1116289",
+      "webshop": "https://welpietoys.nl/pc/disney-lorcana/",
+      "result": "Existing domain and record 165; no duplicate added."
+    }
+  ],
+  "product_rechecks": [
+    {
+      "url": "https://cardcosmos.de/products/disney-lorcana-into-the-inkdark-collector-booster-box-englisch",
+      "status": "binnenkort",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "attempted_at_utc": "2026-11-30T06:28:27.716942+00:00",
+      "observed_at_utc": "2026-11-30T06:28:36.898257+00:00",
+      "domain": "cardcosmos.de",
+      "ids": [
+        9
+      ],
+      "ms": 9181
+    },
+    {
+      "url": "https://www.card-knights.de/collections/disney-lorcana-in-die-dunkeltinte",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "fouten": [
+        "Webshop card-knights.de: <urlopen error timed out>"
+      ],
+      "attempted_at_utc": "2026-11-30T06:28:27.724081+00:00",
+      "observed_at_utc": "2026-11-30T06:28:37.255357+00:00",
+      "domain": "card-knights.de",
+      "ids": [
+        168
+      ],
+      "ms": 9531
+    },
+    {
+      "url": "https://feenturm.de/collections/disney-lorcana-in-die-dunkeltinte-into-the-inkdark",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "fouten": [
+        "Webshop feenturm.de: <urlopen error timed out>"
+      ],
+      "attempted_at_utc": "2026-11-30T06:28:27.726401+00:00",
+      "observed_at_utc": "2026-11-30T06:28:38.598434+00:00",
+      "domain": "feenturm.de",
+      "ids": [
+        55
+      ],
+      "ms": 10872
+    },
+    {
+      "url": "https://keepseven.de/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "fouten": [
+        "Webshop keepseven.de: <urlopen error timed out>"
+      ],
+      "attempted_at_utc": "2026-11-30T06:28:27.727208+00:00",
+      "observed_at_utc": "2026-11-30T06:28:36.508151+00:00",
+      "domain": "keepseven.de",
+      "ids": [
+        7
+      ],
+      "ms": 8781
+    },
+    {
+      "url": "https://tbhstore.eu/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "fouten": [
+        "Webshop tbhstore.eu: <urlopen error timed out>"
+      ],
+      "attempted_at_utc": "2026-11-30T06:28:27.728099+00:00",
+      "observed_at_utc": "2026-11-30T06:28:40.054261+00:00",
+      "domain": "tbhstore.eu",
+      "ids": [
+        8
+      ],
+      "ms": 12326
+    },
+    {
+      "url": "https://tcggeek.nl/product-categorie/lorcana-producten/into-the-inkdark/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "fouten": [
+        "Webshop tcggeek.nl: <urlopen error timed out>"
+      ],
+      "attempted_at_utc": "2026-11-30T06:28:27.730975+00:00",
+      "observed_at_utc": "2026-11-30T06:28:38.142106+00:00",
+      "domain": "tcggeek.nl",
+      "ids": [
+        173
+      ],
+      "ms": 10411
+    }
+  ],
+  "product_http_retries": [
+    {
+      "url": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng",
+      "status": "uitverkocht",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "attempted_at_utc": "2026-11-30T06:30:24.169091+00:00",
+      "observed_at_utc": "2026-11-30T06:30:32.106048+00:00",
+      "domain": "card-knights.de",
+      "ids": [
+        168
+      ],
+      "ms": 7937
+    },
+    {
+      "url": "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1",
+      "status": "uitverkocht",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "attempted_at_utc": "2026-11-30T06:30:24.169799+00:00",
+      "observed_at_utc": "2026-11-30T06:30:32.214399+00:00",
+      "domain": "feenturm.de",
+      "ids": [
+        55
+      ],
+      "ms": 8045
+    },
+    {
+      "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+      "status": "binnenkort",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "wachtlijst": true,
+      "attempted_at_utc": "2026-11-30T06:30:24.170255+00:00",
+      "observed_at_utc": "2026-11-30T06:30:32.159971+00:00",
+      "domain": "keepseven.de",
+      "ids": [
+        7
+      ],
+      "ms": 7990
+    },
+    {
+      "url": "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/",
+      "status": "binnenkort",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "attempted_at_utc": "2026-11-30T06:30:32.106108+00:00",
+      "observed_at_utc": "2026-11-30T06:30:37.480746+00:00",
+      "domain": "tbhstore.eu",
+      "ids": [
+        8
+      ],
+      "ms": 5375
+    },
+    {
+      "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+      "status": "binnenkort",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "attempted_at_utc": "2026-11-30T06:30:32.160014+00:00",
+      "observed_at_utc": "2026-11-30T06:30:38.705637+00:00",
+      "domain": "tcggeek.nl",
+      "ids": [
+        173
+      ],
+      "ms": 6546
+    }
+  ],
+  "browser_observations": [
+    {
+      "id": 7,
+      "requested_url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+      "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+      "http_status": "binnenkort",
+      "browser_observed": true,
+      "status": "binnenkort",
+      "active_order_button": false
+    },
+    {
+      "id": 55,
+      "requested_url": "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1",
+      "url": "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1",
+      "http_status": "uitverkocht",
+      "browser_observed": true,
+      "status": "uitverkocht",
+      "active_order_button": false
+    },
+    {
+      "id": 8,
+      "requested_url": "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/",
+      "url": "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/#description",
+      "http_status": "binnenkort",
+      "browser_observed": true,
+      "status": "binnenkort",
+      "active_order_button": false
+    },
+    {
+      "id": 9,
+      "requested_url": "https://cardcosmos.de/products/disney-lorcana-into-the-inkdark-collector-booster-box-englisch",
+      "url": "https://cardcosmos.de/products/disney-lorcana-into-the-inkdark-collector-booster-box-englisch",
+      "http_status": "binnenkort",
+      "browser_observed": true,
+      "status": "binnenkort",
+      "active_order_button": false
+    },
+    {
+      "id": 168,
+      "requested_url": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng",
+      "url": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng",
+      "http_status": "uitverkocht",
+      "browser_observed": true,
+      "status": "uitverkocht",
+      "active_order_button": false
+    },
+    {
+      "id": 173,
+      "requested_url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+      "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+      "http_status": "binnenkort",
+      "browser_observed": true,
+      "status": "binnenkort",
+      "active_order_button": false
+    }
+  ],
+  "ci": {
+    "run": 46366769069,
+    "jobs_passed": 6,
+    "offline_tests": 102,
+    "snapshot_byte_comparison": "passed"
+  }
+}

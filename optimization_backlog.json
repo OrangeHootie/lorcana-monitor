@@ -1,5 +1,5 @@
 {
-  "version": 67,
+  "version": 68,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -347,12 +347,6 @@
       "progress": "Retested all five prior failed P0 storefronts plus alternate catalog, API and publisher channels. Official event and directory routes were reachable for some stores. No direct storefront recovered."
     },
     {
-      "id": "DB-04",
-      "priority": "P0",
-      "title": "Discover stores",
-      "status": "open"
-    },
-    {
       "id": "DB-06",
       "priority": "P0",
       "title": "Public channels per store",
@@ -580,7 +574,7 @@
       "priority": "P0",
       "title": "Resolve missing webshop domains",
       "status": "in_progress",
-      "progress": "Steinefuchs seller channels on shared marketplaces, Belgian Conflux event organisation, and 2k Company TCG venue in Mons were verified or documented. No independent webshop associated. 18 unresolved domains remain."
+      "progress": "Njoy Games, L’Autre Monde, Games Trotters and Station 11 were rechecked and have no confirmed transactional webshop. Existing merchant/venue evidence recorded; 18 records lack a confirmed webshop domain."
     },
     {
       "id": "SCAN-07",
@@ -686,6 +680,13 @@
         ],
         "scope": "Listing only; held results and allocation unknown"
       }
+    },
+    {
+      "id": "DB-12",
+      "priority": "P0",
+      "title": "Admit verified candidate webshops without duplicate venue IDs",
+      "status": "open",
+      "acceptance": "Review and, when supported by first-party evidence, add Retro Game Collector and MagicVortex as monitorable Belgian storefronts, retain old IDs and existing P0 priorities, and document NL delivery, payment and exact product evidence."
     }
   ],
   "completed": [
@@ -1266,11 +1267,21 @@
       "commit": "da47d7d55edcf11a30e75fbe4f89fc7908b27ac8",
       "evidence_path": "runs/2026-11-30-batch-011-coverage.json",
       "progress": "Distinguished structured pickup-only offers from online order signals, including mixed offers and false shipping claims. Audited the six exact-box pages and recorded no confirmed location inventory."
+    },
+    {
+      "id": "DB-04",
+      "priority": "P0",
+      "title": "Discover stores",
+      "status": "completed",
+      "batch": "012",
+      "commit": "4571bd05feccd7cbbc1c73991d8ef0736e069ba8",
+      "evidence_path": "runs/2026-11-30-batch-012-coverage.json",
+      "progress": "Verified candidates through prerelease calendar, publisher event links and merchant pages. Retro Game Collector and MagicVortex have first-party Lorcana storefronts. Pawntheon remains unverified for online sales; Welpie Toys alias already maps to an existing domain."
     }
   ],
   "next_batch": [
-    "DB-04",
-    "DB-07"
+    "DB-12",
+    "DB-09"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -5358,7 +5369,7 @@
     },
     {
       "batch": "012",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "DB-04",
         "DB-07"
@@ -5367,6 +5378,63 @@
       "acceptance": [
         "DB-04: Perform a bounded candidate discovery round using official Play Network and merchant sources; document each candidate's identity and ordering surface.",
         "DB-07: Recheck Njoy Games, L’Autre Monde, Games Trotters and Station 11, assigning only verified webshop domains. Recheck exact product routes and run CI."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "commits": [
+        "4571bd05feccd7cbbc1c73991d8ef0736e069ba8"
+      ],
+      "closed_action_ids": [
+        "DB-04"
+      ],
+      "added_action_ids": [
+        "DB-12"
+      ],
+      "coverage": {
+        "product_domains_attempted": 6,
+        "product_domains_reached": 6,
+        "http_exact_on_initial_check": 1,
+        "http_exact_after_rechecks": 6,
+        "browser_product_routes_observed": 6,
+        "confirmed_orderable": 0,
+        "existing_records_reviewed": 4,
+        "publisher_calendar_hosts": 20,
+        "new_candidates": 3,
+        "candidates_with_confirmed_webshops": 2,
+        "domains_added_to_database": 0,
+        "evidence_path": "runs/2026-11-30-batch-012-coverage.json"
+      },
+      "backlog": {
+        "open": 109,
+        "completed_total": 51,
+        "completed_this_batch": 1,
+        "added_this_batch": 1
+      },
+      "database": {
+        "rows": 220,
+        "p0_ids": 59,
+        "changed_records": 4,
+        "missing_domains": 18,
+        "sha256": "7fd7c072cbd1aef4f655a4adf13e722d6c3df51642755eecf56e93d0380e456a"
+      },
+      "ci": {
+        "run": 46366769069,
+        "jobs_passed": 6,
+        "offline_tests": 102,
+        "snapshot_byte_comparison": "passed"
+      }
+    },
+    {
+      "batch": "013",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DB-12",
+        "DB-09"
+      ],
+      "planned": "Verify and integrate eligible Retro Game Collector and MagicVortex store records and validate their NL delivery, payment policy and exact-box checks.",
+      "acceptance": [
+        "DB-12: Reuse or add stable shop IDs only after confirmable identity, prevent merchant/venue duplicates and keep existing P0 coverage.",
+        "DB-09: Check published NL shipping and payment, exact box and read-only CI; leave product-level checkout pending when unproven."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
