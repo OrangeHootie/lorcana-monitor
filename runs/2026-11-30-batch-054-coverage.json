@@ -1,0 +1,50 @@
+{
+  "batch": "054",
+  "date": "2026-11-30",
+  "base_revision": "569b82dd5c2e591cebb6c2a215e083219d6abec7",
+  "scope": [
+    "DISC-04",
+    "DISC-08"
+  ],
+  "verification": {
+    "validation": "verified",
+    "ci": "not_required_archive_only",
+    "code_commit": "1227691f4d890bb8071c50d8f7c20a21ba79b00a",
+    "local_tests": 6,
+    "full_product_scan": "not_run"
+  },
+  "findings": [
+    {
+      "store": "Keepseven",
+      "urls": {
+        "keep": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+        "category": "https://keepseven.de/product-category/expansions-disney-lorcana/in-die-dunkeltinte-into-the-inkdark/",
+        "api": "https://keepseven.de/wp-json/wc/store/v1/products?search=Into%20the%20Inkdark&per_page=5",
+        "geek": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+        "loose": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-pack/"
+      },
+      "http": 200,
+      "sku": "A14756",
+      "api_in_stock": false,
+      "product_scanner_status": "binnenkort",
+      "active_order_button": false,
+      "result": "The configured product route is linked from the same-site set category. Exact English 12-pack identity is corroborated by the Store API; four neighboring items are not matches. An indexed preorder phrase is not proof of an order opportunity."
+    },
+    {
+      "store": "TCG GEEK",
+      "result": "Directly fetched both the English 12-pack catalogue page and a single-pack search result. The scanner preserves the catalogue/notification-only status and rejects the single pack."
+    },
+    {
+      "store": "Feenturm",
+      "result": "Direct HTTP 200 on known route whose slug says 24; product heading specifies English 12-pack. JSON-LD reports OutOfStock and scanner reports sold out."
+    }
+  ],
+  "search_index_result": "Existing search and product routes verified as discovery inputs. Stock status taken only from current merchant observations; no checkout, live orderability or NL product-level shipping confirmed.",
+  "backlog": {
+    "open": 73,
+    "completed_total": 89,
+    "completed_this_batch": 2,
+    "added_this_batch": 0
+  },
+  "hourly_optimization": "paused"
+}
