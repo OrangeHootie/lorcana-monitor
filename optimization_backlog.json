@@ -1,5 +1,5 @@
 {
-  "version": 88,
+  "version": 89,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -261,12 +261,6 @@
       "status": "open"
     },
     {
-      "id": "API-09",
-      "priority": "P0",
-      "title": "Variants and stock",
-      "status": "open"
-    },
-    {
       "id": "API-10",
       "priority": "P0",
       "title": "Public product APIs",
@@ -519,8 +513,8 @@
       "priority": "P1",
       "title": "Audit existing functionality against backlog",
       "status": "in_progress",
-      "progress": "Batch 032 compared the direct path with both platform routes, verified the cross-route guard and reviewed the archived merchant constraints. Broader audit remains open.",
-      "evidence_path": "runs/2026-11-30-batch-032-coverage.json"
+      "progress": "Batch 033 verified variant stock isolation and final-report handling of unknown, unavailable, incomplete and conflicting evidence. Broader audit remains open.",
+      "evidence_path": "runs/2026-11-30-batch-033-coverage.json"
     },
     {
       "id": "DB-07",
@@ -1350,10 +1344,18 @@
       "batch": "032",
       "evidence_path": "runs/2026-11-30-batch-032-coverage.json",
       "progress": "Bounded offline comparison found zero exact offers from two direct homepages and one additional exact product route per platform. Both candidates remained unconfirmed for checkout. Zero false positive signals in five negative cases. Fixed cross-route stock evidence and oversize, waitlist and known regular-SKU guards. Archived merchant examples document Shopify unavailability and a WooCommerce feed HTTP 403; no live performance or coverage extrapolation."
+    },
+    {
+      "id": "API-09",
+      "priority": "P0",
+      "title": "Variants and stock",
+      "status": "completed",
+      "batch": "033",
+      "evidence_path": "runs/2026-11-30-batch-033-coverage.json",
+      "progress": "Four combined-report cases verify that sibling and generic stock cannot override the English 12-pack status. Shopify tests bind availability to the matching variant. WooCommerce variable parents do not supply checkout evidence."
     }
   ],
   "next_batch": [
-    "API-09",
     "QA-07"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
@@ -6654,7 +6656,7 @@
     },
     {
       "batch": "033",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "API-09",
         "QA-07"
@@ -6664,6 +6666,92 @@
         "Use an offline mixed-variant fixture where the German product is available and the English 12-pack is unavailable, plus distinct variants with conflicting signals.",
         "Verify the normal report never assigns another variant's stock indication to the target. Preserve an explicitly verified English candidate at the proper evidence level.",
         "Close API-09 only if the result supports it. Run CI when operational code or data changes."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "closed_action_ids": [
+        "API-09"
+      ],
+      "implemented_action_ids": [
+        "API-09"
+      ],
+      "added_action_ids": [],
+      "verification": {
+        "ci": "success",
+        "validation": "verified",
+        "code_commit": "2e8869c01d521e58c7bcce944b0f927b134c0ac1",
+        "github_run_id": 46485309219,
+        "github_run_attempt": 1,
+        "jobs": [
+          {
+            "id": 142083151960,
+            "name": "changes",
+            "conclusion": "success"
+          },
+          {
+            "id": 142083231214,
+            "name": "comparator-browser-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142083231315,
+            "name": "live-browser-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142083231356,
+            "name": "p2-live-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142083231360,
+            "name": "p2-offline",
+            "conclusion": "success"
+          },
+          {
+            "id": 142083231379,
+            "name": "comparator-live-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142083231424,
+            "name": "offline-tests",
+            "conclusion": "success"
+          }
+        ],
+        "ci_unit_tests": 117,
+        "full_product_scan": "not_run"
+      },
+      "backlog": {
+        "open": 93,
+        "completed_total": 69,
+        "completed_this_batch": 1,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-11-30-batch-033-coverage.json",
+        "combined_report_fixture_cases": 4,
+        "shopify_variant_cases": 2,
+        "woocommerce_variable_parent": "excluded as stock evidence",
+        "false_positive_open_statuses": 0,
+        "cases": [
+          "German, single booster, regular box and generic stock coexist with sold-out English 12-pack: sold out",
+          "Other variants have stock and English stock is absent: unknown",
+          "English 12-pack explicitly in stock: candidate requiring verification",
+          "Conflicting English stock: candidate requiring verification with conflict recorded"
+        ],
+        "live_checkout_verified": false
+      }
+    },
+    {
+      "batch": "034",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "QA-07"
+      ],
+      "planned": "Continue the backlog audit with a bounded review of existing product evidence and notification gates.",
+      "acceptance": [
+        "Use existing fixtures and add targeted regressions for uncovered behavior. Record verified findings and run CI if scanner code or operational data changes."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
