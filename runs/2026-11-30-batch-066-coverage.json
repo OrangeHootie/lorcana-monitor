@@ -1,0 +1,70 @@
+{
+  "batch": "066",
+  "date": "2026-11-30",
+  "scope": [
+    "DB-09"
+  ],
+  "reviewed_storefronts": 6,
+  "confirmed_shipping_nl": [
+    {
+      "id": 1,
+      "store": "De Dondersteen",
+      "source": "https://de-dondersteen.nl/products/019e6fda-96bf-72cb-b836-7bdb2fa3781f",
+      "method": "live_guest_checkout_quote",
+      "test_item": "Star Wars Unlimited Ashes of the Empire Emperor Palpatine Spotlight Deck preorder",
+      "destination": "Hengelo, Netherlands",
+      "currency": "EUR",
+      "shipping_quote": 4.99,
+      "checkout_submission": "not_submitted",
+      "cart_after_test": "empty",
+      "target_box_checkout": "unverified"
+    }
+  ],
+  "other_findings": [
+    {
+      "store": "Hasard Ludique",
+      "source": "https://www.hasardludique.com/",
+      "observation": "Published standard delivery destinations are Belgium, France and Luxembourg. Dutch delivery is not listed. No hard scanner exclusion applied."
+    },
+    {
+      "store": "Dragon Comics / Toysplanets",
+      "source": "https://www.toysplanets.be/delivery-and-returns",
+      "observation": "Belgium and mainland France standard; other countries by inquiry. Dutch shipment unconfirmed."
+    },
+    {
+      "store": "Ludotrotter",
+      "source": "https://jeux-de-societe.be/conditions-utilisation/",
+      "observation": "General transport terms without a Netherlands-specific rate or supported-destination list."
+    },
+    {
+      "store": "Game Vault",
+      "source": "https://webshop.gamevault.be/terms",
+      "observation": "Public terms did not provide Dutch shipping confirmation."
+    },
+    {
+      "store": "Stacks Brugge",
+      "source": "https://games.stacks.be/",
+      "observation": "Indexed merchant page did not expose a Dutch destination or rate."
+    }
+  ],
+  "p0_confirmed_nl_shipping": {
+    "before": 15,
+    "after": 16,
+    "total": 59
+  },
+  "verification": {
+    "validation": "verified",
+    "ci": "not_observed",
+    "code_commit": "0e6fbdee2ec3516f39c7070a9423d15f1a329c89",
+    "local_tests_passed": 112,
+    "scanner_stores": 221,
+    "p0_stores": 59,
+    "unresolved_match_records": 0
+  },
+  "backlog": {
+    "open": 63,
+    "completed_total": 100,
+    "completed_this_batch": 0,
+    "added_this_batch": 0
+  }
+}
