@@ -41,3 +41,24 @@ def feed_entries(raw):
         if len(entries) == 30:
             break
     return entries
+
+
+def announced_opening_times(text):
+    """Recognize explicitly labelled preorder openings with an unambiguous offset."""
+    from datetime import datetime, timezone
+
+    pattern = (
+        r"\b(?:pre[- ]?orders?\s+(?:open|start)s?|voorbestellingen\s+(?:openen|starten)"
+        r"|vorbestellungen\s+starten)\s*(?:on\s+|op\s+|am\s+|:\s*)?"
+        r"(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2}(?::\d{2})?)\s*"
+        r"(Z|[+-]\d{2}:\d{2}|UTC|CET|CEST)(?![\w:])"
+    )
+    offsets = {"Z": "+00:00", "UTC": "+00:00", "CET": "+01:00", "CEST": "+02:00"}
+    times = set()
+    for date, time, offset in re.findall(pattern, text, flags=re.I):
+        try:
+            value = datetime.fromisoformat(f"{date}T{time}{offsets.get(offset.upper(), offset)}")
+        except ValueError:
+            continue
+        times.add(value.astimezone(timezone.utc).isoformat())
+    return sorted(times)

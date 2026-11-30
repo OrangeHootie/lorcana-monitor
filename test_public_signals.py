@@ -125,3 +125,48 @@ class PublicSignalsTests(unittest.TestCase):
         }])
         self.assertEqual(report["kansen_nader_verifieren"], [])
         self.assertEqual(report["notification_candidates"], [])
+
+    def test_opening_requires_explicit_time_zone_and_preorder_context(self):
+        from public_signals import announced_opening_times
+
+        for phrase in ("Pre-orders open on 2027-01-08 19:00 CET",
+                       "Voorbestellingen starten op 2027-01-08T19:00+01:00",
+                       "Vorbestellungen starten am 2027-01-08 18:00 UTC"):
+            self.assertEqual(announced_opening_times(phrase), ["2027-01-08T18:00:00+00:00"])
+        for phrase in ("Preorders open tomorrow evening", "Preorders open 2027-01-08 19:00",
+                       "Preorders open 2027-02-31 19:00 CET", "Release 2027-01-08 19:00 CET"):
+            self.assertEqual(announced_opening_times(phrase), [])
+
+    def test_opening_is_available_to_report_consumer_without_stock_notification(self):
+        import json
+        from combine_report import merge
+        from monitor import announcement_signals
+
+        url = "https://example.org/blogs/news/preorder"
+        title = "Into the Inkdark Collector Booster Box - English"
+
+        def source(opening, channel):
+            return announcement_signals(url, [{
+                "title": title,
+                "description": "12 Collector Boosters English. " + opening,
+            }], {"source_url": url + channel})
+
+        first = source("Preorders open 2027-01-08 19:00 CET.", "/first")
+        equivalent = source("Preorders open 2027-01-08T18:00Z.", "/equivalent")
+        conflicting = source("Preorders open 2027-01-08 20:00 CET.", "/other")
+        vague = source("Preorders open tomorrow evening.", "/vague")
+
+        def consume(*sources):
+            report = merge(dict(winkels=[], totaal=0, direct_geprobeerd=0,
+                                onafhankelijke_productbronnen=sources), {}, "offline")
+            snapshot = json.loads(json.dumps(report))
+            self.assertEqual(snapshot["kansen_nader_verifieren"], [])
+            self.assertEqual(snapshot["notification_candidates"], [])
+            warning, = snapshot["vroege_signalen"]
+            return warning
+
+        self.assertEqual(consume(first, equivalent)["opening_at_utc"], "2027-01-08T18:00:00+00:00")
+        conflict = consume(first, conflicting)
+        self.assertTrue(conflict["opening_time_conflict"])
+        self.assertNotIn("opening_at_utc", conflict)
+        self.assertNotIn("opening_at_utc", consume(vague))

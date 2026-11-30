@@ -1078,7 +1078,7 @@ def announcement_product_route(url):
 
 
 def announcement_signals(final, entries, result):
-    from public_signals import classify
+    from public_signals import announced_opening_times, classify
 
     announcements = []
     routes = []
@@ -1091,7 +1091,12 @@ def announcement_signals(final, entries, result):
         target = urljoin(final, entry.get("link", "").strip())
         if not product_url_allowed(target) or not same_site(host(final), host(target)):
             continue
-        announcements.append({"title": title, "url": target, "signal": signal})
+        announcement = {"title": title, "url": target, "signal": signal}
+        if signal == "verify_announcement":
+            times = announced_opening_times(text)
+            if times:
+                announcement["opening_times_utc"] = times
+        announcements.append(announcement)
         if announcement_product_route(target):
             routes.append(target)
     return result | {"url": final, "status": "bereikt", "aankondigingen": announcements,

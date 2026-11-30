@@ -152,6 +152,7 @@ def accept_notification(report, accepted_id):
 def early_warnings(discovery):
     """Expose exact-product announcements for follow-up, without stock claims."""
     by_url = {}
+    opening_times = defaultdict(set)
     for source in discovery:
         for announcement in source.get("aankondigingen", []):
             url = announcement["url"]
@@ -162,6 +163,12 @@ def early_warnings(discovery):
             original = source["source_url"]
             if original not in warning["sources"]:
                 warning["sources"].append(original)
+            opening_times[url].update(announcement.get("opening_times_utc", []))
+    for url, times in opening_times.items():
+        if len(times) == 1:
+            by_url[url]["opening_at_utc"] = next(iter(times))
+        elif times:
+            by_url[url]["opening_time_conflict"] = True
     return list(by_url.values())
 
 
