@@ -1,0 +1,421 @@
+{
+  "batch": "016",
+  "scope": "Targeted seven exact product routes plus four persistent P0 storefronts.",
+  "metrics": {
+    "domains_attempted": 11,
+    "domains_reached": 7,
+    "exact_verified": 7,
+    "persistent_p0_attempted": 4,
+    "persistent_p0_recovered": 0,
+    "confirmed_orderable": 0
+  },
+  "observations": [
+    {
+      "url": "https://cardcosmos.de/en-eu/products/disney-lorcana-into-the-inklands-collector-booster-box-english",
+      "status": "binnenkort",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "attempted_at_utc": "2026-11-30T06:49:26.215995+00:00",
+      "observed_at_utc": "2026-11-30T06:49:30.614082+00:00",
+      "domain": "cardcosmos.de",
+      "ids": [
+        9
+      ],
+      "ms": 4398
+    },
+    {
+      "url": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng",
+      "status": "uitverkocht",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "attempted_at_utc": "2026-11-30T06:49:26.216742+00:00",
+      "observed_at_utc": "2026-11-30T06:49:30.168324+00:00",
+      "domain": "card-knights.de",
+      "ids": [
+        168
+      ],
+      "ms": 3952
+    },
+    {
+      "url": "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1",
+      "status": "uitverkocht",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "attempted_at_utc": "2026-11-30T06:49:26.217295+00:00",
+      "observed_at_utc": "2026-11-30T06:49:30.636456+00:00",
+      "domain": "feenturm.de",
+      "ids": [
+        55
+      ],
+      "ms": 4419
+    },
+    {
+      "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+      "status": "binnenkort",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "wachtlijst": true,
+      "attempted_at_utc": "2026-11-30T06:49:26.217873+00:00",
+      "observed_at_utc": "2026-11-30T06:49:30.289921+00:00",
+      "domain": "keepseven.de",
+      "ids": [
+        7
+      ],
+      "ms": 4072
+    },
+    {
+      "url": "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/",
+      "status": "binnenkort",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "attempted_at_utc": "2026-11-30T06:49:26.220290+00:00",
+      "observed_at_utc": "2026-11-30T06:49:32.436300+00:00",
+      "domain": "tbhstore.eu",
+      "ids": [
+        8
+      ],
+      "ms": 6216
+    },
+    {
+      "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+      "status": "binnenkort",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "attempted_at_utc": "2026-11-30T06:49:26.221565+00:00",
+      "observed_at_utc": "2026-11-30T06:49:31.971794+00:00",
+      "domain": "tcggeek.nl",
+      "ids": [
+        173
+      ],
+      "ms": 5750
+    },
+    {
+      "url": "https://www.toysplanets.be/disney-lorcana-tcg-chapitre-15-entrez-en-encresombre-booster-display-25.html",
+      "status": "binnenkort",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "attempted_at_utc": "2026-11-30T06:49:26.224388+00:00",
+      "observed_at_utc": "2026-11-30T06:49:30.174670+00:00",
+      "domain": "toysplanets.be",
+      "ids": [
+        243
+      ],
+      "ms": 3950
+    },
+    {
+      "url": "https://web.outpost.be/nl/lorcana/sealed",
+      "status": "technische_fout",
+      "poging": true,
+      "eigen_site": false,
+      "fouten": [
+        "Webshop web.outpost.be: HTTP Error 403: Forbidden",
+        "Webshop web.outpost.be: HTTP Error 403: Forbidden"
+      ],
+      "attempted_at_utc": "2026-11-30T06:49:26.227393+00:00",
+      "observed_at_utc": "2026-11-30T06:49:33.677150+00:00",
+      "domain": "web.outpost.be",
+      "ids": [
+        70,
+        238,
+        241
+      ],
+      "ms": 7450
+    },
+    {
+      "url": "https://bumblebeez.nl/shop/",
+      "status": "technische_fout",
+      "poging": true,
+      "eigen_site": false,
+      "fouten": [
+        "Webshop bumblebeez.nl: HTTP Error 403: Forbidden",
+        "Webshop bumblebeez.nl: HTTP Error 403: Forbidden"
+      ],
+      "attempted_at_utc": "2026-11-30T06:49:26.228105+00:00",
+      "observed_at_utc": "2026-11-30T06:49:33.431815+00:00",
+      "domain": "bumblebeez.nl",
+      "ids": [
+        21
+      ],
+      "ms": 7204
+    },
+    {
+      "url": "https://x-comics.de/",
+      "status": "technische_fout",
+      "poging": true,
+      "eigen_site": false,
+      "fouten": [
+        "Webshop x-comics.de: HTTP Error 403: Forbidden"
+      ],
+      "attempted_at_utc": "2026-11-30T06:49:26.229561+00:00",
+      "observed_at_utc": "2026-11-30T06:49:30.168438+00:00",
+      "domain": "x-comics.de",
+      "ids": [
+        247
+      ],
+      "ms": 3939
+    },
+    {
+      "url": "https://startspeler.com/",
+      "status": "technische_fout",
+      "poging": true,
+      "eigen_site": false,
+      "fouten": [
+        "Browsercontrole",
+        "Browsercontrole"
+      ],
+      "attempted_at_utc": "2026-11-30T06:49:26.231314+00:00",
+      "observed_at_utc": "2026-11-30T06:49:34.063509+00:00",
+      "domain": "startspeler.com",
+      "ids": [
+        74
+      ],
+      "ms": 7832
+    }
+  ],
+  "source_probes": [
+    {
+      "domain": "toysplanets.be",
+      "url": "https://www.toysplanets.be/disney-lorcana-tcg-chapitre-15-entrez-en-encresombre-booster-display-25.html",
+      "final": "https://www.toysplanets.be/disney-lorcana-tcg-chapitre-15-entrez-en-encresombre-booster-display-25.html",
+      "title": "Disney Lorcana TCG Chapitre 15 Entrez en Encresombre Collector Booster Display (12)  | Toysplanets Liège",
+      "identity": true,
+      "challenge": false,
+      "hits": [
+        "Lorcana TCG Chapitre 15 Entrez en Encresombre Collector Booster Display (12)  | Toysplanets Liège The store w",
+        "r au début de la Galerie d’images Épuisé SKU BOOCCHP Disney Lorcana TCG Chapitre 15 Entrez en Encresombr",
+        "de la Galerie d’images Épuisé SKU BOOCCHP Disney Lorcana TCG Chapitre 15 Entrez en Encresombre Collector ",
+        "Lorcana TCG Chapitre 15 Entrez en Encresombre Collector Booster Display (12) Sortie: Février 2027 Le display ",
+        "n de précommande Ce produit n'est pas encore en stock et il sera livré dés qu'il sera disponible par le fabricant. Aj"
+      ],
+      "payment_assets": [],
+      "policy_links": [
+        "https://www.toysplanets.be/terms-and-conditions",
+        "https://www.toysplanets.be/delivery-and-returns",
+        "https://www.toysplanets.be/secure-payments"
+      ]
+    },
+    {
+      "domain": "toysplanets.be",
+      "url": "https://www.toysplanets.be/delivery-and-returns",
+      "final": "https://www.toysplanets.be/delivery-and-returns",
+      "title": "Livraison & retours | Toysplanets Liège",
+      "identity": false,
+      "challenge": false,
+      "hits": [
+        " en relation avec les services de Bpost, afin qu’une enquête soit ouverte. Si le Produit est retrouvé e",
+        "ison sera effectuée par la poste (Bpost) à l’adresse indiquée par l' Acheteur,  lors de sa commande sur",
+        "les mesures prisent en charge par Bpost,  Toysplanets se réserve le droit de changer de prestataire. Ce",
+        " TOYSPLANETS livre Belgique et en France Métropolitaine. Nous pouvons toute fois, livrer dans beaucoup d'autres pays.  "
+      ],
+      "payment_assets": [],
+      "policy_links": [
+        "https://www.toysplanets.be/terms-and-conditions",
+        "https://www.toysplanets.be/delivery-and-returns",
+        "https://www.toysplanets.be/secure-payments"
+      ]
+    },
+    {
+      "domain": "toysplanets.be",
+      "url": "https://www.toysplanets.be/secure-payments",
+      "final": "https://www.toysplanets.be/secure-payments",
+      "title": "Paiements sécurisés | Toysplanets Liège",
+      "identity": false,
+      "challenge": false,
+      "hits": [],
+      "payment_assets": [],
+      "policy_links": [
+        "https://www.toysplanets.be/terms-and-conditions",
+        "https://www.toysplanets.be/delivery-and-returns",
+        "https://www.toysplanets.be/secure-payments"
+      ]
+    },
+    {
+      "domain": "toysplanets.be",
+      "url": "https://www.toysplanets.be/conditions-generales-de-vente",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "domain": "bumblebeez.nl",
+      "url": "https://bumblebeez.nl/speciale-filters/preorder-tcg/",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "domain": "bumblebeez.nl",
+      "url": "https://tcg.ravensburgerplay.com/events/1233871",
+      "final": "https://tcg.ravensburgerplay.com/events/1233871",
+      "title": "Event Details | Disney Lorcana Play Network",
+      "identity": false,
+      "challenge": false,
+      "hits": [
+        " navigation menu Login Prerelease Into the Inkdark Feb 11, 2027 Bumblebeez Spellenwinkel 6 Kremerstraat, Bergen op"
+      ],
+      "payment_assets": [],
+      "policy_links": []
+    },
+    {
+      "domain": "web.outpost.be",
+      "url": "https://web.outpost.be/nl/pre-orders",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "domain": "web.outpost.be",
+      "url": "https://tcg.ravensburgerplay.com/events/1287006",
+      "final": "https://tcg.ravensburgerplay.com/events/1287006",
+      "title": "Event Details | Disney Lorcana Play Network",
+      "identity": false,
+      "challenge": false,
+      "hits": [
+        "n menu Login Lorcana Prerelease | Into the Inkdark Feb 6, 2027 Outpost Ghent 13 Ottergemsesteenweg, Ghent, Vlaams "
+      ],
+      "payment_assets": [],
+      "policy_links": []
+    },
+    {
+      "domain": "startspeler.com",
+      "url": "https://startspeler.com/trading-card-games/overig/disney-lorcana.html",
+      "final": "https://startspeler.com/trading-card-games/overig/disney-lorcana.html",
+      "title": "Human verification",
+      "identity": false,
+      "challenge": true,
+      "hits": [
+        "Human verification Checking if you're human We are running a quick security check "
+      ],
+      "payment_assets": [],
+      "policy_links": []
+    },
+    {
+      "domain": "startspeler.com",
+      "url": "https://startspeler.com/verzending",
+      "final": "https://startspeler.com/verzending",
+      "title": "Human verification",
+      "identity": false,
+      "challenge": true,
+      "hits": [
+        "Human verification Checking if you're human We are running a quick security check "
+      ],
+      "payment_assets": [],
+      "policy_links": []
+    },
+    {
+      "domain": "x-comics.de",
+      "url": "https://www.x-comics.de/",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "domain": "x-comics.de",
+      "url": "https://tcg.ravensburgerplay.com/events/729684",
+      "final": "https://tcg.ravensburgerplay.com/events/729684",
+      "title": "Event Details | Disney Lorcana Play Network",
+      "identity": false,
+      "challenge": false,
+      "hits": [],
+      "payment_assets": [],
+      "policy_links": []
+    }
+  ],
+  "merchant_terms": {
+    "url": "https://www.toysplanets.be/terms-and-conditions",
+    "final": "https://www.toysplanets.be/terms-and-conditions",
+    "title": "Conditions générales de vente | Toysplanets Liège",
+    "visa": true,
+    "mastercard": true,
+    "bank_transfer": true,
+    "ideal": false,
+    "wero": false
+  },
+  "toysplanets": {
+    "id": 243,
+    "sku": "BOOCCHP",
+    "catalogue_price_eur": 420,
+    "exact_english_12_pack": true,
+    "active_order_confirmed": false,
+    "shipping_policy": "https://www.toysplanets.be/delivery-and-returns",
+    "standard_shipping_destinations": [
+      "BE",
+      "metropolitan France"
+    ],
+    "dutch_shipping_verified": false,
+    "ideal_verified": false,
+    "wero_verified": false,
+    "payment_policy_scope": "published merchant terms",
+    "checkout_verified": false
+  },
+  "ci": {
+    "run": 46369279912,
+    "jobs_passed": 6,
+    "offline_tests": 103,
+    "snapshot_byte_comparison": "passed"
+  },
+  "browser_observations": [
+    {
+      "id": 7,
+      "requested_url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+      "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+      "http_status": "binnenkort",
+      "browser_observed": true,
+      "status": "binnenkort",
+      "active_order_button": false
+    },
+    {
+      "id": 55,
+      "requested_url": "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1",
+      "url": "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1",
+      "http_status": "uitverkocht",
+      "browser_observed": true,
+      "status": "uitverkocht",
+      "active_order_button": false
+    },
+    {
+      "id": 8,
+      "requested_url": "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/",
+      "url": "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/#description",
+      "http_status": "binnenkort",
+      "browser_observed": true,
+      "status": "binnenkort",
+      "active_order_button": false
+    },
+    {
+      "id": 9,
+      "requested_url": "https://cardcosmos.de/products/disney-lorcana-into-the-inkdark-collector-booster-box-englisch",
+      "url": "https://cardcosmos.de/products/disney-lorcana-into-the-inkdark-collector-booster-box-englisch",
+      "http_status": "binnenkort",
+      "browser_observed": true,
+      "status": "binnenkort",
+      "active_order_button": false
+    },
+    {
+      "id": 168,
+      "requested_url": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng",
+      "url": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng",
+      "http_status": "uitverkocht",
+      "browser_observed": true,
+      "status": "uitverkocht",
+      "active_order_button": false
+    },
+    {
+      "id": 173,
+      "requested_url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+      "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+      "http_status": "binnenkort",
+      "browser_observed": true,
+      "status": "binnenkort",
+      "active_order_button": false
+    },
+    {
+      "id": 243,
+      "requested_url": "https://www.toysplanets.be/disney-lorcana-tcg-chapitre-15-entrez-en-encresombre-booster-display-25.html",
+      "url": "https://www.toysplanets.be/disney-lorcana-tcg-chapitre-15-entrez-en-encresombre-booster-display-25.html",
+      "http_status": "binnenkort",
+      "browser_observed": true,
+      "status": "binnenkort",
+      "active_order_button": false
+    }
+  ]
+}

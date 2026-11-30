@@ -1,5 +1,5 @@
 {
-  "version": 71,
+  "version": 72,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -338,7 +338,7 @@
       "priority": "P0",
       "title": "Alternative routes",
       "status": "in_progress",
-      "progress": "Eight of twelve prior failed P0 domains recovered in a targeted retest. Outpost, Bumblebeez, X-Comics and StartSpeler remained unreachable on their direct routes. Added verified Toysplanets exact-product route and Flash-Cards category route."
+      "progress": "Rechecked the four persistent P0 direct routes. HTTP 403 from Outpost, Bumblebeez and X-Comics; StartSpeler requires human verification. Publisher pages are event evidence only."
     },
     {
       "id": "SCAN-01",
@@ -623,7 +623,7 @@
       "title": "Verify remaining webshop and shipping evidence",
       "priority": "P0",
       "status": "in_progress",
-      "progress": "Toysplanets now has an exact English 12-collector-booster listing and no active order signal. General published delivery lists Belgium and metropolitan France and invites contacting for other destinations; NL shipping and iDEAL/Wero are unverified."
+      "progress": "Verified general Toysplanets payment terms (Visa, Mastercard, bank transfer). Standard public delivery policy names Belgium and mainland France; Dutch eligibility and iDEAL/Wero remain unverified. All seven known exact pages reached without an order signal."
     },
     {
       "id": "QA-16",
@@ -1291,8 +1291,8 @@
     }
   ],
   "next_batch": [
-    "DB-09",
-    "DB-03"
+    "OP-13",
+    "DB-09"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -5597,7 +5597,7 @@
     },
     {
       "batch": "016",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "DB-09",
         "DB-03"
@@ -5606,6 +5606,54 @@
       "acceptance": [
         "DB-09: Audit the seven exact URLs and Toysplanets NL delivery/payment evidence, with store policy separate from item checkout.",
         "DB-03: Retest Outpost, Bumblebeez, X-Comics and StartSpeler via publicly confirmed direct routes; record a specific outcome for each."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "commits": [
+        "e9fc850781545a2c1df39f9dd245aa9075037123"
+      ],
+      "closed_action_ids": [],
+      "added_action_ids": [],
+      "coverage": {
+        "domains_attempted": 11,
+        "domains_reached": 7,
+        "exact_verified": 7,
+        "persistent_p0_attempted": 4,
+        "persistent_p0_recovered": 0,
+        "confirmed_orderable": 0,
+        "evidence_path": "runs/2026-11-30-batch-016-coverage.json"
+      },
+      "backlog": {
+        "open": 106,
+        "completed_total": 54,
+        "completed_this_batch": 0,
+        "added_this_batch": 0
+      },
+      "database": {
+        "rows": 222,
+        "p0_ids": 59,
+        "changed_records": 1,
+        "missing_domains": 18,
+        "sha256": "6d31bec0758548865f49dd7ac6b97e9b8fd3a71b5b7405798b88ba28c1f72d2f"
+      },
+      "ci": {
+        "run": 46369279912,
+        "jobs_passed": 6,
+        "offline_tests": 103,
+        "snapshot_byte_comparison": "passed"
+      }
+    },
+    {
+      "batch": "017",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "OP-13",
+        "DB-09"
+      ],
+      "planned": "Assess five recently verified storefronts against the existing P0 eligibility criteria and recheck exact product coverage.",
+      "acceptance": [
+        "OP-13: Evaluate Retro Game Collector, MagicVortex, Maximus, London Parc and Crach Card Club for P0 using checkable physical-store and official championship evidence; retain scope where evidence is incomplete.",
+        "DB-09: Recheck the seven exact listings and keep product-level shipping, payment and order availability separate."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
