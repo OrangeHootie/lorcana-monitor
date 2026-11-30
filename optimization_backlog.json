@@ -1,5 +1,5 @@
 {
-  "version": 115,
+  "version": 116,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -60,7 +60,9 @@
       "id": "AL-02",
       "priority": "P0",
       "title": "Store allocations",
-      "status": "open"
+      "status": "open",
+      "evidence_path": "runs/2026-11-30-batch-060-coverage.json",
+      "progress": "Seven shops reviewed; three exact English 12-pack pages verified. No shop-specific confirmed allocation outcome."
     },
     {
       "id": "SM-01",
@@ -396,7 +398,9 @@
       "id": "AL-08",
       "title": "Calibrate announced versus held championship scheduling weights against actual allocation observations",
       "priority": "P1",
-      "status": "open"
+      "status": "open",
+      "evidence_path": "runs/2026-11-30-batch-060-coverage.json",
+      "progress": "Compared all seven shops with runtime score. No known allocation outcomes to calibrate weights."
     },
     {
       "id": "QA-16-event-pages",
@@ -1466,8 +1470,7 @@
     }
   ],
   "next_batch": [
-    "AL-02",
-    "AL-08"
+    "OP-01"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -8383,7 +8386,7 @@
     },
     {
       "batch": "060",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "AL-02",
         "AL-08"
@@ -8391,6 +8394,37 @@
       "planned": "Verify product-specific allocation evidence at a bounded set of priority stores and compare it with Organized Play history.",
       "acceptance": [
         "Require exact English 12-pack identity and explicit shop allocation evidence. Distinguish general dispatch timing, prior set history and preorder/stock indicators. Compare published observations to scheduling proxies and leave calibration open if the sample cannot support it."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "closed_action_ids": [],
+      "implemented_action_ids": [],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "not_required_archive_only",
+        "code_commit": "41d3dfbb662a82457c7360eb63e4e6f77d1429fec2",
+        "full_product_scan": "not_run"
+      },
+      "backlog": {
+        "open": 63,
+        "completed_total": 99,
+        "completed_this_batch": 0,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-11-30-batch-060-coverage.json"
+      }
+    },
+    {
+      "batch": "061",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "OP-01"
+      ],
+      "planned": "Verify and reconcile Dutch Set 13 Championships against official event IDs and result evidence.",
+      "acceptance": [
+        "Reconcile Dutch candidates and gaps against public primary records. Keep announced and held events distinct, validate and test any data changes, and close OP-01 when coverage is evidenced."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
