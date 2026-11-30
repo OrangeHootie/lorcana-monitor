@@ -1,5 +1,5 @@
 {
-  "version": 97,
+  "version": 98,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -210,18 +210,6 @@
       "id": "HI-07",
       "priority": "P0",
       "title": "Predictive profiles",
-      "status": "open"
-    },
-    {
-      "id": "API-04",
-      "priority": "P0",
-      "title": "RSS Atom",
-      "status": "open"
-    },
-    {
-      "id": "API-05",
-      "priority": "P0",
-      "title": "Shop news",
       "status": "open"
     },
     {
@@ -1383,11 +1371,29 @@
       "batch": "041",
       "evidence_path": "runs/2026-11-30-batch-041-coverage.json",
       "progress": "Exact English 12-pack JSON-LD remained provisional. German stock, single boosters, regular packs, generic offers in mixed inventory, pickup-only availability and conflicting English signals retained their tested restrictions through combined reporting."
+    },
+    {
+      "id": "API-04",
+      "priority": "P0",
+      "title": "RSS Atom",
+      "status": "completed",
+      "batch": "042",
+      "evidence_path": "runs/2026-11-30-batch-042-coverage.json",
+      "progress": "RSS and Atom parsed in fixtures; configured public CardCosmos Atom feed fetched live and parsed. Announcements remain separate from stock."
+    },
+    {
+      "id": "API-05",
+      "priority": "P0",
+      "title": "Shop news",
+      "status": "completed",
+      "batch": "042",
+      "evidence_path": "runs/2026-11-30-batch-042-coverage.json",
+      "progress": "Configured CardCosmos news page reached via a read-only request; exact-product fixture and same-site product-route handling verified. No stock promotion."
     }
   ],
   "next_batch": [
-    "API-04",
-    "API-05"
+    "API-06",
+    "API-08"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -7144,7 +7150,7 @@
     },
     {
       "batch": "042",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "API-04",
         "API-05"
@@ -7152,6 +7158,85 @@
       "planned": "Verify RSS/Atom and shop-news coverage for relevant preorder announcements.",
       "acceptance": [
         "Identify supported public feed and shop-news entry points, test exact-product signal classification and separate announcement evidence from direct stock. Fix a reproducible gap where feasible and run CI for scanner changes."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "closed_action_ids": [
+        "API-04",
+        "API-05"
+      ],
+      "implemented_action_ids": [
+        "API-04",
+        "API-05"
+      ],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "success",
+        "code_commit": "8b42bd524dc89634f745c918943d8e55d1f30713",
+        "github_run_id": 46491278180,
+        "github_run_attempt": 1,
+        "jobs": [
+          {
+            "id": 142104233012,
+            "name": "changes",
+            "conclusion": "success"
+          },
+          {
+            "id": 142104305519,
+            "name": "p2-live-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142104305698,
+            "name": "comparator-live-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142104305707,
+            "name": "live-browser-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142104305723,
+            "name": "offline-tests",
+            "conclusion": "success"
+          },
+          {
+            "id": 142104305746,
+            "name": "comparator-browser-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142104305820,
+            "name": "p2-offline",
+            "conclusion": "success"
+          }
+        ],
+        "local_tests": 10,
+        "ci_unit_tests": 124,
+        "full_product_scan": "not_run"
+      },
+      "backlog": {
+        "open": 83,
+        "completed_total": 79,
+        "completed_this_batch": 2,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-11-30-batch-042-coverage.json"
+      }
+    },
+    {
+      "batch": "043",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "API-06",
+        "API-08"
+      ],
+      "planned": "Verify public newsletter archives and the path from a new product announcement to a direct product-page check.",
+      "acceptance": [
+        "Identify verifiable public merchant archives without subscribing. Use fixtures to prove newly discovered exact-product routes reach the scanner and keep announcement evidence separate. Close only independently proven actions."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
