@@ -1,0 +1,118 @@
+{
+  "batch": "060",
+  "date": "2026-11-30",
+  "scope": [
+    "AL-02",
+    "AL-08"
+  ],
+  "product": {
+    "set": "Into the Inkdark",
+    "language": "English",
+    "packs": 12,
+    "gtin": "4005555051169"
+  },
+  "shops": [
+    {
+      "shop_id": 1,
+      "shop": "De Dondersteen",
+      "country": "NL",
+      "url": "https://de-dondersteen.nl/collections/lorcana",
+      "product_evidence": "no_exact_route_found",
+      "observation": "Reviewed indexed collection and exact-product search; available collection snapshot is older.",
+      "confirmed_store_allocation": null,
+      "championship_score": 15,
+      "allocation_scheduling_score": 15
+    },
+    {
+      "shop_id": 4,
+      "shop": "Comicasa",
+      "country": "NL",
+      "url": "https://www.comicasa.nl/",
+      "product_evidence": "no_exact_route_found",
+      "observation": "Domain-restricted search found no matching product page; absence cannot be verified.",
+      "confirmed_store_allocation": null,
+      "championship_score": 0,
+      "allocation_scheduling_score": 0
+    },
+    {
+      "shop_id": 7,
+      "shop": "Keepseven",
+      "country": "DE",
+      "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+      "product_evidence": "unverified_http_403",
+      "observation": "Existing route; direct source retrieval returned HTTP 403.",
+      "confirmed_store_allocation": null,
+      "championship_score": 0,
+      "allocation_scheduling_score": 35
+    },
+    {
+      "shop_id": 9,
+      "shop": "CardCosmos",
+      "country": "DE",
+      "url": "https://cardcosmos.de/en-eu/products/disney-lorcana-into-the-inklands-collector-booster-box-english",
+      "product_evidence": "exact",
+      "observation": "English display of 12. Waitlist and conditional early dispatch; final quantity unconfirmed.",
+      "confirmed_store_allocation": null,
+      "championship_score": 0,
+      "allocation_scheduling_score": 35
+    },
+    {
+      "shop_id": 55,
+      "shop": "Feenturm",
+      "country": "DE",
+      "url": "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1",
+      "product_evidence": "exact",
+      "observation": "English collector display of 12 in page body despite 24-booster slug. Sold out; manufacturer allocations may cause cancellations.",
+      "confirmed_store_allocation": null,
+      "championship_score": 0,
+      "allocation_scheduling_score": 35
+    },
+    {
+      "shop_id": 77,
+      "shop": "TCGStore",
+      "country": "BE",
+      "url": "https://tradingcardgamestore.com/into-the-inkdark/",
+      "product_evidence": "different_products",
+      "observation": "Set landing page lists the regular English box and Trove.",
+      "confirmed_store_allocation": null,
+      "championship_score": 0,
+      "allocation_scheduling_score": 10
+    },
+    {
+      "shop_id": 173,
+      "shop": "TCG GEEK",
+      "country": "NL",
+      "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+      "product_evidence": "exact",
+      "observation": "English collector box of 12. Catalogue placeholder; price and stock await final availability.",
+      "confirmed_store_allocation": null,
+      "championship_score": 0,
+      "allocation_scheduling_score": 35
+    }
+  ],
+  "comparison": {
+    "monitored_stores": 221,
+    "championship_score_counts": {
+      "0": 201,
+      "5": 0,
+      "15": 20
+    },
+    "sample_stores": 7,
+    "verified_exact_product_pages": 3,
+    "known_positive_allocation_outcomes": 0,
+    "known_negative_allocation_outcomes": 0,
+    "conclusion": "Allocation status is unknown for each sampled store. No evidence supports reweighting announced or held results. Comicasa's directory announcement is not an official event-ID-backed score input."
+  },
+  "verification": {
+    "validation": "verified",
+    "ci": "not_required_archive_only",
+    "code_commit": "41d3dfbb662a82457c7360eb63e4e6f77d1429fec2",
+    "full_product_scan": "not_run"
+  },
+  "backlog": {
+    "open": 63,
+    "completed_total": 99,
+    "completed_this_batch": 0,
+    "added_this_batch": 0
+  }
+}
