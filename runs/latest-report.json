@@ -6253,17 +6253,17 @@
   "bereikdekking": 0.6792,
   "version_sync": {
     "schema_version": 1,
-    "latest_completed_batch": "056",
-    "latest_validated_batch": "056",
+    "latest_completed_batch": "057",
+    "latest_validated_batch": "057",
     "latest_released_batch": null,
     "scanner_commit": "85a278f1b87519cd9c0a02e98890c8bdd795b6aa",
     "database_sha256": "4fb078325ced004414374c468c25bb5da8a54bead5a9a850ff9d937b0df05853",
     "configuration_version": "9892c3701cb19edd9871a662b96983e9d45715afa6a78bb75224b270f8ec7dd9",
     "ci": {
-      "latest_batch_status": "not_required_archive_only",
-      "last_successful_batch": "055",
-      "last_successful_run_id": 46500524975,
-      "last_successful_commit": "7129c77264c0df96bbbf26180678127974c6e68e"
+      "latest_batch_status": "success",
+      "last_successful_batch": "057",
+      "last_successful_run_id": 46502175105,
+      "last_successful_commit": "41d3dfbb662a82457c7360eb96fbf77d1429fec2"
     },
     "operational_optimizations": [],
     "not_operational_optimizations": [
@@ -6278,6 +6278,8 @@
       "DB-09",
       "DISC-02",
       "DISC-03",
+      "DISC-07",
+      "DISC-09",
       "MSG-01",
       "MSG-02",
       "MSG-04",
