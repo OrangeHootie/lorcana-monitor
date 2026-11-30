@@ -1,4 +1,5 @@
 import json, os
+from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 import subprocess
@@ -39,6 +40,62 @@ def classify_conflict(candidate, shop, now, direct_time, external_time):
                          conflict_classificatie="nieuw_extern_signaal" if external_age is not None and (direct_age is None or external_age < direct_age) else "direct_bewijs_nieuwer_of_onbeslist")
     return candidate
 
+def merge_vercel(by_url, vercel, now, direct_time):
+    findings = defaultdict(list)
+    for evidence in vercel.get("data", {}).get("results", []):
+        url = evidence.get("url", "").rstrip("/")
+        if url in by_url and evidence.get("identity") is True and evidence not in findings[url]:
+            findings[url].append(evidence)
+
+    candidates, shared_evidence = [], []
+    for url, records in findings.items():
+        shops = by_url[url]
+        if any(shop.get("wachtlijst") for shop in shops):
+            continue
+        positive = next((record for record in records if any(
+            signal.rsplit("/", 1)[-1].lower() in {"instock", "preorder"}
+            for signal in record.get("signals", [])
+        )), None)
+        evidence = positive or records[-1]
+        webshop_ids = {shop.get("webshop_id", "") for shop in shops}
+        webshop_id = next(iter(webshop_ids)) if len(webshop_ids) == 1 else ""
+        if len(shops) == 1:
+            shop, = shops
+            shop["vercel_bewijs"] = evidence
+            attribution = {key: shop[key] for key in ("id", "winkel", "land")}
+        else:
+            attribution = {
+                "winkel": host(url),
+                "winkel_ids": sorted(shop["id"] for shop in shops),
+            }
+            shared_evidence.append(dict(
+                attribution, url=url, webshop_id=webshop_id, productstatus_bereik="webshop",
+                bevindingen=records,
+            ))
+        if positive is None:
+            continue
+        candidate = dict(
+            attribution, url=evidence["url"], webshop_id=webshop_id, status="kans_onvolledig",
+            bron="vercel", productstatus_bereik="webshop", bewijs_conflict=False,
+        )
+        # Preserve a conflict from any matched record and use the freshest applicable timestamp.
+        closed = [shop for shop in shops if shop.get("status") in {"uitverkocht", "binnenkort"}]
+        def direct_age(shop):
+            age = evidence_age(shop.get("checked_at") or direct_time, now)
+            return age if age is not None else float("inf")
+
+        reference = min(closed or shops, key=direct_age)
+        classify_conflict(candidate, reference, now, reference.get("checked_at") or direct_time,
+                          vercel.get("data", {}).get("checked_at"))
+        shipping = {shop.get("verzendclassificatie") for shop in shops}
+        if "NL_geen_verzending" in shipping:
+            apply_shipping(candidate, "NL_geen_verzending")
+        else:
+            apply_shipping(candidate, "NL_bevestigd" if shipping == {"NL_bevestigd"} else None)
+        candidates.append(candidate)
+    return candidates, shared_evidence
+
+
 def merge(direct, vercel, run_id, render=None):
     shops=direct["winkels"]
     assert len(shops)==direct["totaal"]
@@ -57,14 +114,12 @@ def merge(direct, vercel, run_id, render=None):
         fresh=False
     if not fresh and vercel.get("status")=="ok":
         vercel={"status":"stale_or_undated"}
-    by_url={s["url"].rstrip("/"):s for s in shops if s.get("url")}
-    candidates=list(direct.get("kansen_nader_verifieren",[]))
-    for evidence in vercel.get("data",{}).get("results",[]):
-        shop=by_url.get(evidence.get("url","").rstrip("/"))
-        if shop is None or evidence.get("identity") is not True or shop.get("wachtlijst"): continue
-        shop["vercel_bewijs"]=evidence
-        if any(s.rsplit("/",1)[-1].lower() in {"instock","preorder"} for s in evidence.get("signals",[])):
-            candidates.append({"id":shop["id"],"winkel":shop["winkel"],"land":shop["land"],"url":evidence["url"],"status":"kans_onvolledig","bron":"vercel","productstatus_bereik":"webshop","bewijs_conflict":shop.get("status")=="uitverkocht"})
+    by_url = defaultdict(list)
+    for shop in shops:
+        if shop.get("url"):
+            by_url[shop["url"].rstrip("/")].append(shop)
+    candidates = list(direct.get("kansen_nader_verifieren", []))
+    direct_candidate_count = len(candidates)
     render=render or {"status":"not_checked"}
     render_count=0
     if fresh_render(render,now):
@@ -102,6 +157,8 @@ def merge(direct, vercel, run_id, render=None):
         if shop:
             candidate["webshop_id"] = shop.get("webshop_id", "")
         apply_shipping(candidate, shop.get("verzendclassificatie"))
+    vercel_candidates, shared_vercel_evidence = merge_vercel(by_url, vercel, now, direct.get("einde_utc"))
+    candidates[direct_candidate_count:direct_candidate_count] = vercel_candidates
     known=sum(s.get("status") in {"uitverkocht","binnenkort","kans_open"} for s in shops)
     for profile,shop in zip(profiles,shops):
         profile.update(
@@ -109,7 +166,7 @@ def merge(direct, vercel, run_id, render=None):
             webshop_id=shop.get("webshop_id", ""),
             productstatus_bereik=shop.get("productstatus_bereik"),
         )
-    return dict(direct,scan_onvolledig=partial,productstatus_bekend=known,onbeslist=len(shops)-known,render_status=render.get("status"),render_error=render.get("error"),render_bewijzen=render_count,winkelprofielen=profiles,github_run_id=run_id,github_run_attempt=os.getenv("GITHUB_RUN_ATTEMPT",""),vercel_status=vercel.get("status"),kansen_nader_verifieren=candidates,rapport_utc=datetime.now(timezone.utc).isoformat(), code_commit=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip() if os.getenv("GITHUB_ACTIONS") == "true" else None, productstatusdekking=round(known/max(1,len(shops)),4), bereikdekking=round(sum(bool(s.get("eigen_site")) for s in shops)/max(1,len(shops)),4))
+    return dict(direct,scan_onvolledig=partial,productstatus_bekend=known,onbeslist=len(shops)-known,render_status=render.get("status"),render_error=render.get("error"),render_bewijzen=render_count,winkelprofielen=profiles,github_run_id=run_id,github_run_attempt=os.getenv("GITHUB_RUN_ATTEMPT",""),vercel_status=vercel.get("status"),vercel_gedeeld_webshop_bewijs=shared_vercel_evidence,kansen_nader_verifieren=candidates,rapport_utc=datetime.now(timezone.utc).isoformat(), code_commit=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip() if os.getenv("GITHUB_ACTIONS") == "true" else None, productstatusdekking=round(known/max(1,len(shops)),4), bereikdekking=round(sum(bool(s.get("eigen_site")) for s in shops)/max(1,len(shops)),4))
 
 if __name__=="__main__":
     p=Path("runs")

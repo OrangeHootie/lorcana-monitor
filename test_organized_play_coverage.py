@@ -575,3 +575,66 @@ class CoverageTests(unittest.TestCase):
             self.assertEqual(event["evidence_url"], f"https://tcg.ravensburgerplay.com/events/{event_id}")
             self.assertNotIn("shipping_nl", event)
             self.assertNotIn("allocation", event)
+
+    def test_vercel_shared_url_keeps_one_webshop_candidate_and_safety_gates(self):
+        from datetime import datetime, timedelta, timezone
+
+        from combine_report import merge
+
+        archive = json.loads(Path("runs/2026-11-30-batch-019-coverage.json").read_text())
+        store_ids = {70, 238, 241}
+        stores = [row for row in archive["store_rows"] if row["id"] in store_ids]
+        self.assertEqual({row["id"] for row in stores}, store_ids)
+        url, = {row["routes"][0] for row in stores}
+        now = datetime.now(timezone.utc)
+        evidence = {"url": url, "identity": True, "signals": ["https://schema.org/PreOrder"]}
+
+        def report(order, waitlisted=False, checked_at=now):
+            shops = [
+                {
+                    "id": store["id"], "winkel": store["name"], "land": "BE",
+                    "url": url, "webshop_id": store["webshop_id"],
+                    "status": "uitverkocht" if store["id"] == 238 else "onbekend",
+                    "wachtlijst": waitlisted and store["id"] == 238,
+                    "verzendclassificatie": (
+                        "NL_geen_verzending" if store["id"] == 238 else "NL_bevestigd"
+                    ),
+                    "checked_at": (now - timedelta(minutes=2)).isoformat(),
+                }
+                for store in order
+            ]
+            direct = {"totaal": len(shops), "direct_geprobeerd": len(shops), "winkels": shops}
+            vercel = {"status": "ok", "data": {
+                "checked_at": checked_at.isoformat(), "results": [evidence, evidence],
+            }}
+            return merge(direct, vercel, "fixture")
+
+        for order in (stores, list(reversed(stores))):
+            combined = report(order)
+            candidate, = combined["kansen_nader_verifieren"]
+            self.assertNotIn("id", candidate)
+            self.assertEqual(candidate["winkel"], "web.outpost.be")
+            self.assertEqual(candidate["winkel_ids"], sorted(store_ids))
+            self.assertEqual(candidate["webshop_id"], "WEB-web.outpost.be")
+            self.assertEqual(candidate["productstatus_bereik"], "webshop")
+            self.assertEqual(candidate["status"], "kans_onvolledig")
+            self.assertEqual(candidate["conflict_classificatie"], "nieuw_extern_signaal")
+            self.assertTrue(candidate["bewijs_conflict"])
+            self.assertTrue(candidate["verzendbeperking"])
+            self.assertFalse(candidate["verzending_nederland_bevestigd"])
+            self.assertTrue(all("vercel_bewijs" not in row for row in combined["winkels"]))
+            merchant, = combined["vercel_gedeeld_webshop_bewijs"]
+            self.assertEqual(merchant["winkel_ids"], sorted(store_ids))
+            self.assertEqual(merchant["bevindingen"], [evidence])
+
+        for combined in (report(stores, waitlisted=True),
+                         report(stores, checked_at=now - timedelta(minutes=16))):
+            self.assertEqual(combined["kansen_nader_verifieren"], [])
+            self.assertEqual(combined["vercel_gedeeld_webshop_bewijs"], [])
+
+        combined = report([stores[0]])
+        candidate, = combined["kansen_nader_verifieren"]
+        self.assertEqual(candidate["id"], stores[0]["id"])
+        self.assertEqual(candidate["winkel"], stores[0]["name"])
+        self.assertEqual(combined["winkels"][0]["vercel_bewijs"], evidence)
+        self.assertEqual(combined["vercel_gedeeld_webshop_bewijs"], [])
