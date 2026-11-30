@@ -6253,17 +6253,17 @@
   "bereikdekking": 0.6792,
   "version_sync": {
     "schema_version": 1,
-    "latest_completed_batch": "043",
-    "latest_validated_batch": "043",
+    "latest_completed_batch": "044",
+    "latest_validated_batch": "044",
     "latest_released_batch": null,
     "scanner_commit": "85a278f1b87519cd9c0a02e98890c8bdd795b6aa",
     "database_sha256": "4fb078325ced004414374c468c25bb5da8a54bead5a9a850ff9d937b0df05853",
     "configuration_version": "9892c3701cb19edd9871a662b96983e9d45715afa6a78bb75224b270f8ec7dd9",
     "ci": {
       "latest_batch_status": "success",
-      "last_successful_batch": "043",
-      "last_successful_run_id": 46491926118,
-      "last_successful_commit": "bcf6a0f197168addb37926a53f0e51204d9fea58"
+      "last_successful_batch": "044",
+      "last_successful_run_id": 46492546682,
+      "last_successful_commit": "2cfde48938b17d5b65194d3d6d97fdef0a6bd695"
     },
     "operational_optimizations": [],
     "not_operational_optimizations": [
@@ -6272,6 +6272,7 @@
       "API-08",
       "API-09",
       "API-11",
+      "MSG-01",
       "MSG-04",
       "OP-18",
       "QA-12",
