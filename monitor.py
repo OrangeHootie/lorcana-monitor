@@ -18,6 +18,10 @@ LATEST = Path("runs/latest-direct.json")
 # The merchant's slug says 24, but the public product title identifies this exact 12-pack display.
 FEENTURM_COLLECTOR_ROUTE = "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1"
 TOYSPLANETS_COLLECTOR_ROUTE = "https://www.toysplanets.be/disney-lorcana-tcg-chapitre-15-entrez-en-encresombre-booster-display-25.html"
+CARDCOSMOS_COLLECTOR_ROUTES = (
+    "https://cardcosmos.de/en-eu/products/disney-lorcana-into-the-inklands-collector-booster-box-english",
+    "https://cardcosmos.de/en/products/disney-lorcana-into-the-inklands-collector-booster-box-english",
+)
 EXACT = re.compile(r"inkdark|donkere[\s_-]+inkt|dunkeltinte|encre[\s_-]*sombre", re.I)
 OPEN = {"instock", "preorder", "limitedavailability", "onlineonly"}
 CLOSED = {"outofstock", "soldout", "discontinued"}
@@ -73,7 +77,10 @@ def target_identity(title, description):
     if any(OTHER_PACKAGING.search(snippet) for snippet in snippets):
         return False
     if ENGLISH.search(title):
-        return bool(packs or BOOSTER_QUANTITY.search(title))
+        # Some storefronts put the pack count in a short badge immediately after the product title.
+        badge = re.search(re.escape(title.strip()) + r"\s+12\s+boosters?\s*·\s*(?:English|Englisch|Engels|EN)\b",
+                          primary, re.I)
+        return bool(packs or BOOSTER_QUANTITY.search(title) or badge)
     if any(ENGLISH.fullmatch(label) for label in language_labels):
         return bool(packs or BOOSTER_QUANTITY.search(title))
     return any(
@@ -787,7 +794,7 @@ def candidate_route(url):
     if not url or not product_url_allowed(url):
         return False
     parts = urlsplit(url)
-    if parts._replace(fragment="").geturl() in {FEENTURM_COLLECTOR_ROUTE, TOYSPLANETS_COLLECTOR_ROUTE}:
+    if parts._replace(fragment="").geturl() in (FEENTURM_COLLECTOR_ROUTE, TOYSPLANETS_COLLECTOR_ROUTE, *CARDCOSMOS_COLLECTOR_ROUTES):
         return True
     path = parts.path
     return bool(COLLECTOR.search(path) and EXACT.search(path) and "inklands" not in path.lower())
@@ -944,7 +951,7 @@ def make_stores(snapshot=None, online_only=False):
             known = host(evidence)
         observed = cached.get(index, {})
         observed_url = observed.get("url", "") if observed.get("winkel") == row["winkel"] and observed.get("land") == row["land"] else ""
-        aliases = ["https://cardcosmos.de/en-eu/products/disney-lorcana-into-the-inklands-collector-booster-box-english"] if known == "cardcosmos.de" else []
+        aliases = list(CARDCOSMOS_COLLECTOR_ROUTES) if known == "cardcosmos.de" else []
         options = [
             row["zoekroute_product"],
             *aliases,

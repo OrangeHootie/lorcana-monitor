@@ -425,6 +425,28 @@ class CardCosmosAliasTests(unittest.TestCase):
         self.assert_direct_identity(url, "cardcosmos.de")
         self.assert_direct_identity(m.FEENTURM_COLLECTOR_ROUTE, "feenturm.de")
 
+    def test_exact_cardcosmos_badge_before_related_products(self):
+        title = "Disney Lorcana - Into the Inkdark Collector Booster Box - English"
+        for url in m.CARDCOSMOS_COLLECTOR_ROUTES:
+            self.assertTrue(m.candidate_route(url))
+        self.assertFalse(m.candidate_route(m.CARDCOSMOS_COLLECTOR_ROUTES[0].replace("cardcosmos.de", "example.org")))
+        url = m.CARDCOSMOS_COLLECTOR_ROUTES[1]
+        store = dict(id=9, winkel="CardCosmos", land="DE", domein="cardcosmos.de",
+                     url=url, fallback=[], platform_checked=True)
+        for badge, expected in (("12 Booster · English", "binnenkort"),
+                                ("12 Booster · Deutsch", "onbekend"),
+                                ("24 Booster · English", "onbekend")):
+            with self.subTest(badge=badge):
+                page = m.ShopPage()
+                page.feed(f"<h1>{title}</h1><p>{badge}</p><p>Benachrichtige mich</p>"
+                          "<p>Sofort lieferbare Alternativen</p><p>12 Collector Boosters English</p>")
+                with patch.object(m, "read_page", return_value=(url, page)), patch.object(
+                    m, "search_fallback", side_effect=lambda _, row: row
+                ):
+                    result = m.inspect_store(store)
+                self.assertEqual(result["status"], expected)
+                self.assertFalse(result.get("actieve_bestelknop", False))
+
     def assert_direct_identity(self, url, domain):
         from unittest.mock import patch
         store=dict(id=9,winkel="Fixture",land="DE",domein=domain,url=url,fallback=[],platform_checked=True)
