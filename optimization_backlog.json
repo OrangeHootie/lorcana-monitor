@@ -1,5 +1,5 @@
 {
-  "version": 124,
+  "version": 125,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -15,8 +15,8 @@
       "priority": "P0",
       "title": "Set 13 BE",
       "status": "open",
-      "evidence_path": "runs/2026-11-30-batch-067-coverage.json",
-      "progress": "19 official Belgian IDs, 17 linked, 15 recorded as held (two earlier confirmations not reproduced in this audit). National completeness unverified."
+      "evidence_path": "runs/2026-11-30-batch-068-coverage.json",
+      "progress": "All 19 known Belgian Set 13 events linked. National completeness remains unverified."
     },
     {
       "id": "OP-03",
@@ -445,13 +445,6 @@
       "title": "Synchronize batch versions with the hourly preorder report",
       "progress": "Existing development CI updates version_sync in runs/latest-report.json on backlog pushes. The hourly report generator uses the same producer after an authorized release. Only a matching CI-validated commit with an explicit main release record and matching production scan ancestry can count as operational. Current implementation is on the development branch.",
       "evidence_path": "runs/2026-11-30-batch-025-coverage.json"
-    },
-    {
-      "id": "DB-BE-SET13-STORE-LINKS",
-      "title": "Resolve store identities for Panterland and Smartoys/Gamecash Uccle",
-      "priority": "P0",
-      "status": "open",
-      "evidence_path": "runs/2026-11-30-batch-067-coverage.json"
     }
   ],
   "completed": [
@@ -1487,10 +1480,19 @@
       "evidence_path": "runs/2026-11-30-batch-063-coverage.json",
       "batch": "063",
       "progress": "Linked official event 742048 to existing Spellenwinkel Delft store ID 46. Verified physical store, Dutch shipping policy and iDEAL."
+    },
+    {
+      "id": "DB-BE-SET13-STORE-LINKS",
+      "title": "Resolve store identities for Panterland and Smartoys/Gamecash Uccle",
+      "priority": "P0",
+      "status": "completed",
+      "evidence_path": "runs/2026-11-30-batch-068-coverage.json",
+      "batch": "068",
+      "progress": "Physical shops and official domains verified. Play Hub events linked to stable store IDs 250 and 251."
     }
   ],
   "next_batch": [
-    "DB-BE-SET13-STORE-LINKS"
+    "OP-03"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -8685,13 +8687,51 @@
     },
     {
       "batch": "068",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "DB-BE-SET13-STORE-LINKS"
       ],
       "planned": "Verify Panterland Mol and Smartoys/Gamecash Uccle identities and link their Belgian Set 13 Play Hub records.",
       "acceptance": [
         "Cross-check physical store identity and official storefront against existing records, preserve held status, add only reliable links, and validate database cardinality and priority behavior."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "closed_action_ids": [
+        "DB-BE-SET13-STORE-LINKS"
+      ],
+      "implemented_action_ids": [
+        "DB-BE-SET13-STORE-LINKS"
+      ],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "not_observed",
+        "code_commit": "a516f76c95d5824c42b544ca8223c21112462425",
+        "local_tests_passed": 112,
+        "scanner_stores": 223,
+        "p0_stores": 59,
+        "unresolved_match_records": 0
+      },
+      "backlog": {
+        "open": 63,
+        "completed_total": 101,
+        "completed_this_batch": 1,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-11-30-batch-068-coverage.json"
+      }
+    },
+    {
+      "batch": "069",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "OP-03"
+      ],
+      "planned": "Reconcile German Set 13 Championships against Play Hub and the existing evidence ledger.",
+      "acceptance": [
+        "Review known German event IDs and search for missing entries in the set window. Separate held events from listings, verify store linkage and test any data changes."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
