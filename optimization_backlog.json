@@ -1,5 +1,5 @@
 {
-  "version": 118,
+  "version": 119,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -443,13 +443,6 @@
       "title": "Synchronize batch versions with the hourly preorder report",
       "progress": "Existing development CI updates version_sync in runs/latest-report.json on backlog pushes. The hourly report generator uses the same producer after an authorized release. Only a matching CI-validated commit with an explicit main release record and matching production scan ancestry can count as operational. Current implementation is on the development branch.",
       "evidence_path": "runs/2026-11-30-batch-025-coverage.json"
-    },
-    {
-      "id": "DB-BAZAAR-OF-MAGIC",
-      "title": "Resolve Bazaar of Magic Delft store identity and link Set 13 event 742048",
-      "priority": "P0",
-      "status": "open",
-      "evidence_path": "runs/2026-11-30-batch-062-coverage.json"
     }
   ],
   "completed": [
@@ -1476,10 +1469,20 @@
       "batch": "059",
       "evidence_path": "runs/2026-11-30-batch-059-coverage.json",
       "progress": "Ravensburger Belgium and its catalogue verified. Historical Benelux wholesale scope and local retailer leads do not establish this product's Belgian allocation. No verified allocation date."
+    },
+    {
+      "id": "DB-BAZAAR-OF-MAGIC",
+      "title": "Resolve Bazaar of Magic Delft store identity and link Set 13 event 742048",
+      "priority": "P0",
+      "status": "done",
+      "evidence_path": "runs/2026-11-30-batch-063-coverage.json",
+      "completed_at": "2026-11-30",
+      "batch": "063",
+      "evidence": "Linked official event 742048 to existing Spellenwinkel Delft store ID 46. Verified physical store, Dutch shipping policy and iDEAL."
     }
   ],
   "next_batch": [
-    "DB-BAZAAR-OF-MAGIC"
+    "DB-09"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -8497,13 +8500,52 @@
     },
     {
       "batch": "063",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "DB-BAZAAR-OF-MAGIC"
       ],
       "planned": "Verify Bazaar of Magic Delft's store identity and reconcile it with event 742048.",
       "acceptance": [
         "Check first-party store and checkout evidence and deduplicate by identity, not merely by city. Link the event to an appropriate existing or new stable ID when evidenced. Validate scan coverage and data."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "closed_action_ids": [
+        "DB-BAZAAR-OF-MAGIC"
+      ],
+      "implemented_action_ids": [
+        "DB-BAZAAR-OF-MAGIC"
+      ],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "not_observed",
+        "code_commit": "454d70ecd43d5efdcef6473e14cc8dd707b2945e",
+        "database_commit": "43911b070ca735842a387064ea8418bbe1907600",
+        "local_tests_passed": 112,
+        "scanner_stores": 221,
+        "p0_stores": 59,
+        "unresolved_match_records": 0
+      },
+      "backlog": {
+        "open": 63,
+        "completed_total": 100,
+        "completed_this_batch": 1,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-11-30-batch-063-coverage.json"
+      }
+    },
+    {
+      "batch": "064",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DB-09"
+      ],
+      "planned": "Verify remaining webshop and Dutch shipping evidence for a bounded set of priority stores.",
+      "acceptance": [
+        "Resolve each shop's official domain and Dutch delivery policy using first-party sources. Update supported records, run regression checks and close only supported actions."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
