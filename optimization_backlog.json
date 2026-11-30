@@ -1,5 +1,5 @@
 {
-  "version": 126,
+  "version": 127,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -23,8 +23,8 @@
       "priority": "P0",
       "title": "Set 13 DE",
       "status": "open",
-      "evidence_path": "runs/2026-11-30-batch-069-coverage.json",
-      "progress": "18 official German IDs, six linked and 17 recorded as held. One earlier held verification not reproduced. National completeness unverified."
+      "evidence_path": "runs/2026-11-30-batch-070-coverage.json",
+      "progress": "11 of 18 known German Set 13 Championships are now linked to store IDs. Seven store identities remain and nationwide completeness is unverified."
     },
     {
       "id": "OP-04",
@@ -447,13 +447,6 @@
       "title": "Synchronize batch versions with the hourly preorder report",
       "progress": "Existing development CI updates version_sync in runs/latest-report.json on backlog pushes. The hourly report generator uses the same producer after an authorized release. Only a matching CI-validated commit with an explicit main release record and matching production scan ancestry can count as operational. Current implementation is on the development branch.",
       "evidence_path": "runs/2026-11-30-batch-025-coverage.json"
-    },
-    {
-      "id": "DB-DE-NRW-SET13-STORE-LINKS",
-      "title": "Resolve five North Rhine-Westphalia Set 13 store identities",
-      "priority": "P0",
-      "status": "open",
-      "evidence_path": "runs/2026-11-30-batch-069-coverage.json"
     }
   ],
   "completed": [
@@ -1498,10 +1491,19 @@
       "evidence_path": "runs/2026-11-30-batch-068-coverage.json",
       "batch": "068",
       "progress": "Physical shops and official domains verified. Play Hub events linked to stable store IDs 250 and 251."
+    },
+    {
+      "id": "DB-DE-NRW-SET13-STORE-LINKS",
+      "title": "Resolve five North Rhine-Westphalia Set 13 store identities",
+      "priority": "P0",
+      "status": "completed",
+      "evidence_path": "runs/2026-11-30-batch-070-coverage.json",
+      "batch": "070",
+      "progress": "All five NRW store identities verified and official Play Hub events linked to stable IDs 252–256."
     }
   ],
   "next_batch": [
-    "DB-DE-NRW-SET13-STORE-LINKS"
+    "OP-03"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -8770,13 +8772,51 @@
     },
     {
       "batch": "070",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "DB-DE-NRW-SET13-STORE-LINKS"
       ],
       "planned": "Verify and reconcile the five unlinked German Set 13 organizers in North Rhine-Westphalia: TRADER Reken, Zauberland Spiele, Arcane Area, MoCards and Heroes Stash.",
       "acceptance": [
         "Cross-check physical and webshop identities against the database, link supported Play Hub IDs, maintain existing scanning priorities and run regressions for any data changes."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "closed_action_ids": [
+        "DB-DE-NRW-SET13-STORE-LINKS"
+      ],
+      "implemented_action_ids": [
+        "DB-DE-NRW-SET13-STORE-LINKS"
+      ],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "not_observed",
+        "code_commit": "18d851edf070554ac48ac34cb58b3b87072d703c",
+        "local_tests_passed": 112,
+        "scanner_stores": 228,
+        "p0_stores": 59,
+        "unresolved_match_records": 0
+      },
+      "backlog": {
+        "open": 63,
+        "completed_total": 102,
+        "completed_this_batch": 1,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-11-30-batch-070-coverage.json"
+      }
+    },
+    {
+      "batch": "071",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "OP-03"
+      ],
+      "planned": "Verify remaining known German Set 13 store identities outside North Rhine-Westphalia and link the official Play Hub records.",
+      "acceptance": [
+        "Cross-check physical and webshop identities for remaining IDs. Preserve held versus listing status and existing priority behavior. Test data changes and record national coverage limits."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
