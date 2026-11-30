@@ -1,0 +1,480 @@
+{
+  "batch": "013",
+  "scope": "Six exact published product domains and two newly admitted domains",
+  "metrics": {
+    "unique_domains_attempted": 8,
+    "unique_domains_reached": 8,
+    "exact_verified": 6,
+    "confirmed_orderable": 0,
+    "new_primary_shops": 2,
+    "exact_products_found_at_new_shops": 0
+  },
+  "observations": [
+    {
+      "url": "https://cardcosmos.de/en-eu/products/disney-lorcana-into-the-inklands-collector-booster-box-english",
+      "status": "binnenkort",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "attempted_at_utc": "2026-11-30T06:32:38.308891+00:00",
+      "observed_at_utc": "2026-11-30T06:32:43.924745+00:00",
+      "domain": "cardcosmos.de",
+      "ids": [
+        9
+      ],
+      "ms": 5616
+    },
+    {
+      "url": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng",
+      "status": "uitverkocht",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "attempted_at_utc": "2026-11-30T06:32:38.309622+00:00",
+      "observed_at_utc": "2026-11-30T06:32:43.590320+00:00",
+      "domain": "card-knights.de",
+      "ids": [
+        168
+      ],
+      "ms": 5281
+    },
+    {
+      "url": "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1",
+      "status": "uitverkocht",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "attempted_at_utc": "2026-11-30T06:32:38.310220+00:00",
+      "observed_at_utc": "2026-11-30T06:32:43.950019+00:00",
+      "domain": "feenturm.de",
+      "ids": [
+        55
+      ],
+      "ms": 5640
+    },
+    {
+      "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+      "status": "binnenkort",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "wachtlijst": true,
+      "attempted_at_utc": "2026-11-30T06:32:38.310715+00:00",
+      "observed_at_utc": "2026-11-30T06:32:43.076880+00:00",
+      "domain": "keepseven.de",
+      "ids": [
+        7
+      ],
+      "ms": 4766
+    },
+    {
+      "url": "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/",
+      "status": "binnenkort",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "attempted_at_utc": "2026-11-30T06:32:38.314339+00:00",
+      "observed_at_utc": "2026-11-30T06:32:45.285885+00:00",
+      "domain": "tbhstore.eu",
+      "ids": [
+        8
+      ],
+      "ms": 6972
+    },
+    {
+      "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+      "status": "binnenkort",
+      "poging": true,
+      "eigen_site": true,
+      "product_identity_text": "12 Collector Boosters English",
+      "attempted_at_utc": "2026-11-30T06:32:38.316044+00:00",
+      "observed_at_utc": "2026-11-30T06:32:44.977020+00:00",
+      "domain": "tcggeek.nl",
+      "ids": [
+        173
+      ],
+      "ms": 6661
+    },
+    {
+      "url": "https://retrogamecollector.be/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "attempted_at_utc": "2026-11-30T06:33:54.033817+00:00",
+      "observed_at_utc": "2026-11-30T06:34:07.607115+00:00",
+      "domain": "retrogamecollector.be",
+      "ids": [
+        248
+      ],
+      "ms": 13573
+    },
+    {
+      "url": "https://shop.magicvortex.be/",
+      "status": "onbekend",
+      "poging": true,
+      "eigen_site": true,
+      "attempted_at_utc": "2026-11-30T06:33:54.034532+00:00",
+      "observed_at_utc": "2026-11-30T06:34:07.385184+00:00",
+      "domain": "shop.magicvortex.be",
+      "ids": [
+        249
+      ],
+      "ms": 13351
+    }
+  ],
+  "merchant_probes": [
+    {
+      "shop": "retro",
+      "url": "https://retrogamecollector.be/contact/",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "shop": "retro",
+      "url": "https://retrogamecollector.be/faq/",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "shop": "retro",
+      "url": "https://retrogamecollector.be/product-category/trading-cards/lorcana/",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "shop": "retro",
+      "url": "https://retrogamecollector.be/?s=Into+the+Inkdark&post_type=product",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "shop": "retro",
+      "url": "https://tcg.ravensburgerplay.com/stores/cd186006-dcd5-463e-a18b-c00fba826da1",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "shop": "magic",
+      "url": "https://shop.magicvortex.be/service/about/",
+      "final": "https://shop.magicvortex.be/service/about/",
+      "title": "About Us - MagicVortex",
+      "proof": [],
+      "routes": [
+        "https://shop.magicvortex.be/service/payment-methods/",
+        "https://shop.magicvortex.be/service/shipping-returns/"
+      ]
+    },
+    {
+      "shop": "magic",
+      "url": "https://shop.magicvortex.be/service/general-terms-conditions/",
+      "final": "https://shop.magicvortex.be/service/general-terms-conditions/",
+      "title": "Algemene voorwaarden - MagicVortex",
+      "proof": [
+        "erkoper Hajek GCV (MagicVortex) Molenstraat 26 3600 Genk [email protected] 0469445088",
+        "rden Visa, MasterCard, Maestro, Bancontact, overschrijving, Paypal, iDEAL. Indien de",
+        "ro, Bancontact, overschrijving, Paypal, iDEAL. Indien de uitgever van je kaart w",
+        "ontact, overschrijving, Paypal, iDEAL. Indien de uitgever van je kaart weigert ",
+        "mail protected] of MagicVortex, Molenstraat 26, 3600 Genk MODELFORMULIER VOOR HERROEP",
+        " herroepen) - Aan: MagicVortex, Molenstraat 26, 3600 Genk - Ik/Wij (*) deel/delen (*)",
+        "rden Visa, MasterCard, Maestro, Bancontact, overschrijving, Paypal, iDEAL of betalin",
+        "ro, Bancontact, overschrijving, Paypal, iDEAL of betaling bij afhaling. Om een v",
+        "ontact, overschrijving, Paypal, iDEAL of betaling bij afhaling. Om een veilige "
+      ],
+      "routes": [
+        "https://shop.magicvortex.be/service/payment-methods/",
+        "https://shop.magicvortex.be/service/shipping-returns/"
+      ]
+    },
+    {
+      "shop": "magic",
+      "url": "https://shop.magicvortex.be/service/shipping-returns/",
+      "final": "https://shop.magicvortex.be/service/shipping-returns/",
+      "title": "Verzenden & retourneren - MagicVortex",
+      "proof": [],
+      "routes": [
+        "https://shop.magicvortex.be/service/payment-methods/",
+        "https://shop.magicvortex.be/service/shipping-returns/"
+      ]
+    },
+    {
+      "shop": "magic",
+      "url": "https://shop.magicvortex.be/trading-card-games/lorcana/",
+      "final": "https://shop.magicvortex.be/trading-card-games/lorcana/",
+      "title": "Disney Lorcana Kaarten Kopen | MagicVortex - MagicVortex",
+      "proof": [],
+      "routes": [
+        "https://shop.magicvortex.be/service/payment-methods/",
+        "https://shop.magicvortex.be/service/shipping-returns/"
+      ]
+    },
+    {
+      "shop": "magic",
+      "url": "https://shop.magicvortex.be/search/Into+the+Inkdark/",
+      "final": "https://shop.magicvortex.be/search/Into+the+Inkdark/",
+      "title": "Zoekresultaten voor Into the Inkdark - MagicVortex",
+      "proof": [
+        "Zoekresultaten voor Into the Inkdark - MagicVortex Free shipping in Belgium fr",
+        "met: Home / Zoekresultaten voor Into the Inkdark Zoekresultaten voor Into the Inkdark Filt",
+        "the Inkdark Zoekresultaten voor Into the Inkdark Filters weergeven Filters Paneel sluiten ",
+        "nd Rasterweergave Lijstweergave Geen producten gevonden! Boardgames Books Collectibles D"
+      ],
+      "routes": [
+        "https://shop.magicvortex.be/service/payment-methods/",
+        "https://shop.magicvortex.be/service/shipping-returns/"
+      ]
+    },
+    {
+      "shop": "magic",
+      "url": "https://tcg.ravensburgerplay.com/stores/a8c2676d-7da2-4202-940e-59d56ab2f6e9",
+      "final": "https://tcg.ravensburgerplay.com/stores/a8c2676d-7da2-4202-940e-59d56ab2f6e9",
+      "title": "Disney Lorcana Play Network",
+      "proof": [
+        "agicvortex Store Information 26 Molenstraat, Bret, Vlaams Gewest, 3600, BE +324854844"
+      ],
+      "routes": []
+    }
+  ],
+  "merchant_retry_probes": [
+    {
+      "shop": "retro",
+      "url": "https://retrogamecollector.be/contact/",
+      "final": "https://retrogamecollector.be/contact/",
+      "title": "Contact – Retro Game Collector",
+      "proof": [
+        "s Merchandise Other New On sale No products in the basket. Return to shop Basket No p",
+        "e basket. Return to shop Basket No products in the basket. Return to shop Contact Δ R",
+        "nique retro games and consoles. Brusselbaan 233/bus 2, 1790 Affligem VAT: BE 0754 832",
+        "ver become older Cash on Pickup PayPal Bancontact Belfius CBC IDeal KBC GiroPay ",
+        "ome older Cash on Pickup PayPal Bancontact Belfius CBC IDeal KBC GiroPay Sepa SELL/T",
+        "p PayPal Bancontact Belfius CBC IDeal KBC GiroPay Sepa SELL/TRADE ABOUT US FAQ ",
+        "6 © Retro Game Collector Basket No products in the basket. Return to shop All Nintend"
+      ],
+      "routes": []
+    },
+    {
+      "shop": "retro",
+      "url": "https://retrogamecollector.be/faq/",
+      "final": "https://retrogamecollector.be/faq/",
+      "title": "FAQ – Retro Game Collector",
+      "proof": [
+        "s Merchandise Other New On sale No products in the basket. Return to shop Basket No p",
+        "e basket. Return to shop Basket No products in the basket. Return to shop Frequently ",
+        " to 5 kg packages. Belgium : €9 Netherlands, Germany, Luxembourg : €9 France : €11 Un",
+        "thods without additional costs: PayPal Bancontact/Mister Cash Belfius CBC/KBC iD",
+        "ithout additional costs: PayPal Bancontact/Mister Cash Belfius CBC/KBC iDeal Cash On",
+        "act/Mister Cash Belfius CBC/KBC iDeal Cash On Pickup (only available after maki",
+        "ming convention) Cash on Pickup PayPal Bancontact Belfius CBC IDeal KBC GiroPay ",
+        "nvention) Cash on Pickup PayPal Bancontact Belfius CBC IDeal KBC GiroPay Sepa SELL/T",
+        "p PayPal Bancontact Belfius CBC IDeal KBC GiroPay Sepa SELL/TRADE ABOUT US FAQ ",
+        "6 © Retro Game Collector Basket No products in the basket. Return to shop All Nintend"
+      ],
+      "routes": [
+        "https://retrogamecollector.be/faq/#accordion-item-shipping",
+        "https://retrogamecollector.be/faq/#accordion-item-payment"
+      ]
+    },
+    {
+      "shop": "retro",
+      "url": "https://retrogamecollector.be/product-category/trading-cards/lorcana/",
+      "final": "https://retrogamecollector.be/product-category/trading-cards/lorcana/",
+      "title": "Lorcana – Retro Game Collector",
+      "proof": [
+        "s Merchandise Other New On sale No products in the basket. Return to shop Basket No p",
+        "e basket. Return to shop Basket No products in the basket. Return to shop Trading Car",
+        "hers 28 Products Cash on Pickup PayPal Bancontact Belfius CBC IDeal KBC GiroPay ",
+        " Products Cash on Pickup PayPal Bancontact Belfius CBC IDeal KBC GiroPay Sepa SELL/T",
+        "p PayPal Bancontact Belfius CBC IDeal KBC GiroPay Sepa SELL/TRADE ABOUT US FAQ ",
+        "6 © Retro Game Collector Basket No products in the basket. Return to shop All Nintend"
+      ],
+      "routes": []
+    },
+    {
+      "shop": "retro",
+      "url": "https://retrogamecollector.be/?s=Into+the+Inkdark&post_type=product",
+      "final": "https://retrogamecollector.be/?s=Into+the+Inkdark&post_type=product",
+      "title": "Search Results for “Into the Inkdark” – Retro Game Collector",
+      "proof": [
+        "Search Results for “Into the Inkdark” – Retro Game Collector Skip to content T",
+        "s Merchandise Other New On sale No products in the basket. Return to shop Basket No p",
+        "e basket. Return to shop Basket No products in the basket. Return to shop Shop / Sear",
+        "shop Shop / Search results for “Into the Inkdark” No products were found matching your sel",
+        " results for “Into the Inkdark” No products were found matching your selection. Cash ",
+        " your selection. Cash on Pickup PayPal Bancontact Belfius CBC IDeal KBC GiroPay ",
+        "election. Cash on Pickup PayPal Bancontact Belfius CBC IDeal KBC GiroPay Sepa SELL/T",
+        "p PayPal Bancontact Belfius CBC IDeal KBC GiroPay Sepa SELL/TRADE ABOUT US FAQ ",
+        "6 © Retro Game Collector Basket No products in the basket. Return to shop All Nintend"
+      ],
+      "routes": []
+    },
+    {
+      "shop": "retro",
+      "url": "https://tcg.ravensburgerplay.com/stores/cd186006-dcd5-463e-a18b-c00fba826da1",
+      "final": "https://tcg.ravensburgerplay.com/stores/cd186006-dcd5-463e-a18b-c00fba826da1",
+      "title": "Disney Lorcana Play Network",
+      "proof": [
+        "Collector Store Information 233 Brusselbaan, Hekelgem, Vlaams Gewest, 1790, BE +32456"
+      ],
+      "routes": []
+    },
+    {
+      "shop": "magic",
+      "url": "https://shop.magicvortex.be/service/about/",
+      "final": "https://shop.magicvortex.be/service/about/",
+      "title": "About Us - MagicVortex",
+      "proof": [],
+      "routes": [
+        "https://shop.magicvortex.be/service/payment-methods/",
+        "https://shop.magicvortex.be/service/shipping-returns/"
+      ]
+    },
+    {
+      "shop": "magic",
+      "url": "https://shop.magicvortex.be/service/general-terms-conditions/",
+      "final": "https://shop.magicvortex.be/service/general-terms-conditions/",
+      "title": "Algemene voorwaarden - MagicVortex",
+      "proof": [
+        "erkoper Hajek GCV (MagicVortex) Molenstraat 26 3600 Genk [email protected] 0469445088",
+        "rden Visa, MasterCard, Maestro, Bancontact, overschrijving, Paypal, iDEAL. Indien de",
+        "ro, Bancontact, overschrijving, Paypal, iDEAL. Indien de uitgever van je kaart w",
+        "ontact, overschrijving, Paypal, iDEAL. Indien de uitgever van je kaart weigert ",
+        "mail protected] of MagicVortex, Molenstraat 26, 3600 Genk MODELFORMULIER VOOR HERROEP",
+        " herroepen) - Aan: MagicVortex, Molenstraat 26, 3600 Genk - Ik/Wij (*) deel/delen (*)",
+        "rden Visa, MasterCard, Maestro, Bancontact, overschrijving, Paypal, iDEAL of betalin",
+        "ro, Bancontact, overschrijving, Paypal, iDEAL of betaling bij afhaling. Om een v",
+        "ontact, overschrijving, Paypal, iDEAL of betaling bij afhaling. Om een veilige "
+      ],
+      "routes": [
+        "https://shop.magicvortex.be/service/payment-methods/",
+        "https://shop.magicvortex.be/service/shipping-returns/"
+      ]
+    },
+    {
+      "shop": "magic",
+      "url": "https://shop.magicvortex.be/service/shipping-returns/",
+      "final": "https://shop.magicvortex.be/service/shipping-returns/",
+      "title": "Verzenden & retourneren - MagicVortex",
+      "proof": [],
+      "routes": [
+        "https://shop.magicvortex.be/service/payment-methods/",
+        "https://shop.magicvortex.be/service/shipping-returns/"
+      ]
+    },
+    {
+      "shop": "magic",
+      "url": "https://shop.magicvortex.be/trading-card-games/lorcana/",
+      "final": "https://shop.magicvortex.be/trading-card-games/lorcana/",
+      "title": "Disney Lorcana Kaarten Kopen | MagicVortex - MagicVortex",
+      "proof": [],
+      "routes": [
+        "https://shop.magicvortex.be/service/payment-methods/",
+        "https://shop.magicvortex.be/service/shipping-returns/"
+      ]
+    },
+    {
+      "shop": "magic",
+      "url": "https://shop.magicvortex.be/search/Into+the+Inkdark/",
+      "final": "https://shop.magicvortex.be/search/Into+the+Inkdark/",
+      "title": "Zoekresultaten voor Into the Inkdark - MagicVortex",
+      "proof": [
+        "Zoekresultaten voor Into the Inkdark - MagicVortex Free shipping in Belgium fr",
+        "met: Home / Zoekresultaten voor Into the Inkdark Zoekresultaten voor Into the Inkdark Filt",
+        "the Inkdark Zoekresultaten voor Into the Inkdark Filters weergeven Filters Paneel sluiten ",
+        "nd Rasterweergave Lijstweergave Geen producten gevonden! Boardgames Books Collectibles D"
+      ],
+      "routes": [
+        "https://shop.magicvortex.be/service/payment-methods/",
+        "https://shop.magicvortex.be/service/shipping-returns/"
+      ]
+    },
+    {
+      "shop": "magic",
+      "url": "https://tcg.ravensburgerplay.com/stores/a8c2676d-7da2-4202-940e-59d56ab2f6e9",
+      "final": "https://tcg.ravensburgerplay.com/stores/a8c2676d-7da2-4202-940e-59d56ab2f6e9",
+      "title": "Disney Lorcana Play Network",
+      "proof": [
+        "agicvortex Store Information 26 Molenstraat, Bret, Vlaams Gewest, 3600, BE +324854844"
+      ],
+      "routes": []
+    }
+  ],
+  "shop_policies": [
+    {
+      "id": 248,
+      "shop": "Retro Game Collector",
+      "url": "https://retrogamecollector.be/faq/",
+      "dutch_shipping_policy": true,
+      "nl_shipping_eur_up_to_5kg": 9,
+      "ideal_listed": true,
+      "wero_verified": false,
+      "exact_product_found": false
+    },
+    {
+      "id": 249,
+      "shop": "MagicVortex",
+      "url": "https://shop.magicvortex.be/service/general-terms-conditions/",
+      "dutch_shipping_policy": true,
+      "delivery_basis": "Merchant states worldwide shipping",
+      "ideal_listed": true,
+      "wero_verified": false,
+      "nl_rate_verified": false,
+      "exact_product_found": false
+    }
+  ],
+  "ci": {
+    "run": 46367263913,
+    "jobs_passed": 6,
+    "offline_tests": 102,
+    "snapshot_byte_comparison": "passed"
+  },
+  "browser_observations": [
+    {
+      "id": 7,
+      "requested_url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+      "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+      "http_status": "binnenkort",
+      "browser_observed": true,
+      "status": "binnenkort",
+      "active_order_button": false
+    },
+    {
+      "id": 55,
+      "requested_url": "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1",
+      "url": "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1",
+      "http_status": "uitverkocht",
+      "browser_observed": true,
+      "status": "uitverkocht",
+      "active_order_button": false
+    },
+    {
+      "id": 8,
+      "requested_url": "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/",
+      "url": "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/#description",
+      "http_status": "binnenkort",
+      "browser_observed": true,
+      "status": "binnenkort",
+      "active_order_button": false
+    },
+    {
+      "id": 9,
+      "requested_url": "https://cardcosmos.de/products/disney-lorcana-into-the-inkdark-collector-booster-box-englisch",
+      "url": "https://cardcosmos.de/products/disney-lorcana-into-the-inkdark-collector-booster-box-englisch",
+      "http_status": "binnenkort",
+      "browser_observed": true,
+      "status": "binnenkort",
+      "active_order_button": false
+    },
+    {
+      "id": 168,
+      "requested_url": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng",
+      "url": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng",
+      "http_status": "uitverkocht",
+      "browser_observed": true,
+      "status": "uitverkocht",
+      "active_order_button": false
+    },
+    {
+      "id": 173,
+      "requested_url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+      "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+      "http_status": "technische_fout",
+      "browser_observed": false,
+      "status": "technische_fout",
+      "active_order_button": null
+    }
+  ]
+}

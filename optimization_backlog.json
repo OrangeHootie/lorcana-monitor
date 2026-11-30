@@ -1,5 +1,5 @@
 {
-  "version": 68,
+  "version": 69,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -636,7 +636,7 @@
       "title": "Verify remaining webshop and shipping evidence",
       "priority": "P0",
       "status": "in_progress",
-      "progress": "All six known exact product pages were observed via HTTP. None showed an order signal. Live item-level Dutch shipping and payment remain pending."
+      "progress": "Verified public first-party NL delivery and iDEAL policies for Retro Game Collector and MagicVortex. Exact set searches did not show an eligible product; checkout-specific availability, shipping and payment remain unresolved."
     },
     {
       "id": "QA-16",
@@ -680,13 +680,6 @@
         ],
         "scope": "Listing only; held results and allocation unknown"
       }
-    },
-    {
-      "id": "DB-12",
-      "priority": "P0",
-      "title": "Admit verified candidate webshops without duplicate venue IDs",
-      "status": "open",
-      "acceptance": "Review and, when supported by first-party evidence, add Retro Game Collector and MagicVortex as monitorable Belgian storefronts, retain old IDs and existing P0 priorities, and document NL delivery, payment and exact product evidence."
     }
   ],
   "completed": [
@@ -1277,10 +1270,21 @@
       "commit": "4571bd05feccd7cbbc1c73991d8ef0736e069ba8",
       "evidence_path": "runs/2026-11-30-batch-012-coverage.json",
       "progress": "Verified candidates through prerelease calendar, publisher event links and merchant pages. Retro Game Collector and MagicVortex have first-party Lorcana storefronts. Pawntheon remains unverified for online sales; Welpie Toys alias already maps to an existing domain."
+    },
+    {
+      "id": "DB-12",
+      "priority": "P0",
+      "title": "Admit verified candidate webshops without duplicate venue IDs",
+      "status": "completed",
+      "acceptance": "Review and, when supported by first-party evidence, add Retro Game Collector and MagicVortex as monitorable Belgian storefronts, retain old IDs and existing P0 priorities, and document NL delivery, payment and exact product evidence.",
+      "batch": "013",
+      "commit": "2300b5b9117a8da3e44865c960f5083187ab3878",
+      "evidence_path": "runs/2026-11-30-batch-013-coverage.json",
+      "progress": "Admitted Retro Game Collector (248) and MagicVortex (249) with distinct venue and merchant identities. Existing 220 rows and 59 P0 priorities preserved. First-party general NL delivery and iDEAL policies verified for both; SKU-level checkout remains pending."
     }
   ],
   "next_batch": [
-    "DB-12",
+    "DB-01",
     "DB-09"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
@@ -5426,7 +5430,7 @@
     },
     {
       "batch": "013",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "DB-12",
         "DB-09"
@@ -5435,6 +5439,60 @@
       "acceptance": [
         "DB-12: Reuse or add stable shop IDs only after confirmable identity, prevent merchant/venue duplicates and keep existing P0 coverage.",
         "DB-09: Check published NL shipping and payment, exact box and read-only CI; leave product-level checkout pending when unproven."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "commits": [
+        "2300b5b9117a8da3e44865c960f5083187ab3878"
+      ],
+      "closed_action_ids": [
+        "DB-12"
+      ],
+      "added_action_ids": [],
+      "coverage": {
+        "unique_domains_attempted": 8,
+        "unique_domains_reached": 8,
+        "exact_verified": 6,
+        "confirmed_orderable": 0,
+        "new_primary_shops": 2,
+        "evidence_path": "runs/2026-11-30-batch-013-coverage.json",
+        "exact_products_found_at_new_shops": 0
+      },
+      "backlog": {
+        "open": 108,
+        "completed_total": 52,
+        "completed_this_batch": 1,
+        "added_this_batch": 0
+      },
+      "database": {
+        "rows": 222,
+        "primary_ids": 221,
+        "p0_ids": 59,
+        "added_records": [
+          248,
+          249
+        ],
+        "missing_domains": 18,
+        "sha256": "969bfc18887d855976449c97ea32bd881d887618b90881e6e23be5aad11bd834"
+      },
+      "ci": {
+        "run": 46367263913,
+        "jobs_passed": 6,
+        "offline_tests": 102,
+        "snapshot_byte_comparison": "passed"
+      }
+    },
+    {
+      "batch": "014",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DB-01",
+        "DB-09"
+      ],
+      "planned": "Verify P0 retention and scan order after storefront expansion with a full unique-domain scan, then compare exact box and shipping findings to the last full baseline.",
+      "acceptance": [
+        "DB-01: Verify all 59 P0 IDs still exist and are prioritized in the normal scanner; compare unique P0 denominators after adding the two stores.",
+        "DB-09: Recheck the six known routes plus the two new shops, and publish verified changes only."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
