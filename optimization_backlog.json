@@ -1,5 +1,5 @@
 {
-  "version": 87,
+  "version": 88,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -519,14 +519,8 @@
       "priority": "P1",
       "title": "Audit existing functionality against backlog",
       "status": "in_progress",
-      "progress": "Batch 031 verified optional-service limits and partial report survival offline. Broader audit remains open.",
-      "evidence_path": "runs/2026-11-30-batch-031-coverage.json"
-    },
-    {
-      "id": "API-11",
-      "priority": "P0",
-      "title": "Measure Shopify and WooCommerce effectiveness",
-      "status": "open"
+      "progress": "Batch 032 compared the direct path with both platform routes, verified the cross-route guard and reviewed the archived merchant constraints. Broader audit remains open.",
+      "evidence_path": "runs/2026-11-30-batch-032-coverage.json"
     },
     {
       "id": "DB-07",
@@ -1347,10 +1341,19 @@
       "batch": "031",
       "evidence_path": "runs/2026-11-30-batch-031-coverage.json",
       "progress": "TinyFish search and fetch share a configured per-scan budget and a stop on authorization, quota or rate-limit errors. Fetch consumes one unit per submitted URL. Firecrawl search and scrape share an enforced budget and require the paid-fallback switch. Simulated failures left the primary result and incomplete results available in the combined report."
+    },
+    {
+      "id": "API-11",
+      "priority": "P0",
+      "title": "Measure Shopify and WooCommerce effectiveness",
+      "status": "completed",
+      "batch": "032",
+      "evidence_path": "runs/2026-11-30-batch-032-coverage.json",
+      "progress": "Bounded offline comparison found zero exact offers from two direct homepages and one additional exact product route per platform. Both candidates remained unconfirmed for checkout. Zero false positive signals in five negative cases. Fixed cross-route stock evidence and oversize, waitlist and known regular-SKU guards. Archived merchant examples document Shopify unavailability and a WooCommerce feed HTTP 403; no live performance or coverage extrapolation."
     }
   ],
   "next_batch": [
-    "API-11",
+    "API-09",
     "QA-07"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
@@ -6569,7 +6572,7 @@
     },
     {
       "batch": "032",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "API-11",
         "QA-07"
@@ -6579,6 +6582,88 @@
         "Use the same exact-product identity and orderability gates for each path. Distinguish route discovery from stock and checkout confirmation.",
         "Report counts of additional supported routes and false positives. Label simulated timings separately from live performance.",
         "Close API-11 only if supported by the selected coverage. Run regression CI if operational code or data changes."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "closed_action_ids": [
+        "API-11"
+      ],
+      "implemented_action_ids": [
+        "API-11"
+      ],
+      "added_action_ids": [],
+      "verification": {
+        "ci": "success",
+        "validation": "verified",
+        "code_commit": "f79868a0967c613295aa3dac23d5ee6861b5d1df",
+        "github_run_id": 46468576717,
+        "github_run_attempt": 1,
+        "jobs": [
+          {
+            "id": 142023904774,
+            "name": "changes",
+            "conclusion": "success"
+          },
+          {
+            "id": 142023984004,
+            "name": "offline-tests",
+            "conclusion": "success"
+          },
+          {
+            "id": 142023984041,
+            "name": "live-browser-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142023984095,
+            "name": "comparator-live-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142023984106,
+            "name": "p2-offline",
+            "conclusion": "success"
+          },
+          {
+            "id": 142023984221,
+            "name": "p2-live-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142023984436,
+            "name": "comparator-browser-readonly",
+            "conclusion": "success"
+          }
+        ],
+        "local_tests": 116,
+        "ci_unit_tests": 116,
+        "full_product_scan": "not_run"
+      },
+      "backlog": {
+        "open": 94,
+        "completed_total": 68,
+        "completed_this_batch": 1,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-11-30-batch-032-coverage.json",
+        "additional_exact_fixture_routes": 2,
+        "negative_fixture_cases": 5,
+        "false_positive_signals": 0
+      }
+    },
+    {
+      "batch": "033",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "API-09",
+        "QA-07"
+      ],
+      "planned": "Audit how variant-specific language, pack count and availability are kept together across supported evidence paths.",
+      "acceptance": [
+        "Use an offline mixed-variant fixture where the German product is available and the English 12-pack is unavailable, plus distinct variants with conflicting signals.",
+        "Verify the normal report never assigns another variant's stock indication to the target. Preserve an explicitly verified English candidate at the proper evidence level.",
+        "Close API-09 only if the result supports it. Run CI when operational code or data changes."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
