@@ -1,5 +1,5 @@
 {
-  "version": 96,
+  "version": 97,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -213,12 +213,6 @@
       "status": "open"
     },
     {
-      "id": "API-03",
-      "priority": "P0",
-      "title": "XML sitemaps",
-      "status": "open"
-    },
-    {
       "id": "API-04",
       "priority": "P0",
       "title": "RSS Atom",
@@ -234,12 +228,6 @@
       "id": "API-06",
       "priority": "P0",
       "title": "Public newsletter archives",
-      "status": "open"
-    },
-    {
-      "id": "API-07",
-      "priority": "P0",
-      "title": "JSON-LD stock",
       "status": "open"
     },
     {
@@ -1377,11 +1365,29 @@
       "batch": "040",
       "evidence_path": "runs/2026-11-30-batch-040-coverage.json",
       "progress": "Store API reaches the exact English 12-pack through inspect_store in offline fixtures; waitlist, backorder, unrelated SKU, 24-pack and variable parent do not qualify. Archived TCGStore access was blocked."
+    },
+    {
+      "id": "API-03",
+      "priority": "P0",
+      "title": "XML sitemaps",
+      "status": "completed",
+      "batch": "041",
+      "evidence_path": "runs/2026-11-30-batch-041-coverage.json",
+      "progress": "Feed-to-scan fixture followed a same-domain nested XML product sitemap, skipped an external URL and rejected the same-domain 24-pack before accepting the English 12-pack route. Existing tests also verify URL safety and sitemap request budget."
+    },
+    {
+      "id": "API-07",
+      "priority": "P0",
+      "title": "JSON-LD stock",
+      "status": "completed",
+      "batch": "041",
+      "evidence_path": "runs/2026-11-30-batch-041-coverage.json",
+      "progress": "Exact English 12-pack JSON-LD remained provisional. German stock, single boosters, regular packs, generic offers in mixed inventory, pickup-only availability and conflicting English signals retained their tested restrictions through combined reporting."
     }
   ],
   "next_batch": [
-    "API-03",
-    "API-07"
+    "API-04",
+    "API-05"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -7101,7 +7107,7 @@
     },
     {
       "batch": "041",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "API-03",
         "API-07"
@@ -7109,6 +7115,43 @@
       "planned": "Verify XML sitemap product discovery and JSON-LD stock parsing through the scanner.",
       "acceptance": [
         "Prove sitemap discovery for the exact English 12-pack and rejection or downgrade of unrelated routes. Verify JSON-LD language, pack-size and availability attribution with conflicting or missing evidence. Fix reproducible gaps and run CI if code changes."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "closed_action_ids": [
+        "API-03",
+        "API-07"
+      ],
+      "implemented_action_ids": [],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "not_required_archive_only",
+        "code_commit": "70f76ac8a4b0c3f1bc10e5144d50e06493d31ccb",
+        "local_tests": 6,
+        "offline_scenarios": 1,
+        "full_product_scan": "not_run"
+      },
+      "backlog": {
+        "open": 85,
+        "completed_total": 77,
+        "completed_this_batch": 2,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-11-30-batch-041-coverage.json"
+      }
+    },
+    {
+      "batch": "042",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "API-04",
+        "API-05"
+      ],
+      "planned": "Verify RSS/Atom and shop-news coverage for relevant preorder announcements.",
+      "acceptance": [
+        "Identify supported public feed and shop-news entry points, test exact-product signal classification and separate announcement evidence from direct stock. Fix a reproducible gap where feasible and run CI for scanner changes."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
