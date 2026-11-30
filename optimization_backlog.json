@@ -1,5 +1,5 @@
 {
-  "version": 98,
+  "version": 99,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -216,13 +216,9 @@
       "id": "API-06",
       "priority": "P0",
       "title": "Public newsletter archives",
-      "status": "open"
-    },
-    {
-      "id": "API-08",
-      "priority": "P0",
-      "title": "New product pages",
-      "status": "open"
+      "status": "in_progress",
+      "evidence_path": "runs/2026-11-30-batch-043-coverage.json",
+      "progress": "Bounded public search and source read did not verify a merchant newsletter archive. CardCosmos and Spellenrijk describe mailbox newsletters and signup; The Great Illuminary publishes a public preorder update. No subscription or archive registration."
     },
     {
       "id": "API-10",
@@ -1389,11 +1385,20 @@
       "batch": "042",
       "evidence_path": "runs/2026-11-30-batch-042-coverage.json",
       "progress": "Configured CardCosmos news page reached via a read-only request; exact-product fixture and same-site product-route handling verified. No stock promotion."
+    },
+    {
+      "id": "API-08",
+      "priority": "P0",
+      "title": "New product pages",
+      "status": "completed",
+      "batch": "043",
+      "evidence_path": "runs/2026-11-30-batch-043-coverage.json",
+      "progress": "Fixed a reproduced route selection defect where a news article whose slug looked like the target product could become the direct scan URL. The regression proves that only the same-site product link is attached, repeat attachment is a no-op, and the final report follows the directly read offer: sold out or provisional."
     }
   ],
   "next_batch": [
-    "API-06",
-    "API-08"
+    "API-10",
+    "MSG-01"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -7229,7 +7234,7 @@
     },
     {
       "batch": "043",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "API-06",
         "API-08"
@@ -7237,6 +7242,83 @@
       "planned": "Verify public newsletter archives and the path from a new product announcement to a direct product-page check.",
       "acceptance": [
         "Identify verifiable public merchant archives without subscribing. Use fixtures to prove newly discovered exact-product routes reach the scanner and keep announcement evidence separate. Close only independently proven actions."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "closed_action_ids": [
+        "API-08"
+      ],
+      "implemented_action_ids": [
+        "API-08"
+      ],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "success",
+        "code_commit": "bcf6a0f197168addb37926a53f0e51204d9fea58",
+        "github_run_id": 46491926118,
+        "github_run_attempt": 1,
+        "jobs": [
+          {
+            "id": 142106493883,
+            "name": "changes",
+            "conclusion": "success"
+          },
+          {
+            "id": 142106585806,
+            "name": "live-browser-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142106585853,
+            "name": "p2-offline",
+            "conclusion": "success"
+          },
+          {
+            "id": 142106585889,
+            "name": "offline-tests",
+            "conclusion": "success"
+          },
+          {
+            "id": 142106585920,
+            "name": "comparator-browser-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142106585943,
+            "name": "p2-live-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142106586045,
+            "name": "comparator-live-readonly",
+            "conclusion": "success"
+          }
+        ],
+        "local_tests": 11,
+        "ci_unit_tests": 125,
+        "full_product_scan": "not_run"
+      },
+      "backlog": {
+        "open": 82,
+        "completed_total": 80,
+        "completed_this_batch": 1,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-11-30-batch-043-coverage.json"
+      }
+    },
+    {
+      "batch": "044",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "API-10",
+        "MSG-01"
+      ],
+      "planned": "Verify additional free public product API coverage and early-warning evidence in the development report.",
+      "acceptance": [
+        "Identify verifiable read-only product endpoints and test exact English 12-pack handling. Verify early discovery is exposed for follow-up without claiming checkout. Close only independently proven actions, and run CI for scanner changes."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
