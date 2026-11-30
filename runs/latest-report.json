@@ -6253,17 +6253,17 @@
   "bereikdekking": 0.6792,
   "version_sync": {
     "schema_version": 1,
-    "latest_completed_batch": "030",
-    "latest_validated_batch": "030",
+    "latest_completed_batch": "031",
+    "latest_validated_batch": "031",
     "latest_released_batch": null,
     "scanner_commit": "85a278f1b87519cd9c0a02e98890c8bdd795b6aa",
     "database_sha256": "4fb078325ced004414374c468c25bb5da8a54bead5a9a850ff9d937b0df05853",
     "configuration_version": "9892c3701cb19edd9871a662b96983e9d45715afa6a78bb75224b270f8ec7dd9",
     "ci": {
       "latest_batch_status": "success",
-      "last_successful_batch": "030",
-      "last_successful_run_id": 46465308470,
-      "last_successful_commit": "782ea5c586497f35d7bee3e50b632a7c33a0b3aa"
+      "last_successful_batch": "031",
+      "last_successful_run_id": 46466544255,
+      "last_successful_commit": "175f158729df0d4bd9054745d7ab23033fe09496"
     },
     "operational_optimizations": [],
     "not_operational_optimizations": [
@@ -6272,6 +6272,7 @@
       "QA-16",
       "QA-SHARED-WEBSHOP-VERCEL",
       "SCAN-05",
+      "SCAN-06",
       "VERSION-01"
     ],
     "sync_status": "current"
