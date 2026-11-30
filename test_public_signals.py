@@ -64,3 +64,45 @@ class PublicSignalsTests(unittest.TestCase):
 
         with self.assertRaises(ValueError):
             feed_entries('<!DOCTYPE rss><rss/>'.encode("utf-16"))
+
+    def test_news_product_link_is_checked_before_stock_is_reported(self):
+        import json
+        from unittest.mock import patch
+
+        import monitor
+        from combine_report import merge
+
+        base = "https://example.org"
+        news = base + "/blogs/news/into-the-inkdark-collector-booster-box"
+        product = base + "/products/into-the-inkdark-collector-booster-box"
+        external = "https://elsewhere.org/products/into-the-inkdark-collector-booster-box"
+        title = "Into the Inkdark Collector Booster Box - English"
+        article = monitor.ShopPage()
+        article.feed(f'<h1>{title}</h1><p>12 Collector Boosters English. Preorder tomorrow.</p>'
+                     f'<a href="{external}">External</a><a href="{product}">Product</a>')
+        config = {"sources": [{"url": news, "type": "shop_news"}]}
+        with (
+            patch.object(monitor.Path, "read_text", return_value=json.dumps(config)),
+            patch.object(monitor, "read_page", return_value=(news, article)),
+        ):
+            discovery = monitor.scan_discovery_sources()
+        self.assertEqual(discovery[0]["kandidaat_urls"], [product])
+        store = dict(id=1, winkel="Fixture", land="NL", domein="example.org", url=base + "/", fallback=[])
+        self.assertEqual(monitor.attach_discovered_routes([store], discovery), 1)
+        self.assertEqual((store["url"], store["fallback"]), (product, [base + "/"]))
+        self.assertEqual(monitor.attach_discovered_routes([store], discovery), 0)
+
+        for availability, status in (("OutOfStock", "uitverkocht"), ("InStock", "kans_onvolledig")):
+            with self.subTest(availability=availability):
+                page = monitor.ShopPage()
+                page.feed(f"<title>{title}</title><p>12 Collector Boosters English</p>")
+                page.structured = [{"@type": "Product", "name": title, "offers": {"availability": availability}}]
+                with patch.object(monitor, "read_page", return_value=(product, page)) as read:
+                    row = monitor.finalize_scan_evidence(monitor.inspect_store(store), store)
+                read.assert_called_once_with(product)
+                candidates = [row.copy()] if row["status"].startswith("kans_") else []
+                report = merge(dict(winkels=[row], totaal=1, direct_geprobeerd=1,
+                                    kansen_nader_verifieren=candidates), {}, "offline")
+                self.assertEqual(report["winkels"][0]["status"], status)
+                self.assertEqual(len(report["kansen_nader_verifieren"]), int(availability == "InStock"))
+                self.assertFalse(row.get("verzending_nederland_bevestigd"))

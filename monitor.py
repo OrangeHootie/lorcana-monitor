@@ -1273,7 +1273,14 @@ def follow_comparator_leads(stores, discovery, diagnostics=None, rendered_links=
 
 def attach_discovered_routes(stores, discovery):
     """Only attach same-domain product leads; never treat discovery as stock proof."""
-    urls = list(dict.fromkeys(u for r in discovery for u in [r.get("url",""), *r.get("kandidaat_urls", [])] if candidate_route(u)))
+    urls = {}
+    for result in discovery:
+        leads = result.get("kandidaat_urls", [])
+        if "aankondigingen" not in result:
+            leads = [result.get("url", ""), *leads]
+        for url in leads:
+            if candidate_route(url):
+                urls[url] = None
     count = 0
     for store in stores:
         known = store.get("domein")
