@@ -1,0 +1,301 @@
+{
+  "batch": "072",
+  "date": "2026-11-30",
+  "scope": [
+    "OP-04"
+  ],
+  "product_set": "Hyperia City",
+  "set_number": 14,
+  "country": "NL",
+  "directory_source": "https://lorcanaspelen.nl/rph-events?type=championships",
+  "directory_candidates": 38,
+  "verified_announcements": [
+    {
+      "name": "Poke-Maat",
+      "database_id": 149,
+      "event_id": "1257867",
+      "event_starts_local": "2027-01-02T10:00:00+01:00",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/1257867"
+    },
+    {
+      "name": "SpelSpul",
+      "database_id": 47,
+      "event_id": "1226917",
+      "event_starts_local": "2027-01-02T10:30:00+01:00",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/1226917"
+    },
+    {
+      "name": "Halte 13",
+      "database_id": 37,
+      "event_id": "1234003",
+      "event_starts_local": "2027-01-02T11:00:00+01:00",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/1234003"
+    },
+    {
+      "name": "GameForce",
+      "database_id": 2,
+      "event_id": "1207610",
+      "event_starts_local": "2027-01-02T12:30:00+01:00",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/1207610"
+    },
+    {
+      "name": "De Spellentoren",
+      "database_id": 31,
+      "event_id": "1015579",
+      "event_starts_local": "2027-01-03T13:00:00+01:00",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/1015579"
+    },
+    {
+      "name": "Speldorado",
+      "database_id": 90,
+      "event_id": "1008155",
+      "event_starts_local": "2027-01-09T10:00:00+01:00",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/1008155"
+    },
+    {
+      "name": "Bumblebeez",
+      "database_id": 21,
+      "event_id": "1233869",
+      "event_starts_local": "2027-01-09T10:00:00+01:00",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/1233869"
+    },
+    {
+      "name": "Dracoon",
+      "database_id": 34,
+      "event_id": "1269714",
+      "event_starts_local": "2027-01-09T10:00:00+01:00",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/1269714"
+    },
+    {
+      "name": "De Schildknaap",
+      "database_id": 29,
+      "event_id": "1235559",
+      "event_starts_local": "2027-01-09T11:00:00+01:00",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/1235559"
+    },
+    {
+      "name": "Kai of Cards",
+      "database_id": 41,
+      "event_id": "1259448",
+      "event_starts_local": "2027-01-09T11:00:00+01:00",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/1259448"
+    },
+    {
+      "name": "Spellekijn",
+      "database_id": 44,
+      "event_id": "1264923",
+      "event_starts_local": "2027-01-09T11:00:00+01:00",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/1264923"
+    },
+    {
+      "name": "Orks & Dorks",
+      "database_id": 145,
+      "event_id": "1233980",
+      "event_starts_local": "2027-01-09T12:00:00+01:00",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/1233980"
+    },
+    {
+      "name": "Side7",
+      "database_id": 154,
+      "event_id": "1116638",
+      "event_starts_local": "2027-01-09T12:30:00+01:00",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/1116638"
+    },
+    {
+      "name": "Spellcast",
+      "database_id": 43,
+      "event_id": "1221488",
+      "event_starts_local": "2027-01-09T19:00:00+01:00",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/1221488"
+    },
+    {
+      "name": "Paradisecards TCG",
+      "database_id": 147,
+      "event_id": "1044861",
+      "event_starts_local": "2027-01-10T10:00:00+01:00",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/1044861"
+    },
+    {
+      "name": "Welpie Toys",
+      "database_id": 165,
+      "event_id": "1116287",
+      "event_starts_local": "2027-01-10T10:00:00+01:00",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/1116287"
+    },
+    {
+      "name": "PlayOurGames",
+      "database_id": 148,
+      "event_id": "1242820",
+      "event_starts_local": "2027-01-10T10:00:00+01:00",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/1242820"
+    },
+    {
+      "name": "Het Beeldverhaal",
+      "database_id": 38,
+      "event_id": "1235903",
+      "event_starts_local": "2027-01-10T10:30:00+01:00",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/1235903"
+    },
+    {
+      "name": "TCGFamily",
+      "database_id": 50,
+      "event_id": "1063706",
+      "event_starts_local": "2027-01-10T20:00:00+01:00",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/1063706"
+    },
+    {
+      "name": "De Fantasievaarder",
+      "database_id": 28,
+      "event_id": "1228304",
+      "event_starts_local": "2027-01-16T10:00:00+01:00",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/1228304"
+    },
+    {
+      "name": "De Spellenhoorn",
+      "database_id": 30,
+      "event_id": "1196993",
+      "event_starts_local": "2027-01-16T10:30:00+01:00",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/1196993"
+    },
+    {
+      "name": "De Dobbelsteen",
+      "database_id": 26,
+      "event_id": "1235941",
+      "event_starts_local": "2027-01-16T10:30:00+01:00",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/1235941"
+    },
+    {
+      "name": "4 Your Games",
+      "database_id": 14,
+      "event_id": "1286695",
+      "event_starts_local": "2027-01-16T10:30:00+01:00",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/1286695"
+    },
+    {
+      "name": "Animerch",
+      "database_id": 16,
+      "event_id": "1279675",
+      "event_starts_local": "2027-01-16T12:00:00+01:00",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/1279675"
+    },
+    {
+      "name": "ShibeTCG",
+      "database_id": 153,
+      "event_id": "1033980",
+      "event_starts_local": "2027-01-17T10:00:00+01:00",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/1033980"
+    },
+    {
+      "name": "De Zilveren Vos",
+      "database_id": 32,
+      "event_id": "1235702",
+      "event_starts_local": "2027-01-17T10:30:00+01:00",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/1235702"
+    },
+    {
+      "name": "Spellenwinkel Delft",
+      "database_id": 46,
+      "event_id": "1270105",
+      "event_starts_local": "2027-01-17T10:30:00+01:00",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/1270105"
+    },
+    {
+      "name": "Valhalla Boardgames",
+      "database_id": 163,
+      "event_id": "1278035",
+      "event_starts_local": "2027-01-23T10:30:00+01:00",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/1278035"
+    },
+    {
+      "name": "DaansShop",
+      "database_id": 24,
+      "event_id": "1260495",
+      "event_starts_local": "2027-01-24T11:00:00+01:00",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/1260495"
+    },
+    {
+      "name": "Koning Bordspel",
+      "database_id": 140,
+      "event_id": "1283998",
+      "event_starts_local": "2027-01-24T11:00:00+01:00",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/1283998"
+    },
+    {
+      "name": "Magus Games",
+      "database_id": 141,
+      "event_id": "1116285",
+      "event_starts_local": "2027-01-24T12:30:00+01:00",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/1116285"
+    }
+  ],
+  "pending": [
+    {
+      "event_id": "1246144",
+      "organizer": "The Happy Halfling",
+      "directory_event_date": "2027-01-02",
+      "issue": "direct_page_unavailable",
+      "url": "https://tcg.ravensburgerplay.com/events/1246144"
+    },
+    {
+      "event_id": "1116300",
+      "organizer": "Welpie Toys 1",
+      "directory_event_date": "2027-01-10",
+      "issue": "direct_page_unavailable_and_branch_unverified",
+      "url": "https://tcg.ravensburgerplay.com/events/1116300"
+    },
+    {
+      "event_id": "1044888",
+      "organizer": "Purperen Draak",
+      "directory_event_date": "2027-01-16",
+      "issue": "directory_date_conflicts_with_official_snapshot_2027-01-09",
+      "url": "https://tcg.ravensburgerplay.com/events/1044888"
+    },
+    {
+      "event_id": "1264119",
+      "organizer": "Comicasa",
+      "directory_event_date": "2027-01-17",
+      "issue": "direct_page_unavailable",
+      "url": "https://tcg.ravensburgerplay.com/events/1264119"
+    },
+    {
+      "event_id": "1221728",
+      "organizer": "Friends & Foes",
+      "directory_event_date": "2027-01-23",
+      "issue": "direct_page_unavailable",
+      "url": "https://tcg.ravensburgerplay.com/events/1221728"
+    },
+    {
+      "event_id": "1259267",
+      "organizer": "It’s all Fun and Games",
+      "directory_event_date": "2027-01-23",
+      "issue": "direct_page_unavailable",
+      "url": "https://tcg.ravensburgerplay.com/events/1259267"
+    },
+    {
+      "event_id": "993482",
+      "organizer": "Games & Greetings",
+      "directory_event_date": "2027-01-24",
+      "issue": "direct_page_unavailable",
+      "url": "https://tcg.ravensburgerplay.com/events/993482"
+    }
+  ],
+  "held_in_batch": 0,
+  "verification": {
+    "validation": "verified",
+    "ci": "not_observed",
+    "code_commit": "943670303b521ed6313ccb00dc475e25302658e8",
+    "local_tests_passed": 112,
+    "scanner_stores": 235,
+    "p0_stores": 59,
+    "unresolved_match_records": 0,
+    "standalone_announced_weights": {
+      "5": 31
+    }
+  },
+  "backlog": {
+    "open": 63,
+    "completed_total": 102,
+    "completed_this_batch": 0,
+    "added_this_batch": 0
+  }
+}
