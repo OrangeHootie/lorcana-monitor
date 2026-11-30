@@ -1,5 +1,5 @@
 {
-  "version": 80,
+  "version": 81,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -352,12 +352,6 @@
       "status": "open"
     },
     {
-      "id": "SCAN-04",
-      "priority": "P0",
-      "title": "Parallel checks",
-      "status": "open"
-    },
-    {
       "id": "SCAN-05",
       "priority": "P0",
       "title": "Content changes",
@@ -536,8 +530,8 @@
       "priority": "P1",
       "title": "Audit existing functionality against backlog",
       "status": "in_progress",
-      "progress": "Batch 024 verified Organized Play scoring plus curated P0 and P2 ordering end to end, and closed SCAN-07 and SCAN-08. Broader audit remains open.",
-      "evidence_path": "runs/2026-11-30-batch-024-coverage.json"
+      "progress": "Batch 025 verified scanner parallelism, partial reports, and version-metadata synchronization. Broader audit remains open.",
+      "evidence_path": "runs/2026-11-30-batch-025-coverage.json"
     },
     {
       "id": "API-11",
@@ -620,6 +614,15 @@
         ],
         "scope": "Listing only; held results and allocation unknown"
       }
+    },
+    {
+      "id": "VERSION-01",
+      "priority": "P0",
+      "status": "in_progress",
+      "permanent": true,
+      "title": "Synchronize batch versions with the hourly preorder report",
+      "progress": "Existing development CI updates version_sync in runs/latest-report.json on backlog pushes. The hourly report generator uses the same producer after an authorized release. Only a matching CI-validated commit with an explicit main release record and matching production scan ancestry can count as operational. Current implementation is on the development branch.",
+      "evidence_path": "runs/2026-11-30-batch-025-coverage.json"
     }
   ],
   "completed": [
@@ -1322,10 +1325,19 @@
       "batch": "024",
       "evidence_path": "runs/2026-11-30-batch-024-coverage.json",
       "progress": "Confirmed via monitor.main with a real thread pool and simulated reads that all 56 P0-bearing groups (59 curated P0 stores) are submitted before the other 157 groups. The P2 record retains its separate read-only path."
+    },
+    {
+      "id": "SCAN-04",
+      "priority": "P0",
+      "title": "Parallel checks",
+      "status": "completed",
+      "batch": "025",
+      "evidence_path": "runs/2026-11-30-batch-025-coverage.json",
+      "progress": "Existing platform API and sitemap concurrency tests passed. The normal scanner path runs two simultaneous merchant jobs in a synchronized fixture: one shared Outpost job reports three distinct IDs and the other raises an error without suppressing the partial report."
     }
   ],
   "next_batch": [
-    "SCAN-04",
+    "QA-12",
     "QA-07"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
@@ -6056,16 +6068,96 @@
     },
     {
       "batch": "025",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "SCAN-04",
-        "QA-07"
+        "QA-07",
+        "VERSION-01"
       ],
       "planned": "Verify existing scanner parallelism with bounded offline I/O fixtures, building on the batch 024 production entry-point audit.",
       "acceptance": [
         "Exercise concurrent webshop groups and independent API/sitemap reads through normal scanner entry points, with deterministic synchronization.",
         "Verify shared webshop groups issue one merchant job and useful reports survive a single job error. Close SCAN-04 only if demonstrated.",
         "Record the bounded audit under QA-07; run regression CI if operational code or data changes."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "closed_action_ids": [
+        "SCAN-04"
+      ],
+      "added_action_ids": [
+        "VERSION-01"
+      ],
+      "implemented_action_ids": [
+        "VERSION-01"
+      ],
+      "backlog": {
+        "open": 98,
+        "completed_total": 64,
+        "completed_this_batch": 1,
+        "added_this_batch": 1
+      },
+      "verification": {
+        "code_commit": "1e53f286df53294e29f59abbd887b6ae415e1b36",
+        "ci": "success",
+        "github_run_id": 46460631617,
+        "validation": "verified",
+        "jobs": [
+          {
+            "name": "changes",
+            "id": 141995557466,
+            "conclusion": "success"
+          },
+          {
+            "name": "p2-offline",
+            "id": 141995633824,
+            "conclusion": "success"
+          },
+          {
+            "name": "comparator-browser-readonly",
+            "id": 141995633834,
+            "conclusion": "success"
+          },
+          {
+            "name": "comparator-live-readonly",
+            "id": 141995633885,
+            "conclusion": "success"
+          },
+          {
+            "name": "p2-live-readonly",
+            "id": 141995633945,
+            "conclusion": "success"
+          },
+          {
+            "name": "offline-tests",
+            "id": 141995634000,
+            "conclusion": "success"
+          },
+          {
+            "name": "live-browser-readonly",
+            "id": 141995634153,
+            "conclusion": "success"
+          }
+        ],
+        "tests": 109,
+        "full_product_scan": "not_run",
+        "production_release": "not_authorized"
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-11-30-batch-025-coverage.json"
+      }
+    },
+    {
+      "batch": "026",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "QA-12",
+        "QA-07"
+      ],
+      "planned": "Audit conflicting official event claims through event ingestion, scoring and final report with offline fixtures.",
+      "acceptance": [
+        "Verify competing owners and contradictory held-event records are quarantined and never boost scheduling priority.",
+        "Keep a valid, unrelated event attached to its original venue. Close QA-12 if verified end to end."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
@@ -6077,6 +6169,7 @@
     "evidence": "Use targeted scans by default. Reserve full scans for a changed coverage denominator, suspected regression or requested baseline. Batch independent reads and store raw observations outside the chat; use concise summaries.",
     "verification": "Run CI when changes touch scanner code, workflows or operational data, or when explicitly requested. For archive-only changes verify the archived artifact and commit readback and cite earlier CI only for unchanged inputs if useful.",
     "checks": "Avoid duplicate code/connector/browser checks that answer the same question. Retry only material failures with a bounded targeted retry. Keep time-sensitive exact availability observations distinct from reused policy evidence.",
-    "reporting": "Report actual denominators, closed or added actions, exceptions and a single next-batch button. Keep hourly optimization paused."
+    "reporting": "Report actual denominators, closed or added actions, exceptions and a single next-batch button. Keep hourly optimization paused.",
+    "version_sync": "Record completed batch and exact verification metadata in batch_history. Use implemented_action_ids for code changes; audit-only closures are separate. Archive pushes refresh the development report automatically. The existing hourly workflow reads only backlog data from development. Production releases require explicit authorization and a batch plus implementation_commit entry in runs/operational-release.json on main. Do not create additional schedules or count unapproved changes as operational."
   }
 }
