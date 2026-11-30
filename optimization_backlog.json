@@ -1,5 +1,5 @@
 {
-  "version": 110,
+  "version": 111,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -209,18 +209,6 @@
       "progress": "Bounded public search and source read did not verify a merchant newsletter archive. CardCosmos and Spellenrijk describe mailbox newsletters and signup; The Great Illuminary publishes a public preorder update. No subscription or archive registration."
     },
     {
-      "id": "DISC-01",
-      "priority": "P0",
-      "title": "TCGSniper",
-      "status": "open"
-    },
-    {
-      "id": "DISC-02",
-      "priority": "P0",
-      "title": "RestockHero EN DE",
-      "status": "open"
-    },
-    {
       "id": "DISC-05",
       "priority": "P0",
       "title": "Lorcanaplayer route",
@@ -249,8 +237,8 @@
       "priority": "P0",
       "title": "Alternative routes",
       "status": "in_progress",
-      "progress": "Added verified CardCosmos alternate route. No matching route found on the inspected De Dondersteen, Comicasa, Stacks and TCGStore entry pages; additional stores remain open.",
-      "evidence_path": "runs/2026-11-30-batch-053-coverage.json"
+      "progress": "Verified and corrected HoloTableHub ID 171 from an unavailable host to the merchant's exact product URL. Generalized opaque redirect handling and other merchants remain outside this verified route.",
+      "evidence_path": "runs/2026-11-30-batch-055-coverage.json"
     },
     {
       "id": "SCAN-01",
@@ -1433,11 +1421,29 @@
       "batch": "054",
       "evidence_path": "runs/2026-11-30-batch-054-coverage.json",
       "progress": "Bounded indexed leads independently fetched on verified merchant domains. Exact, single-pack and misleading-slug results were separated. Current stock was derived from merchant evidence."
+    },
+    {
+      "id": "DISC-01",
+      "priority": "P0",
+      "title": "TCGSniper",
+      "status": "completed",
+      "batch": "055",
+      "evidence_path": "runs/2026-11-30-batch-055-coverage.json",
+      "progress": "Public source reached and verified as a product discovery signal. Named merchant availability is account-limited; public page supplies no attributable merchant link."
+    },
+    {
+      "id": "DISC-02",
+      "priority": "P0",
+      "title": "RestockHero EN DE",
+      "status": "completed",
+      "batch": "055",
+      "evidence_path": "runs/2026-11-30-batch-055-coverage.json",
+      "progress": "Both locales returned the same four indirect offers. Two German destinations manually verified as exact 12-pack pages; stock taken from merchant evidence. HoloTableHub’s verified route replaced the unusable domain."
     }
   ],
   "next_batch": [
-    "DISC-01",
-    "DISC-02"
+    "DISC-05",
+    "DISC-06"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -8083,14 +8089,95 @@
     },
     {
       "batch": "055",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "DISC-01",
-        "DISC-02"
+        "DISC-02",
+        "DB-03"
       ],
       "planned": "Verify TCGSniper and the English and German RestockHero routes as bounded discovery sources.",
       "acceptance": [
         "Read public comparator pages, verify whether merchant destinations are visible and attributable, and exercise stale/conflicting pack signals in offline fixtures. Follow merchant links only for read-only identity checks and run CI for scanner changes."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "closed_action_ids": [
+        "DISC-01",
+        "DISC-02"
+      ],
+      "implemented_action_ids": [
+        "DISC-02",
+        "DB-03"
+      ],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "success",
+        "code_commit": "7129c77264c0df96bbbf26180678127974c6e68e",
+        "github_run_id": 46500524975,
+        "github_run_attempt": 1,
+        "jobs": [
+          {
+            "id": 142136975145,
+            "name": "changes",
+            "conclusion": "success"
+          },
+          {
+            "id": 142137030838,
+            "name": "offline-tests",
+            "conclusion": "success"
+          },
+          {
+            "id": 142137030843,
+            "name": "p2-offline",
+            "conclusion": "success"
+          },
+          {
+            "id": 142137030897,
+            "name": "comparator-live-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142137030898,
+            "name": "comparator-browser-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142137031071,
+            "name": "live-browser-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142137031477,
+            "name": "p2-live-readonly",
+            "conclusion": "success"
+          }
+        ],
+        "local_unique_tests": 7,
+        "offline_conflict_scenarios": 2,
+        "ci_unit_tests": 130,
+        "full_product_scan": "not_run"
+      },
+      "backlog": {
+        "open": 71,
+        "completed_total": 91,
+        "completed_this_batch": 2,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-11-30-batch-055-coverage.json"
+      }
+    },
+    {
+      "batch": "056",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DISC-05",
+        "DISC-06"
+      ],
+      "planned": "Verify Lorcana Player and MTCG routes as public discovery sources, with exact product identity checked separately.",
+      "acceptance": [
+        "Check whether each source is an editorial reference or an attributable merchant route, record identity and stock provenance separately, and close independently proven actions. Run CI for any scanner or operational data changes."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
