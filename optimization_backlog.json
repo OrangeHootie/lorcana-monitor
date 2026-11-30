@@ -1,5 +1,5 @@
 {
-  "version": 84,
+  "version": 85,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -331,7 +331,8 @@
       "priority": "P0",
       "title": "Alternative routes",
       "status": "in_progress",
-      "progress": "Rechecked the four persistent P0 direct routes. HTTP 403 from Outpost, Bumblebeez and X-Comics; StartSpeler requires human verification. Publisher pages are event evidence only."
+      "progress": "Batch 029 checked alternative routes at Friends & Foes, StartSpeler and TCGStore. The existing StartSpeler category still returned HTTP 403 and the indexed copy was four months old. Friends & Foes catalogue/search were reachable and the Into the Inkdark search returned zero hits. TCGStore's merchant category and product page disambiguate the regular 24-pack box. No verified exact fallback was added. Other blocked P0 routes remain open.",
+      "evidence_path": "runs/2026-11-30-batch-029-coverage.json"
     },
     {
       "id": "SCAN-01",
@@ -530,8 +531,8 @@
       "priority": "P1",
       "title": "Audit existing functionality against backlog",
       "status": "in_progress",
-      "progress": "Batch 028 reconciled an exact product page with its machine-readable variant, and distinguished both catalog-only and event-only leads from product offers. Broader audit remains open.",
-      "evidence_path": "runs/2026-11-30-batch-028-coverage.json"
+      "progress": "Batch 029 verified the distinction between an unavailable catalogue, a successful search with no exact result, and a regular 24-pack box mentioning the Collector edition in descriptive copy.",
+      "evidence_path": "runs/2026-11-30-batch-029-coverage.json"
     },
     {
       "id": "API-11",
@@ -564,8 +565,8 @@
       "title": "Verify remaining webshop and shipping evidence",
       "priority": "P0",
       "status": "in_progress",
-      "progress": "Batch 028 checked three P0 merchants with confirmed Netherlands shipping policy. CardCosmos has the exact English 12-booster box with a notification-only page and unavailable variant. No exact merchant product page was found for Spelshop.be or Spieletastisch in the inspected public surfaces. Product-level checkout remains unverified; broader action stays open.",
-      "evidence_path": "runs/2026-11-30-batch-028-coverage.json"
+      "progress": "Batch 029 reviewed three P0 shops with archived Netherlands shipping policy. Two public catalogues were inspectable and yielded no English 12-pack Collector Booster Box. StartSpeler's current catalogue was blocked. No confirmed checkout or orderability signal; broader action remains open.",
+      "evidence_path": "runs/2026-11-30-batch-029-coverage.json"
     },
     {
       "id": "QA-16",
@@ -1343,8 +1344,7 @@
     }
   ],
   "next_batch": [
-    "DB-03",
-    "DB-09",
+    "SCAN-05",
     "QA-07"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
@@ -6354,7 +6354,7 @@
     },
     {
       "batch": "029",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "DB-03",
         "DB-09",
@@ -6365,6 +6365,46 @@
         "Reuse archived merchant evidence. Inspect public exact product paths or the store's own searchable catalog where a path is absent.",
         "Accept a route only for the English 12-collector-booster box. Treat waitlists, generic catalog results and missing product pages as separate outcomes.",
         "Archive verified findings and run regression CI only if scanner code or operational data changes."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "closed_action_ids": [],
+      "implemented_action_ids": [],
+      "added_action_ids": [],
+      "verification": {
+        "ci": "not_triggered",
+        "validation": "verified",
+        "reason": "Archive and backlog only; no operational code, workflow or data modifications.",
+        "checkout_submissions": 0,
+        "full_product_scan": "not_run"
+      },
+      "backlog": {
+        "open": 97,
+        "completed_total": 65,
+        "completed_this_batch": 0,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-11-30-batch-029-coverage.json",
+        "p0_stores_checked": 3,
+        "public_catalogues_inspected": 2,
+        "blocked_catalogues": 1,
+        "exact_product_routes_verified": 0,
+        "confirmed_orderable": 0
+      }
+    },
+    {
+      "batch": "030",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "SCAN-05",
+        "QA-07"
+      ],
+      "planned": "Check whether a real change on a known Collector product page is reflected in the scanner's status and evidence while unrelated page text leaves the status unchanged.",
+      "acceptance": [
+        "Reuse offline exact-product fixtures to exercise a notification-only page, a purchasable state and a regular 24-pack page mentioning collector products.",
+        "Verify the path through the normal scanner report, keeping unverified checkout states qualified. Fix a demonstrated problem if needed.",
+        "Close SCAN-05 only if verified end to end. Run CI only if code or operational data changes."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
