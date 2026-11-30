@@ -1,5 +1,5 @@
 {
-  "version": 120,
+  "version": 121,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -385,8 +385,8 @@
       "title": "Verify remaining webshop and shipping evidence",
       "priority": "P0",
       "status": "in_progress",
-      "progress": "Recorded EU shipping policy for Cardinvestor Düsseldorf and Germany-only delivery on the FUNtainment Berlin-linked webshop. The target box's product-level delivery remains unverified.",
-      "evidence_path": "runs/2026-11-30-batch-050-coverage.json"
+      "progress": "Confirmed merchant-level Dutch shipping for Animerch, ArlyToys, ShibeTCG and WildCards. P0 confirmed 9 to 13 of 59; target product checkout remains unverified.",
+      "evidence_path": "runs/2026-11-30-batch-064-coverage.json"
     },
     {
       "id": "QA-16",
@@ -8538,13 +8538,47 @@
     },
     {
       "batch": "064",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "DB-09"
       ],
       "planned": "Verify remaining webshop and Dutch shipping evidence for a bounded set of priority stores.",
       "acceptance": [
         "Resolve each shop's official domain and Dutch delivery policy using first-party sources. Update supported records, run regression checks and close only supported actions."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "closed_action_ids": [],
+      "implemented_action_ids": [],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "not_observed",
+        "code_commit": "e2225f2fd023e3dffca836b503f80cb0d3cdbe62",
+        "local_tests_passed": 112,
+        "scanner_stores": 221,
+        "p0_stores": 59,
+        "unresolved_match_records": 0
+      },
+      "backlog": {
+        "open": 63,
+        "completed_total": 100,
+        "completed_this_batch": 0,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-11-30-batch-064-coverage.json"
+      }
+    },
+    {
+      "batch": "065",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DB-09"
+      ],
+      "planned": "Verify destination and checkout evidence for De Dondersteen, Comicasa and other unresolved priority stores.",
+      "acceptance": [
+        "Inspect first-party country or tariff selectors and clearly distinguish generic checkout evidence from target product evidence. Avoid purchases and real notifications."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
