@@ -1,5 +1,5 @@
 {
-  "version": 114,
+  "version": 115,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -60,18 +60,6 @@
       "id": "AL-02",
       "priority": "P0",
       "title": "Store allocations",
-      "status": "open"
-    },
-    {
-      "id": "AL-03",
-      "priority": "P0",
-      "title": "NL distributors",
-      "status": "open"
-    },
-    {
-      "id": "AL-04",
-      "priority": "P0",
-      "title": "BE distributors",
       "status": "open"
     },
     {
@@ -1457,11 +1445,29 @@
       "batch": "058",
       "evidence_path": "runs/2026-11-30-batch-058-coverage.json",
       "progress": "Public wholesale pages reconciled by SKU, GTIN, pack count and region. Cardsandtoys deadline applies to the regular 24-pack only; Southern Hobby's December date applies to its North American allocation."
+    },
+    {
+      "id": "AL-03",
+      "priority": "P0",
+      "title": "NL distributors",
+      "status": "completed",
+      "batch": "059",
+      "evidence_path": "runs/2026-11-30-batch-059-coverage.json",
+      "progress": "Ravensburger NL and its catalogue verified. Meeples' older Dutch wholesale listings are historical; current endpoint timed out. No verified current allocation date for this product."
+    },
+    {
+      "id": "AL-04",
+      "priority": "P0",
+      "title": "BE distributors",
+      "status": "completed",
+      "batch": "059",
+      "evidence_path": "runs/2026-11-30-batch-059-coverage.json",
+      "progress": "Ravensburger Belgium and its catalogue verified. Historical Benelux wholesale scope and local retailer leads do not establish this product's Belgian allocation. No verified allocation date."
     }
   ],
   "next_batch": [
-    "AL-03",
-    "AL-04"
+    "AL-02",
+    "AL-08"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -8341,7 +8347,7 @@
     },
     {
       "batch": "059",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "AL-03",
         "AL-04"
@@ -8349,6 +8355,42 @@
       "planned": "Verify Dutch and Belgian distribution channels for the exact English Collector Booster Display.",
       "acceptance": [
         "Check public primary publisher and distributor sources for local scope, SKU/GTIN, dates and access restrictions. Keep catalogue publication, retailer stock and allocation dates separate. Archive country-level findings and close only supported actions."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "closed_action_ids": [
+        "AL-03",
+        "AL-04"
+      ],
+      "implemented_action_ids": [],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "not_required_archive_only",
+        "code_commit": "41d3dfbb662a82457c7360eb63e4e6f77d1429fec2",
+        "direct_catalogue_replays": 3,
+        "full_product_scan": "not_run"
+      },
+      "backlog": {
+        "open": 63,
+        "completed_total": 99,
+        "completed_this_batch": 2,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-11-30-batch-059-coverage.json"
+      }
+    },
+    {
+      "batch": "060",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "AL-02",
+        "AL-08"
+      ],
+      "planned": "Verify product-specific allocation evidence at a bounded set of priority stores and compare it with Organized Play history.",
+      "acceptance": [
+        "Require exact English 12-pack identity and explicit shop allocation evidence. Distinguish general dispatch timing, prior set history and preorder/stock indicators. Compare published observations to scheduling proxies and leave calibration open if the sample cannot support it."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
