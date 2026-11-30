@@ -1,5 +1,5 @@
 {
-  "version": 117,
+  "version": 118,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -7,8 +7,8 @@
       "priority": "P0",
       "title": "Set 13 NL",
       "status": "open",
-      "evidence_path": "runs/2026-11-30-batch-061-coverage.json",
-      "progress": "Nine official Dutch Set 13 event IDs; eight held and one listing with held status unverified. National completeness remains unverified without a historical country export."
+      "evidence_path": "runs/2026-11-30-batch-062-coverage.json",
+      "progress": "20 Dutch official event IDs including Amsterdam, 18 held, two listings with zero displayed players. National denominator unverified. Delft is archived pending a store identity link."
     },
     {
       "id": "OP-02",
@@ -443,6 +443,13 @@
       "title": "Synchronize batch versions with the hourly preorder report",
       "progress": "Existing development CI updates version_sync in runs/latest-report.json on backlog pushes. The hourly report generator uses the same producer after an authorized release. Only a matching CI-validated commit with an explicit main release record and matching production scan ancestry can count as operational. Current implementation is on the development branch.",
       "evidence_path": "runs/2026-11-30-batch-025-coverage.json"
+    },
+    {
+      "id": "DB-BAZAAR-OF-MAGIC",
+      "title": "Resolve Bazaar of Magic Delft store identity and link Set 13 event 742048",
+      "priority": "P0",
+      "status": "open",
+      "evidence_path": "runs/2026-11-30-batch-062-coverage.json"
     }
   ],
   "completed": [
@@ -1472,7 +1479,7 @@
     }
   ],
   "next_batch": [
-    "OP-01"
+    "DB-BAZAAR-OF-MAGIC"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -8454,13 +8461,49 @@
     },
     {
       "batch": "062",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "OP-01"
       ],
       "planned": "Resolve the Amsterdam Set 13 held-status gap and attempt a country-wide historical Play Hub reconciliation.",
       "acceptance": [
         "Use public official results or first-party organizer evidence. Bound the date-window search and document national coverage limits if a complete listing remains unavailable."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "closed_action_ids": [],
+      "implemented_action_ids": [],
+      "added_action_ids": [
+        "DB-BAZAAR-OF-MAGIC"
+      ],
+      "verification": {
+        "validation": "verified",
+        "ci": "not_observed",
+        "code_commit": "6c5245a653b2abade5e5b2cc12f80053d19b2675",
+        "local_tests_passed": 112,
+        "scanner_stores": 221,
+        "p0_stores": 59,
+        "unresolved_match_records": 0
+      },
+      "backlog": {
+        "open": 64,
+        "completed_total": 99,
+        "completed_this_batch": 0,
+        "added_this_batch": 1
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-11-30-batch-062-coverage.json"
+      }
+    },
+    {
+      "batch": "063",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DB-BAZAAR-OF-MAGIC"
+      ],
+      "planned": "Verify Bazaar of Magic Delft's store identity and reconcile it with event 742048.",
+      "acceptance": [
+        "Check first-party store and checkout evidence and deduplicate by identity, not merely by city. Link the event to an appropriate existing or new stable ID when evidenced. Validate scan coverage and data."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
