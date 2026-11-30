@@ -1,0 +1,119 @@
+{
+  "batch": "027",
+  "date": "2026-11-30",
+  "base_revision": "0108d4a6dd98206a559fc6ec990302e621187ecf",
+  "scope": "Reconcile held-event claims and merchant shipping policies for three P0 records",
+  "sources": [
+    {
+      "store_id": 246,
+      "merchant": "Spieletastisch",
+      "event": {
+        "url": "https://tcg.ravensburgerplay.com/events/735933",
+        "date": "2026-09-19",
+        "players_listed": 13,
+        "finding": "Official venue and event date match; multiple entrants have elimination status. Inspected round did not display pairings or standings."
+      },
+      "shipping": {
+        "url": "https://www.spieletastisch.de/de/webeditcontent/versand_und_lieferung",
+        "scope": "merchant_policy",
+        "finding": "Explicitly lists Netherlands at EUR 11; indicative delivery in 3 to 9 working days.",
+        "classification_before": "NL_te_verifieren",
+        "classification_after": "NL_bevestigd"
+      }
+    },
+    {
+      "store_id": 245,
+      "merchant": "Cardinvestor Düsseldorf",
+      "event": {
+        "url": "https://tcg.ravensburgerplay.com/events/772543",
+        "date": "2026-09-26",
+        "players_listed": 10,
+        "finding": "Official timestamp and venue match the stored record. Title says Friday but the displayed event date is September 26. Entrants have active/eliminated statuses."
+      },
+      "shipping": {
+        "url": "https://www.cardinvestor.de/zahlung-versand",
+        "scope": "merchant_policy",
+        "finding": "Generic EU-area rate EUR 14.99; no explicit Netherlands entry in the inspected material.",
+        "classification_before": "NL_te_verifieren",
+        "classification_after": "NL_te_verifieren"
+      }
+    },
+    {
+      "store_id": 72,
+      "merchant": "Spelshop.be",
+      "event": {
+        "url": "https://tcg.ravensburgerplay.com/events/775378",
+        "date": "2026-09-25",
+        "players_listed": 13,
+        "finding": "Official date and venue match; roster includes active and eliminated standings states."
+      },
+      "shipping": {
+        "url": "https://www.spelshop.be/nl/content/verzendkosten",
+        "scope": "merchant_policy",
+        "finding": "Explicit tariffs for Belgium and the Netherlands.",
+        "classification_before": "NL_bevestigd",
+        "classification_after": "NL_bevestigd"
+      }
+    }
+  ],
+  "data_changes": [
+    "Store 246 in the CSV: verzendclassificatie=NL_bevestigd and verzending_nederland=ja.",
+    "Event 735933 in the main evidence and resolved source index: shipping_nl=confirmed_policy."
+  ],
+  "verification": {
+    "ci": "success",
+    "validation": "verified",
+    "code_commit": "fe21a7a88689e2b4e4640d69f4cf9e117fd9abe4",
+    "github_run_id": 46462963225,
+    "jobs": [
+      {
+        "id": 142003873761,
+        "name": "changes",
+        "conclusion": "success"
+      },
+      {
+        "id": 142003974079,
+        "name": "offline-tests",
+        "conclusion": "success"
+      },
+      {
+        "id": 142003974093,
+        "name": "p2-offline",
+        "conclusion": "success"
+      },
+      {
+        "id": 142003974157,
+        "name": "p2-live-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 142003974161,
+        "name": "live-browser-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 142003974450,
+        "name": "comparator-browser-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 142003974638,
+        "name": "comparator-live-readonly",
+        "conclusion": "success"
+      }
+    ],
+    "local_tests": 111,
+    "ci_unit_tests": 111,
+    "primary_store_count": 221,
+    "p0_store_count": 59,
+    "product_checkout": "not_checked",
+    "full_product_scan": "not_run"
+  },
+  "backlog": {
+    "open": 97,
+    "completed_total": 65,
+    "completed_this_batch": 0,
+    "added_this_batch": 0
+  },
+  "hourly_optimization": "paused"
+}

@@ -1,5 +1,5 @@
 {
-  "version": 82,
+  "version": 83,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -530,8 +530,8 @@
       "priority": "P1",
       "title": "Audit existing functionality against backlog",
       "status": "in_progress",
-      "progress": "Batch 026 audited conflict handling from ingestion through scheduling score and combined report. Broader audit remains open.",
-      "evidence_path": "runs/2026-11-30-batch-026-coverage.json"
+      "progress": "Batch 027 verified the distinction between publisher event evidence, merchant shipping policy and order-specific checkout evidence. The three reviewed P0 IDs and their eligibility were preserved.",
+      "evidence_path": "runs/2026-11-30-batch-027-coverage.json"
     },
     {
       "id": "API-11",
@@ -570,7 +570,9 @@
       "id": "QA-16",
       "priority": "P0",
       "title": "Audit unsupported event and shipping claims in original evidence and CSV; require source verification",
-      "status": "open"
+      "status": "in_progress",
+      "evidence_path": "runs/2026-11-30-batch-027-coverage.json",
+      "progress": "Batch 027 reviewed three P0 records. The merchant policy explicitly lists the Netherlands for Spieletastisch (246) and reconfirms it for Spelshop.be (72). Cardinvestor Düsseldorf (245) publishes a generic EU rate but no Netherlands-specific destination in the retrieved primary evidence; keep that classification unverified. Publisher roster statuses support held-event classification for the three matched events. Broader audit remains open."
     },
     {
       "id": "AL-08",
@@ -1340,7 +1342,7 @@
     }
   ],
   "next_batch": [
-    "QA-16",
+    "DB-09",
     "QA-07"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
@@ -6231,7 +6233,7 @@
     },
     {
       "batch": "027",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "QA-16",
         "QA-07"
@@ -6241,6 +6243,87 @@
         "Compare the checked-in evidence and recent provenance first; retrieve primary pages only for specific unresolved claims.",
         "Record whether event results or merchant policy support each claim. Correct only a demonstrated mismatch and retain unresolved portions of QA-16.",
         "Verify the archived evidence, run regression CI if operational code or data changes, and let version_sync refresh via the existing workflow."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "closed_action_ids": [],
+      "implemented_action_ids": [
+        "QA-16"
+      ],
+      "added_action_ids": [],
+      "verification": {
+        "ci": "success",
+        "validation": "verified",
+        "code_commit": "fe21a7a88689e2b4e4640d69f4cf9e117fd9abe4",
+        "github_run_id": 46462963225,
+        "jobs": [
+          {
+            "id": 142003873761,
+            "name": "changes",
+            "conclusion": "success"
+          },
+          {
+            "id": 142003974079,
+            "name": "offline-tests",
+            "conclusion": "success"
+          },
+          {
+            "id": 142003974093,
+            "name": "p2-offline",
+            "conclusion": "success"
+          },
+          {
+            "id": 142003974157,
+            "name": "p2-live-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142003974161,
+            "name": "live-browser-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142003974450,
+            "name": "comparator-browser-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142003974638,
+            "name": "comparator-live-readonly",
+            "conclusion": "success"
+          }
+        ],
+        "local_tests": 111,
+        "ci_unit_tests": 111,
+        "primary_store_count": 221,
+        "p0_store_count": 59,
+        "product_checkout": "not_checked",
+        "full_product_scan": "not_run"
+      },
+      "backlog": {
+        "open": 97,
+        "completed_total": 65,
+        "completed_this_batch": 0,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-11-30-batch-027-coverage.json",
+        "p0_stores_reviewed": 3,
+        "policy_classifications_corrected": 1
+      }
+    },
+    {
+      "batch": "028",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DB-09",
+        "QA-07"
+      ],
+      "planned": "Check exact English Into the Inkdark Collector Booster Box offers at up to three P0 merchants with a verified Netherlands shipping policy.",
+      "acceptance": [
+        "Reuse the shipping-policy evidence. Verify exact title, language, 12-booster configuration and product page status where a matching route exists.",
+        "Treat missing offers, waitlists and merchant policy separately from verified product-level orderability. No checkout submission or purchase.",
+        "Record outcomes and update existing actions only where the evidence supports it. Run regression CI if operational code or data changes."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
