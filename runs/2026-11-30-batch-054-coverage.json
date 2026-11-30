@@ -19,9 +19,7 @@
       "urls": {
         "keep": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
         "category": "https://keepseven.de/product-category/expansions-disney-lorcana/in-die-dunkeltinte-into-the-inkdark/",
-        "api": "https://keepseven.de/wp-json/wc/store/v1/products?search=Into%20the%20Inkdark&per_page=5",
-        "geek": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
-        "loose": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-pack/"
+        "api": "https://keepseven.de/wp-json/wc/store/v1/products?search=Into%20the%20Inkdark&per_page=5"
       },
       "http": 200,
       "sku": "A14756",
@@ -32,11 +30,16 @@
     },
     {
       "store": "TCG GEEK",
-      "result": "Directly fetched both the English 12-pack catalogue page and a single-pack search result. The scanner preserves the catalogue/notification-only status and rejects the single pack."
+      "result": "Directly fetched both the English 12-pack catalogue page and a single-pack search result. The scanner preserves the catalogue/notification-only status and rejects the single pack.",
+      "urls": {
+        "geek": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+        "loose": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-pack/"
+      }
     },
     {
       "store": "Feenturm",
-      "result": "Direct HTTP 200 on known route whose slug says 24; product heading specifies English 12-pack. JSON-LD reports OutOfStock and scanner reports sold out."
+      "result": "Direct HTTP 200 on known route whose slug says 24; product heading specifies English 12-pack. JSON-LD reports OutOfStock and scanner reports sold out.",
+      "url": "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1"
     }
   ],
   "search_index_result": "Existing search and product routes verified as discovery inputs. Stock status taken only from current merchant observations; no checkout, live orderability or NL product-level shipping confirmed.",
