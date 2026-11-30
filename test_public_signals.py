@@ -106,3 +106,22 @@ class PublicSignalsTests(unittest.TestCase):
                 self.assertEqual(report["winkels"][0]["status"], status)
                 self.assertEqual(len(report["kansen_nader_verifieren"]), int(availability == "InStock"))
                 self.assertFalse(row.get("verzending_nederland_bevestigd"))
+
+    def test_early_warnings_are_deduplicated_and_never_become_notification_candidates(self):
+        from combine_report import merge
+
+        url = "https://example.org/blogs/news/preorder"
+        title = "Into the Inkdark Collector Booster Box - English"
+        sources = ["https://example.org/blogs/news.atom", "https://example.org/blogs/news"]
+        entry = {"url": url, "title": title, "signal": "verify_announcement"}
+        sources_data = [{"source_url": source, "aankondigingen": [entry, entry]} for source in sources]
+        sources_data[1]["aankondigingen"].append(entry | {
+            "url": "https://example.org/blogs/news/sold-out", "signal": "unavailable_hint",
+        })
+        report = merge(dict(winkels=[], totaal=0, direct_geprobeerd=0,
+                            onafhankelijke_productbronnen=sources_data), {}, "offline")
+        self.assertEqual(report["vroege_signalen"], [{
+            "url": url, "title": title, "evidence_class": "announcement_only", "sources": sources,
+        }])
+        self.assertEqual(report["kansen_nader_verifieren"], [])
+        self.assertEqual(report["notification_candidates"], [])

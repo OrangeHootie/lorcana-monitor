@@ -149,6 +149,22 @@ def accept_notification(report, accepted_id):
     return False
 
 
+def early_warnings(discovery):
+    """Expose exact-product announcements for follow-up, without stock claims."""
+    by_url = {}
+    for source in discovery:
+        for announcement in source.get("aankondigingen", []):
+            url = announcement["url"]
+            if announcement["signal"] != "verify_announcement" or not product_url_allowed(url):
+                continue
+            warning = by_url.setdefault(url, {"url": url, "title": announcement["title"],
+                                              "evidence_class": "announcement_only", "sources": []})
+            original = source["source_url"]
+            if original not in warning["sources"]:
+                warning["sources"].append(original)
+    return list(by_url.values())
+
+
 def merge(direct, vercel, run_id, render=None, previous_notification_state=None):
     shops=direct["winkels"]
     assert len(shops)==direct["totaal"]
@@ -224,7 +240,7 @@ def merge(direct, vercel, run_id, render=None, previous_notification_state=None)
             webshop_id=shop.get("webshop_id", ""),
             productstatus_bereik=shop.get("productstatus_bereik"),
         )
-    return dict(direct,notification_state=notification_state,notification_candidates=notification_candidates,scan_onvolledig=partial,productstatus_bekend=known,onbeslist=len(shops)-known,render_status=render.get("status"),render_error=render.get("error"),render_bewijzen=render_count,winkelprofielen=profiles,github_run_id=run_id,github_run_attempt=os.getenv("GITHUB_RUN_ATTEMPT",""),vercel_status=vercel.get("status"),vercel_gedeeld_webshop_bewijs=shared_vercel_evidence,kansen_nader_verifieren=candidates,rapport_utc=datetime.now(timezone.utc).isoformat(), code_commit=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip() if os.getenv("GITHUB_ACTIONS") == "true" else None, productstatusdekking=round(known/max(1,len(shops)),4), bereikdekking=round(sum(bool(s.get("eigen_site")) for s in shops)/max(1,len(shops)),4))
+    return dict(direct,vroege_signalen=early_warnings(direct.get("onafhankelijke_productbronnen", [])),notification_state=notification_state,notification_candidates=notification_candidates,scan_onvolledig=partial,productstatus_bekend=known,onbeslist=len(shops)-known,render_status=render.get("status"),render_error=render.get("error"),render_bewijzen=render_count,winkelprofielen=profiles,github_run_id=run_id,github_run_attempt=os.getenv("GITHUB_RUN_ATTEMPT",""),vercel_status=vercel.get("status"),vercel_gedeeld_webshop_bewijs=shared_vercel_evidence,kansen_nader_verifieren=candidates,rapport_utc=datetime.now(timezone.utc).isoformat(), code_commit=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip() if os.getenv("GITHUB_ACTIONS") == "true" else None, productstatusdekking=round(known/max(1,len(shops)),4), bereikdekking=round(sum(bool(s.get("eigen_site")) for s in shops)/max(1,len(shops)),4))
 
 if __name__=="__main__":
     p=Path("runs")
