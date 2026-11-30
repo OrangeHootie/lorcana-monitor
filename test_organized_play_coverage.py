@@ -513,3 +513,65 @@ class CoverageTests(unittest.TestCase):
             telegram_alert.alert_candidate(dict(candidate,verzendclassificatie="NL_geen_verzending"),set())
             receiver.assert_called_once()
             self.assertIn("kans_onvolledig",receiver.call_args.args[0])
+
+    def test_shared_webshop_report_keeps_event_evidence_with_its_venue(self):
+        import csv
+        import tempfile
+        from unittest.mock import patch
+
+        import combine_report
+        import monitor
+
+        store_ids = {70, 238, 241}
+        stores = [store for store in monitor.make_stores() if store["id"] in store_ids]
+        database_rows = [
+            row for row in monitor.read_csv(monitor.DATABASE)
+            if int(row["winkel_id"]) in store_ids
+        ]
+        self.assertEqual(len(monitor.group_webshops(stores)), 1)
+        stores[0]["organized_play_evidence"].append({
+            "evidence_url": "https://example.org/events/123",
+            "official_event_verified": True,
+        })
+        merchant_result = {
+            "url": stores[0]["url"], "status": "uitverkocht",
+            "poging": True, "eigen_site": True, "afhaalvoorraad_only": True,
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            database = Path(tmp) / "database.csv"
+            latest = Path(tmp) / "latest-direct.json"
+            with database.open("w", newline="", encoding="utf-8") as handle:
+                writer = csv.DictWriter(handle, fieldnames=list(database_rows[0]))
+                writer.writeheader()
+                writer.writerows(database_rows)
+            with (
+                patch.object(monitor, "DATABASE", database),
+                patch.object(monitor, "LATEST", latest),
+                patch.object(monitor, "make_stores", return_value=stores),
+                patch.object(monitor, "scan_discovery_sources", return_value=[]),
+                patch.object(monitor, "follow_comparator_leads", return_value=[]),
+                patch.object(monitor, "inspect_store", return_value=merchant_result) as inspect,
+                patch.object(monitor, "record_signal"),
+                patch.object(monitor, "update_route_cache"),
+                patch("supabase_storage.persist", return_value={"status": "disabled"}),
+            ):
+                monitor.main()
+            inspect.assert_called_once()
+            direct = json.loads(latest.read_text())
+
+        report = combine_report.merge(direct, {"status": "disabled"}, "fixture")
+        rows = {row["id"]: row for row in report["winkels"]}
+        self.assertEqual(set(rows), store_ids)
+        self.assertEqual({row["webshop_id"] for row in rows.values()}, {"WEB-web.outpost.be"})
+        self.assertEqual(len({row["gedeeld_webshop_bewijs_van"] for row in rows.values()}), 1)
+        self.assertEqual(
+            {row["productstatus_bereik"] for row in report["winkelprofielen"]},
+            {"afhalen_vestiging_onbekend"},
+        )
+        self.assertEqual(rows[70]["organized_play_evidence"], [])
+        for store_id, event_id in ((238, "777758"), (241, "843371")):
+            event, = rows[store_id]["organized_play_evidence"]
+            self.assertEqual(event["event_id"], event_id)
+            self.assertEqual(event["evidence_url"], f"https://tcg.ravensburgerplay.com/events/{event_id}")
+            self.assertNotIn("shipping_nl", event)
+            self.assertNotIn("allocation", event)

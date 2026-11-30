@@ -923,6 +923,38 @@ def apply_shipping(result, classification):
     return result
 
 
+def report_event_evidence(store):
+    from organized_play import championship_score, official_id
+
+    verified = []
+    for event in store.get("organized_play_evidence", []):
+        event_id = official_id(event)
+        if not event_id or event.get("official_event_verified") is not True:
+            continue
+        record = {
+            "event_id": event_id,
+            "evidence_url": event["evidence_url"],
+            "event_date": event["event_date"],
+            "official_event_title": event.get("official_event_title", ""),
+            "official_event_verified": True,
+            "held_result_verified": False,
+        }
+        if championship_score({"organized_play_evidence": [event]}) == 15:
+            record.update(held_result_verified=True, held_evidence_url=event["held_evidence_url"])
+        verified.append(record)
+    return verified
+
+
+def merchant_status_scope(row):
+    if not row.get("eigen_site") or row.get("status") not in {
+        "uitverkocht", "binnenkort", "kans_onvolledig", "kans_open",
+    }:
+        return None
+    if row.get("afhaalvoorraad_only"):
+        return "afhalen_vestiging_onbekend"
+    return "webshop"
+
+
 def finalize_scan_evidence(row, store):
     apply_shipping(row, store.get("verzendclassificatie"))
     # Same merchant, two technical routes: not independent external evidence.
@@ -1188,10 +1220,17 @@ def main():
             group, evidence = pending[future], future.result()
             for store in group:
                 row = evidence.copy()
-                row.update(id=store["id"], winkel=store["winkel"], land=store["land"], fysieke_lgs_status=store["fysieke_lgs_status"], gedeeld_webshop_bewijs_van=group[0]["id"])
+                row.update(
+                    id=store["id"], winkel=store["winkel"], land=store["land"],
+                    fysieke_lgs_status=store["fysieke_lgs_status"],
+                    webshop_id=store["webshop_id"],
+                    gedeeld_webshop_bewijs_van=group[0]["id"],
+                    organized_play_evidence=report_event_evidence(store),
+                )
                 if row["fysieke_lgs_status"] != "ja" and row["status"] == "kans_open":
                     row["status"] = "kans_onvolledig"
                 finalize_scan_evidence(row, store)
+                row["productstatus_bereik"] = merchant_status_scope(row)
                 row["checked_at"] = datetime.now(timezone.utc).isoformat()
                 results.append(row)
                 try:
