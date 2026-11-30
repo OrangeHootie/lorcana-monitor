@@ -777,3 +777,91 @@ class CoverageTests(unittest.TestCase):
         matched = next(row for row in result if row["winkel_id"] == "1")
         self.assertEqual(matched["organized_play_evidence"], [event])
         self.assertEqual(championship_score(matched), 15)
+
+    def test_product_content_changes_update_report_without_related_stock_signals(self):
+        import csv
+        import sys
+        import tempfile
+        import types
+        from unittest.mock import MagicMock, patch
+
+        import combine_report
+        import monitor
+
+        store = next(s for s in monitor.make_stores() if s["id"] == 9) | {
+            "url": "https://example.org/products/into-the-inkdark-collector-booster-box",
+            "domein": "example.org", "fallback": [], "platform_checked": True,
+        }
+        database_row = next(r for r in monitor.read_csv(monitor.DATABASE) if r["winkel_id"] == "9")
+        title = "Into the Inkdark Collector Booster Box - English"
+        details = "12 Collector Boosters English"
+        offer = {"@type": "Offer", "price": "149.95", "priceCurrency": "EUR",
+                 "availability": "https://schema.org/PreOrder"}
+        cases = [
+            (title, details + " Pre-order now. Notify me when available.", "binnenkort", True),
+            (title, details + " Add to cart", "kans_onvolledig", False),
+            (title, details + " Add to cart. Related products. Another item: Wachtlijst.",
+             "kans_onvolledig", False),
+            ("Into the Inkdark Booster Box - English",
+             "24 Boosters. Set also introduces Collector Booster Boxes. " + details + ". Add to cart.",
+             "onbekend", False),
+            (title, details + " Benachrichtige mich", "binnenkort", True),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            database = Path(tmp) / "database.csv"
+            latest = Path(tmp) / "latest-direct.json"
+            journal = Path(tmp) / "signals.jsonl"
+            with database.open("w", newline="", encoding="utf-8") as handle:
+                writer = csv.DictWriter(handle, fieldnames=list(database_row))
+                writer.writeheader()
+                writer.writerow(database_row)
+
+            browser_page = MagicMock()
+            browser_page.url = store["url"]
+            browser_forms = browser_page.locator.return_value.locator.return_value
+            browser_forms.count.return_value = 1
+            buttons = browser_forms.get_by_role.return_value
+            buttons.count.return_value = 1
+            buttons.nth.return_value.is_visible.return_value = True
+            buttons.nth.return_value.is_enabled.return_value = True
+            playwright = MagicMock()
+            playwright.return_value.__enter__.return_value.chromium.launch.return_value.new_page.return_value = browser_page
+            module = types.ModuleType("playwright.sync_api")
+            module.sync_playwright = playwright
+
+            with (
+                patch.object(monitor, "DATABASE", database),
+                patch.object(monitor, "LATEST", latest),
+                patch.object(monitor, "SIGNAL_JOURNAL", journal),
+                patch.object(monitor, "make_stores", return_value=[store]),
+                patch.object(monitor, "scan_discovery_sources", return_value=[]),
+                patch.object(monitor, "follow_comparator_leads", return_value=[]),
+                patch.object(monitor, "search_fallback", side_effect=lambda _, result: result),
+                patch.object(monitor, "update_route_cache"),
+                patch.dict(sys.modules, {"playwright.sync_api": module}),
+                patch.dict("os.environ", {"ENABLE_BROWSER": "1", "ENABLE_PRIORITY_TINYFISH": "0"}),
+                patch("supabase_storage.persist", return_value={"status": "disabled"}),
+            ):
+                for page_title, body, status, waitlist in cases:
+                    with self.subTest(status=status, body=body):
+                        page = monitor.ShopPage()
+                        markup = json.dumps({"@type": "Product", "name": page_title, "offers": [offer]})
+                        page.feed(f'<title>{page_title}</title><script type="application/ld+json">'
+                                  f'{markup}</script><body>{body}</body>')
+                        browser_page.title.return_value = page_title
+                        browser_page.locator.return_value.all_text_contents.return_value = [page_title]
+                        browser_page.locator.return_value.inner_text.return_value = body
+                        with patch.object(monitor, "read_page", return_value=(store["url"], page)):
+                            monitor.main()
+                        report = combine_report.merge(json.loads(latest.read_text()), {}, "fixture")
+                        row, = report["winkels"]
+                        self.assertEqual(row["status"], status)
+                        self.assertEqual(row.get("wachtlijst", False), waitlist)
+                        self.assertEqual(row.get("actieve_bestelknop", False), status == "kans_onvolledig")
+                        self.assertFalse(row["verzending_nederland_bevestigd"])
+                        self.assertFalse(row["onafhankelijk_bevestigd"])
+                        self.assertEqual(len(report["kansen_nader_verifieren"]), int(status == "kans_onvolledig"))
+
+            records = [json.loads(line) for line in journal.read_text().splitlines()]
+            self.assertEqual([item["status"] for item in records], ["kans_onvolledig"] * 2)
+            browser_page.click.assert_not_called()

@@ -40,8 +40,13 @@ OTHER_PACKAGING = re.compile(
 )
 BOOSTER_QUANTITY = re.compile(r"\b(\d+)\s*(?:[x×]\s*)?(?:collector[\s-]+)?(?:boosters?|packs?)\b", re.I)
 RELATED_PRODUCTS = re.compile(
-    r"\b(?:gerelateerde producten|related products|ähnliche produkte|"
-    r"kunden kauften auch|produits associés)\b", re.I,
+    r"\b(?:gerelateerde (?:producten|artikelen)|related (?:products|items)|ähnliche produkte|"
+    r"kunden kauften auch|produits associés|sofort lieferbare alternativen|ook interessant)\b", re.I,
+)
+
+WAITLIST = re.compile(
+    r"\b(?:join (?:the )?waiting list|join waitlist|warteliste|wachtlijst|"
+    r"notify me|benachrichtige mich|houd mij op de hoogte)\b", re.I,
 )
 
 
@@ -408,12 +413,13 @@ def inspect_store(store):
             continue
         result |= {"eigen_site": True, "status": "onbekend", "url": final_url}
         title = preferred_product_title(page.title, page.heading)
-        identity = target_identity(title, visible)
+        primary = RELATED_PRODUCTS.split(visible, maxsplit=1)[0]
+        identity = target_identity(title, primary)
         if identity:
             result.update(product_title=title, product_identity_text="12 Collector Boosters English")
-            if re.search(r"join (?:the )?waiting list|join waitlist|warteliste|wachtlijst", visible, re.I):
+            if WAITLIST.search(primary):
                 return result | {"status":"binnenkort","wachtlijst":True,"actieve_bestelknop":False}
-            if re.search(r"prijs en voorraad volgen|prijs en voorraad worden toegevoegd|preis und verfügbarkeit stehen noch nicht fest|bald verfügbar",visible,re.I):
+            if re.search(r"prijs en voorraad volgen|prijs en voorraad worden toegevoegd|preis und verfügbarkeit stehen noch nicht fest|bald verfügbar",primary,re.I):
                 return result | {"status":"binnenkort","actieve_bestelknop":False}
         else:
             result.pop("product_title", None)
@@ -436,7 +442,7 @@ def inspect_store(store):
                 return result | {"status": status, "prijs": price, "valuta": currency, "http_offer_url": final_url, "http_offer_availability": availability} | offer_shipping_evidence(offer, final_url)
         if offers and all(str(item["availability"]).split("/")[-1].lower() in CLOSED for item in offers):
             return result | {"status": "uitverkocht"}
-        if identity and re.search(r"coming soon|binnenkort beschikbaar|preis und verfügbarkeit stehen noch nicht fest|bald verfügbar|pas encore en stock", visible, re.I):
+        if identity and re.search(r"coming soon|binnenkort beschikbaar|preis und verfügbarkeit stehen noch nicht fest|bald verfügbar|pas encore en stock", primary, re.I):
             return result | {"status": "binnenkort"}
         candidates = [
             urljoin(final_url, href)
@@ -522,7 +528,8 @@ def apply_fetch(store, result, hits):
         if not visible:
             continue
         result.update(eigen_site=True, poging=True, tinyfish_fetch=True)
-        primary = re.split(r"(?im)^#{1,3} .*?(?:gerelateerde|related|ähnliche|kunden kauften auch|produits associés)",visible)[0]
+        primary = re.split(r"(?im)^#{1,3} .*?(?:gerelateerde|related|ähnliche|kunden kauften auch|produits associés)", visible, maxsplit=1)[0]
+        primary = RELATED_PRODUCTS.split(primary, maxsplit=1)[0]
         if not product_url_allowed(url):
             continue
         if target_identity(title, primary):
@@ -537,7 +544,7 @@ def apply_fetch(store, result, hits):
                 result["status"] = "uitverkocht"
             if soon and not positive:
                 result["status"] = "binnenkort"
-            if re.search(r"join (?:the )?waiting list|join waitlist|warteliste|wachtlijst|preis und verfügbarkeit stehen noch nicht fest|bald verfügbar\s*[–-]\s*preis folgt",primary,re.I):
+            if WAITLIST.search(primary) or re.search(r"preis und verfügbarkeit stehen noch nicht fest|bald verfügbar\s*[–-]\s*preis folgt", primary, re.I):
                 result.update(status="binnenkort", wachtlijst=True, actieve_bestelknop=False)
                 return result
             if positive and (negative or soon):
@@ -774,7 +781,7 @@ def browser_candidate(store, result):
                 return result
             headings = page.locator("h1").all_text_contents()
             title = preferred_product_title(page.title(), headings[0] if headings else "")
-            body=page.locator("body").inner_text(timeout=5000)
+            body = RELATED_PRODUCTS.split(page.locator("body").inner_text(timeout=5000), maxsplit=1)[0]
             result=apply_fetch(store,result,[{"url":page.url,"title":title,"text":body}])
             result.pop("tinyfish_fetch",None)
             result["browser_poging"]=True
