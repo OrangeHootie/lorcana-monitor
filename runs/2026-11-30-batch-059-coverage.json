@@ -1,0 +1,81 @@
+{
+  "batch": "059",
+  "date": "2026-11-30",
+  "base_revision": "a87ba04ba45cb98289802d5d03702640ab925679",
+  "scope": [
+    "AL-03",
+    "AL-04"
+  ],
+  "verification": {
+    "validation": "verified",
+    "ci": "not_required_archive_only",
+    "code_commit": "41d3dfbb662a82457c7360eb63e4e6f77d1429fec2",
+    "direct_catalogue_replays": 3,
+    "full_product_scan": "not_run"
+  },
+  "product": {
+    "language": "English",
+    "packs": 12,
+    "gtin": "4005555051169",
+    "allocation_nl": null,
+    "allocation_be": null
+  },
+  "sources": [
+    {
+      "url": "https://www.ravensburger-gruppe.de/en/about-ravensburger/locations-and-contacts/index.html",
+      "type": "publisher",
+      "finding": "Ravensburger lists its Dutch office in Amersfoort and Belgian office in Brussels."
+    },
+    {
+      "url": "https://www.ravensburger.nl/nl-NL/ravensburger/products/disney-lorcana",
+      "region": "NL",
+      "type": "official consumer catalogue",
+      "http": 200,
+      "exact_links": 0
+    },
+    {
+      "url": "https://www.ravensburger.be/nl-BE/ravensburger/products/disney-lorcana",
+      "region": "BE",
+      "type": "official consumer catalogue",
+      "http": 200,
+      "exact_links": 0
+    },
+    {
+      "url": "https://www.meeplesdistributie.nl/contact/",
+      "region": "NL and regional wholesale context",
+      "finding": "Archived primary site describes Dutch operations and Belgium/Germany sales scope. Historical Lorcana listings are not evidence of current Collector allocation.",
+      "historical_product": "https://www.meeplesdistributie.nl/product/disney-lorcana-illumineers-trove/",
+      "current_catalogue": "https://www.meeplesdistribution.com/",
+      "current_catalogue_observation": "timeout"
+    },
+    {
+      "url": "https://moxcards.eu/pages/marques-et-editeurs",
+      "type": "independent distributor's own brand page",
+      "http": 200,
+      "exact_links": 0,
+      "finding": "Claims a Ravensburger agreement. No product-specific allocation or country territory verified from the inspected page."
+    },
+    {
+      "url": "https://www.thegreatilluminary.nl/pages/update-disney-lorcana-pre-orders",
+      "region": "NL",
+      "type": "merchant statement",
+      "finding": "Dated September 8 update refers to Hyperia City and a waitlist for future direct Ravensburger supply. No proof of this set's allocation."
+    },
+    {
+      "url": "https://www.fairytradingcards.be/webshop/pre-orders",
+      "region": "BE",
+      "type": "merchant statement",
+      "finding": "Reservation process mentions Into the Inklands, a different set. Excluded for Into the Inkdark."
+    }
+  ],
+  "limitations": [
+    "Dutch and Belgian store FAQs returned 403 when directly fetched. No location-specific allocation quantity/date or exact preorder verified. Historical catalogues and local company addresses do not prove exclusivity or product allocation."
+  ],
+  "backlog": {
+    "open": 63,
+    "completed_total": 99,
+    "completed_this_batch": 2,
+    "added_this_batch": 0
+  },
+  "hourly_optimization": "paused"
+}
