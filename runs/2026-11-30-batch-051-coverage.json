@@ -1,0 +1,167 @@
+{
+  "batch": "051",
+  "date": "2026-11-30",
+  "base_revision": "145219e74bf84b3bd7d12e6bedc1ef2b1851aa2d",
+  "scope": [
+    "QA-04",
+    "QA-05"
+  ],
+  "verification": {
+    "validation": "verified",
+    "ci": "not_required_archive_only",
+    "code_commit": "52fe26aca7e6ff2cf9938977836f75c22ac787d5",
+    "prior_successful_ci": {
+      "run_id": 46497345276,
+      "attempt": 1,
+      "head_sha": "52fe26aca7e6ff2cf9938977836f75c22ac787d5",
+      "ci_unit_tests": 129,
+      "repeated_targeted_suites": [
+        16,
+        38
+      ],
+      "jobs": [
+        {
+          "id": 142125663314,
+          "name": "changes",
+          "conclusion": "success"
+        },
+        {
+          "id": 142125751321,
+          "name": "comparator-live-readonly",
+          "conclusion": "success"
+        },
+        {
+          "id": 142125751356,
+          "name": "p2-live-readonly",
+          "conclusion": "success"
+        },
+        {
+          "id": 142125751387,
+          "name": "offline-tests",
+          "conclusion": "success"
+        },
+        {
+          "id": 142125751409,
+          "name": "live-browser-readonly",
+          "conclusion": "success"
+        },
+        {
+          "id": 142125751578,
+          "name": "p2-offline",
+          "conclusion": "success"
+        },
+        {
+          "id": 142125751608,
+          "name": "comparator-browser-readonly",
+          "conclusion": "success"
+        }
+      ],
+      "snapshot": {
+        "source_run_id": 46496389765,
+        "source_artifact_id": 15415126492,
+        "sha256_verified": true,
+        "byte_comparison": "BYTE_COMPARISON_OK"
+      }
+    },
+    "full_product_scan": "not_run"
+  },
+  "tree_comparison": {
+    "diffs": [
+      {
+        "path": "optimization_backlog.json",
+        "ci": "aaa1e72a50c310b53ae0ec084dd1562a8f9e3889",
+        "head": "1bb5e6c000a747dc09641f00703e94d02ede2fd4"
+      },
+      {
+        "path": "runs/2026-11-30-batch-050-coverage.json",
+        "head": "0618d70ef42ef85b077468ba3bbfea6d3ced60a7"
+      },
+      {
+        "path": "runs/latest-report.json",
+        "ci": "d045025e2a056b06152ba537840cbf983117ef4c",
+        "head": "57c96d46089682396aa853b951a99eb73d2f6c1b"
+      }
+    ],
+    "removed": [],
+    "identical": 175
+  },
+  "baseline_commit_readbacks": [
+    {
+      "batch": "046",
+      "sha": "36419b7519af8ab2da594a655fadd67da8d3dd44",
+      "compare": "ahead",
+      "ahead_by": 19,
+      "merge_base": "36419b7519af8ab2da594a655fadd67da8d3dd44",
+      "run": 46493798561,
+      "run_sha": "36419b7519af8ab2da594a655fadd67da8d3dd44",
+      "attempt": 2,
+      "conclusion": "success"
+    },
+    {
+      "batch": "048",
+      "sha": "e9f2c862a8d7609152d625f3c5bbe40a4dbe54bd",
+      "compare": "ahead",
+      "ahead_by": 12,
+      "merge_base": "e9f2c862a8d7609152d625f3c5bbe40a4dbe54bd",
+      "run": 46495141956,
+      "run_sha": "e9f2c862a8d7609152d625f3c5bbe40a4dbe54bd",
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "batch": "049",
+      "sha": "7cd6953ac6c1051ff7e2037a9e94491cffe5aa66",
+      "compare": "ahead",
+      "ahead_by": 7,
+      "merge_base": "7cd6953ac6c1051ff7e2037a9e94491cffe5aa66",
+      "run": 46496389765,
+      "run_sha": "7cd6953ac6c1051ff7e2037a9e94491cffe5aa66",
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "batch": "050",
+      "sha": "52fe26aca7e6ff2cf9938977836f75c22ac787d5",
+      "compare": "ahead",
+      "ahead_by": 3,
+      "merge_base": "52fe26aca7e6ff2cf9938977836f75c22ac787d5",
+      "run": 46497345276,
+      "run_sha": "52fe26aca7e6ff2cf9938977836f75c22ac787d5",
+      "attempt": 1,
+      "conclusion": "success"
+    }
+  ],
+  "verified_local_blobs": [
+    {
+      "path": "combine_report.py",
+      "sha": "9b22f5dd815dc39d33c2f8b8ea76f7a1d5215618"
+    },
+    {
+      "path": "lorcana_winkeldatabase.csv",
+      "sha": "4c1c7d5dee0d94b7562db89bf79a3089f36ec466"
+    },
+    {
+      "path": "monitor.py",
+      "sha": "8c263399bd8f4fe031f1c7471c0e919762885c2d"
+    },
+    {
+      "path": "organized_play_evidence.json",
+      "sha": "f793662fde66cee10a88dc5586b0b3f1e001b94a"
+    },
+    {
+      "path": "organized_play_unresolved.json",
+      "sha": "a50910c5023ac692dbf12dd840e611886c576bd7"
+    }
+  ],
+  "database_sha256": "ee4f6f2a24ea1de9e8244ed8d33498cd1f87bf821feae28a9b17d4eb3461ffb8",
+  "limitations": [
+    "No CI rerun was needed because all executable code, workflows, tests and operational data matched the successful revision byte for byte. This verifies development provenance and cross-run fixture integrity, not a production release or full live product scan."
+  ],
+  "backlog": {
+    "open": 77,
+    "completed_total": 85,
+    "completed_this_batch": 2,
+    "added_this_batch": 0
+  },
+  "hourly_optimization": "paused"
+}
