@@ -1,0 +1,57 @@
+{
+  "batch": "047",
+  "date": "2026-11-30",
+  "base_revision": "8decf85c096f3243bc2c27f2964794976f8df4ef",
+  "scope": [
+    "SCAN-01",
+    "SCAN-02",
+    "AL-01"
+  ],
+  "verification": {
+    "validation": "verified",
+    "ci": "not_required_archive_only",
+    "code_commit": "36419b7519af8ab2da594a655fadd67da8d3dd44",
+    "local_tests": 5,
+    "full_product_scan": "not_run"
+  },
+  "p0_measured": {
+    "database_rows": 222,
+    "active_scan_ids": 221,
+    "p0_ids": 59,
+    "p0_webshop_groups": 56,
+    "p0_by_country": {
+      "NL": 33,
+      "BE": 20,
+      "DE": 6
+    },
+    "p0_physical_evidence": {
+      "yes": 8,
+      "unverified": 51
+    },
+    "linked_event_score_changes": 16
+  },
+  "allocation_sources": [
+    {
+      "url": "https://disneylorcana.com/en/information-on-ravensburger-play-hub-tiers-and-faq/",
+      "scope": "Official policy",
+      "result": "Retail distribution prioritizes Play Hub stores plus limited stock through named official channels. Quantities depend on region, available supply and product; tier status does not establish a store quantity or date."
+    },
+    {
+      "url": "https://www.southernhobby.com/lorcana-tcg-into-the-inkdark-collector-booster-display-pre-allocated-/p83781/",
+      "scope": "North American distributor listing",
+      "result": "RAVS1505116, 12 packs and December 14 2026 allocation date for this distributor; no applicability to NL/BE/DE established."
+    }
+  ],
+  "findings": [
+    "5 tests verified baseline ordering, event evidence attribution, exclusion of conflicting evidence and preservation of P0 groups. Sixteen store scores changed relative to the legacy championship-only scoring baseline.",
+    "P0 assignment is a scanner tier. Fifty-one P0 rows have unverified physical-store evidence in this exact development snapshot. Source revalidation and dynamic membership remain open.",
+    "No verified European distributor or store allocation date was established, so no change in scanning frequency."
+  ],
+  "backlog": {
+    "open": 80,
+    "completed_total": 82,
+    "completed_this_batch": 1,
+    "added_this_batch": 0
+  },
+  "hourly_optimization": "paused"
+}
