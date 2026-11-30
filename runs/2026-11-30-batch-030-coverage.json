@@ -1,0 +1,99 @@
+{
+  "batch": "030",
+  "date": "2026-11-30",
+  "base_revision": "138243cf52e10cb13317a4c3d0715b75ef94562b",
+  "scope": "Availability changes through the ordinary scanner and combined report using offline product fixtures",
+  "archive_inputs": [
+    "runs/2026-11-30-batch-028-coverage.json",
+    "runs/2026-11-30-batch-029-coverage.json"
+  ],
+  "fixture": [
+    {
+      "case": "English notification label and generic preorder copy",
+      "status": "binnenkort",
+      "candidate": false
+    },
+    {
+      "case": "Exact box with active simulated order button",
+      "status": "kans_onvolledig",
+      "candidate": true
+    },
+    {
+      "case": "Active target box with waiting-list text for a related product",
+      "status": "kans_onvolledig",
+      "candidate": true
+    },
+    {
+      "case": "Ordinary 24-pack product mentioning the Collector Box",
+      "status": "onbekend",
+      "candidate": false
+    },
+    {
+      "case": "Return to German notification-only state",
+      "status": "binnenkort",
+      "candidate": false
+    }
+  ],
+  "journal_entries": 2,
+  "checkout_submissions": 0,
+  "network_requests_in_transition_fixture": 0,
+  "verification": {
+    "ci": "success",
+    "validation": "verified",
+    "code_commit": "782ea5c586497f35d7bee3e50b632a7c33a0b3aa",
+    "github_run_id": 46465308470,
+    "github_run_attempt": 2,
+    "jobs": [
+      {
+        "id": 142013422066,
+        "name": "changes",
+        "conclusion": "success"
+      },
+      {
+        "id": 142013470435,
+        "name": "offline-tests",
+        "conclusion": "success"
+      },
+      {
+        "id": 142013361206,
+        "name": "live-browser-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 142013359574,
+        "name": "p2-offline",
+        "conclusion": "success"
+      },
+      {
+        "id": 142013357237,
+        "name": "comparator-live-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 142013467355,
+        "name": "comparator-browser-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 142013433216,
+        "name": "p2-live-readonly",
+        "conclusion": "success"
+      }
+    ],
+    "initial_comparator_failure": {
+      "job_id": 142012378218,
+      "source": "https://tcgping.com/game/lorcana",
+      "error": "URLError"
+    },
+    "local_tests": 112,
+    "ci_unit_tests": 112,
+    "full_product_scan": "not_run"
+  },
+  "backlog": {
+    "open": 96,
+    "completed_total": 66,
+    "completed_this_batch": 1,
+    "added_this_batch": 0
+  },
+  "hourly_optimization": "paused"
+}

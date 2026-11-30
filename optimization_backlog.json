@@ -1,5 +1,5 @@
 {
-  "version": 85,
+  "version": 86,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -353,12 +353,6 @@
       "status": "open"
     },
     {
-      "id": "SCAN-05",
-      "priority": "P0",
-      "title": "Content changes",
-      "status": "open"
-    },
-    {
       "id": "SCAN-06",
       "priority": "P0",
       "title": "Rate limits free quotas",
@@ -531,8 +525,8 @@
       "priority": "P1",
       "title": "Audit existing functionality against backlog",
       "status": "in_progress",
-      "progress": "Batch 029 verified the distinction between an unavailable catalogue, a successful search with no exact result, and a regular 24-pack box mentioning the Collector edition in descriptive copy.",
-      "evidence_path": "runs/2026-11-30-batch-029-coverage.json"
+      "progress": "Batch 030 audited product-content changes via the normal offline scanner, journal, and combined report; broader audit remains open.",
+      "evidence_path": "runs/2026-11-30-batch-030-coverage.json"
     },
     {
       "id": "API-11",
@@ -1341,10 +1335,19 @@
       "batch": "026",
       "evidence_path": "runs/2026-11-30-batch-026-coverage.json",
       "progress": "Verified end to end that conflicting result URLs, competing venue owners and a mismatched declared database ID stay in the unresolved snapshot. Neither conflicted venue is boosted or reported; the unrelated valid event still scores and appears on its own venue. The current official event supersedes a stale recovered copy of the same event ID even if the URL variant differs."
+    },
+    {
+      "id": "SCAN-05",
+      "priority": "P0",
+      "title": "Content changes",
+      "status": "completed",
+      "batch": "030",
+      "evidence_path": "runs/2026-11-30-batch-030-coverage.json",
+      "progress": "The normal scanner and combined report track notification-only, active order button, unrelated recommendation text, the wrong 24-pack product and return to notification-only. Product-level checkout remains unconfirmed in the fixture. Fixed false leads from notification button text, and isolated related-product text before applying availability rules."
     }
   ],
   "next_batch": [
-    "SCAN-05",
+    "SCAN-06",
     "QA-07"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
@@ -6395,7 +6398,7 @@
     },
     {
       "batch": "030",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "SCAN-05",
         "QA-07"
@@ -6405,6 +6408,93 @@
         "Reuse offline exact-product fixtures to exercise a notification-only page, a purchasable state and a regular 24-pack page mentioning collector products.",
         "Verify the path through the normal scanner report, keeping unverified checkout states qualified. Fix a demonstrated problem if needed.",
         "Close SCAN-05 only if verified end to end. Run CI only if code or operational data changes."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "closed_action_ids": [
+        "SCAN-05"
+      ],
+      "implemented_action_ids": [
+        "SCAN-05"
+      ],
+      "added_action_ids": [],
+      "verification": {
+        "ci": "success",
+        "validation": "verified",
+        "code_commit": "782ea5c586497f35d7bee3e50b632a7c33a0b3aa",
+        "github_run_id": 46465308470,
+        "github_run_attempt": 2,
+        "jobs": [
+          {
+            "id": 142013422066,
+            "name": "changes",
+            "conclusion": "success"
+          },
+          {
+            "id": 142013470435,
+            "name": "offline-tests",
+            "conclusion": "success"
+          },
+          {
+            "id": 142013361206,
+            "name": "live-browser-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142013359574,
+            "name": "p2-offline",
+            "conclusion": "success"
+          },
+          {
+            "id": 142013357237,
+            "name": "comparator-live-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142013467355,
+            "name": "comparator-browser-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142013433216,
+            "name": "p2-live-readonly",
+            "conclusion": "success"
+          }
+        ],
+        "initial_comparator_failure": {
+          "job_id": 142012378218,
+          "source": "https://tcgping.com/game/lorcana",
+          "error": "URLError"
+        },
+        "local_tests": 112,
+        "ci_unit_tests": 112,
+        "full_product_scan": "not_run"
+      },
+      "backlog": {
+        "open": 96,
+        "completed_total": 66,
+        "completed_this_batch": 1,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-11-30-batch-030-coverage.json",
+        "simulated_scan_rounds": 5,
+        "unconfirmed_candidates": 2,
+        "confirmed_orders": 0
+      }
+    },
+    {
+      "batch": "031",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "SCAN-06",
+        "QA-07"
+      ],
+      "planned": "Audit rate limiting and cost caps using offline fixtures for the optional services and a locally generated HTTP 429.",
+      "acceptance": [
+        "Verify rate-limit and quota responses stop unnecessary optional calls while the primary scan and partial report continue.",
+        "Verify paid fallbacks stay disabled and configured free-call limits are respected, using simulated responses only.",
+        "Close SCAN-06 only where the end-to-end evidence supports it and run regression CI if operational code or data changes."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
