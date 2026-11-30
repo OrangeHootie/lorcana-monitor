@@ -1,0 +1,80 @@
+{
+  "batch": "023",
+  "date": "2026-11-30",
+  "base_revision": "2da958af9c8ed2a8f1e352984da09ac43938c190",
+  "scope": "Three stores from the batch 022 route-free primary cohort",
+  "archive_input": "runs/2026-11-30-batch-022-coverage.json",
+  "store_reviews": [
+    {
+      "id": 242,
+      "store": "Station 11",
+      "priority": "P0",
+      "result": "checkout_route_unverified",
+      "sources": [
+        {
+          "url": "https://tcg.ravensburgerplay.com/stores/21763701-7936-4acc-b6a8-e45f49925c1c",
+          "finding": "Publisher store profile identifies Ans and links a map, without an own webshop link."
+        },
+        {
+          "url": "https://www.wanna-play.be/fr/o/station-11/",
+          "finding": "Previously archived venue directory confirms physical retail. Targeted search by venue name, town and storefront terms did not return a new transactional lead."
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "store": "The Game-Inn",
+      "priority": "verificatie",
+      "result": "historical_domain_candidate_checkout_blocked",
+      "sources": [
+        {
+          "url": "https://nl.linkedin.com/posts/louise-hordijk_the-game-inn-webshop-bordspellenwinkel-activity-6746692139331133440-dFJs",
+          "finding": "Historic first-party post associates the merchant with the alternate webshop domain."
+        },
+        {
+          "url": "https://game-inn-webshop.nl/",
+          "direct_http": 200,
+          "bytes": 399,
+          "sha256": "e1b7b6fda362724baef86f0621525f7c6c7a63073e7a843568c47fc573ecfea4",
+          "finding": "Rendered text was Country not allowed and the body contained no catalog links. Separate indexed retrieval produced HTTP 403."
+        },
+        {
+          "url": "https://www.game-inn.nl/",
+          "direct_http": 404,
+          "finding": "Legacy website was not found."
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "store": "2k Company TCG",
+      "priority": "verificatie",
+      "result": "checkout_route_unverified",
+      "sources": [
+        {
+          "url": "https://tcg.ravensburgerplay.com/stores/91a86e1a-75f5-4a33-8e03-ffda2fb29a41",
+          "finding": "Publisher profile corroborates store identity and links Facebook. Public Facebook retrieval was throttled."
+        },
+        {
+          "url": "https://locator.riftbound.uvsgames.com/stores/a66ec58d-323d-4388-a65d-fc9ed3c381c5",
+          "finding": "Second publisher locator labels the store as physical and online retail but points to the same Facebook profile, with no verified checkout URL."
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "ci": "not_triggered",
+    "reason": "Only the backlog and source evidence changed.",
+    "prior_ci_run_id": 46457255558,
+    "primary_stores_without_configured_route": 16,
+    "csv_stores_without_domain": 18,
+    "exact_product_availability": "not_checked"
+  },
+  "hourly_optimization": "paused",
+  "backlog": {
+    "open": 100,
+    "completed_total": 61,
+    "completed_this_batch": 0,
+    "added_this_batch": 0
+  }
+}
