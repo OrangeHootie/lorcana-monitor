@@ -47,16 +47,36 @@ def link_evidence(rows, evidence):
     """Return copied rows and unresolved evidence; never infer stock or allocation."""
     rows = [dict(row) for row in rows]
     counts = Counter(key(r.get("winkel"), r.get("land")) for r in rows)
+    row_ids = {key(row.get("winkel"), row.get("land")): row.get("winkel_id") for row in rows}
     grouped = defaultdict(list)
     unresolved = []
     seen = set()
     owners = defaultdict(set)
+    claimed_store_ids = defaultdict(set)
     for item in evidence:
-        owners[event_identity(item)].add((key(item.get('name'), item.get('country')), item.get('event_date'), repr(item.get('official_event_verified')), repr(item.get('event_held_status')), repr(item.get('held_result_verified')), repr(item.get('shipping_nl')), repr(item.get('allocation'))))
+        identity = event_identity(item)
+        held_id = None
+        if item.get("held_result_verified") is True:
+            held_id = official_id({"evidence_url": item.get("held_evidence_url")})
+        owners[identity].add((
+            key(item.get("name"), item.get("country")),
+            item.get("event_date"),
+            repr(item.get("official_event_verified")),
+            repr(item.get("event_held_status")),
+            repr(item.get("held_result_verified")),
+            held_id,
+            repr(item.get("shipping_nl")),
+            repr(item.get("allocation")),
+        ))
+        if item.get("database_id") is not None:
+            claimed_store_ids[identity].add(str(item["database_id"]))
     for item in evidence:
         k = key(item.get("name"), item.get("country"))
         identity = event_identity(item)
-        if invalid_claim(item) or len(owners[identity]) != 1:
+        claimed_ids = claimed_store_ids[identity]
+        matched_id = row_ids.get(k)
+        wrong_owner = matched_id is not None and bool(claimed_ids - {str(matched_id)})
+        if invalid_claim(item) or len(owners[identity]) != 1 or len(claimed_ids) > 1 or wrong_owner:
             unresolved.append(dict(item))
             continue
         if identity in seen:

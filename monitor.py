@@ -835,7 +835,7 @@ def update_route_cache(results):
 
 def load_organized_play_rows(rows, path=Path("organized_play_evidence.json"), snapshot=None):
     """Attach candidate evidence only; never change eligibility or stock status."""
-    from organized_play import link_evidence, write_unresolved
+    from organized_play import event_identity, link_evidence, write_unresolved
     try:
         payload = json.loads(path.read_text(encoding="utf-8"))
         evidence = payload["stores"]
@@ -850,10 +850,12 @@ def load_organized_play_rows(rows, path=Path("organized_play_evidence.json"), sn
             try:
                 previous = json.loads(Path(snapshot).read_text(encoding="utf-8"))["records"]
                 if isinstance(previous, list):
-                    # Restored records are candidates only, never verified allocation evidence.
+                    # Current records supersede recovered copies of the same event.
+                    current_events = {event_identity(item) for item in evidence}
+                    current_urls = {item["evidence_url"] for item in evidence}
                     for item in previous:
                         if isinstance(item, dict) and all(isinstance(item.get(k), str) for k in ("name", "country", "event_date", "evidence_url")):
-                            if not any(x["evidence_url"] == item["evidence_url"] for x in evidence):
+                            if item["evidence_url"] not in current_urls and event_identity(item) not in current_events:
                                 evidence.append(item | {"official_event_verified": False, "held_result_verified": False})
             except (OSError, ValueError, KeyError, TypeError):
                 print("WARNING: Invalid recovered snapshot ignored")

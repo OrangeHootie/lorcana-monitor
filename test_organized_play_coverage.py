@@ -686,3 +686,94 @@ class CoverageTests(unittest.TestCase):
                          {1: "technische_fout", 70: "uitverkocht",
                           238: "uitverkocht", 241: "uitverkocht"})
         self.assertEqual(report["direct_geprobeerd"], 3)
+
+    def test_conflicting_event_claims_do_not_reach_scan_priority_or_report(self):
+        import tempfile
+        from unittest.mock import patch
+
+        import combine_report
+        import monitor
+
+        ids = {1, 21, 238}
+        sources = json.loads(Path("organized_play_evidence.json").read_text())["stores"]
+        by_id = {record["database_id"]: record for record in sources if record.get("database_id") in ids}
+        first, other, unrelated = (by_id[store_id] for store_id in (1, 21, 238))
+        wrong_held_link = first | {"held_evidence_url": other["held_evidence_url"]}
+        competing_owner = other | {"evidence_url": first["evidence_url"], "event_id": first["event_id"]}
+        wrong_owner_id = first | {"database_id": other["database_id"]}
+        cases = [
+            ([first, wrong_held_link], [first, wrong_held_link]),
+            ([wrong_held_link, first], [wrong_held_link, first]),
+            ([first, competing_owner], [first, competing_owner]),
+            ([first, wrong_owner_id], [first, wrong_owner_id]),
+            ([wrong_owner_id], [wrong_owner_id]),
+        ]
+        database_rows = [r for r in monitor.read_csv(monitor.DATABASE) if int(r["winkel_id"]) in ids]
+        original_loader = monitor.load_organized_play_rows
+
+        def inspect(store):
+            return {"url": store["url"], "status": "uitverkocht", "poging": True, "eigen_site": True}
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            database = tmp / "database.csv"
+            latest = tmp / "latest-direct.json"
+            event_file = tmp / "events.json"
+            snapshot = tmp / "unresolved.json"
+            for claims, unresolved in cases:
+                with self.subTest(claims=claims):
+                    with database.open("w", newline="", encoding="utf-8") as handle:
+                        writer = csv.DictWriter(handle, fieldnames=list(database_rows[0]))
+                        writer.writeheader()
+                        writer.writerows(database_rows)
+                    event_file.write_text(json.dumps({"stores": claims + [unrelated]}), encoding="utf-8")
+
+                    def load(rows, **kwargs):
+                        return original_loader(rows, path=event_file, snapshot=snapshot)
+
+                    with (
+                        patch.object(monitor, "DATABASE", database),
+                        patch.object(monitor, "LATEST", latest),
+                        patch.object(monitor, "load_organized_play_rows", side_effect=load),
+                        patch.object(monitor, "scan_discovery_sources", return_value=[]),
+                        patch.object(monitor, "follow_comparator_leads", return_value=[]),
+                        patch.object(monitor, "inspect_store", side_effect=inspect) as inspected,
+                        patch.object(monitor, "record_signal"),
+                        patch.object(monitor, "update_route_cache"),
+                        patch("supabase_storage.persist", return_value={"status": "disabled"}),
+                    ):
+                        monitor.main()
+                    self.assertEqual(json.loads(snapshot.read_text())["records"], unresolved)
+                    inspected_rows = {call.args[0]["id"]: call.args[0] for call in inspected.call_args_list}
+                    self.assertEqual({i: championship_score(row) for i, row in inspected_rows.items()},
+                                     {1: 0, 21: 0, 238: 15})
+                    self.assertEqual(
+                        monitor.store_priority(inspected_rows[1]),
+                        monitor.store_priority(inspected_rows[1] | {"organized_play_evidence": []}),
+                    )
+                    report = combine_report.merge(json.loads(latest.read_text()), {}, "fixture")
+                    reported_events = {
+                        row["id"]: [event["event_id"] for event in row["organized_play_evidence"]]
+                        for row in report["winkels"]
+                    }
+                    self.assertEqual(reported_events, {1: [], 21: [], 238: [unrelated["event_id"]]})
+
+    def test_current_event_supersedes_recovered_variant_of_same_official_id(self):
+        import tempfile
+
+        import monitor
+
+        rows = monitor.read_csv(monitor.DATABASE)
+        sources = json.loads(Path("organized_play_evidence.json").read_text())["stores"]
+        event = next(record for record in sources if record["database_id"] == 1)
+        recovered = event | {"evidence_url": event["evidence_url"] + "/?from=snapshot"}
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "source.json"
+            snapshot = Path(tmp) / "unresolved.json"
+            source.write_text(json.dumps({"stores": [event]}), encoding="utf-8")
+            snapshot.write_text(json.dumps({"records": [recovered]}), encoding="utf-8")
+            result = monitor.load_organized_play_rows(rows, path=source, snapshot=snapshot)
+            self.assertEqual(json.loads(snapshot.read_text())["records"], [])
+        matched = next(row for row in result if row["winkel_id"] == "1")
+        self.assertEqual(matched["organized_play_evidence"], [event])
+        self.assertEqual(championship_score(matched), 15)
