@@ -1,5 +1,5 @@
 {
-  "version": 77,
+  "version": 78,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -55,13 +55,6 @@
       "priority": "P0",
       "title": "Play Hub monitoring",
       "status": "open"
-    },
-    {
-      "id": "OP-10",
-      "priority": "P0",
-      "title": "Deduplicate integrate stores",
-      "status": "in_progress",
-      "progress": "Integration and tests committed; full database execution pending. Existing CI only runs test_monitor on main."
     },
     {
       "id": "AL-01",
@@ -543,8 +536,8 @@
       "priority": "P1",
       "title": "Audit existing functionality against backlog",
       "status": "in_progress",
-      "progress": "Batch 021 audited the Vercel fallback report against the shared merchant records. Attribution and gates verified in local and isolated CI tests. Broader audit remains open.",
-      "evidence_path": "runs/2026-11-30-batch-021-coverage.json"
+      "progress": "Batch 022 audited full-database integration, priority, event joins, shared routes and known venue aliases. Broader audit remains open.",
+      "evidence_path": "runs/2026-11-30-batch-022-coverage.json"
     },
     {
       "id": "API-11",
@@ -557,7 +550,7 @@
       "priority": "P0",
       "title": "Resolve missing webshop domains",
       "status": "in_progress",
-      "progress": "Njoy Games, L’Autre Monde, Games Trotters and Station 11 were rechecked and have no confirmed transactional webshop. Existing merchant/venue evidence recorded; 18 records lack a confirmed webshop domain."
+      "progress": "Njoy Games, L’Autre Monde, Games Trotters and Station 11 were rechecked and have no confirmed transactional webshop. Existing merchant/venue evidence recorded; 18 records lack a confirmed webshop domain. Batch 022 confirmed 16 primary records still lack a configured webshop route; Station 11 is the only P0 among them. Historical reachability inputs supply routes for two other blank CSV domains."
     },
     {
       "id": "SCAN-07",
@@ -1313,10 +1306,19 @@
       "progress": "A shared Vercel URL yields one webshop finding with all matched store IDs and without an individual venue ID. Unique URLs retain per-shop evidence. Verified with the archived Outpost records, reversed order, duplicate input, old results, waitlist, shipping restriction and direct-stock conflict fixtures.",
       "evidence_path": "runs/2026-11-30-batch-021-coverage.json",
       "batch": "021"
+    },
+    {
+      "id": "OP-10",
+      "priority": "P0",
+      "title": "Deduplicate integrate stores",
+      "status": "completed",
+      "progress": "Full database execution verified offline via monitor.main: all 221 primary IDs (59 P0) survived 213 groups, including 197 groups with configured routes, plus one independent P2 record. All 20 official event records were linked to their expected store IDs. Known aliases and town-only matches retained separately; see audited exceptions.",
+      "batch": "022",
+      "evidence_path": "runs/2026-11-30-batch-022-coverage.json"
     }
   ],
   "next_batch": [
-    "OP-10",
+    "DB-07",
     "QA-07"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
@@ -5927,7 +5929,7 @@
     },
     {
       "batch": "022",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "OP-10",
         "QA-07"
@@ -5937,6 +5939,47 @@
         "Reconcile physical venue IDs and scan groups across the current database. Preserve every eligible ID and isolate uncertain matches.",
         "Update or close OP-10 on demonstrated results; record any remaining discrepancy under its existing action.",
         "QA-07: record the bounded database audit. Run regression CI if scanner logic or operational data changes."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "closed_action_ids": [
+        "OP-10"
+      ],
+      "added_action_ids": [],
+      "coverage": {
+        "evidence_path": "runs/2026-11-30-batch-022-coverage.json",
+        "database_records": 222,
+        "primary_records": 221,
+        "p0_records": 59,
+        "scheduled_groups": 213,
+        "shared_groups": 6
+      },
+      "backlog": {
+        "open": 100,
+        "completed_total": 61,
+        "completed_this_batch": 1,
+        "added_this_batch": 0
+      },
+      "verification": {
+        "ci": "not_triggered",
+        "reason": "Only the backlog and audit evidence were changed. The full offline scanner entry point was exercised against checked-in operational data.",
+        "prior_ci_run_id": 46457255558,
+        "prior_ci_code_commit": "69943e44f22fe5fb84575c70334c061fac6c6923",
+        "full_product_scan": "not_run"
+      }
+    },
+    {
+      "batch": "023",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DB-07",
+        "QA-07"
+      ],
+      "planned": "Use the batch 022 route-free subset to review up to three merchants that can gain a verified checkout domain. Prioritize P0 Station 11 when a specific unchecked source is available; otherwise reuse its recent evidence and choose unresolved stores with fresh leads.",
+      "acceptance": [
+        "Confirm merchant identity and transactional webshop by primary source before changing an operational route.",
+        "Record read-only source outcomes for the bounded cohort; update the remaining route-free count if operational data changes.",
+        "QA-07: record findings for the scoped merchant verification. Run regression CI if scanner logic or operational data changes."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }

@@ -1,0 +1,455 @@
+{
+  "batch": "022",
+  "base_revision": "c3a6a840a7d4a7157d32212b02550aed40c3b917",
+  "scope": "Full offline database integration and merchant route grouping",
+  "source_blobs": {
+    "lorcana_winkeldatabase.csv": "cc1db3dbefc77fe8b6e025ef235b056fd3b7f9b4",
+    "organized_play_evidence.json": "2132cab6d471bb16a6bef38b22dd4270f22f9ea2",
+    "runs/2026-11-27-eenmalige-preorderproef.csv": "1ca7b2f17183e6f1b32c9f97bf32023b7e7b5299",
+    "runs/latest-direct.json": "5afa6232694a7caa2f4b93e75412fb8ba49076b9",
+    "runs/product-route-cache.json": "faae6f1c9a2974890e0308e2c88e0e8e322efb7f"
+  },
+  "method": [
+    "Run organized_play.link_evidence on the checked-in CSV and evidence. Verify unchanged CSV fields and expected venue ID for all event records.",
+    "Build and sort the full production store list with monitor.make_stores and store_priority. Reconcile all primary IDs and the isolated P2 ID against the CSV.",
+    "Run monitor.main against a temporary CSV copy. Stub outbound discovery, per-group inspections and side effects. Check one invocation per configured group and assert exact CSV IDs, reporting IDs, per-row event IDs and representative IDs.",
+    "Counts reflect configured routes from the frozen snapshot; live discovery can change route groups. Checkouts and current inventory were outside this offline audit."
+  ],
+  "metrics": {
+    "database_records": 222,
+    "primary_records": 221,
+    "p0_records": 59,
+    "p2_readonly_ids": [
+      11
+    ],
+    "primary_by_country": {
+      "NL": 127,
+      "DE": 25,
+      "BE": 69
+    },
+    "primary_routed_records": 205,
+    "scheduled_groups": 213,
+    "scheduled_routed_groups": 197,
+    "shared_groups": [
+      {
+        "store_ids": [
+          238,
+          241,
+          70
+        ],
+        "domain": "web.outpost.be",
+        "route": "https://web.outpost.be/nl/lorcana/sealed"
+      },
+      {
+        "store_ids": [
+          180,
+          181
+        ],
+        "domain": "tabletopkingdom.nl",
+        "route": "https://tabletopkingdom.nl/"
+      },
+      {
+        "store_ids": [
+          212,
+          211,
+          213
+        ],
+        "domain": "hasardludique.com",
+        "route": "https://hasardludique.com/"
+      },
+      {
+        "store_ids": [
+          227,
+          230
+        ],
+        "domain": "jeux-de-societe.be",
+        "route": "https://jeux-de-societe.be/categorie-produit/magasin/cartes/lorcana/"
+      },
+      {
+        "store_ids": [
+          228,
+          208
+        ],
+        "domain": "bruxelles.ludotrotter.be",
+        "route": "https://bruxelles.ludotrotter.be/categorie-produit/magasin/cartes/lorcana/"
+      },
+      {
+        "store_ids": [
+          231,
+          223
+        ],
+        "domain": "shop.magicfranco.be",
+        "route": "https://shop.magicfranco.be/nl/88-lorcana"
+      }
+    ],
+    "physical_venue_id_duplicates": {},
+    "physical_venue_ids_present": 222,
+    "physical_lgs_statuses": {
+      "ongeverifieerd": 210,
+      "ja": 12
+    },
+    "normalized_name_country_collisions": [],
+    "configured_duplicate_webshop_ids": {
+      "WEB-tabletopkingdom.nl": [
+        5,
+        180,
+        181
+      ],
+      "WEB-spellenhuis.nl": [
+        6,
+        182
+      ],
+      "WEB-web.outpost.be": [
+        70,
+        238,
+        241
+      ],
+      "WEB-bruxelles.ludotrotter.be": [
+        208,
+        226,
+        228
+      ],
+      "WEB-hasardludique.com": [
+        211,
+        212,
+        213
+      ],
+      "WEB-shop.magicfranco.be": [
+        223,
+        231
+      ],
+      "WEB-jeux-de-societe.be": [
+        227,
+        230
+      ]
+    },
+    "event_source_records": 20,
+    "linked_event_records": 20,
+    "official_events_by_store_id": {
+      "1": [
+        "867160"
+      ],
+      "21": [
+        "754691"
+      ],
+      "62": [
+        "772478"
+      ],
+      "66": [
+        "848018"
+      ],
+      "72": [
+        "775378"
+      ],
+      "153": [
+        "749253"
+      ],
+      "154": [
+        "775545"
+      ],
+      "157": [
+        "857240"
+      ],
+      "165": [
+        "807225"
+      ],
+      "201": [
+        "775178"
+      ],
+      "202": [
+        "796238"
+      ],
+      "215": [
+        "760716"
+      ],
+      "238": [
+        "777758"
+      ],
+      "241": [
+        "843371"
+      ],
+      "242": [
+        "778419"
+      ],
+      "243": [
+        "742328"
+      ],
+      "244": [
+        "856707"
+      ],
+      "245": [
+        "772543"
+      ],
+      "246": [
+        "735933"
+      ],
+      "247": [
+        "729684"
+      ]
+    },
+    "unresolved_records": [],
+    "scanner_report_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      168,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      200,
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216,
+      217,
+      218,
+      219,
+      220,
+      221,
+      222,
+      223,
+      224,
+      225,
+      226,
+      227,
+      228,
+      229,
+      230,
+      231,
+      232,
+      233,
+      234,
+      235,
+      236,
+      237,
+      238,
+      239,
+      240,
+      241,
+      242,
+      243,
+      244,
+      245,
+      246,
+      247,
+      248,
+      249
+    ],
+    "audit_network_requests": 0
+  },
+  "exceptions": [
+    {
+      "store_ids": [
+        208,
+        228
+      ],
+      "type": "known_venue_alias",
+      "handling": "Retain both existing IDs and share the webshop inspection; same Ixelles venue in batch 019 audit."
+    },
+    {
+      "store_ids": [
+        204,
+        213
+      ],
+      "type": "town_only_address_match",
+      "handling": "Keep both records independent. CSV contains only Tournai and lists distinct merchant names and domains."
+    },
+    {
+      "store_ids": [
+        242
+      ],
+      "type": "p0_without_configured_route",
+      "handling": "Continue under DB-07. Across the primary scan, 16 records lack a route; 18 CSV domain fields remain blank."
+    }
+  ],
+  "verification": {
+    "ci": "not_triggered",
+    "reason": "Only the backlog and audit evidence were changed. The full offline scanner entry point was exercised against checked-in operational data.",
+    "prior_ci_run_id": 46457255558,
+    "prior_ci_code_commit": "69943e44f22fe5fb84575c70334c061fac6c6923",
+    "full_product_scan": "not_run"
+  },
+  "hourly_optimization": "paused",
+  "backlog": {
+    "open": 100,
+    "completed_total": 61,
+    "completed_this_batch": 1,
+    "added_this_batch": 0
+  }
+}
