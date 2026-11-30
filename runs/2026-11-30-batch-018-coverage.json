@@ -1,0 +1,97 @@
+{
+  "batch": "018",
+  "scope": "Three shortlisted Play Network identities",
+  "metrics": {
+    "official_profiles_attempted": 3,
+    "official_profiles_reached": 3,
+    "verified_identity_matches": 3,
+    "scanner_alias_changes": 0
+  },
+  "source_reuse": [
+    "runs/2026-11-30-batch-013-coverage.json",
+    "runs/2026-11-30-batch-017-coverage.json"
+  ],
+  "observations": [
+    {
+      "id": 205,
+      "url": "https://tcg.ravensburgerplay.com/stores/b2eae5a8-edef-4674-9eb4-6034988fdce5",
+      "scanner_name": "Crach Card Club",
+      "scanner_city": "Kessel-Lo",
+      "publisher_name_expected": "Crach Card Club",
+      "publisher_city_expected": "Kessel-Lo",
+      "street": "Benedenplein",
+      "name_matches_scanner": true,
+      "database_play_hub_url": "",
+      "final_url": "https://tcg.ravensburgerplay.com/stores/b2eae5a8-edef-4674-9eb4-6034988fdce5",
+      "title": "Disney Lorcana Play Network",
+      "official_name_observed": true,
+      "official_address_observed": true,
+      "merchant_domain_link": true
+    },
+    {
+      "id": 249,
+      "url": "https://tcg.ravensburgerplay.com/stores/a8c2676d-7da2-4202-940e-59d56ab2f6e9",
+      "scanner_name": "MagicVortex",
+      "scanner_city": "Genk",
+      "publisher_name_expected": "Magicvortex",
+      "publisher_city_expected": "Bret",
+      "street": "Molenstraat",
+      "name_matches_scanner": true,
+      "database_play_hub_url": "https://tcg.ravensburgerplay.com/stores/a8c2676d-7da2-4202-940e-59d56ab2f6e9",
+      "final_url": "https://tcg.ravensburgerplay.com/stores/a8c2676d-7da2-4202-940e-59d56ab2f6e9",
+      "title": "Disney Lorcana Play Network",
+      "official_name_observed": true,
+      "official_address_observed": true,
+      "merchant_domain_link": false
+    },
+    {
+      "id": 248,
+      "url": "https://tcg.ravensburgerplay.com/stores/cd186006-dcd5-463e-a18b-c00fba826da1",
+      "scanner_name": "Retro Game Collector",
+      "scanner_city": "Affligem",
+      "publisher_name_expected": "Retro Game Collector",
+      "publisher_city_expected": "Hekelgem",
+      "street": "Brusselbaan",
+      "name_matches_scanner": true,
+      "database_play_hub_url": "https://tcg.ravensburgerplay.com/stores/cd186006-dcd5-463e-a18b-c00fba826da1",
+      "final_url": "https://tcg.ravensburgerplay.com/stores/cd186006-dcd5-463e-a18b-c00fba826da1",
+      "title": "Disney Lorcana Play Network",
+      "official_name_observed": true,
+      "official_address_observed": true,
+      "merchant_domain_link": true
+    }
+  ],
+  "findings": [
+    {
+      "id": 205,
+      "result": "matched",
+      "note": "Publisher profile gives Kessel-Lo and Benedenplein, and links the existing merchant domain. Archive records the official profile UUID; the scanner name already matches."
+    },
+    {
+      "id": 249,
+      "result": "matched",
+      "note": "Bret and Genk labels refer to the same verified Molenstraat 26 venue. The merchant case variation already normalizes. Merchant identity is backed by its first-party shop page saved in 013."
+    },
+    {
+      "id": 248,
+      "result": "matched",
+      "note": "Hekelgem and Affligem labels refer to the same verified Brusselbaan 233 venue. The publisher profile links the same merchant."
+    }
+  ],
+  "remaining_evidence_gaps": [
+    {
+      "ids": [
+        248,
+        249
+      ],
+      "type": "historical_event",
+      "finding": "Batch 017 secondary listings for Set 13 still lack matching definitive publisher event evidence. Venue identity is verified independently; the event gap remains open."
+    }
+  ],
+  "verification": {
+    "ci": "not_triggered",
+    "reason": "Archive and master action list only",
+    "product_scan": "not_run",
+    "last_product_evidence": "runs/2026-11-30-batch-017-coverage.json"
+  }
+}

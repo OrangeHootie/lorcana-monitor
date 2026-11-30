@@ -1,5 +1,5 @@
 {
-  "version": 73,
+  "version": 74,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -567,18 +567,6 @@
       "id": "SCAN-08",
       "priority": "P0",
       "title": "Honor curated control priority",
-      "status": "open"
-    },
-    {
-      "id": "OP-14",
-      "priority": "P0",
-      "title": "Explicit store aliases",
-      "status": "in_progress"
-    },
-    {
-      "id": "OP-15",
-      "priority": "P0",
-      "title": "Report ambiguous store matches",
       "status": "open"
     },
     {
@@ -1291,11 +1279,28 @@
       "batch": "017",
       "evidence_path": "runs/2026-11-30-batch-017-coverage.json",
       "progress": "Assessed five named retailers using merchant and publisher records. Crach is the best-evidenced P0 candidate. Priorities were not changed as this batch was a review."
+    },
+    {
+      "id": "OP-14",
+      "priority": "P0",
+      "title": "Explicit store aliases",
+      "status": "completed",
+      "batch": "018",
+      "evidence_path": "runs/2026-11-30-batch-018-coverage.json",
+      "progress": "All three identities matched existing name normalization and official venue profile. No scanner alias required."
+    },
+    {
+      "id": "OP-15",
+      "priority": "P0",
+      "title": "Report ambiguous store matches",
+      "status": "completed",
+      "batch": "018",
+      "evidence_path": "runs/2026-11-30-batch-018-coverage.json",
+      "progress": "Completed scoped ambiguity review. Historical event gap remains documented separately, once."
     }
   ],
   "next_batch": [
-    "OP-14",
-    "OP-15"
+    "OP-19"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -5688,7 +5693,7 @@
     },
     {
       "batch": "018",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "OP-14",
         "OP-15"
@@ -5697,6 +5702,43 @@
       "acceptance": [
         "OP-14: Verify aliases and official source mapping for Crach Card Club, MagicVortex/Bret and Retro Game Collector/Hekelgem. Update confirmed aliases only where scanner matching needs them.",
         "OP-15: Save any unresolved ambiguity once with its evidence gap. Reuse existing coverage and run only checks warranted by changed inputs."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "closed_action_ids": [
+        "OP-14",
+        "OP-15"
+      ],
+      "added_action_ids": [],
+      "coverage": {
+        "official_profiles_attempted": 3,
+        "official_profiles_reached": 3,
+        "verified_identity_matches": 3,
+        "scanner_alias_changes": 0,
+        "evidence_path": "runs/2026-11-30-batch-018-coverage.json"
+      },
+      "backlog": {
+        "open": 103,
+        "completed_total": 57,
+        "completed_this_batch": 2,
+        "added_this_batch": 0
+      },
+      "verification": {
+        "ci": "not_triggered",
+        "reason": "Archive and master action list only",
+        "product_scan": "not_run",
+        "last_product_evidence": "runs/2026-11-30-batch-017-coverage.json"
+      }
+    },
+    {
+      "batch": "019",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "OP-19"
+      ],
+      "planned": "Audit the three existing shared-webshop groups Outpost, MagicFranco and Ludotrotter Ixelles using archived evidence to distinguish physical branches and merchant endpoints.",
+      "acceptance": [
+        "OP-19: Confirm branch IDs and their distinct or shared webshop routes, resolving only documented mismatches. Preserve priority and count retailer IDs separately from unique webshop checks."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
