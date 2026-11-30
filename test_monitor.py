@@ -351,6 +351,17 @@ class WebshopGroupingTests(unittest.TestCase):
         self.assertEqual([[s["id"] for s in g] for g in groups.values()],[[1,2],[3],[4],[5],[6]])
 
 class DiscoveryTests(unittest.TestCase):
+    def setUp(self):
+        import json
+
+        config = {"sources": [
+            {"url": "https://example.com/blogs/news", "type": "shop_news"},
+            {"url": "https://example.com/comparator", "type": "independent_comparator"},
+        ]}
+        patcher = patch.object(m.Path, "read_text", return_value=json.dumps(config))
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
     def test_comparator_is_not_confirmed_stock(self):
         from unittest.mock import patch
         page=m.ShopPage()

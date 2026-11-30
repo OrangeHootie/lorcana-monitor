@@ -3,6 +3,10 @@
   "product": "Into the Inkdark Collector Booster Display English 12",
   "sources": [
     {
+      "url": "https://cardcosmos.de/blogs/news.atom",
+      "type": "announcement_feed"
+    },
+    {
       "url": "https://cardcosmos.de/blogs/news",
       "type": "shop_news"
     },
