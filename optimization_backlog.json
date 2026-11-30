@@ -1,5 +1,5 @@
 {
-  "version": 70,
+  "version": 71,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -338,14 +338,7 @@
       "priority": "P0",
       "title": "Alternative routes",
       "status": "in_progress",
-      "progress": "Retested all five prior failed P0 storefronts plus alternate catalog, API and publisher channels. Official event and directory routes were reachable for some stores. No direct storefront recovered."
-    },
-    {
-      "id": "DB-06",
-      "priority": "P0",
-      "title": "Public channels per store",
-      "status": "in_progress",
-      "progress": "Checked public alternative channels for the five previously unreachable P0 domains and Station 11. Direct Ravensburger Play Network confirmed planned Into the Inkdark prereleases at Bumblebeez (1233871) and Outpost Ghent (1287006), not collector box allocation. Merchant index/publisher references recorded separately from direct product status."
+      "progress": "Eight of twelve prior failed P0 domains recovered in a targeted retest. Outpost, Bumblebeez, X-Comics and StartSpeler remained unreachable on their direct routes. Added verified Toysplanets exact-product route and Flash-Cards category route."
     },
     {
       "id": "SCAN-01",
@@ -630,7 +623,7 @@
       "title": "Verify remaining webshop and shipping evidence",
       "priority": "P0",
       "status": "in_progress",
-      "progress": "Rechecked all six exact-box routes and both new storefronts. Revalidated public general shipping or payment policies. No eligible order controls for the exact box and no item-specific checkout evidence."
+      "progress": "Toysplanets now has an exact English 12-collector-booster listing and no active order signal. General published delivery lists Belgium and metropolitan France and invites contacting for other destinations; NL shipping and iDEAL/Wero are unverified."
     },
     {
       "id": "QA-16",
@@ -1285,11 +1278,21 @@
       "commit": "6d33a234dfcb266b7a3f0544512c7071c4a30d09",
       "evidence_path": "runs/2026-11-30-batch-014-coverage.json",
       "progress": "Compared exact P0 IDs and ordered P0 sequence before and after store additions: all 59 retained. Routed P0 scope remains 53 unique domains, 58 store IDs. Added group-order assertions and ran a 194-domain bounded scan."
+    },
+    {
+      "id": "DB-06",
+      "priority": "P0",
+      "title": "Public channels per store",
+      "status": "completed",
+      "progress": "Mapped public channels for each of the twelve failed P0 hosts, recording merchant catalog/API, publisher event, or unresolved direct access. Announcements are separate from product stock evidence.",
+      "batch": "015",
+      "commit": "19a59e5a9f3156f5629e5a408ee440f5ee3f00b8",
+      "evidence_path": "runs/2026-11-30-batch-015-coverage.json"
     }
   ],
   "next_batch": [
-    "DB-03",
-    "DB-06"
+    "DB-09",
+    "DB-03"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -5543,7 +5546,7 @@
     },
     {
       "batch": "015",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "DB-03",
         "DB-06"
@@ -5552,6 +5555,57 @@
       "acceptance": [
         "DB-03: Recheck each failed P0 host from 014 against official alternate product, catalogue or API routes; archive the cause and verified usable routes.",
         "DB-06: Confirm an official public release or event channel where available and keep announcement evidence distinct from live box stock. Recheck the six exact routes and report CI."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "commits": [
+        "19a59e5a9f3156f5629e5a408ee440f5ee3f00b8"
+      ],
+      "closed_action_ids": [
+        "DB-06"
+      ],
+      "added_action_ids": [],
+      "coverage": {
+        "unique_domains_attempted": 17,
+        "unique_domains_reached": 13,
+        "failed_p0_retested": 12,
+        "p0_recovered": 8,
+        "p0_unreachable": 4,
+        "exact_verified": 7,
+        "confirmed_orderable": 0,
+        "evidence_path": "runs/2026-11-30-batch-015-coverage.json"
+      },
+      "backlog": {
+        "open": 106,
+        "completed_total": 54,
+        "completed_this_batch": 1,
+        "added_this_batch": 0
+      },
+      "database": {
+        "rows": 222,
+        "p0_ids": 59,
+        "changed_records": 2,
+        "missing_domains": 18,
+        "sha256": "2dfb3bf2b8b5a819f2a49e8665451d93420d88cf70a027a59d502f28450083b7"
+      },
+      "ci": {
+        "run": 46368829462,
+        "jobs_passed": 6,
+        "offline_tests": 103,
+        "snapshot_byte_comparison": "passed"
+      }
+    },
+    {
+      "batch": "016",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DB-09",
+        "DB-03"
+      ],
+      "planned": "Recheck the seven exact product routes including Toysplanets and verify what its official delivery and payment sources establish for NL. Retest direct routes for the four persistent P0 failures.",
+      "acceptance": [
+        "DB-09: Audit the seven exact URLs and Toysplanets NL delivery/payment evidence, with store policy separate from item checkout.",
+        "DB-03: Retest Outpost, Bumblebeez, X-Comics and StartSpeler via publicly confirmed direct routes; record a specific outcome for each."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
