@@ -13,3 +13,54 @@ class PublicSignalsTests(unittest.TestCase):
         self.assertEqual(classify("Into the Inkdark booster preorder"), "irrelevant")
     def test_mention(self):
         self.assertEqual(classify("Into the Inkdark Collector"), "product_mention")
+
+    def test_feed_and_news_discovery_keep_announcements_out_of_stock_evidence(self):
+        import json
+        from unittest.mock import MagicMock, patch
+
+        import monitor
+
+        base = "https://example.org"
+        product = base + "/products/into-the-inkdark-collector-booster-box"
+        article = base + "/blogs/news/into-the-inkdark-collector-booster-box"
+        title = "Into the Inkdark Collector Booster Box - English"
+        details = "12 Collector Boosters English. Preorder tomorrow."
+        rss = f"<rss><channel><item><title>{title}</title><description>{details}</description><link>{product}</link></item><item><title>{title} (24 packs)</title><description>{details}</description><link>{product}</link></item></channel></rss>"
+        atom = f'<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>{title}</title><summary>{details}</summary><link href="{product}"/></entry><entry><title>{title}</title><summary>{details}</summary><link href="https://elsewhere.org/product"/></entry></feed>'
+        documents = {base + "/feed.xml": rss, base + "/news.atom": atom}
+        config = {"sources": [
+            *({"url": url, "type": "announcement_feed"} for url in documents),
+            {"url": article, "type": "shop_news"},
+        ]}
+        page = monitor.ShopPage()
+        page.feed(f'<h1>{title}</h1><p>{details}</p><a href="{product}">Product</a>')
+        page.structured = [{"@type": "Product", "name": title, "offers": {"availability": "InStock"}}]
+
+        def open_feed(request, timeout):
+            response = MagicMock()
+            response.__enter__.return_value = response
+            response.geturl.return_value = request.full_url
+            response.read.return_value = documents[request.full_url].encode()
+            return response
+
+        with (
+            patch.object(monitor.Path, "read_text", return_value=json.dumps(config)),
+            patch.object(monitor, "build_opener", return_value=MagicMock(open=open_feed)),
+            patch.object(monitor, "read_page", return_value=(article, page)),
+        ):
+            reports = monitor.scan_discovery_sources()
+        self.assertEqual(len(reports), 3)
+        for report in reports:
+            with self.subTest(source=report["source_url"]):
+                self.assertEqual(report["kandidaat_urls"], [product])
+                self.assertEqual(len(report["aankondigingen"]), 1)
+                self.assertEqual(report["aankondigingen"][0]["signal"], "verify_announcement")
+                self.assertFalse(report.get("nader_verifieren"))
+                self.assertNotIn("voorraadsignalen", report)
+                self.assertFalse(report["onafhankelijk_bevestigd"])
+
+    def test_rejects_feeds_with_document_types(self):
+        from public_signals import feed_entries
+
+        with self.assertRaises(ValueError):
+            feed_entries('<!DOCTYPE rss><rss/>'.encode("utf-16"))

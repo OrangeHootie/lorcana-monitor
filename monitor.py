@@ -1072,6 +1072,32 @@ def group_webshops(stores):
     return groups
 
 
+def announcement_product_route(url):
+    path = urlsplit(url).path.lower().split("/")
+    return candidate_route(url) and not {"blog", "blogs", "news", "nieuws"}.intersection(path)
+
+
+def announcement_signals(final, entries, result):
+    from public_signals import classify
+
+    announcements = []
+    routes = []
+    for entry in entries:
+        title = entry.get("title", "")
+        text = " ".join(entry.get(field, "") for field in ("title", "description", "summary", "content", "encoded"))
+        signal = classify(text)
+        if signal == "irrelevant" or not target_identity(title, text):
+            continue
+        target = urljoin(final, entry.get("link", "").strip())
+        if not product_url_allowed(target) or not same_site(host(final), host(target)):
+            continue
+        announcements.append({"title": title, "url": target, "signal": signal})
+        if announcement_product_route(target):
+            routes.append(target)
+    return result | {"url": final, "status": "bereikt", "aankondigingen": announcements,
+                     "kandidaat_urls": list(dict.fromkeys(routes))}
+
+
 def scan_discovery_sources():
     """Read-only supplementary leads; never treat comparator text as confirmed stock."""
     source = Path("runs/2026-11-28-product-discovery-sources.json")
@@ -1085,7 +1111,27 @@ def scan_discovery_sources():
         url = entry["url"]
         result = {"url": url, "source_url": url, "evidence_class": "discovery_only", "onafhankelijk_bevestigd": False, "checked_at": datetime.now(timezone.utc).isoformat(), "status": "onbekend"}
         try:
+            source_type = entry.get("type")
+            if source_type == "announcement_feed":
+                from public_signals import feed_entries
+
+                with build_opener(SafeRedirect()).open(Request(safe_read_url(url)), timeout=5) as response:
+                    final = response.geturl()
+                    if not product_url_allowed(final) or not same_site(host(url), host(final)):
+                        raise ValueError("Feed redirected off site")
+                    entries = feed_entries(response.read(500_000))
+                return announcement_signals(final, entries, result)
             final, page = read_page(url)
+            if source_type == "shop_news":
+                announcement = announcement_signals(final, [{
+                    "title": page.heading or page.title, "description": " ".join(page.visible),
+                }], result)
+                links = (urljoin(final, link) for link in page.links)
+                announcement["kandidaat_urls"] = list(dict.fromkeys([
+                    *announcement["kandidaat_urls"],
+                    *(link for link in links if same_site(host(final), host(link)) and announcement_product_route(link)),
+                ]))[:30]
+                return announcement
             result.update(url=final, title=page.title, status="bereikt")
             result["kandidaat_urls"] = list(dict.fromkeys(
                 u for link in page.links

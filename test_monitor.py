@@ -369,7 +369,10 @@ class DiscoveryTests(unittest.TestCase):
             with patch.object(m,"read_page",return_value=("https://example.com/",page)), patch.object(m,"offers_for",return_value=[{"availability":availability}]):
                 rows=m.scan_discovery_sources()
             self.assertTrue(rows)
-            self.assertTrue(all(r.get("nader_verifieren") for r in rows))
+            stock_sources = [r for r in rows if "aankondigingen" not in r]
+            self.assertTrue(stock_sources)
+            self.assertTrue(all(r.get("nader_verifieren") for r in stock_sources))
+            self.assertTrue(all(not r.get("nader_verifieren") for r in rows if "aankondigingen" in r))
 
     def test_discovery_failure_isolated(self):
         from unittest.mock import patch
