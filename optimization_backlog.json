@@ -1,5 +1,5 @@
 {
-  "version": 86,
+  "version": 87,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -353,12 +353,6 @@
       "status": "open"
     },
     {
-      "id": "SCAN-06",
-      "priority": "P0",
-      "title": "Rate limits free quotas",
-      "status": "open"
-    },
-    {
       "id": "INF-01",
       "priority": "P1",
       "title": "Review plugins",
@@ -525,8 +519,8 @@
       "priority": "P1",
       "title": "Audit existing functionality against backlog",
       "status": "in_progress",
-      "progress": "Batch 030 audited product-content changes via the normal offline scanner, journal, and combined report; broader audit remains open.",
-      "evidence_path": "runs/2026-11-30-batch-030-coverage.json"
+      "progress": "Batch 031 verified optional-service limits and partial report survival offline. Broader audit remains open.",
+      "evidence_path": "runs/2026-11-30-batch-031-coverage.json"
     },
     {
       "id": "API-11",
@@ -1344,10 +1338,19 @@
       "batch": "030",
       "evidence_path": "runs/2026-11-30-batch-030-coverage.json",
       "progress": "The normal scanner and combined report track notification-only, active order button, unrelated recommendation text, the wrong 24-pack product and return to notification-only. Product-level checkout remains unconfirmed in the fixture. Fixed false leads from notification button text, and isolated related-product text before applying availability rules."
+    },
+    {
+      "id": "SCAN-06",
+      "priority": "P0",
+      "title": "Rate limits free quotas",
+      "status": "completed",
+      "batch": "031",
+      "evidence_path": "runs/2026-11-30-batch-031-coverage.json",
+      "progress": "TinyFish search and fetch share a configured per-scan budget and a stop on authorization, quota or rate-limit errors. Fetch consumes one unit per submitted URL. Firecrawl search and scrape share an enforced budget and require the paid-fallback switch. Simulated failures left the primary result and incomplete results available in the combined report."
     }
   ],
   "next_batch": [
-    "SCAN-06",
+    "API-11",
     "QA-07"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
@@ -6485,7 +6488,7 @@
     },
     {
       "batch": "031",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "SCAN-06",
         "QA-07"
@@ -6495,6 +6498,87 @@
         "Verify rate-limit and quota responses stop unnecessary optional calls while the primary scan and partial report continue.",
         "Verify paid fallbacks stay disabled and configured free-call limits are respected, using simulated responses only.",
         "Close SCAN-06 only where the end-to-end evidence supports it and run regression CI if operational code or data changes."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "closed_action_ids": [
+        "SCAN-06"
+      ],
+      "implemented_action_ids": [
+        "SCAN-06"
+      ],
+      "added_action_ids": [],
+      "verification": {
+        "ci": "success",
+        "validation": "verified",
+        "code_commit": "175f158729df0d4bd9054745d7ab23033fe09496",
+        "github_run_id": 46466544255,
+        "github_run_attempt": 1,
+        "jobs": [
+          {
+            "id": 142016659609,
+            "name": "changes",
+            "conclusion": "success"
+          },
+          {
+            "id": 142016744196,
+            "name": "comparator-browser-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142016744295,
+            "name": "p2-offline",
+            "conclusion": "success"
+          },
+          {
+            "id": 142016744299,
+            "name": "comparator-live-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142016744320,
+            "name": "live-browser-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142016744350,
+            "name": "offline-tests",
+            "conclusion": "success"
+          },
+          {
+            "id": 142016744366,
+            "name": "p2-live-readonly",
+            "conclusion": "success"
+          }
+        ],
+        "local_tests": 114,
+        "ci_unit_tests": 114,
+        "full_product_scan": "not_run"
+      },
+      "backlog": {
+        "open": 95,
+        "completed_total": 67,
+        "completed_this_batch": 1,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-11-30-batch-031-coverage.json",
+        "fixture_store_rows": 3,
+        "optional_429_requests": 1
+      }
+    },
+    {
+      "batch": "032",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "API-11",
+        "QA-07"
+      ],
+      "planned": "Measure whether Shopify and WooCommerce routes add verified detection coverage over the direct page path using bounded existing fixtures and archived merchant examples.",
+      "acceptance": [
+        "Use the same exact-product identity and orderability gates for each path. Distinguish route discovery from stock and checkout confirmation.",
+        "Report counts of additional supported routes and false positives. Label simulated timings separately from live performance.",
+        "Close API-11 only if supported by the selected coverage. Run regression CI if operational code or data changes."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }

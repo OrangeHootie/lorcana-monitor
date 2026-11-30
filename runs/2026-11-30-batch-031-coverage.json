@@ -1,0 +1,87 @@
+{
+  "batch": "031",
+  "date": "2026-11-30",
+  "base_revision": "40a42cb7c7196de84af686dddf443d720032f934",
+  "scope": "Offline audit of optional API budgets, paid switch, rate-limit handling and report continuity",
+  "behavior": {
+    "failure_codes": [
+      401,
+      402,
+      403,
+      429
+    ],
+    "tinyfish": "Shared budget and serial request gate for search and fetch. Search counts one unit; fetch counts each submitted URL. Missing, invalid or non-positive TINYFISH_MAX_CALLS disables TinyFish for that scanner run.",
+    "firecrawl": "Search and scrape share an enforced per-run request budget and both require ENABLE_PAID_FALLBACK=1. The hourly workflow retains paid fallback off and a zero Firecrawl budget.",
+    "production": "No release; quota configuration must accompany any authorized rollout if optional TinyFish searches are desired."
+  },
+  "fixtures": {
+    "simulated_tinyfish_budget": 3,
+    "search_requests": 1,
+    "fetch_requests": 1,
+    "fetch_urls_sent": 2,
+    "disabled_paid_requests": 0,
+    "simulated_firecrawl_quota_exhaustion_http": 402,
+    "simulated_tinyfish_rate_limit_http": 429,
+    "tinyfish_attempts_after_429": 0,
+    "simulated_google_rate_limit_http": 429,
+    "additional_google_requests_during_backoff": 0,
+    "scanner_rows_preserved": 3,
+    "known_primary_product_status": 1,
+    "unresolved_primary_statuses": 2,
+    "outbound_network_requests_in_fixtures": 0
+  },
+  "verification": {
+    "ci": "success",
+    "validation": "verified",
+    "code_commit": "175f158729df0d4bd9054745d7ab23033fe09496",
+    "github_run_id": 46466544255,
+    "github_run_attempt": 1,
+    "jobs": [
+      {
+        "id": 142016659609,
+        "name": "changes",
+        "conclusion": "success"
+      },
+      {
+        "id": 142016744196,
+        "name": "comparator-browser-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 142016744295,
+        "name": "p2-offline",
+        "conclusion": "success"
+      },
+      {
+        "id": 142016744299,
+        "name": "comparator-live-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 142016744320,
+        "name": "live-browser-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 142016744350,
+        "name": "offline-tests",
+        "conclusion": "success"
+      },
+      {
+        "id": 142016744366,
+        "name": "p2-live-readonly",
+        "conclusion": "success"
+      }
+    ],
+    "local_tests": 114,
+    "ci_unit_tests": 114,
+    "full_product_scan": "not_run"
+  },
+  "backlog": {
+    "open": 95,
+    "completed_total": 67,
+    "completed_this_batch": 1,
+    "added_this_batch": 0
+  },
+  "hourly_optimization": "paused"
+}
