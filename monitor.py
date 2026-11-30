@@ -1150,6 +1150,8 @@ def scan_discovery_sources():
                 if candidate_route(u := urljoin(final, link)) and host(u) not in {"wa.me","t.me","facebook.com","twitter.com","x.com","linkedin.com"} and not urlsplit(u).fragment and EXACT.search(urlsplit(u).path) and COLLECTOR.search(urlsplit(u).path)
             ))[:30]
             result["productidentiteit"] = bool(EXACT.search(page.title) and COLLECTOR.search(page.title))
+            if source_type == "reference_only":
+                return result | {"reference_only": True}
             result["voorraadsignalen"] = [str(o.get("availability")) for o in offers_for(page)]
             result["nader_verifieren"] = any(s.rsplit("/",1)[-1].lower() in OPEN for s in result["voorraadsignalen"])
         except Exception as error:
@@ -1318,7 +1320,7 @@ def attach_discovered_routes(stores, discovery):
     urls = {}
     for result in discovery:
         leads = result.get("kandidaat_urls", [])
-        if "aankondigingen" not in result:
+        if "aankondigingen" not in result and not result.get("reference_only"):
             leads = [result.get("url", ""), *leads]
         for url in leads:
             if candidate_route(url):

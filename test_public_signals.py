@@ -203,3 +203,31 @@ class PublicSignalsTests(unittest.TestCase):
         with patch("monitor.allocation_score", return_value=0):
             ordered = sorted(stores, key=lambda shop: store_priority(shop, {due}))
         self.assertEqual([store["id"] for store in ordered], [3, 1, 2])
+
+    def test_reference_markup_is_not_used_as_retail_stock(self):
+        import json
+        from unittest.mock import patch
+
+        import monitor
+
+        source = "https://reference.example.org/into-the-inkdark-collector-booster-box"
+        product = "https://merchant.example.net/products/into-the-inkdark-collector-booster-box"
+        config = {"sources": [{"url": source, "type": "reference_only"}]}
+        page = monitor.ShopPage()
+        title = "Into the Inkdark Collector Booster Box - English"
+        page.feed(f'<title>{title}</title><a href="{product}">Check seller</a>')
+        page.structured = [{"@type": "Product", "name": title, "offers": {"availability": "InStock"}}]
+        with (
+            patch.object(monitor.Path, "read_text", return_value=json.dumps(config)),
+            patch.object(monitor, "read_page", return_value=(source, page)),
+        ):
+            result, = monitor.scan_discovery_sources()
+        self.assertTrue(result["reference_only"])
+        self.assertFalse(result.get("nader_verifieren"))
+        self.assertNotIn("voorraadsignalen", result)
+        self.assertEqual(result["kandidaat_urls"], [product])
+        stores = [{"domein": "reference.example.org", "url": "", "fallback": []},
+                  {"domein": "merchant.example.net", "url": "", "fallback": []}]
+        self.assertEqual(monitor.attach_discovered_routes(stores, [result]), 1)
+        self.assertEqual(stores[0]["url"], "")
+        self.assertEqual(stores[1]["url"], product)
