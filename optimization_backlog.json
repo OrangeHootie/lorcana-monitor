@@ -1,5 +1,5 @@
 {
-  "version": 111,
+  "version": 112,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -207,18 +207,6 @@
       "status": "in_progress",
       "evidence_path": "runs/2026-11-30-batch-043-coverage.json",
       "progress": "Bounded public search and source read did not verify a merchant newsletter archive. CardCosmos and Spellenrijk describe mailbox newsletters and signup; The Great Illuminary publishes a public preorder update. No subscription or archive registration."
-    },
-    {
-      "id": "DISC-05",
-      "priority": "P0",
-      "title": "Lorcanaplayer route",
-      "status": "open"
-    },
-    {
-      "id": "DISC-06",
-      "priority": "P0",
-      "title": "MTCG route",
-      "status": "open"
     },
     {
       "id": "DISC-07",
@@ -1439,11 +1427,29 @@
       "batch": "055",
       "evidence_path": "runs/2026-11-30-batch-055-coverage.json",
       "progress": "Both locales returned the same four indirect offers. Two German destinations manually verified as exact 12-pack pages; stock taken from merchant evidence. HoloTableHub’s verified route replaced the unusable domain."
+    },
+    {
+      "id": "DISC-05",
+      "priority": "P0",
+      "title": "Lorcanaplayer route",
+      "status": "completed",
+      "batch": "056",
+      "evidence_path": "runs/2026-11-30-batch-056-coverage.json",
+      "progress": "Confirms box identity and 12 packs as editorial product data. TCGPlayer and Amazon links are affiliate routes; no exact merchant product URL in the monitored store set."
+    },
+    {
+      "id": "DISC-06",
+      "priority": "P0",
+      "title": "MTCG route",
+      "status": "completed",
+      "batch": "056",
+      "evidence_path": "runs/2026-11-30-batch-056-coverage.json",
+      "progress": "Provides historical release context and distinguishes 12 cards per pack from 12 packs per box. No direct qualifying merchant route."
     }
   ],
   "next_batch": [
-    "DISC-05",
-    "DISC-06"
+    "DISC-07",
+    "DISC-09"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -8170,7 +8176,7 @@
     },
     {
       "batch": "056",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "DISC-05",
         "DISC-06"
@@ -8178,6 +8184,43 @@
       "planned": "Verify Lorcana Player and MTCG routes as public discovery sources, with exact product identity checked separately.",
       "acceptance": [
         "Check whether each source is an editorial reference or an attributable merchant route, record identity and stock provenance separately, and close independently proven actions. Run CI for any scanner or operational data changes."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "closed_action_ids": [
+        "DISC-05",
+        "DISC-06"
+      ],
+      "implemented_action_ids": [],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "not_required_archive_only",
+        "code_commit": "7129c77264c0df96bbbf26180678127974c6e68e",
+        "local_tests": 5,
+        "live_source_replay": 2,
+        "full_product_scan": "not_run"
+      },
+      "backlog": {
+        "open": 69,
+        "completed_total": 93,
+        "completed_this_batch": 2,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-11-30-batch-056-coverage.json"
+      }
+    },
+    {
+      "batch": "057",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DISC-07",
+        "DISC-09"
+      ],
+      "planned": "Verify CardPulse, Cardsandtoys and a bounded set of new tracker leads.",
+      "acceptance": [
+        "Distinguish public editorial, distributor and comparison pages from attributable merchant offers. Check exact product and access by read-only verification, record dated observations and close only proven actions. Run CI only for operational changes."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
