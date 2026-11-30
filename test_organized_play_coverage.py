@@ -54,6 +54,16 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(sorted(s["id"] for s in old), sorted(s["id"] for s in new))
         p0 = sum(s["prioriteit"] == "P0" for s in new)
         self.assertTrue(all(s["prioriteit"] == "P0" for s in new[:p0]))
+
+        groups = list(monitor.group_webshops(new).values())
+        p0_group_count = sum(any(s["prioriteit"] == "P0" for s in group) for group in groups)
+        self.assertTrue(all(group[0]["prioriteit"] == "P0" for group in groups[:p0_group_count]))
+        self.assertTrue(all(group[0]["prioriteit"] != "P0" for group in groups[p0_group_count:]))
+        by_id = {store["id"]: store for store in new}
+        for store_id, domain in [(248, "retrogamecollector.be"), (249, "shop.magicvortex.be")]:
+            self.assertEqual(by_id[store_id]["prioriteit"], "verificatie")
+            self.assertEqual(by_id[store_id]["domein"], domain)
+            self.assertTrue(by_id[store_id]["url"])
         print("ORDER_METRIC", len(new), p0, "changed_positions", sum(a["id"] != b["id"] for a,b in zip(old,new)))
 
     def test_platform_parallel_and_false_positives(self):
