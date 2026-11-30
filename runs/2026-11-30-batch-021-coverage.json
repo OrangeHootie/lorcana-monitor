@@ -1,0 +1,77 @@
+{
+  "batch": "021",
+  "scope": "Vercel shared URL attribution in the combined preorder report",
+  "base_revision": "4f91ec1281b45488556ce33a35cb9fa801eeec2a",
+  "source_inputs": [
+    "runs/2026-11-30-batch-019-coverage.json",
+    "runs/2026-11-30-batch-020-coverage.json"
+  ],
+  "verification": {
+    "code_commit": "69943e44f22fe5fb84575c70334c061fac6c6923",
+    "ci": "success",
+    "github_run_id": 46457255558,
+    "jobs": [
+      {
+        "id": 141983511667,
+        "name": "comparator-browser-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 141983511972,
+        "name": "offline-tests",
+        "conclusion": "success"
+      },
+      {
+        "id": 141983512210,
+        "name": "p2-offline",
+        "conclusion": "success"
+      },
+      {
+        "id": 141983512225,
+        "name": "comparator-live-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 141983512265,
+        "name": "live-browser-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 141983512548,
+        "name": "p2-live-readonly",
+        "conclusion": "success"
+      }
+    ],
+    "local_tests": 105,
+    "ci_unit_tests": 105,
+    "full_product_scan": "not_run"
+  },
+  "fixture": {
+    "store_ids": [
+      70,
+      238,
+      241
+    ],
+    "webshop_id": "WEB-web.outpost.be",
+    "archived_url": "https://web.outpost.be/nl/lorcana/sealed",
+    "vercel_responses_simulated": true,
+    "duplicate_rows_in_fixture": 2,
+    "candidate_count": 1,
+    "scope": "webshop",
+    "verified_paths": [
+      "stable result with reversed store order",
+      "shared raw evidence emitted at merchant scope",
+      "unique URL retains store ID and evidence",
+      "direct stock conflict and shipping restriction preserved",
+      "waitlisted and stale cases suppress shared candidates"
+    ]
+  },
+  "current_stock_verified": false,
+  "hourly_optimization": "paused",
+  "backlog": {
+    "open": 101,
+    "completed_total": 60,
+    "completed_this_batch": 1,
+    "added_this_batch": 0
+  }
+}
