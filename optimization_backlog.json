@@ -1,5 +1,5 @@
 {
-  "version": 109,
+  "version": 110,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -221,12 +221,6 @@
       "status": "open"
     },
     {
-      "id": "DISC-04",
-      "priority": "P0",
-      "title": "Keepseven routes",
-      "status": "open"
-    },
-    {
       "id": "DISC-05",
       "priority": "P0",
       "title": "Lorcanaplayer route",
@@ -242,12 +236,6 @@
       "id": "DISC-07",
       "priority": "P0",
       "title": "Card-Pulse Cardsandtoys",
-      "status": "open"
-    },
-    {
-      "id": "DISC-08",
-      "priority": "P0",
-      "title": "Shopping search indexes",
       "status": "open"
     },
     {
@@ -1427,11 +1415,29 @@
       "batch": "053",
       "evidence_path": "runs/2026-11-30-batch-053-coverage.json",
       "progress": "Both same-merchant locale URLs resolved to the exact English 12-pack. The alternate route and exact pack badge were integrated. The live variant API reported unavailable and replayed pages retained waitlist status."
+    },
+    {
+      "id": "DISC-04",
+      "priority": "P0",
+      "title": "Keepseven routes",
+      "status": "completed",
+      "batch": "054",
+      "evidence_path": "runs/2026-11-30-batch-054-coverage.json",
+      "progress": "The configured product route is linked from the same-site set category. Exact English 12-pack identity is corroborated by the Store API; four neighboring items are not matches. An indexed preorder phrase is not proof of an order opportunity."
+    },
+    {
+      "id": "DISC-08",
+      "priority": "P0",
+      "title": "Shopping search indexes",
+      "status": "completed",
+      "batch": "054",
+      "evidence_path": "runs/2026-11-30-batch-054-coverage.json",
+      "progress": "Bounded indexed leads independently fetched on verified merchant domains. Exact, single-pack and misleading-slug results were separated. Current stock was derived from merchant evidence."
     }
   ],
   "next_batch": [
-    "DISC-04",
-    "DISC-08"
+    "DISC-01",
+    "DISC-02"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -8041,7 +8047,7 @@
     },
     {
       "batch": "054",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "DISC-04",
         "DISC-08"
@@ -8049,6 +8055,42 @@
       "planned": "Verify Keepseven scan paths and the usefulness of public search-index results for finding exact product routes.",
       "acceptance": [
         "Compare the Keepseven product URL, category and same-merchant API with current scanner results. Independently validate a bounded set of search-index leads against merchant pages, preserving the difference between stale snippets, verified product routes and confirmed orderability. Run CI for scanner changes."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "closed_action_ids": [
+        "DISC-04",
+        "DISC-08"
+      ],
+      "implemented_action_ids": [],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "not_required_archive_only",
+        "code_commit": "1227691f4d890bb8071c50d8f7c20a21ba79b00a",
+        "local_tests": 6,
+        "full_product_scan": "not_run"
+      },
+      "backlog": {
+        "open": 73,
+        "completed_total": 89,
+        "completed_this_batch": 2,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-11-30-batch-054-coverage.json"
+      }
+    },
+    {
+      "batch": "055",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DISC-01",
+        "DISC-02"
+      ],
+      "planned": "Verify TCGSniper and the English and German RestockHero routes as bounded discovery sources.",
+      "acceptance": [
+        "Read public comparator pages, verify whether merchant destinations are visible and attributable, and exercise stale/conflicting pack signals in offline fixtures. Follow merchant links only for read-only identity checks and run CI for scanner changes."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
