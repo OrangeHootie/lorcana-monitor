@@ -991,3 +991,132 @@ class CoverageTests(unittest.TestCase):
                          {0: "technische_fout", 9: "uitverkocht", 74: "technische_fout"})
         self.assertEqual(report["productstatus_bekend"], 1)
         self.assertEqual(report["onbeslist"], 2)
+
+    def test_platform_routes_add_exact_discovery_without_false_checkout_signals(self):
+        from unittest.mock import patch
+
+        import monitor
+
+        title = "Into the Inkdark Collector Booster Box - English"
+        details = "12 Collector Boosters English"
+        shopify = "shopify.example.org"
+        woo = "woo.example.org"
+        shopify_exact = f"https://{shopify}/products/into-the-inkdark-collector-booster-box"
+        shopify_other = shopify_exact + "-variants"
+        woo_exact = f"https://{woo}/into-the-inkdark-collector-booster-box"
+        valid_woo = {
+            "name": title, "description": details, "permalink": woo_exact,
+            "sku": "RAVS1505116", "is_purchasable": True, "is_in_stock": True,
+        }
+        woo_rejections = [
+            valid_woo | {"name": "Into the Inkdark Collector Booster Box (24 packs)", "permalink": woo_exact + "-24"},
+            valid_woo | {"permalink": woo_exact + "-notify", "description": details + " Notify me when available"},
+            valid_woo | {"permalink": woo_exact + "-backorder", "is_on_backorder": True},
+            valid_woo | {"permalink": woo_exact + "-wrong-sku", "sku": "RAVS1505074"},
+        ]
+        shopify_index = {"resources": {"results": {"products": [
+            {"title": title, "url": shopify_exact}, {"title": title, "url": shopify_other},
+        ]}}}
+        shopify_product = {"title": title, "description": details, "variants": [
+            {"title": "English", "available": True, "price": 14995, "id": 1},
+        ]}
+        responses = {
+            f"https://{shopify}/search/suggest.json": shopify_index,
+            shopify_exact + ".js": shopify_product,
+            shopify_other + ".js": shopify_product | {"variants": [
+                {"title": "English", "available": False},
+                {"title": "German", "available": True},
+            ]},
+            f"https://{woo}/wp-json/wc/store/v1/products": [valid_woo, *woo_rejections],
+        }
+
+        class Response:
+            def __init__(self, url):
+                self.url = url
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return None
+
+            def geturl(self):
+                return self.url
+
+            def read(self, size):
+                return json.dumps(responses.get(self.url.split("?")[0], [])).encode()
+
+        class Opener:
+            def open(self, request, timeout=None):
+                return Response(request.full_url)
+
+        checked_urls = []
+
+        def read(url):
+            checked_urls.append(url)
+            page = monitor.ShopPage()
+            if url in (shopify_exact, woo_exact):
+                offer = {"@type": "Product", "name": title, "offers": {
+                    "@type": "Offer", "availability": "https://schema.org/InStock",
+                    "price": "149.95", "priceCurrency": "EUR",
+                }}
+                page.feed(f'<title>{title}</title><body>{details}</body>'
+                          f'<script type="application/ld+json">{json.dumps(offer)}</script>')
+            return url, page
+
+        with (
+            patch.object(monitor, "build_opener", return_value=Opener()),
+            patch.object(monitor, "read_page", side_effect=read),
+            patch.object(monitor, "search_fallback", side_effect=lambda _, row: row),
+            patch.dict("os.environ", {"ENABLE_PRIORITY_TINYFISH": "0"}),
+        ):
+            for store_id, domain, exact, expected_source in (
+                (1, shopify, shopify_exact, "shopify_variant"),
+                (2, woo, woo_exact, "woo_api"),
+            ):
+                with self.subTest(platform=expected_source):
+                    store = {"id": store_id, "winkel": domain, "land": "NL", "domein": domain,
+                             "url": f"https://{domain}/", "fallback": [],
+                             "fysieke_lgs_status": "ja", "verzendclassificatie": "NL_bevestigd"}
+                    direct = monitor.inspect_store(store | {"platform_checked": True})
+                    self.assertEqual(direct["status"], "onbekend")
+                    routes, evidence = monitor.platform_routes(store)
+                    self.assertIn(exact, routes)
+                    self.assertNotIn(woo_exact + "-24", routes)
+                    self.assertEqual({(r["url"], r["bron"]) for r in evidence}, {(exact, expected_source)})
+                    checked = monitor.finalize_scan_evidence(monitor.inspect_store(store), store)
+                    self.assertIn(exact, checked_urls)
+                    self.assertEqual(checked["url"], exact)
+                    self.assertEqual(checked["product_identity_text"], "12 Collector Boosters English")
+                    self.assertEqual(checked["status"], "kans_onvolledig")
+                    self.assertFalse(checked["verzending_nederland_bevestigd"])
+                    self.assertFalse(checked["onafhankelijk_bevestigd"])
+
+    def test_platform_stock_is_not_merged_with_another_product_route(self):
+        from unittest.mock import patch
+
+        import monitor
+
+        domain = "example.org"
+        home = "https://" + domain + "/"
+        offered = home + "products/into-the-inkdark-collector-box"
+        alternate = home + "products/into-the-inkdark-collector-box-alt"
+        store = {"id": 42, "winkel": "Fixture", "land": "NL", "domein": domain,
+                 "url": home, "fallback": []}
+        pages = {home: monitor.ShopPage(), offered: monitor.ShopPage()}
+        pages[offered].feed("<title>Into the Inkdark Collector Booster Box - English</title>"
+                            "<body>12 Collector Boosters English</body>"
+                            '<script type="application/ld+json">'
+                            '{"@type":"Product","name":"Into the Inkdark Collector Booster Box - English",'
+                            '"offers":{"availability":"https://schema.org/OutOfStock"}}'
+                            '</script>')
+        signal = {"url": offered, "status": "kans_onvolledig", "bron": "shopify_variant"}
+        with (
+            patch.object(monitor, "platform_routes", return_value=([offered], [signal])),
+            patch.object(monitor, "read_page", side_effect=lambda url: (alternate if url == offered else url, pages[url])),
+            patch.dict("os.environ", {"ENABLE_PRIORITY_TINYFISH": "0"}),
+        ):
+            checked = monitor.inspect_store(store)
+        self.assertEqual(checked["url"], alternate)
+        self.assertEqual(checked["status"], "uitverkocht")
+        self.assertNotIn("bron", checked)

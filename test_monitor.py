@@ -184,7 +184,7 @@ class MonitorTests(unittest.TestCase):
         opener.open.side_effect=lambda request, **_: dict(zip(paths, responses))[m.urlsplit(request.full_url).path]
         with patch.object(m,"build_opener",return_value=opener):
             routes,evidence=m.platform_routes({"domein":"example.com"})
-        self.assertEqual(len(routes),2)
+        self.assertEqual(routes, ["https://example.com/display"])
         self.assertEqual(len(evidence),1)
         self.assertEqual(evidence[0]["status"],"kans_onvolledig")
         self.assertEqual(evidence[0]["url"],"https://example.com/display")

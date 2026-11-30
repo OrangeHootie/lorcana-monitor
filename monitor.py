@@ -45,7 +45,7 @@ RELATED_PRODUCTS = re.compile(
 )
 
 WAITLIST = re.compile(
-    r"\b(?:join (?:the )?waiting list|join waitlist|warteliste|wachtlijst|"
+    r"\b(?:waiting list|waitlist|warteliste|wachtlijst|"
     r"notify me|benachrichtige mich|houd mij op de hoogte)\b", re.I,
 )
 
@@ -218,8 +218,9 @@ def read_page(url):
 
 def shopify_variant_evidence(product, url):
     title=str(product.get("title",""))
-    description=" ".join(str(product.get(k,"")) for k in ("title","description","body_html"))
-    if not collector_title(title) or not PACKS.search(description) or OTHER_PACKAGING.search(description):
+    description = " ".join(str(product.get(k, "")) for k in ("title", "description", "body_html"))
+    description = RELATED_PRODUCTS.split(description, maxsplit=1)[0]
+    if not collector_title(title) or not PACKS.search(description) or OTHER_PACKAGING.search(description) or WAITLIST.search(description):
         return []
     variants=product.get("variants",[])
     result=[]
@@ -301,7 +302,7 @@ def platform_routes(store):
             for item in items:
                 title=item.get("title") or item.get("name","")
                 url=urljoin(base,item.get("url") or item.get("permalink",""))
-                if EXACT.search(title) and COLLECTOR.search(title) and same_site(domain,host(url)):
+                if collector_title(title) and same_site(domain,host(url)):
                     if product_url_allowed(url):
                         routes.append(url)
                         if kind=="shopify" and "/products/" in urlsplit(url).path:
@@ -311,9 +312,14 @@ def platform_routes(store):
                                     evidence.extend(shopify_variant_evidence(json.loads(response.read(500000)),url))
                             except Exception:
                                 pass
-                        description = " ".join(str(item.get(k,"")) for k in ("name","title","description","short_description","body"))
-                        if target_identity(title, description) and not OTHER_LANGUAGE.search(description) and not re.search(r"\b(?:wachtlijst|waitlist|waiting list|warteliste)\b", description, re.I):
-                            available = False if kind=="shopify" else (item.get("is_purchasable") is True and item.get("is_in_stock") is True and item.get("is_on_backorder") is not True)
+                        description = " ".join(str(item.get(k, "")) for k in ("name", "title", "description", "short_description", "body"))
+                        description = RELATED_PRODUCTS.split(description, maxsplit=1)[0]
+                        if target_identity(title, description) and not OTHER_LANGUAGE.search(description) and not WAITLIST.search(description):
+                            available = (
+                                kind == "woo" and item.get("is_purchasable") is True
+                                and item.get("is_in_stock") is True and item.get("is_on_backorder") is not True
+                                and str(item.get("sku", "")).strip().upper() != "RAVS1505074"
+                            )
                             if available is True:
                                 evidence.append({"url":url,"status":"kans_onvolledig","prijs":None,"bron":kind+"_api"})
         except Exception:
@@ -464,9 +470,14 @@ def inspect_store(store):
         if not routes and store["domein"]:
             routes=sitemap_routes(store["domein"])
         if routes:
-            checked = inspect_store(store | {"url":routes[0],"fallback":routes[1:],"platform_checked":True})
-            if evidence and not checked.get("wachtlijst") and checked["status"] in {"onbekend","technische_fout","geen_route","uitverkocht"}:
-                return checked | evidence[0] | {"poging":True,"eigen_site":True,"bewijs_conflict":checked["status"]=="uitverkocht"}
+            signals_by_route = {}
+            for signal in evidence:
+                signals_by_route.setdefault(signal["url"].rstrip("/"), signal)
+            routes.sort(key=lambda url: url.rstrip("/") not in signals_by_route)
+            checked = inspect_store(store | {"url": routes[0], "fallback": routes[1:], "platform_checked": True})
+            signal = signals_by_route.get(checked["url"].rstrip("/"))
+            if signal and not checked.get("wachtlijst") and checked["status"] in {"onbekend", "technische_fout", "geen_route", "uitverkocht"}:
+                return checked | signal | {"poging": True, "eigen_site": True, "bewijs_conflict": checked["status"] == "uitverkocht"}
             return checked
     if result["status"] in {"onbekend","technische_fout"} and result.get("priority_evidence"):
         return result["priority_evidence"]
