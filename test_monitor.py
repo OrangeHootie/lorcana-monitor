@@ -89,6 +89,35 @@ class MonitorTests(unittest.TestCase):
         ]
         self.assertEqual(list(m.offers_for(page)), [{"availability": "OutOfStock"}])
 
+    def test_pickup_stock_is_separate_from_online_offers(self):
+        url = "https://example.com/products/into-the-inkdark-collector-booster-box"
+        store = dict(id=1, winkel="Fixture", land="NL", domein="example.com",
+                     url=url, fallback=[], platform_checked=True)
+        name = "Into the Inkdark Collector Booster Box - EN"
+        delivery = {"shippingDestination": {"addressCountry": "NL"},
+                    "shippingRate": {"currency": "EUR", "value": "5.95"}}
+        base = {"availability": "https://schema.org/InStock", "shippingDetails": delivery}
+        pickup = "https://schema.org/OnSitePickup"
+        for offers, expected in [
+            ([base | {"availability": "https://schema.org/InStoreOnly"}], "onbekend"),
+            ([base | {"availableDeliveryMethod": {"@id": pickup}}], "onbekend"),
+            ([base | {"availableDeliveryMethod": [pickup, "https://schema.org/ParcelService"]}], "kans_onvolledig"),
+            ([base | {"availableDeliveryMethod": pickup}, {"availability": "OutOfStock"}], "uitverkocht"),
+        ]:
+            with self.subTest(offers=offers):
+                page = m.ShopPage()
+                page.feed(f"<title>{name}</title><p>12 Collector Boosters</p>")
+                page.structured.append({"@type": "Product", "name": name, "offers": offers})
+                with patch.object(m, "read_page", return_value=(url, page)):
+                    row = m.inspect_store(store)
+                self.assertEqual(row["status"], expected)
+                if expected == "onbekend":
+                    self.assertTrue(row["afhaalvoorraad_only"])
+                    self.assertFalse(m.offer_shipping_evidence(offers[0], url)["verzending_nederland_bevestigd"])
+                    self.assertEqual(m.apply_fetch(store, row, [
+                        {"url": url, "title": name, "text": "12 Collector Boosters. Pre-order now."},
+                    ])["status"], "onbekend")
+
     def test_purchase_evidence(self):
         store={"domein":"example.com"}
         hit={"url":"https://example.com/product","title":"Into the Inkdark Collector Booster Box","text":"12 Collector Boosters English. Product information."}

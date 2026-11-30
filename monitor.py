@@ -317,10 +317,24 @@ def platform_routes(store):
             evidence.extend(signals)
     return list(dict.fromkeys(routes)), evidence
 
+def offer_pickup_only(offer):
+    availability = str(offer.get("availability", "")).rstrip("/").rsplit("/", 1)[-1].lower()
+    if availability == "instoreonly":
+        return True
+    methods = offer.get("availableDeliveryMethod") or []
+    methods = methods if isinstance(methods, list) else [methods]
+    names = {
+        str(method.get("@id", "") if isinstance(method, dict) else method)
+        .rstrip("/").rsplit("/", 1)[-1].lower()
+        for method in methods
+    }
+    return names == {"onsitepickup"}
+
+
 def offer_shipping_evidence(offer, url):
     """Only explicit NL destination and finite EUR rate on this offer count."""
     from decimal import Decimal, InvalidOperation
-    details = offer.get("shippingDetails", [])
+    details = [] if offer_pickup_only(offer) else offer.get("shippingDetails", [])
     if isinstance(details, dict):
         details = [details]
     positive = negative = False
@@ -402,6 +416,12 @@ def inspect_store(store):
             result.pop("product_title", None)
             result.pop("product_identity_text", None)
         offers = list(offers_for(page)) if identity else []
+        pickup_only = [offer for offer in offers if offer_pickup_only(offer)]
+        offers = [offer for offer in offers if not offer_pickup_only(offer)]
+        if pickup_only and not any(str(offer["availability"]).rsplit("/", 1)[-1].lower() in OPEN for offer in offers):
+            result.update(afhaalvoorraad_only=True, actieve_bestelknop=False)
+            if not offers:
+                return result
         for offer in offers:
             availability = str(offer["availability"]).split("/")[-1].lower()
             price = offer.get("price")
@@ -488,6 +508,8 @@ def tinyfish_fetch(urls):
             raise
 
 def apply_fetch(store, result, hits):
+    if result.get("afhaalvoorraad_only"):
+        return result
     for hit in hits:
         url = hit.get("final_url") or hit.get("url","")
         if not store["domein"] or not same_site(store["domein"], host(url)):
@@ -600,7 +622,11 @@ def search_fallback(store, result):
                     visible = " ".join(page.visible)
                     if not target_identity(preferred_product_title(page.title, page.heading), visible):
                         continue
-                    for offer in offers_for(page):
+                    offers = list(offers_for(page))
+                    online = [offer for offer in offers if not offer_pickup_only(offer)]
+                    if offers and not online:
+                        return result | {"afhaalvoorraad_only": True, "actieve_bestelknop": False}
+                    for offer in online:
                         availability = str(offer["availability"]).split("/")[-1].lower()
                         if availability in OPEN:
                             return result | {"status":"kans_onvolledig","prijs":offer.get("price")}
@@ -636,7 +662,11 @@ def search_fallback(store, result):
                     visible = " ".join(page.visible)
                     if not target_identity(preferred_product_title(page.title, page.heading), visible):
                         continue
-                    for offer in offers_for(page):
+                    offers = list(offers_for(page))
+                    online = [offer for offer in offers if not offer_pickup_only(offer)]
+                    if offers and not online:
+                        return result | {"afhaalvoorraad_only": True, "actieve_bestelknop": False}
+                    for offer in online:
                         availability = str(offer["availability"]).split("/")[-1].lower()
                         if availability in OPEN:
                             return result | {"status":"kans_onvolledig","prijs":offer.get("price"),"poging":True}
@@ -712,7 +742,7 @@ def candidate_route(url):
     return bool(COLLECTOR.search(path) and EXACT.search(path) and "inklands" not in path.lower())
 
 def browser_candidate(store, result):
-    if os.environ.get("ENABLE_BROWSER") != "1":
+    if result.get("afhaalvoorraad_only") or os.environ.get("ENABLE_BROWSER") != "1":
         return result
     candidate = next((u for u in (result.get("kandidaat_url"),result.get("url"),store["url"]) if u and candidate_route(u)), "")
     if not candidate or not candidate_route(candidate):
@@ -932,7 +962,7 @@ def finalize_order_status(result, store):
         and store.get("fysieke_lgs_status") == "ja"
         and store.get("verzendclassificatie") == "NL_bevestigd"
         and all(result.get(k) is True for k in ("actieve_bestelknop", "verzending_nederland_bevestigd", "onafhankelijk_bevestigd"))
-        and not any(result.get(k) for k in ("bewijs_conflict", "wachtlijst", "verzendbeperking"))
+        and not any(result.get(k) for k in ("bewijs_conflict", "wachtlijst", "verzendbeperking", "afhaalvoorraad_only"))
     )
     if result.get("status") in {"kans_open", "kans_onvolledig"}:
         result["status"] = "kans_open" if valid else "kans_onvolledig"
