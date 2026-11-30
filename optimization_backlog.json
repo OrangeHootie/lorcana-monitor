@@ -1,5 +1,5 @@
 {
-  "version": 75,
+  "version": 76,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -542,7 +542,9 @@
       "id": "QA-07",
       "priority": "P1",
       "title": "Audit existing functionality against backlog",
-      "status": "open"
+      "status": "in_progress",
+      "progress": "Batch 020 audited direct and combined reporting, closed OP-18 and reproduced a shared-route Vercel attribution issue. The broader backlog audit remains open.",
+      "evidence_path": "runs/2026-11-30-batch-020-coverage.json"
     },
     {
       "id": "API-11",
@@ -573,12 +575,6 @@
       "id": "QA-12",
       "priority": "P1",
       "title": "Test conflicting event evidence",
-      "status": "open"
-    },
-    {
-      "id": "OP-18",
-      "priority": "P1",
-      "title": "Include Organized Play evidence in reports",
       "status": "open"
     },
     {
@@ -642,6 +638,14 @@
         ],
         "scope": "Listing only; held results and allocation unknown"
       }
+    },
+    {
+      "id": "QA-SHARED-WEBSHOP-VERCEL",
+      "priority": "P1",
+      "status": "open",
+      "title": "Attribute Vercel findings for a shared product URL to the webshop",
+      "progress": "One Vercel finding with the same URL on IDs 70, 238 and 241 attaches only to the last row (241). Reproduced in combine_report.merge with an isolated fixture.",
+      "evidence_path": "runs/2026-11-30-batch-020-coverage.json"
     }
   ],
   "completed": [
@@ -1299,10 +1303,19 @@
       "progress": "Audited Outpost, MagicFranco and Ludotrotter Ixelles. Reconstructed configured read-only jobs from checked-in scanner grouping rules and route inputs. Eight store IDs map to three merchant domains and four configured route groups. Alias rows are retained; no branch stock is inferred.",
       "batch": "019",
       "evidence_path": "runs/2026-11-30-batch-019-coverage.json"
+    },
+    {
+      "id": "OP-18",
+      "priority": "P1",
+      "title": "Include Organized Play evidence in reports",
+      "status": "completed",
+      "batch": "020",
+      "evidence_path": "runs/2026-11-30-batch-020-coverage.json",
+      "progress": "Verified Play Network event evidence is emitted per store ID. Merchant status carries webshop or pickup scope in direct and combined reports. The offline Outpost regression test preserves three store IDs, one direct fetch and two distinct events."
     }
   ],
   "next_batch": [
-    "OP-18",
+    "QA-SHARED-WEBSHOP-VERCEL",
     "QA-07"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
@@ -5770,7 +5783,7 @@
     },
     {
       "batch": "020",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "OP-18",
         "QA-07"
@@ -5779,6 +5792,79 @@
       "acceptance": [
         "OP-18: Trace official event and webshop provenance into scanner summaries; verify that merchant evidence is not presented as branch stock.",
         "QA-07: Audit the bounded reporting functionality and test affected paths only if code or operational data changes."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "closed_action_ids": [
+        "OP-18"
+      ],
+      "added_action_ids": [
+        "QA-SHARED-WEBSHOP-VERCEL"
+      ],
+      "coverage": {
+        "evidence_path": "runs/2026-11-30-batch-020-coverage.json",
+        "store_records": 3,
+        "official_events": 2
+      },
+      "backlog": {
+        "open": 102,
+        "completed_total": 59,
+        "completed_this_batch": 1,
+        "added_this_batch": 1
+      },
+      "verification": {
+        "code_commit": "8d30e1e70b3cdf2e8c6b8d930a64e730fc28bfbd",
+        "ci": "success",
+        "github_run_id": 46456302336,
+        "jobs": [
+          {
+            "id": 141980126369,
+            "name": "p2-live-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 141980126835,
+            "name": "offline-tests",
+            "conclusion": "success"
+          },
+          {
+            "id": 141980126838,
+            "name": "p2-offline",
+            "conclusion": "success"
+          },
+          {
+            "id": 141980126893,
+            "name": "comparator-browser-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 141980127167,
+            "name": "live-browser-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 141980127476,
+            "name": "comparator-live-readonly",
+            "conclusion": "success"
+          }
+        ],
+        "local_tests": 104,
+        "ci_unit_tests": 104,
+        "full_product_scan": "not_run"
+      }
+    },
+    {
+      "batch": "021",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "QA-SHARED-WEBSHOP-VERCEL",
+        "QA-07"
+      ],
+      "planned": "Fix and verify Vercel report attribution for a product URL shared by multiple store IDs, reusing the Outpost evidence from batches 019 and 020.",
+      "acceptance": [
+        "Represent shared Vercel discovery at webshop scope, avoiding arbitrary choice of venue or duplicate candidates.",
+        "Preserve correct attribution on unique URLs and existing warning and orderability gates.",
+        "QA-07: record findings for this bounded reporting audit and retain unfinished broader audit work."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }

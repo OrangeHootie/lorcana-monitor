@@ -1,0 +1,107 @@
+{
+  "batch": "020",
+  "scope": "Play Network event and merchant product-status provenance in direct and combined reports",
+  "base_revision": "a083e0587df2f4320d9b8989890f1a2fadc0b7c3",
+  "archive_input": "runs/2026-11-30-batch-019-coverage.json",
+  "verification": {
+    "code_commit": "8d30e1e70b3cdf2e8c6b8d930a64e730fc28bfbd",
+    "ci": "success",
+    "github_run_id": 46456302336,
+    "jobs": [
+      {
+        "id": 141980126369,
+        "name": "p2-live-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 141980126835,
+        "name": "offline-tests",
+        "conclusion": "success"
+      },
+      {
+        "id": 141980126838,
+        "name": "p2-offline",
+        "conclusion": "success"
+      },
+      {
+        "id": 141980126893,
+        "name": "comparator-browser-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 141980127167,
+        "name": "live-browser-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 141980127476,
+        "name": "comparator-live-readonly",
+        "conclusion": "success"
+      }
+    ],
+    "local_tests": 104,
+    "ci_unit_tests": 104,
+    "full_product_scan": "not_run"
+  },
+  "public_sources": [
+    {
+      "url": "https://tcg.ravensburgerplay.com/events/777758",
+      "store_id": 238,
+      "observed": "Outpost Ghent, 13 Ottergemsesteenweg, Set Championship, 2026-09-12, 19 players"
+    },
+    {
+      "url": "https://tcg.ravensburgerplay.com/events/843371",
+      "store_id": 241,
+      "observed": "Outpost Gamecenter Antwerp, 6 Beggaardenstraat, Set Championship, 2026-09-12, 18 players"
+    },
+    {
+      "url": "https://web.outpost.be/nl/products",
+      "observed": "Merchant index describes webshop inventory as warehouse stock and lists home delivery to the Netherlands",
+      "retrieval": "indexed merchant page"
+    },
+    {
+      "url": "https://web.outpost.be/nl/shipping",
+      "observed": "Indexed delivery policy includes the Netherlands and free pickup; direct page request returned 403",
+      "retrieval": "indexed delivery policy and failed direct request"
+    }
+  ],
+  "offline_report_fixture": {
+    "store_ids": [
+      70,
+      238,
+      241
+    ],
+    "webshop_id": "WEB-web.outpost.be",
+    "direct_merchant_inspections": 1,
+    "event_ids_by_store": {
+      "70": [],
+      "238": [
+        "777758"
+      ],
+      "241": [
+        "843371"
+      ]
+    },
+    "observed_scope_for_pickup_only": "afhalen_vestiging_onbekend",
+    "note": "Simulated merchant status. The official Play Network pages verify event title, date and location; these are independent of product stock and checkout. No exact product availability, payment method or branch inventory claim was made."
+  },
+  "remaining": {
+    "QA-07": "Broader backlog audit remains open.",
+    "QA-SHARED-WEBSHOP-VERCEL": {
+      "matching_store_ids": [
+        70,
+        238,
+        241
+      ],
+      "selected_store_id": 241,
+      "candidate_count": 1
+    }
+  },
+  "backlog": {
+    "open": 102,
+    "completed_total": 59,
+    "completed_this_batch": 1,
+    "added_this_batch": 1
+  },
+  "hourly_optimization": "paused"
+}
