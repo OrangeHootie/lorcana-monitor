@@ -1,5 +1,5 @@
 {
-  "version": 100,
+  "version": 101,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -349,14 +349,16 @@
       "priority": "P0",
       "title": "Early warning",
       "status": "in_progress",
-      "evidence_path": "runs/2026-11-30-batch-044-coverage.json",
-      "progress": "Development report exposes deduplicated exact-product early warnings separately from stock and delivery candidates. Actual chat delivery remains unverified."
+      "evidence_path": "runs/2026-11-30-batch-045-coverage.json",
+      "progress": "A simulated consumer read serialized early warnings separately from stock and delivery candidates. Actual Preorderchat delivery remains unverified."
     },
     {
       "id": "MSG-02",
       "priority": "P0",
       "title": "Scheduled openings",
-      "status": "open"
+      "status": "in_progress",
+      "evidence_path": "runs/2026-11-30-batch-045-coverage.json",
+      "progress": "Development report exposes explicit timezone-qualified opening times, flags disagreements and leaves vague or undated announcements unscheduled. Live merchant examples and operational delivery remain unverified."
     },
     {
       "id": "MSG-03",
@@ -1402,8 +1404,8 @@
     }
   ],
   "next_batch": [
-    "MSG-01",
-    "MSG-02"
+    "MSG-03",
+    "SCAN-03"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -7393,7 +7395,7 @@
     },
     {
       "batch": "045",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "MSG-01",
         "MSG-02"
@@ -7401,6 +7403,81 @@
       "planned": "Verify distinguishable scheduled-opening evidence and early warning handoff without sending production notifications.",
       "acceptance": [
         "Test explicit announced times, missing time zones and vague dates. Record only verifiable schedule evidence, distinguish it from stock, and verify output via the report and a simulated consumer. Close only independently proven actions."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "closed_action_ids": [],
+      "implemented_action_ids": [
+        "MSG-02"
+      ],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "success",
+        "code_commit": "dd3771a0a3db2ccc406c392ea103f2bd15ba9c3a",
+        "github_run_id": 46493201805,
+        "github_run_attempt": 1,
+        "jobs": [
+          {
+            "id": 142111018136,
+            "name": "changes",
+            "conclusion": "success"
+          },
+          {
+            "id": 142111090670,
+            "name": "p2-offline",
+            "conclusion": "success"
+          },
+          {
+            "id": 142111090685,
+            "name": "p2-live-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142111090741,
+            "name": "comparator-live-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142111090780,
+            "name": "offline-tests",
+            "conclusion": "success"
+          },
+          {
+            "id": 142111090945,
+            "name": "comparator-browser-readonly",
+            "conclusion": "success"
+          },
+          {
+            "id": 142111091031,
+            "name": "live-browser-readonly",
+            "conclusion": "success"
+          }
+        ],
+        "local_tests": 15,
+        "ci_unit_tests": 128,
+        "full_product_scan": "not_run"
+      },
+      "backlog": {
+        "open": 81,
+        "completed_total": 81,
+        "completed_this_batch": 0,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-11-30-batch-045-coverage.json"
+      }
+    },
+    {
+      "batch": "046",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "MSG-03",
+        "SCAN-03"
+      ],
+      "planned": "Verify confirmed-order evidence and whether explicit sale times can inform targeted scanning without changing schedules.",
+      "acceptance": [
+        "Exercise exact identity, read-only orderability and NL shipping gates with fixtures. Verify the sale-time planning inputs and separate unsupported live scheduling from proven detection. Fix reproducible gaps and run CI for scanner changes."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
