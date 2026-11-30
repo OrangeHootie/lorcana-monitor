@@ -1,0 +1,84 @@
+{
+  "batch": "026",
+  "date": "2026-11-30",
+  "base_revision": "19c2073bb124681f47b770daab593d25220d66e7",
+  "source_inputs": [
+    "organized_play_evidence.json",
+    "lorcana_winkeldatabase.csv",
+    "runs/2026-11-30-batch-024-coverage.json"
+  ],
+  "method": "Use actual venue rows and local event records, injecting conflicting copies in offline tests. Validate the unresolved snapshot, the score at the point of inspection and event IDs in the combined report.",
+  "fixtures": {
+    "venue_ids": [
+      1,
+      21,
+      238
+    ],
+    "competing_venue_claims": true,
+    "declared_db_id_mismatch_alone_and_alongside_correct_claim": true,
+    "held_result_url_conflict_in_both_orders": true,
+    "legacy_held_score_by_order": [
+      15,
+      5
+    ],
+    "corrected_held_score_by_order": [
+      0,
+      0
+    ],
+    "unrelated_venue_238_held_points": 15,
+    "recovered_url_variant_is_superseded_by_current_canonical_id": true
+  },
+  "verification": {
+    "ci": "success",
+    "validation": "verified",
+    "code_commit": "33b4405265b677ca42f54152c4f4a455d4376e48",
+    "github_run_id": 46461997212,
+    "jobs": [
+      {
+        "id": 142000432572,
+        "name": "changes",
+        "conclusion": "success"
+      },
+      {
+        "id": 142000524156,
+        "name": "comparator-browser-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 142000524199,
+        "name": "comparator-live-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 142000524208,
+        "name": "offline-tests",
+        "conclusion": "success"
+      },
+      {
+        "id": 142000524298,
+        "name": "p2-offline",
+        "conclusion": "success"
+      },
+      {
+        "id": 142000524349,
+        "name": "p2-live-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 142000524536,
+        "name": "live-browser-readonly",
+        "conclusion": "success"
+      }
+    ],
+    "local_tests": 111,
+    "ci_unit_tests": 111,
+    "full_product_scan": "not_run"
+  },
+  "hourly_optimization": "paused",
+  "backlog": {
+    "open": 97,
+    "completed_total": 65,
+    "completed_this_batch": 1,
+    "added_this_batch": 0
+  }
+}
