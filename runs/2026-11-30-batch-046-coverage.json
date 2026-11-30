@@ -1,0 +1,71 @@
+{
+  "batch": "046",
+  "date": "2026-11-30",
+  "base_revision": "f9cfb9efcbe5e5ce198494cbd4e3fabe98d16e0e",
+  "scope": [
+    "MSG-03",
+    "SCAN-03"
+  ],
+  "verification": {
+    "validation": "verified",
+    "ci": "success",
+    "code_commit": "36419b7519af8ab2da594a655fadd67da8d3dd44",
+    "github_run_id": 46493798561,
+    "github_run_attempt": 2,
+    "jobs": [
+      {
+        "id": 142114144963,
+        "name": "comparator-browser-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 142114147645,
+        "name": "changes",
+        "conclusion": "success"
+      },
+      {
+        "id": 142114148634,
+        "name": "offline-tests",
+        "conclusion": "success"
+      },
+      {
+        "id": 142114229217,
+        "name": "comparator-live-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 142114231276,
+        "name": "p2-offline",
+        "conclusion": "success"
+      },
+      {
+        "id": 142114236561,
+        "name": "p2-live-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 142114256361,
+        "name": "live-browser-readonly",
+        "conclusion": "success"
+      }
+    ],
+    "local_tests": 16,
+    "ci_unit_tests": 129,
+    "full_product_scan": "not_run"
+  },
+  "findings": [
+    "Existing read-only HTTP/browser fixtures verified confirmed opportunities for exact products with complete NL shipping and orderability proof. Disabled, unrelated, ambiguous or conflicting evidence did not confirm ordering.",
+    "Within each existing priority tier, an exact product route with one unambiguous directly associated opening time moves earlier from 15 minutes before to 60 minutes after that time. P0 remains first; conflicting, missing or ambiguous timing cannot change priority.",
+    "Initial CI attempt failed on an external TCGPing Playwright timeout. Retrying failed jobs passed."
+  ],
+  "limitations": [
+    "No hourly schedule or scan frequency changed. No live checkout, production alert, production release, or timed merchant opening was verified."
+  ],
+  "backlog": {
+    "open": 81,
+    "completed_total": 81,
+    "completed_this_batch": 0,
+    "added_this_batch": 0
+  },
+  "hourly_optimization": "paused"
+}
