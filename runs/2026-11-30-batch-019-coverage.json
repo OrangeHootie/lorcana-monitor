@@ -1,0 +1,178 @@
+{
+  "batch": "019",
+  "scope": "Static readback of three shared merchant domains and adjacent Brussels storefront",
+  "metrics": {
+    "store_records": 8,
+    "merchant_domains": 3,
+    "scheduled_route_groups": 4,
+    "live_requests": 0
+  },
+  "method": "Reconstructed group_webshops keys from persisted trial, latest-direct and route cache plus merch database at recorded revision. Live discoveries were not run and can add routes in a live scan.",
+  "revision": "3c4aa7b01ae2ba39b31453fbc9ab7b6d0807fca4",
+  "archive_sources": [
+    "runs/2026-11-29-batch-005y-coverage.json",
+    "runs/2026-11-30-batch-007-coverage.json"
+  ],
+  "store_rows": [
+    {
+      "id": 70,
+      "name": "Gamelink",
+      "domain": "web.outpost.be",
+      "priority": "verificatie",
+      "address": "",
+      "publisher": "",
+      "webshop_id": "WEB-web.outpost.be",
+      "routes": [
+        "https://web.outpost.be/nl/lorcana/sealed",
+        "https://web.outpost.be/"
+      ]
+    },
+    {
+      "id": 208,
+      "name": "Dedale Bailli",
+      "domain": "bruxelles.ludotrotter.be",
+      "priority": "verificatie",
+      "address": "Rue du Bailli 61, 1050 Ixelles",
+      "publisher": "https://tcg.ravensburgerplay.com/stores/9976c16c-36ba-43fc-a2a3-fb4a43ff16fa",
+      "webshop_id": "WEB-bruxelles.ludotrotter.be",
+      "routes": [
+        "https://bruxelles.ludotrotter.be/categorie-produit/magasin/cartes/lorcana/",
+        "https://bruxelles.ludotrotter.be/"
+      ]
+    },
+    {
+      "id": 223,
+      "name": "London Parc",
+      "domain": "shop.magicfranco.be",
+      "priority": "verificatie",
+      "address": "8 Rue de la Taverne de Maire, 7503 Tournai",
+      "publisher": "https://tcg.ravensburgerplay.com/stores/a9688d7c-9bdd-425a-939c-f036f9289d1a",
+      "webshop_id": "WEB-shop.magicfranco.be",
+      "routes": [
+        "https://shop.magicfranco.be/nl/88-lorcana",
+        "https://shop.magicfranco.be/"
+      ]
+    },
+    {
+      "id": 226,
+      "name": "Ludotrotter Bruxelles",
+      "domain": "bruxelles.ludotrotter.be",
+      "priority": "P0",
+      "address": "Avenue George Henri 466, Bruxelles",
+      "publisher": "https://tcg.ravensburgerplay.com/stores/392304ce-945a-4ffd-b7ca-735219c9658f",
+      "webshop_id": "WEB-bruxelles.ludotrotter.be",
+      "routes": [
+        "https://bruxelles.ludotrotter.be/"
+      ]
+    },
+    {
+      "id": 228,
+      "name": "Ludotrotter Ixelles",
+      "domain": "bruxelles.ludotrotter.be",
+      "priority": "P0",
+      "address": "Rue du Bailli 61, Ixelles",
+      "publisher": "https://tcg.ravensburgerplay.com/stores/9976c16c-36ba-43fc-a2a3-fb4a43ff16fa",
+      "webshop_id": "WEB-bruxelles.ludotrotter.be",
+      "routes": [
+        "https://bruxelles.ludotrotter.be/categorie-produit/magasin/cartes/lorcana/",
+        "https://bruxelles.ludotrotter.be/"
+      ]
+    },
+    {
+      "id": 231,
+      "name": "MAGICFRANCO",
+      "domain": "shop.magicfranco.be",
+      "priority": "verificatie",
+      "address": "La Louvière",
+      "publisher": "",
+      "webshop_id": "WEB-shop.magicfranco.be",
+      "routes": [
+        "https://shop.magicfranco.be/nl/88-lorcana",
+        "https://shop.magicfranco.be/"
+      ]
+    },
+    {
+      "id": 238,
+      "name": "Outpost Ghent",
+      "domain": "web.outpost.be",
+      "priority": "P0",
+      "address": "Ottergemsesteenweg 13, 9000 Gent",
+      "publisher": "",
+      "webshop_id": "WEB-web.outpost.be",
+      "routes": [
+        "https://web.outpost.be/nl/lorcana/sealed",
+        "https://web.outpost.be/"
+      ]
+    },
+    {
+      "id": 241,
+      "name": "Outpost Antwerp",
+      "domain": "web.outpost.be",
+      "priority": "P0",
+      "address": "6 Beggaardenstraat, 2000 Antwerp",
+      "publisher": "",
+      "webshop_id": "WEB-web.outpost.be",
+      "routes": [
+        "https://web.outpost.be/nl/lorcana/sealed",
+        "https://web.outpost.be/"
+      ]
+    }
+  ],
+  "route_groups": [
+    [
+      70,
+      238,
+      241
+    ],
+    [
+      208,
+      228
+    ],
+    [
+      223,
+      231
+    ],
+    [
+      226
+    ]
+  ],
+  "findings": [
+    {
+      "ids": [
+        70,
+        238,
+        241
+      ],
+      "type": "shared_retail_endpoint",
+      "details": "Ghent and Antwerp have distinct branch addresses; Gamelink is a separate database record without a confirmed physical branch address. Same canonical route and fallback."
+    },
+    {
+      "ids": [
+        223,
+        231
+      ],
+      "type": "shared_retail_endpoint",
+      "details": "London Parc in Tournai is linked to the MagicFranco webshop, which also serves the La Louvière record."
+    },
+    {
+      "ids": [
+        208,
+        228
+      ],
+      "type": "same_venue_alias",
+      "details": "Same address and official Play Network UUID in Ixelles. Both existing IDs are retained and share a scan group."
+    },
+    {
+      "ids": [
+        226
+      ],
+      "type": "separate_route_group_same_domain",
+      "details": "Ludotrotter Bruxelles has a different physical address and publisher profile; its current seed is the homepage. Same domain, separate configured scan."
+    }
+  ],
+  "verification": {
+    "ci": "not_triggered",
+    "product_scan": "not_run",
+    "reason": "Evidence and master action list only"
+  }
+}
