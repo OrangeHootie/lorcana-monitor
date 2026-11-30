@@ -118,6 +118,27 @@ class MonitorTests(unittest.TestCase):
                         {"url": url, "title": name, "text": "12 Collector Boosters. Pre-order now."},
                     ])["status"], "onbekend")
 
+    def test_french_collector_display_requires_twelve_and_english_evidence(self):
+        title = "Disney Lorcana TCG Chapitre 15 Entrez en Encresombre Collector Booster Display (12)"
+        body = "Le display de boosters en version anglaise contient 12 Boosters. Ce produit n'est pas encore en stock."
+        url = m.TOYSPLANETS_COLLECTOR_ROUTE
+        self.assertTrue(m.candidate_route(url))
+        store = dict(id=243, winkel="Dragon Comics", land="BE", domein="toysplanets.be",
+                     url=url, fallback=[], platform_checked=True)
+        for heading, description, expected in [
+            (title, body, "binnenkort"),
+            (title.replace("(12)", "(24)"), body, "onbekend"),
+            (title, body.replace("anglaise", "française"), "onbekend"),
+            (title.replace("Collector Booster", "Booster"), body, "onbekend"),
+        ]:
+            with self.subTest(heading=heading, description=description):
+                page = m.ShopPage()
+                page.feed(f"<title>{heading}</title><p>{description}</p>")
+                with patch.object(m, "read_page", return_value=(url, page)), patch.object(
+                    m, "search_fallback", side_effect=lambda _store, row: row,
+                ):
+                    self.assertEqual(m.inspect_store(store)["status"], expected)
+
     def test_purchase_evidence(self):
         store={"domein":"example.com"}
         hit={"url":"https://example.com/product","title":"Into the Inkdark Collector Booster Box","text":"12 Collector Boosters English. Product information."}

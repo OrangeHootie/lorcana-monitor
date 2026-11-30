@@ -17,12 +17,13 @@ TRIAL = Path("runs/2026-11-27-eenmalige-preorderproef.csv")
 LATEST = Path("runs/latest-direct.json")
 # The merchant's slug says 24, but the public product title identifies this exact 12-pack display.
 FEENTURM_COLLECTOR_ROUTE = "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1"
-EXACT = re.compile(r"inkdark|donkere[\s_-]+inkt|dunkeltinte|encre[\s_-]+sombre", re.I)
+TOYSPLANETS_COLLECTOR_ROUTE = "https://www.toysplanets.be/disney-lorcana-tcg-chapitre-15-entrez-en-encresombre-booster-display-25.html"
+EXACT = re.compile(r"inkdark|donkere[\s_-]+inkt|dunkeltinte|encre[\s_-]*sombre", re.I)
 OPEN = {"instock", "preorder", "limitedavailability", "onlineonly"}
 CLOSED = {"outofstock", "soldout", "discontinued"}
 COLLECTOR = re.compile(r"collector[\s_-]+(?:boosters?[\s_-]+)?(?:box|display)|(?:display|présentoir|bo[iî]te)[\s_-]+(?:de[\s_-]+)?(?:boosters?[\s_-]+)?collector", re.I)
 PACKS = re.compile(r"\b12\s*(?:x\s*)?(?:collector[\s-]+boosters?|boosters?[\s-]+collector|sammler[\s-]*boosters?)\b", re.I)
-ENGLISH = re.compile(r"\b(?:(?i:engels(?:talig)?|english|englisch(?:e[nsrm]?)?|anglais)|EN|ENG)\b")
+ENGLISH = re.compile(r"\b(?:(?i:engels(?:talig)?|english|englisch(?:e[nsrm]?)?|anglaise?)|EN|ENG)\b")
 OTHER_LANGUAGE = re.compile(
     r"\b(?:(?i:german|deutsch|duits|allemand|french|fran[çc]ais|frans|"
     r"japanese|japanisch|japonais|chinees|chinese|chinesisch|italian|italienisch|"
@@ -57,6 +58,8 @@ def target_identity(title, description):
         return False
     primary = RELATED_PRODUCTS.split(description, maxsplit=1)[0]
     packs = list(PACKS.finditer(primary))
+    if not packs and re.search(r"\b(?:display|box)\s*\(12\)", title, re.I):
+        packs = list(re.finditer(r"\b12\s+boosters?\b", primary, re.I))
     snippets = [primary[max(0, pack.start() - 125):pack.end() + 125] for pack in packs]
     language_labels = EXPLICIT_LANGUAGE_FIELD.findall(primary)
     language_labels.extend(language for snippet in snippets for language in LANGUAGE_FIELD.findall(snippet))
@@ -433,7 +436,7 @@ def inspect_store(store):
                 return result | {"status": status, "prijs": price, "valuta": currency, "http_offer_url": final_url, "http_offer_availability": availability} | offer_shipping_evidence(offer, final_url)
         if offers and all(str(item["availability"]).split("/")[-1].lower() in CLOSED for item in offers):
             return result | {"status": "uitverkocht"}
-        if identity and re.search(r"coming soon|binnenkort beschikbaar|preis und verfügbarkeit stehen noch nicht fest|bald verfügbar", visible, re.I):
+        if identity and re.search(r"coming soon|binnenkort beschikbaar|preis und verfügbarkeit stehen noch nicht fest|bald verfügbar|pas encore en stock", visible, re.I):
             return result | {"status": "binnenkort"}
         candidates = [
             urljoin(final_url, href)
@@ -736,7 +739,7 @@ def candidate_route(url):
     if not url or not product_url_allowed(url):
         return False
     parts = urlsplit(url)
-    if parts._replace(fragment="").geturl() == FEENTURM_COLLECTOR_ROUTE:
+    if parts._replace(fragment="").geturl() in {FEENTURM_COLLECTOR_ROUTE, TOYSPLANETS_COLLECTOR_ROUTE}:
         return True
     path = parts.path
     return bool(COLLECTOR.search(path) and EXACT.search(path) and "inklands" not in path.lower())

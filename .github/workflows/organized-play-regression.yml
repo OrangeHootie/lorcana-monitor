@@ -135,6 +135,7 @@ jobs:
               9: "https://cardcosmos.de/products/disney-lorcana-into-the-inkdark-collector-booster-box-englisch",
               168: stores[168]["url"],
               173: stores[173]["url"],
+              243: monitor.TOYSPLANETS_COLLECTOR_ROUTE,
           }
           for store_id, url in product_urls.items():
               store = dict(stores[store_id], url=url, fallback=[], read_only_p2=True)
