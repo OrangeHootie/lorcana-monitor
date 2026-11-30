@@ -1105,16 +1105,36 @@ def scan_discovery_sources():
 SIGNAL_JOURNAL = Path("runs/positive-signals.jsonl")
 
 
+def append_signal_event(event):
+    """Repair an interrupted append and commit one complete JSONL record."""
+    from fcntl import LOCK_EX, flock
+
+    encoded = (json.dumps(event, ensure_ascii=False) + "\n").encode("utf-8")
+    with SIGNAL_JOURNAL.open("a+b") as handle:
+        flock(handle, LOCK_EX)
+        end = handle.seek(0, os.SEEK_END)
+        cursor = end
+        while cursor:
+            start = max(0, cursor - 4096)
+            handle.seek(start)
+            newline = handle.read(cursor - start).rfind(b"\n")
+            if newline >= 0:
+                cursor = start + newline + 1
+                break
+            cursor = start
+        if cursor != end:
+            handle.truncate(cursor)
+        handle.write(encoded)
+        handle.flush()
+        os.fsync(handle.fileno())
+
+
 def record_signal(row, started):
     if row.get("status") not in {"kans_open", "kans_onvolledig"}:
         return
     event = {**row, "scan_start_utc": started.isoformat(),
              "detected_utc": datetime.now(timezone.utc).isoformat()}
-    with SIGNAL_JOURNAL.open("a", encoding="utf-8") as handle:
-        handle.write(json.dumps(event, ensure_ascii=False) + "\n")
-        handle.flush()
-        import os
-        os.fsync(handle.fileno())
+    append_signal_event(event)
     from supabase_storage import persist
     import hashlib
     event_key = hashlib.sha256(json.dumps([row.get("id"), row.get("url"), started.isoformat()], ensure_ascii=False).encode()).hexdigest()

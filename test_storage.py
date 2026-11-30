@@ -33,3 +33,46 @@ class StorageTests(unittest.TestCase):
                 except RuntimeError:
                     pass
             self.assertEqual(json.loads(path.read_text())["id"],1)
+
+    def test_journal_recovers_after_process_kill(self):
+        import os
+        import signal
+        import subprocess
+        import sys
+
+        cases = {
+            "committed": (
+                'monitor.record_signal({"id": 2, "status": "kans_open"}, now)',
+                [1, 2, 3],
+            ),
+            "partial": (
+                'with monitor.SIGNAL_JOURNAL.open("ab", buffering=0) as handle:\n'
+                '    handle.write(b\'{"id": 2, "details": "\' + b"x" * 8192 + b"\\xc3")\n'
+                '    os.fsync(handle.fileno())',
+                [1, 3],
+            ),
+        }
+        for scenario, (write, expected_ids) in cases.items():
+            with self.subTest(scenario=scenario), TemporaryDirectory() as directory:
+                journal = Path(directory) / "signals.jsonl"
+                now = datetime.now(timezone.utc)
+                prefix = (
+                    "import os, signal, sys, monitor\n"
+                    "from datetime import datetime, timezone\n"
+                    "from pathlib import Path\n"
+                    "monitor.SIGNAL_JOURNAL = Path(sys.argv[1])\n"
+                    "now = datetime.now(timezone.utc)\n"
+                )
+                with patch.object(monitor, "SIGNAL_JOURNAL", journal), patch(
+                    "supabase_storage.persist", return_value={"status": "disabled"}
+                ):
+                    monitor.record_signal({"id": 1, "status": "kans_open"}, now)
+                    child = subprocess.run(
+                        [sys.executable, "-c", prefix + write + "\nos.kill(os.getpid(), signal.SIGKILL)", str(journal)],
+                        env=os.environ | {"ENABLE_SUPABASE_STORAGE": "0"},
+                        timeout=10,
+                    )
+                    self.assertEqual(child.returncode, -signal.SIGKILL)
+                    monitor.record_signal({"id": 3, "status": "kans_open"}, now)
+                records = [json.loads(line) for line in journal.read_bytes().splitlines()]
+                self.assertEqual([row["id"] for row in records], expected_ids)
