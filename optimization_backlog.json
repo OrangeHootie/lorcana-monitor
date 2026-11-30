@@ -1,5 +1,5 @@
 {
-  "version": 83,
+  "version": 84,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -530,8 +530,8 @@
       "priority": "P1",
       "title": "Audit existing functionality against backlog",
       "status": "in_progress",
-      "progress": "Batch 027 verified the distinction between publisher event evidence, merchant shipping policy and order-specific checkout evidence. The three reviewed P0 IDs and their eligibility were preserved.",
-      "evidence_path": "runs/2026-11-30-batch-027-coverage.json"
+      "progress": "Batch 028 reconciled an exact product page with its machine-readable variant, and distinguished both catalog-only and event-only leads from product offers. Broader audit remains open.",
+      "evidence_path": "runs/2026-11-30-batch-028-coverage.json"
     },
     {
       "id": "API-11",
@@ -564,7 +564,8 @@
       "title": "Verify remaining webshop and shipping evidence",
       "priority": "P0",
       "status": "in_progress",
-      "progress": "Seven scoped exact product routes rechecked; no order signal. Shipping policy and product-level checkout continue to require distinct evidence."
+      "progress": "Batch 028 checked three P0 merchants with confirmed Netherlands shipping policy. CardCosmos has the exact English 12-booster box with a notification-only page and unavailable variant. No exact merchant product page was found for Spelshop.be or Spieletastisch in the inspected public surfaces. Product-level checkout remains unverified; broader action stays open.",
+      "evidence_path": "runs/2026-11-30-batch-028-coverage.json"
     },
     {
       "id": "QA-16",
@@ -1342,6 +1343,7 @@
     }
   ],
   "next_batch": [
+    "DB-03",
     "DB-09",
     "QA-07"
   ],
@@ -6314,7 +6316,7 @@
     },
     {
       "batch": "028",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "DB-09",
         "QA-07"
@@ -6324,6 +6326,45 @@
         "Reuse the shipping-policy evidence. Verify exact title, language, 12-booster configuration and product page status where a matching route exists.",
         "Treat missing offers, waitlists and merchant policy separately from verified product-level orderability. No checkout submission or purchase.",
         "Record outcomes and update existing actions only where the evidence supports it. Run regression CI if operational code or data changes."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "closed_action_ids": [],
+      "implemented_action_ids": [],
+      "added_action_ids": [],
+      "verification": {
+        "ci": "not_triggered",
+        "validation": "verified",
+        "reason": "Only backlog and archived source evidence changed.",
+        "full_product_scan": "not_run",
+        "checkout_submissions": 0
+      },
+      "backlog": {
+        "open": 97,
+        "completed_total": 65,
+        "completed_this_batch": 0,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-11-30-batch-028-coverage.json",
+        "p0_stores_reviewed": 3,
+        "exact_product_pages_by_merchant": 1,
+        "confirmed_orderable": 0
+      }
+    },
+    {
+      "batch": "029",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DB-03",
+        "DB-09",
+        "QA-07"
+      ],
+      "planned": "Verify alternative exact-product routes at up to three additional P0 merchants with existing Netherlands shipping evidence, prioritizing Friends & Foes, StartSpeler and TCGStore.",
+      "acceptance": [
+        "Reuse archived merchant evidence. Inspect public exact product paths or the store's own searchable catalog where a path is absent.",
+        "Accept a route only for the English 12-collector-booster box. Treat waitlists, generic catalog results and missing product pages as separate outcomes.",
+        "Archive verified findings and run regression CI only if scanner code or operational data changes."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
