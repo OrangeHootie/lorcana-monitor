@@ -1,0 +1,110 @@
+{
+  "batch": "049",
+  "date": "2026-11-30",
+  "base_revision": "f751c6d31ad3d61a968ee1240651e6cdf9289d78",
+  "scope": [
+    "DB-07",
+    "DB-09"
+  ],
+  "verification": {
+    "validation": "verified",
+    "ci": "success",
+    "code_commit": "7cd6953ac6c1051ff7e2037a9e94491cffe5aa66",
+    "github_run_id": 46496389765,
+    "github_run_attempt": 1,
+    "jobs": [
+      {
+        "id": 142122325827,
+        "name": "changes",
+        "conclusion": "success"
+      },
+      {
+        "id": 142122400675,
+        "name": "comparator-live-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 142122400719,
+        "name": "p2-live-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 142122400748,
+        "name": "live-browser-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 142122400783,
+        "name": "offline-tests",
+        "conclusion": "success"
+      },
+      {
+        "id": 142122400787,
+        "name": "p2-offline",
+        "conclusion": "success"
+      },
+      {
+        "id": 142122400802,
+        "name": "comparator-browser-readonly",
+        "conclusion": "success"
+      }
+    ],
+    "local_tests": 4,
+    "ci_unit_tests": 129,
+    "full_product_scan": "not_run"
+  },
+  "database": {
+    "rows": 222,
+    "p0_ids": 59,
+    "physical_p0_verified": 14,
+    "missing_domains_before": 18,
+    "missing_domains_after": 15,
+    "changed_ids": [
+      73,
+      210,
+      221,
+      232
+    ],
+    "shipping_classifications_changed": 0
+  },
+  "findings": [
+    {
+      "id": 73,
+      "store": "Stacks Brugge",
+      "official_profile": "https://tcg.ravensburgerplay.com/stores/40982c40-51c3-465a-8df1-9f487ff4b935",
+      "event": "https://tcg.ravensburgerplay.com/events/742330",
+      "old_domain": "stacks.be",
+      "new_domain": "games.stacks.be",
+      "result": "Official Play Hub profile identifies the TCG route; live read returned HTTP 200 and a TCG storefront at the same address. Replaced the beer-catalog routing. The alternative gamesbystacks.be redirects to Facebook."
+    },
+    {
+      "id": 210,
+      "domain": "gamestrotters.be",
+      "result": "Official merchant information; no checkout asserted."
+    },
+    {
+      "id": 221,
+      "domain": "lenexus.be",
+      "result": "Official online TCG catalogue. No stock or NL checkout asserted."
+    },
+    {
+      "id": 232,
+      "domain": "monsieursapin.be",
+      "result": "Official merchant information and shop pages; no checkout asserted."
+    },
+    {
+      "id": 242,
+      "store": "Station 11",
+      "result": "Official Play Hub retail location verified; no dedicated public merchant domain verified. Existing event provenance retained in CSV.",
+      "source": "https://tcg.ravensburgerplay.com/stores/21763701-7936-4acc-b6a8-e45f49925c1c"
+    }
+  ],
+  "ci_recovery": "Initial CI detected replacement of Station 11 historical evidence and a failed external comparator request. Restored the Station 11 event provenance; CI on corrected commit succeeded.",
+  "backlog": {
+    "open": 79,
+    "completed_total": 83,
+    "completed_this_batch": 0,
+    "added_this_batch": 0
+  },
+  "hourly_optimization": "paused"
+}
