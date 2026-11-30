@@ -1,0 +1,106 @@
+{
+  "batch": "061",
+  "date": "2026-11-30",
+  "scope": [
+    "OP-01"
+  ],
+  "set": "Attack of the Vine",
+  "country": "NL",
+  "rechecked_event_ids": [
+    "867160",
+    "754691",
+    "749253",
+    "775545",
+    "857240",
+    "807225"
+  ],
+  "new_records": [
+    {
+      "country": "NL",
+      "name": "Speedytoys",
+      "event_date": "2026-09-05",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/745009",
+      "allocation": "unknown",
+      "shipping_nl": "unknown",
+      "priority": "P0_candidate",
+      "official_event_verified": true,
+      "event_verification_status": "official_event_verified",
+      "event_id": "745009",
+      "event_held_status": "confirmed",
+      "audit_date": "2026-11-30",
+      "held_result_verified": true,
+      "database_id": 155,
+      "official_name": "Speedytoys.nl",
+      "official_event_title": "Saturday Afternoon Attack of the Vine! Set Championship",
+      "official_event_address": "34 Vechtstraat, Zwolle, OV, 8021AX, NL",
+      "registered_players": 13,
+      "held_evidence_url": "https://tcg.ravensburgerplay.com/events/745009",
+      "held_evidence_detail": "Official roster shows players eliminated after play; final standings not independently verified."
+    },
+    {
+      "country": "NL",
+      "name": "It’s all Fun and Games",
+      "event_date": "2026-09-27",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/775546",
+      "allocation": "unknown",
+      "shipping_nl": "unknown",
+      "priority": "P0_candidate",
+      "official_event_verified": true,
+      "event_verification_status": "official_event_verified",
+      "event_id": "775546",
+      "event_held_status": "confirmed",
+      "audit_date": "2026-11-30",
+      "held_result_verified": true,
+      "database_id": 40,
+      "official_name": "It's all Fun and Games",
+      "official_event_title": "Attack of the Vine! Set Championship",
+      "official_event_address": "104 Hoofdstraat, Hoogeveen, DR, 7901 JT, NL",
+      "registered_players": 15,
+      "held_evidence_url": "https://tcg.ravensburgerplay.com/events/775546",
+      "held_evidence_detail": "Official roster shows players eliminated after play; final standings not independently verified."
+    },
+    {
+      "country": "NL",
+      "name": "Friends & Foes",
+      "event_date": "2026-09-25",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/749234",
+      "allocation": "unknown",
+      "shipping_nl": "unknown",
+      "priority": "P0_candidate",
+      "official_event_verified": true,
+      "event_verification_status": "official_event_verified",
+      "event_id": "749234",
+      "event_held_status": "unknown",
+      "audit_date": "2026-11-30",
+      "held_result_verified": false,
+      "database_id": 0,
+      "official_name": "Friends & Foes Amsterdam",
+      "official_event_title": "Attack of the Vine! Set Championship",
+      "official_event_address": "80 Roelof Hartstraat, Amsterdam, NH, 1071VM, NL",
+      "registered_players": 20,
+      "listing_note": "Play Hub venue is the shop; event description names Side Quest Bar. No result or roster evidence verified."
+    }
+  ],
+  "coverage": {
+    "nl_entries": 9,
+    "nl_held_confirmed": 8,
+    "nl_held_unknown": 1,
+    "official_full_historical_export_available": false,
+    "follow_up": "Obtain full historical Play Hub country coverage and verify the Amsterdam result. Player counts alone do not prove play."
+  },
+  "verification": {
+    "validation": "verified",
+    "ci": "not_observed",
+    "code_commit": "039087c6d63e280bc7adff7ce635d38e859c017a",
+    "local_tests_passed": 112,
+    "scanner_stores": 221,
+    "p0_stores": 59,
+    "unresolved_match_records": 0
+  },
+  "backlog": {
+    "open": 63,
+    "completed_total": 99,
+    "completed_this_batch": 0,
+    "added_this_batch": 0
+  }
+}
