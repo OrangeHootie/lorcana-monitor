@@ -1,5 +1,5 @@
 {
-  "version": 125,
+  "version": 126,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -22,7 +22,9 @@
       "id": "OP-03",
       "priority": "P0",
       "title": "Set 13 DE",
-      "status": "open"
+      "status": "open",
+      "evidence_path": "runs/2026-11-30-batch-069-coverage.json",
+      "progress": "18 official German IDs, six linked and 17 recorded as held. One earlier held verification not reproduced. National completeness unverified."
     },
     {
       "id": "OP-04",
@@ -445,6 +447,13 @@
       "title": "Synchronize batch versions with the hourly preorder report",
       "progress": "Existing development CI updates version_sync in runs/latest-report.json on backlog pushes. The hourly report generator uses the same producer after an authorized release. Only a matching CI-validated commit with an explicit main release record and matching production scan ancestry can count as operational. Current implementation is on the development branch.",
       "evidence_path": "runs/2026-11-30-batch-025-coverage.json"
+    },
+    {
+      "id": "DB-DE-NRW-SET13-STORE-LINKS",
+      "title": "Resolve five North Rhine-Westphalia Set 13 store identities",
+      "priority": "P0",
+      "status": "open",
+      "evidence_path": "runs/2026-11-30-batch-069-coverage.json"
     }
   ],
   "completed": [
@@ -1492,7 +1501,7 @@
     }
   ],
   "next_batch": [
-    "OP-03"
+    "DB-DE-NRW-SET13-STORE-LINKS"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -8725,13 +8734,49 @@
     },
     {
       "batch": "069",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "OP-03"
       ],
       "planned": "Reconcile German Set 13 Championships against Play Hub and the existing evidence ledger.",
       "acceptance": [
         "Review known German event IDs and search for missing entries in the set window. Separate held events from listings, verify store linkage and test any data changes."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-11-30",
+      "closed_action_ids": [],
+      "implemented_action_ids": [],
+      "added_action_ids": [
+        "DB-DE-NRW-SET13-STORE-LINKS"
+      ],
+      "verification": {
+        "validation": "verified",
+        "ci": "not_observed",
+        "code_commit": "31f39a2f06665114b3ca0c7614ebc889cccee763",
+        "local_tests_passed": 112,
+        "scanner_stores": 223,
+        "p0_stores": 59,
+        "unresolved_match_records": 0
+      },
+      "backlog": {
+        "open": 64,
+        "completed_total": 101,
+        "completed_this_batch": 0,
+        "added_this_batch": 1
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-11-30-batch-069-coverage.json"
+      }
+    },
+    {
+      "batch": "070",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DB-DE-NRW-SET13-STORE-LINKS"
+      ],
+      "planned": "Verify and reconcile the five unlinked German Set 13 organizers in North Rhine-Westphalia: TRADER Reken, Zauberland Spiele, Arcane Area, MoCards and Heroes Stash.",
+      "acceptance": [
+        "Cross-check physical and webshop identities against the database, link supported Play Hub IDs, maintain existing scanning priorities and run regressions for any data changes."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
