@@ -242,9 +242,9 @@
       "id": "INF-06",
       "priority": "P1",
       "title": "Render recovery",
-      "status": "open",
-      "progress": "Two targeted regressions passed for Render freshness, identity and recovery of a technical failure. A full interruption-to-recovery rehearsal and hosted recovery remain unverified.",
-      "evidence_path": "runs/2026-12-01-batch-107-coverage.json"
+      "status": "in_progress",
+      "progress": "Local backup cycle and health endpoint verified through an upstream timeout, stale evidence rejection, fresh matching recovery, and a refused connection. Actual hosted recovery remains unverified.",
+      "evidence_path": "runs/2026-12-01-batch-108-coverage.json"
     },
     {
       "id": "ST-05",
@@ -321,8 +321,8 @@
       "priority": "P1",
       "title": "Audit existing functionality against backlog",
       "status": "in_progress",
-      "progress": "Reviewed nine actions in batch 107 and closed two. The broader action reconciliation remains open.",
-      "evidence_path": "runs/2026-12-01-batch-107-coverage.json"
+      "progress": "Batch 108 verified local Render recovery behavior and kept INF-06 open pending hosted evidence.",
+      "evidence_path": "runs/2026-12-01-batch-108-coverage.json"
     },
     {
       "id": "DB-07",
@@ -1553,8 +1553,7 @@
     }
   ],
   "next_batch": [
-    "INF-06",
-    "QA-07"
+    "INF-06"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -10214,7 +10213,7 @@
     },
     {
       "batch": "108",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "INF-06",
         "QA-07"
@@ -10222,6 +10221,37 @@
       "planned": "Rehearse a bounded Render fallback interruption and recovery using repository fixtures.",
       "acceptance": [
         "Demonstrate failure, stale rejection and recovery on fresh matching evidence. Record any hosted behavior still unverified."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-01",
+      "closed_action_ids": [],
+      "implemented_action_ids": [],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "not_applicable_archive_only",
+        "local_tests_passed": 153,
+        "base_commit": "b4e18a19a77c099f72aca8ea3a5b1df8018cd5bc"
+      },
+      "backlog": {
+        "open": 54,
+        "completed_total": 112,
+        "completed_this_batch": 0,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-12-01-batch-108-coverage.json"
+      }
+    },
+    {
+      "batch": "109",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "INF-06"
+      ],
+      "planned": "Check hosted Render health and archived incident evidence, read-only.",
+      "acceptance": [
+        "Verify current health and freshness. Close recovery only if a real hosted incident and subsequent fresh recovery are evidenced."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }

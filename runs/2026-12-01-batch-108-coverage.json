@@ -1,0 +1,56 @@
+{
+  "batch": "108",
+  "date": "2026-12-01",
+  "base_commit": "b4e18a19a77c099f72aca8ea3a5b1df8018cd5bc",
+  "scope": [
+    "INF-06",
+    "QA-07"
+  ],
+  "method": "Ran the actual backup cycle with in-memory upstream database/crawl fixtures in an isolated temporary directory. Served the actual health handler on loopback and routed the production fetch and merge functions to it. Used an injected upstream timeout, then a 901-second-old payload and a fresh matching payload. Closed the socket to exercise a connection failure.",
+  "observations": {
+    "healthy": {
+      "render_status": "ok",
+      "render_error": null,
+      "render_bewijzen": 1,
+      "productstatus_bekend": 1,
+      "shop_status": "binnenkort"
+    },
+    "interrupted": {
+      "render_status": "error",
+      "render_error": "TimeoutError",
+      "render_bewijzen": 0,
+      "productstatus_bekend": 0,
+      "shop_status": "technische_fout"
+    },
+    "stale": {
+      "render_status": "stale_or_invalid",
+      "render_error": null,
+      "render_bewijzen": 0,
+      "productstatus_bekend": 0,
+      "shop_status": "technische_fout"
+    },
+    "recovered": {
+      "render_status": "ok",
+      "render_error": null,
+      "render_bewijzen": 1,
+      "productstatus_bekend": 1,
+      "shop_status": "binnenkort"
+    },
+    "nonmatching": {
+      "render_status": "ok",
+      "render_error": null,
+      "render_bewijzen": 0,
+      "productstatus_bekend": 0,
+      "shop_status": "technische_fout"
+    },
+    "connection_refused": {
+      "status": "error",
+      "error": "URLError"
+    }
+  },
+  "incident_last_success_preserved": true,
+  "last_success_advanced_after_recovery": true,
+  "notifications_emitted": 0,
+  "local_tests_passed": 153,
+  "remaining": "Real hosted outage and subsequent recovery are not verified. No hosted service or schedule was changed."
+}
