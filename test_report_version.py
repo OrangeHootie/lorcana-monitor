@@ -100,3 +100,48 @@ class ReportVersionTests(unittest.TestCase):
         self.assertEqual(report["version_sync"]["sync_status"], "backlog_unavailable")
         self.assertEqual(report["version_sync"]["scanner_commit"], self.scanner)
         self.assertIsNone(report["version_sync"]["latest_completed_batch"])
+
+    def test_revert_release_restores_scanner_inputs_and_clears_operational_metadata(self):
+        database = Path(version.DATABASE)
+        database.write_bytes(b"released database bytes\n")
+        self.git("add", ".")
+        self.git("commit", "-qm", "Implement scanner change")
+        implementation = self.git("rev-parse", "HEAD")
+
+        backlog = self.backlog()
+        backlog["batch_history"][0]["verification"]["code_commit"] = implementation
+        Path(version.BACKLOG).write_text(json.dumps(backlog), encoding="utf-8")
+        self.git("add", ".")
+        self.git("commit", "-qm", "Archive validated implementation")
+        self.git("update-ref", version.DEVELOPMENT, "HEAD")
+        self.git("checkout", "--detach", self.scanner)
+        self.git("cherry-pick", implementation)
+        Path(version.RELEASES).write_text(json.dumps({"releases": [
+            {"batch": "025", "implementation_commit": implementation}
+        ]}), encoding="utf-8")
+        self.git("add", ".")
+        self.git("commit", "-qm", "Approve fixture release")
+        release = self.git("rev-parse", "HEAD")
+        self.assertTrue(version.ancestor(implementation, release))
+        released = self.report | {"code_commit": release}
+        version.add_version_overview(released, hourly=True)
+        self.assertEqual(released["version_sync"]["latest_released_batch"], "025")
+        self.assertEqual(released["version_sync"]["operational_optimizations"], ["VERSION-01"])
+        self.assertEqual(released["version_sync"]["database_sha256"],
+                         version.sha256(b"released database bytes\n"))
+
+        self.git("revert", "--no-edit", release, implementation)
+        rollback = self.git("rev-parse", "HEAD")
+        self.assertTrue(version.ancestor(implementation, rollback))
+        self.assertEqual(self.git("rev-parse", "HEAD^{tree}"),
+                         self.git("rev-parse", self.scanner + "^{tree}"))
+        restored = self.report | {"code_commit": rollback}
+        version.add_version_overview(restored, hourly=True)
+        meta = restored["version_sync"]
+        self.assertEqual(meta["scanner_commit"], rollback)
+        self.assertEqual(meta["database_sha256"], version.sha256(b"original database bytes\n"))
+        self.assertEqual(meta["operational_optimizations"], [])
+        self.assertEqual(meta["not_operational_optimizations"], ["VERSION-01"])
+        self.assertIsNone(meta["latest_released_batch"])
+        self.assertEqual(meta["latest_validated_batch"], "025")
+        self.assertEqual(restored["winkels"], self.report["winkels"])
