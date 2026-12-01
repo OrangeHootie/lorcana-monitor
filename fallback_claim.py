@@ -6,9 +6,14 @@ the round ID alone does not coordinate workers with separate databases.
 from contextlib import closing, contextmanager
 from datetime import datetime, timezone
 from math import isfinite
+import json
+import re
 import sqlite3
 import time
+from urllib.request import Request, build_opener
 from uuid import uuid4
+
+from supabase_storage import NoRedirect
 
 
 def fallback_round_id(scheduled_for: datetime) -> str:
@@ -85,3 +90,39 @@ class FallbackClaims:
                 WHERE round_id = ? AND token = ? AND completed = 0 AND expires_at > ?
             """, (round_id, token, now))
             return result.rowcount == 1
+
+
+class SupabaseFallbackClaims:
+    """Optional server-side RPC adapter. Credentials stay in the runner."""
+
+    def __init__(self, base_url, service_key, opener=None):
+        base_url = base_url.rstrip("/")
+        if not re.fullmatch(r"https://[a-z0-9]+\.supabase\.co", base_url) or not service_key:
+            raise ValueError("Fallback coordinator configuration is invalid")
+        self.base_url = base_url + "/rest/v1/rpc/"
+        self.service_key = service_key
+        self.opener = opener or build_opener(NoRedirect())
+
+    def _invoke(self, function, payload):
+        request = Request(self.base_url + function, data=json.dumps(payload).encode(),
+                          headers={"apikey": self.service_key,
+                                   "Authorization": "Bearer " + self.service_key,
+                                   "Content-Type": "application/json"},
+                          method="POST")
+        with self.opener.open(request, timeout=8) as response:
+            result = json.loads(response.read(1024))
+        if type(result) is not bool:
+            raise ValueError("Invalid fallback coordinator response")
+        return result
+
+    def claim(self, round_id, lease_seconds):
+        token = str(uuid4())
+        granted = self._invoke("claim_preorder_fallback", {
+            "p_round": round_id, "p_token": token, "p_lease_seconds": lease_seconds,
+        })
+        return token if granted else None
+
+    def complete(self, round_id, token):
+        return self._invoke("complete_preorder_fallback", {
+            "p_round": round_id, "p_token": token,
+        })

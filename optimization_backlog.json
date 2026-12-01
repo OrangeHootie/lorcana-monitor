@@ -1,5 +1,5 @@
 {
-  "version": 147,
+  "version": 148,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -315,8 +315,8 @@
       "priority": "P1",
       "title": "Avoid overlaps",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-01-batch-089-coverage.json",
-      "progress": "Offline SQLite prototype demonstrates a nominal shared round ID, atomic claim, lease renewal, completion and safe retry. Production callers and shared remote coordination are still missing."
+      "evidence_path": "runs/2026-12-01-batch-090-coverage.json",
+      "progress": "The optional Vercel fallback guard passed mocked Supabase claim, duplicate, retry and failure tests in development. Existing remote claim storage and SQL runtime behavior remain unverified; production integration is pending."
     },
     {
       "id": "KPI-02",
@@ -9582,13 +9582,50 @@
     },
     {
       "batch": "090",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "JOB-02"
       ],
       "planned": "Verify which existing free shared backend can provide atomic fallback claims and integrate one guarded execution path in development with mocked remote coordination.",
       "acceptance": [
         "Compare actual available backend capabilities and access without provisioning or deploying. Validate nominal round identity, duplicate suppression, safe retries and handling of an unavailable guard. Keep production overlap open unless all actual callers share the guard."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-01",
+      "closed_action_ids": [],
+      "implemented_action_ids": [
+        "JOB-02"
+      ],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "not_observed",
+        "base_commit": "58cc22894afa791f47feee6d8a9a3977c846eba6",
+        "local_tests_passed": 142,
+        "local_tests_run": 142,
+        "added_regressions": 6,
+        "remote_claims_validation": "mocked_only",
+        "sql_runtime_validation": "not_run_no_postgresql_runtime"
+      },
+      "backlog": {
+        "open": 59,
+        "completed_total": 107,
+        "completed_this_batch": 0,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-12-01-batch-090-coverage.json"
+      }
+    },
+    {
+      "batch": "091",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "JOB-02"
+      ],
+      "planned": "Validate the Supabase fallback claim SQL and role permissions on isolated PostgreSQL, including concurrency, completed-round recovery and lost responses.",
+      "acceptance": [
+        "Execute the draft against a disposable test database without touching production. Demonstrate concurrent claims, expiry, retry and access restrictions. Keep production overlap open until all production callers use verified shared coordination."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }

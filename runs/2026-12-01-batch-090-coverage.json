@@ -1,0 +1,61 @@
+{
+  "batch": "090",
+  "date": "2026-12-01",
+  "scope": [
+    "JOB-02"
+  ],
+  "backend_review": [
+    {
+      "backend": "Supabase Postgres",
+      "availability": "The repository has an optional Supabase adapter. No Supabase connector or credentials were available in the workspace; an existing project, its plan and RPC access remain unverified.",
+      "assessment": "Best candidate if the existing free project is confirmed. PostgreSQL atomic upsert and restricted database RPC support the lease semantics.",
+      "sources": [
+        "https://supabase.com/docs/guides/database/functions",
+        "https://supabase.com/kb/faqs/platform/free-postgres-for-side-projects",
+        "https://www.postgresql.org/docs/18/sql-insert.html"
+      ]
+    },
+    {
+      "backend": "Render Key Value",
+      "availability": "The connected workspace returned zero instances.",
+      "assessment": "Free instances lack durable persistence, so they cannot reliably preserve a completed round after restart.",
+      "sources": [
+        "https://render.com/docs/key-value"
+      ]
+    },
+    {
+      "backend": "Vercel Marketplace",
+      "availability": "The connected account returned zero marketplace integrations.",
+      "assessment": "Existing Vercel fallback project does not establish a shared storage integration.",
+      "sources": [
+        "https://vercel.com/marketplace/category/storage?category=storage&search=redis"
+      ]
+    },
+    {
+      "backend": "GitHub Actions",
+      "availability": "Existing production workflow and run history verified in batch 087.",
+      "assessment": "Workflow-level concurrency does not coordinate independent ChatGPT and Render calls."
+    }
+  ],
+  "development_integration": {
+    "path": "vercel_fallback.py",
+    "mode": "Explicit ENABLE_FALLBACK_CLAIMS=1 and nominal FALLBACK_SCHEDULED_FOR. Legacy mode remains default. No workflow enables the guard.",
+    "rpc_draft": "supabase/fallback_claim.sql",
+    "notes": [
+      "A denied, malformed or unavailable claim stops the guarded Vercel call.",
+      "A failed call holds its claim until expiry; the same nominal slot can then retry.",
+      "A lost or unavailable completion suppresses publication of the fallback result. A transport failure after a server-side commit can still cause an unreported completed round.",
+      "RPC behavior was mocked, and the SQL draft was not executed. No hosting or automation configuration was changed."
+    ]
+  },
+  "verification": {
+    "validation": "verified",
+    "ci": "not_observed",
+    "base_commit": "58cc22894afa791f47feee6d8a9a3977c846eba6",
+    "local_tests_passed": 142,
+    "local_tests_run": 142,
+    "added_regressions": 6,
+    "remote_claims_validation": "mocked_only",
+    "sql_runtime_validation": "not_run_no_postgresql_runtime"
+  }
+}

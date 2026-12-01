@@ -74,3 +74,96 @@ class FallbackClaimTests(unittest.TestCase):
             with self.subTest(duration=duration), self.assertRaises(ValueError):
                 self.register.claim(self.round_id, duration)
         self.assertIsNotNone(self.other_worker.claim(self.round_id, 10))
+
+
+class RemoteFallbackTests(unittest.TestCase):
+    def setUp(self):
+        import os
+        from unittest.mock import patch
+        import vercel_fallback
+
+        self.fallback = vercel_fallback
+        self.env = {
+            "ENABLE_FALLBACK_CLAIMS": "1",
+            "FALLBACK_SCHEDULED_FOR": "2026-12-01T08:17:00+01:00",
+            "SUPABASE_URL": "https://claims.supabase.co",
+            "SUPABASE_SERVICE_ROLE_KEY": "test-key",
+            "VERCEL_FALLBACK_URL": vercel_fallback.URL,
+            "VERCEL_AUTOMATION_BYPASS_SECRET": "test-bypass",
+        }
+        directory = TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.now = 100
+        self.coordinator = FallbackClaims(Path(directory.name) / "mock.db", lambda: self.now)
+        environment = patch.dict(os.environ, self.env, clear=True)
+        environment.start()
+        self.addCleanup(environment.stop)
+        backend = patch.object(vercel_fallback, "SupabaseFallbackClaims", return_value=self.coordinator)
+        self.backend = backend.start()
+        self.addCleanup(backend.stop)
+        request = patch.object(vercel_fallback, "request_fallback", return_value={"status": "ok", "data": {}})
+        self.request = request.start()
+        self.addCleanup(request.stop)
+
+    def test_equivalent_slots_invoke_fallback_once(self):
+        import os
+
+        first = self.fallback.check()
+        os.environ["FALLBACK_SCHEDULED_FOR"] = "2026-12-01T07:25:20Z"
+        self.assertEqual(self.fallback.check(),
+                         {"status": "fallback_already_claimed", "round_id": first["round_id"]})
+        self.assertEqual(first["status"], "ok")
+        self.request.assert_called_once()
+
+    def test_failure_retains_claim_until_retry_is_safe(self):
+        self.request.side_effect = [{"status": "error"}, {"status": "ok", "data": {}}]
+        self.assertEqual(self.fallback.check()["status"], "error")
+        self.assertEqual(self.fallback.check()["status"], "fallback_already_claimed")
+        self.now += 90
+        self.assertEqual(self.fallback.check()["status"], "ok")
+        self.assertEqual(self.request.call_count, 2)
+
+    def test_unavailable_guard_does_not_run_fallback(self):
+        self.backend.side_effect = TimeoutError
+        self.assertEqual(self.fallback.check()["status"], "fallback_guard_unavailable")
+        self.request.assert_not_called()
+
+    def test_lost_claim_does_not_publish_stale_data(self):
+        def slow_request():
+            self.now += 91
+            return {"status": "ok", "data": {"stale": True}}
+
+        self.request.side_effect = slow_request
+        self.assertEqual(self.fallback.check(), {
+            "status": "fallback_claim_lost", "round_id": "2026-12-01T07:00:00+00:00",
+        })
+
+    def test_guard_disabled_preserves_existing_path(self):
+        import os
+
+        del os.environ["ENABLE_FALLBACK_CLAIMS"]
+        self.assertEqual(self.fallback.check(), {"status": "ok", "data": {}})
+        self.backend.assert_not_called()
+
+
+class SupabaseClaimAdapterTests(unittest.TestCase):
+    def test_rpc_uses_same_token_and_requires_boolean_response(self):
+        import json
+        from unittest.mock import MagicMock
+        from fallback_claim import SupabaseFallbackClaims
+
+        opener = MagicMock()
+        response = opener.open.return_value.__enter__.return_value
+        response.read.side_effect = [b"true", b"false", b'{"ok": true}']
+        claims = SupabaseFallbackClaims("https://claims.supabase.co", "test-key", opener)
+        round_id = "2026-12-01T07:00:00+00:00"
+        token = claims.claim(round_id, 90)
+        self.assertFalse(claims.complete(round_id, token))
+        with self.assertRaises(ValueError):
+            claims.claim(round_id, 90)
+        first, second, _ = [entry.args[0] for entry in opener.open.call_args_list]
+        self.assertTrue(first.full_url.endswith("/rpc/claim_preorder_fallback"))
+        self.assertTrue(second.full_url.endswith("/rpc/complete_preorder_fallback"))
+        self.assertEqual(json.loads(first.data),
+                         {"p_round": round_id, "p_token": token, "p_lease_seconds": 90})
+        self.assertEqual(json.loads(second.data), {"p_round": round_id, "p_token": token})
