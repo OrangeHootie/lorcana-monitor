@@ -1,5 +1,5 @@
 {
-  "version": 146,
+  "version": 147,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -315,8 +315,8 @@
       "priority": "P1",
       "title": "Avoid overlaps",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-01-batch-088-coverage.json",
-      "progress": "GitHub concurrency is workflow-scoped. ChatGPT fallback and the independent Render loop have no demonstrated shared lease; the Vercel call passes no shared round ID. Alert deduplication does not prevent duplicate scanning."
+      "evidence_path": "runs/2026-12-01-batch-089-coverage.json",
+      "progress": "Offline SQLite prototype demonstrates a nominal shared round ID, atomic claim, lease renewal, completion and safe retry. Production callers and shared remote coordination are still missing."
     },
     {
       "id": "KPI-02",
@@ -9545,13 +9545,48 @@
     },
     {
       "batch": "089",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "JOB-02"
       ],
       "planned": "Prototype and test a shared round identity and cross-platform fallback claim on the development branch.",
       "acceptance": [
         "Demonstrate duplicate prevention and safe retry in an offline scenario. Keep production overlap open until all applicable paths use a shared guard in production."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-01",
+      "closed_action_ids": [],
+      "implemented_action_ids": [
+        "JOB-02"
+      ],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "not_observed",
+        "base_commit": "dec11a0333da18c1c7492683b102d943e7b75ff7",
+        "local_tests_passed": 136,
+        "local_tests_run": 136,
+        "fallback_claim_tests_passed": 5
+      },
+      "backlog": {
+        "open": 59,
+        "completed_total": 107,
+        "completed_this_batch": 0,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-12-01-batch-089-coverage.json"
+      }
+    },
+    {
+      "batch": "090",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "JOB-02"
+      ],
+      "planned": "Verify which existing free shared backend can provide atomic fallback claims and integrate one guarded execution path in development with mocked remote coordination.",
+      "acceptance": [
+        "Compare actual available backend capabilities and access without provisioning or deploying. Validate nominal round identity, duplicate suppression, safe retries and handling of an unavailable guard. Keep production overlap open unless all actual callers share the guard."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }

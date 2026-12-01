@@ -1,0 +1,34 @@
+{
+  "batch": "089",
+  "date": "2026-12-01",
+  "scope": [
+    "JOB-02"
+  ],
+  "prototype": {
+    "files": [
+      "fallback_claim.py",
+      "test_fallback_claim.py"
+    ],
+    "shared_store": "One SQLite file shared by the test workers only. A network-reachable shared coordinator is still required for actual cross-platform use.",
+    "round_identity": "Use the nominal scheduled UTC hour across GitHub, ChatGPT and retries. Delayed or manual attempts must carry the original scheduled round.",
+    "checks": [
+      "Multiple concurrent workers using independent connections contend for one claim. Exactly one wins.",
+      "Completion survives reopening and blocks duplicate work in the same round.",
+      "An expired claim allows a retry, but the prior token cannot release, renew or complete the new claim.",
+      "A current owner can renew during work or release after stopping unsuccessful work.",
+      "Naive timestamps and invalid lease durations are rejected."
+    ],
+    "limitations": [
+      "An expired worker might still perform external requests. Callers must stop work on lease loss, and any shared integration must fence publication or use a downstream idempotency key.",
+      "No GitHub, ChatGPT, Render or Vercel execution path was wired to this prototype. The SQLite database is local. No production coordination is claimed."
+    ]
+  },
+  "verification": {
+    "validation": "verified",
+    "ci": "not_observed",
+    "base_commit": "dec11a0333da18c1c7492683b102d943e7b75ff7",
+    "local_tests_passed": 136,
+    "local_tests_run": 136,
+    "fallback_claim_tests_passed": 5
+  }
+}
