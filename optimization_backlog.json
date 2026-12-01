@@ -1,5 +1,5 @@
 {
-  "version": 157,
+  "version": 158,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -297,14 +297,6 @@
       "status": "in_progress",
       "evidence_path": "runs/2026-11-30-batch-038-coverage.json",
       "progress": "Existing hourly task and recorded chat result inspected. No notification-ID acknowledgement, write-back or receiver-side deduplication interface was exposed. Real delivery status is unknown."
-    },
-    {
-      "id": "QA-01",
-      "priority": "P1",
-      "title": "Refresh branch",
-      "status": "in_progress",
-      "evidence_path": "runs/2026-12-01-batch-097-coverage.json",
-      "progress": "Development branch refresh was rehearsed but not applied."
     },
     {
       "id": "QA-06",
@@ -1537,10 +1529,19 @@
       "batch": "096",
       "evidence_path": "runs/2026-12-01-batch-096-coverage.json",
       "progress": "Batch histories 025, 069 and 074 explicitly recorded new stable action IDs. VERSION-01 remains active, the German venue action was closed in 070, and the Belgian venue action still tracks outstanding evidence."
+    },
+    {
+      "id": "QA-01",
+      "priority": "P1",
+      "title": "Refresh branch",
+      "status": "completed",
+      "evidence_path": "runs/2026-12-01-batch-098-coverage.json",
+      "progress": "Merged the verified main report history into development, checked both parents and all changed blobs, preserved scanner/data and verified newly generated metadata against the preserved production report.",
+      "batch": "098"
     }
   ],
   "next_batch": [
-    "QA-01"
+    "QA-06"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -9875,13 +9876,47 @@
     },
     {
       "batch": "098",
-      "status": "in_progress",
+      "status": "completed",
       "scope": [
         "QA-01"
       ],
       "planned": "Refresh the development branch with main's report history using the rehearsed merge and report-resolution method.",
       "acceptance": [
         "Recheck both heads, preserve the production scan payload and development scanner and database, validate the merged development branch and leave main untouched."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-01",
+      "closed_action_ids": [
+        "QA-01"
+      ],
+      "implemented_action_ids": [],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "success",
+        "code_commit": "1a3a5137f1c7b8ba4dfa35e38de77405120b7350",
+        "github_run_id": 46662539178,
+        "ci_scope": "metadata synchronization and change detection; regression jobs not selected for report-only merge"
+      },
+      "backlog": {
+        "open": 56,
+        "completed_total": 110,
+        "completed_this_batch": 1,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-12-01-batch-098-coverage.json"
+      }
+    },
+    {
+      "batch": "099",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "QA-06"
+      ],
+      "planned": "Verify remaining rollback requirements with a development-only rehearsal of version release and rollback metadata.",
+      "acceptance": [
+        "Demonstrate the metadata and scanner selection behavior in an isolated rehearsal and keep production deployment outside scope."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }

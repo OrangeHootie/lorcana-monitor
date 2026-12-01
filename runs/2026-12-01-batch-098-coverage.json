@@ -1,0 +1,31 @@
+{
+  "batch": "098",
+  "date": "2026-12-01",
+  "scope": [
+    "QA-01"
+  ],
+  "verification": {
+    "validation": "verified",
+    "ci": "success",
+    "code_commit": "1a3a5137f1c7b8ba4dfa35e38de77405120b7350",
+    "github_run_id": 46662539178,
+    "ci_scope": "metadata synchronization and change detection; regression jobs not selected for report-only merge"
+  },
+  "merge": {
+    "commit": "1a3a5137f1c7b8ba4dfa35e38de77405120b7350",
+    "parents": [
+      "47ae95a05f331ee74d75dce4bcee072d6d505f2f",
+      "c361a39d23a32d420da192de71973358a6b35c5f"
+    ],
+    "production_paths": 48,
+    "production_report_payload_preserved": true,
+    "development_scanner_database_workflows_verified_identical": true,
+    "main_ref_verified": "c361a39d23a32d420da192de71973358a6b35c5f",
+    "regenerated_scan_metadata": "5d923982d46409eaa262e2b2519e9f31fb8e84d5"
+  },
+  "prior_rehearsal": {
+    "batch": "097",
+    "tests_passed_after_merge": 145,
+    "tests_passed_after_rollback": 145
+  }
+}
