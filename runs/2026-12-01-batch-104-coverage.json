@@ -1,0 +1,67 @@
+{
+  "batch": "104",
+  "date": "2026-12-01",
+  "action": "INF-05",
+  "base_commit": "8d44682ff97ccb18345c5cdae9e5d4fbae2accb7",
+  "method": "Public read-only exact URL and listing checks using same-day web crawl evidence. No scanner execution or stock validation.",
+  "findings": [
+    {
+      "original": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+      "candidate": "https://keepseven.de/product-category/pre-order/",
+      "status": "exact_listing_category_only",
+      "observation": "Public preorder category contains English 12-booster collector display by name. Batch 103 direct URL returned 403; accessibility of the direct route is unresolved.",
+      "evidence": [
+        "turn348074289view1"
+      ],
+      "use": "discovery_only"
+    },
+    {
+      "original": "https://cardcosmos.nl/collections/disney-lorcana-set-15-in-de-donkere-inkt",
+      "candidate": "https://cardcosmos.nl/products/disney-lorcana-into-the-inklands-collector-booster-box-engels",
+      "status": "exact_retailer_product",
+      "observation": "Product page title identifies the English set 15 collector box and description states 12 collector boosters. The legacy slug is retained. The candidate is already in the manifest.",
+      "evidence": [
+        "turn917204350view0"
+      ],
+      "use": "existing_direct_product_route"
+    },
+    {
+      "original": "https://business.cardsandtoys.de/Ravensburger__Display",
+      "candidate": null,
+      "status": "no_verified_collector_route",
+      "observation": "Wholesale listing showed an English regular booster display, and no Collector match on the visible page. Targeted domain search found no verified direct replacement.",
+      "evidence": [
+        "turn435572224view0"
+      ],
+      "use": "retain_for_manual_review"
+    },
+    {
+      "original": "https://restockhero.eu/en/price-comparison/disney-lorcana/into-the-inkdark-collector-booster-box-922981",
+      "candidate": "https://restockhero.eu/preisvergleich/disney-lorcana/into-the-inkdark-collector-display-922981",
+      "status": "locale_duplicates",
+      "observation": "RestockHero English and German pages share product ID 922981. Count both exact URLs for transport and one comparator product for corroboration.",
+      "evidence": [
+        "turn448936444view0",
+        "turn396923333view0"
+      ],
+      "use": "discovery_only"
+    },
+    {
+      "original": "https://www.tcgsniper.nl/product/357543-disney-lorcana-into-the-inkdark-collector-booster-display",
+      "candidate": "https://www.tcgsniper.nl/en/product/357543-disney-lorcana-into-the-inkdark-collector-booster-display",
+      "status": "indexed_locale_duplicate",
+      "observation": "English TCGSniper search result shares product ID 357543 with the Dutch route. Indexed evidence only.",
+      "evidence": [
+        "turn926157477search0"
+      ],
+      "use": "no_new_independent_source"
+    }
+  ],
+  "readiness_gaps": [
+    "No verified exact wholesale replacement.",
+    "Keepseven product-page accessibility unresolved.",
+    "Development manifest coverage does not demonstrate coverage from production Vercel execution."
+  ],
+  "stock_evidence_created": 0,
+  "production_deployment": false
+}

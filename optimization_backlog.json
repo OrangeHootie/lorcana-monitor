@@ -243,8 +243,8 @@
       "priority": "P1",
       "title": "Vercel 13 sources",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-01-batch-103-coverage.json",
-      "progress": "Batch 103 audited all 13 exact public URLs: 11 same-day responses, one older snapshot and one HTTP 403. Production coverage remains unverified."
+      "evidence_path": "runs/2026-12-01-batch-104-coverage.json",
+      "progress": "Batch 104 verified an existing exact CardCosmos product route and a Keepseven category fallback, identified comparator locale duplicates and found no verified Cards & Toys collector route. Full production coverage remains unverified."
     },
     {
       "id": "INF-06",
@@ -10072,13 +10072,42 @@
     },
     {
       "batch": "104",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "INF-05"
       ],
       "planned": "Validate alternate discovery routes for the blocked, stale and low-relevance sources, then document readiness gaps for full Vercel coverage.",
       "acceptance": [
         "Record evidence for exact product routes and distinguish locale duplicates. No production deployment."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-01",
+      "closed_action_ids": [],
+      "implemented_action_ids": [],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "not_applicable_archive_only"
+      },
+      "backlog": {
+        "open": 56,
+        "completed_total": 110,
+        "completed_this_batch": 0,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-12-01-batch-104-coverage.json"
+      }
+    },
+    {
+      "batch": "105",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "INF-05"
+      ],
+      "planned": "Validate duplicate-aware source accounting in the development discovery report and verify that category matches cannot become stock evidence.",
+      "acceptance": [
+        "Keep the exact URL transport denominator, count locale variants once for corroboration and verify with targeted regression tests."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
