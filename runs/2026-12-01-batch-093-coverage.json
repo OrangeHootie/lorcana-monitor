@@ -1,0 +1,32 @@
+{
+  "batch": "093",
+  "date": "2026-12-01",
+  "scope": [
+    "DB-BE-SET14-STORE-LINKS"
+  ],
+  "verification": {
+    "validation": "verified",
+    "ci": "not_applicable_archive_only",
+    "base_commit": "2331630c703152f8d52fbee57a5870f4dc1283b8"
+  },
+  "event": {
+    "id": "1232264",
+    "source": "https://tcg.ravensburgerplay.com/events/1232264",
+    "host": "CITY CASH - CODE GEEK",
+    "venue": "Rue Gallait 9, 7500 Tournai",
+    "starts_local": "2027-01-09T10:00:00+01:00",
+    "format": "Core Constructed Set Championship",
+    "set_identity": null
+  },
+  "sources": [
+    {
+      "url": "https://tavernfinder.com/en/venues/city-cash-code-geek-tournai",
+      "finding": "Generic January championship listed separately from December Hyperia City league entries."
+    },
+    {
+      "url": "https://disneylorcana.com/en/resources/",
+      "finding": "Publisher has set-wide instructions, without an explicit link to this particular event."
+    }
+  ],
+  "decision": "Keep the candidate unclassified and the action open pending an explicit event-specific source. No merchant contacted."
+}

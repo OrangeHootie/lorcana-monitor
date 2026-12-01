@@ -1,5 +1,5 @@
 {
-  "version": 150,
+  "version": 151,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -427,8 +427,8 @@
       "title": "Resolve Belgian Set 14 venue identity and Code Geek set confirmation",
       "priority": "P0",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-01-batch-086-coverage.json",
-      "progress": "All eleven confirmed venue links resolved in batch 075. Batch 086 verified that Code Geek event 1232264 identifies the event as a Set Championship on Play Hub but names no set. Exact set identity remains open."
+      "evidence_path": "runs/2026-12-01-batch-093-coverage.json",
+      "progress": "Eleven confirmed venue links resolved in batch 075. Batch 093 verified the specific January event again; official event text confirms championship format but does not state the set. Public sources did not identify this event as Hyperia City."
     }
   ],
   "completed": [
@@ -1530,7 +1530,7 @@
     }
   ],
   "next_batch": [
-    "DB-BE-SET14-STORE-LINKS"
+    "INF-07"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -9694,13 +9694,43 @@
     },
     {
       "batch": "093",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "DB-BE-SET14-STORE-LINKS"
       ],
       "planned": "Verify the set for Code Geek Tournai event 1232264 using organizer and Play Hub evidence and close the venue action if confirmed.",
       "acceptance": [
         "Require explicit evidence for the set identity tied to the same event. Keep the action open if the evidence only confirms the event format."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-01",
+      "closed_action_ids": [],
+      "implemented_action_ids": [],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "not_applicable_archive_only",
+        "base_commit": "2331630c703152f8d52fbee57a5870f4dc1283b8"
+      },
+      "backlog": {
+        "open": 59,
+        "completed_total": 107,
+        "completed_this_batch": 0,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-12-01-batch-093-coverage.json"
+      }
+    },
+    {
+      "batch": "094",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "INF-07"
+      ],
+      "planned": "Verify the supported checkout action runtime and upgrade applicable development regressions where compatible.",
+      "acceptance": [
+        "Read official release notes, validate on the development branch and close INF-07 only for the scope proven by CI. Do not modify production."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
