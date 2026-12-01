@@ -1,0 +1,65 @@
+{
+  "batch": "111",
+  "date": "2026-12-01",
+  "base_commit": "9c1b283c5760db9283e8ecf84e3f1ab27ee7c0bb",
+  "scope": [
+    "DB-07"
+  ],
+  "database": {
+    "total": 283,
+    "p0": 59,
+    "missing_domains": 24,
+    "candidates_checked": 4,
+    "verified_webshops": 0,
+    "changed_rows": 0,
+    "blob_sha": "b40f4ccc904fb3294da533f2f4631e4084e7da1e"
+  },
+  "findings": [
+    {
+      "id": 200,
+      "store": "Au Bazar de Yiruld",
+      "city": "Charleroi",
+      "sources": [
+        "https://www.bizique.be/au-bazar-de-yiruld-0493-37-18-71",
+        "https://tcg.ravensburgerplay.com/stores/7cc43295-cef8-4ff5-aff0-cb385c6769fa"
+      ],
+      "result": "Directory identifies the address and Facebook profile. Play Network profile was inaccessible in this check. No verified merchant webshop.",
+      "organized_play_records": 0
+    },
+    {
+      "id": 209,
+      "store": "Dés Tour",
+      "city": "Soignies",
+      "sources": [
+        "https://tcg.ravensburgerplay.com/stores/ee512053-62d2-4ee5-9b42-086d9ed58244",
+        "https://www.soigniescommerces.be/business-category/commerces"
+      ],
+      "result": "Play Network and municipal directory agree on the street address. Unrelated search hits for dice towers do not identify the merchant. No verified merchant webshop.",
+      "organized_play_records": 0
+    },
+    {
+      "id": 217,
+      "store": "L'Autre Monde SRL",
+      "city": "Liège",
+      "sources": [
+        "https://linktr.ee/lautremonde",
+        "https://www.commerceliege.be/details-annonce/lautre-monde/",
+        "https://autre-monde.be/"
+      ],
+      "result": "Merchant Linktree matches the street address in the directory and shows social and contact links. The candidate email domain and its www variant were not retrievable as website surfaces. No verified merchant webshop.",
+      "organized_play_records": 0
+    },
+    {
+      "id": 235,
+      "store": "Njoy Games",
+      "city": "Mons",
+      "sources": [
+        "https://tcg.ravensburgerplay.com/stores/cc75e89d-2a67-4c6d-ac2b-b7dacb45721d",
+        "https://www.monscentreville.be/commerces/njoy-games/"
+      ],
+      "result": "Play Network and city-centre directory agree on the address. Play Network points to Facebook. No verified merchant webshop.",
+      "organized_play_records": 1
+    }
+  ],
+  "result": "DB-07 remains in progress."
+}

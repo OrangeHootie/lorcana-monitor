@@ -329,8 +329,8 @@
       "priority": "P0",
       "title": "Resolve missing webshop domains",
       "status": "in_progress",
-      "progress": "Batch 110 checked the only missing P0 domain, Station 11 (242). Publisher confirms the physical store; the municipality links Facebook. No verified merchant webshop. Current CSV: 283 rows, 59 P0, 24 missing domains overall, including one P0.",
-      "evidence_path": "runs/2026-12-01-batch-110-coverage.json"
+      "progress": "Batch 111 reviewed four Belgian candidates outside P0. No primary merchant webshop could be verified. Current CSV: 283 rows, 59 P0, 24 missing domains overall, including Station 11 in P0.",
+      "evidence_path": "runs/2026-12-01-batch-111-coverage.json"
     },
     {
       "id": "OP-21",
@@ -10305,11 +10305,41 @@
     },
     {
       "batch": "111",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "DB-07"
       ],
       "planned": "Verify webshop domains of up to four Belgian store records outside P0, prioritizing those with Organized Play history.",
+      "acceptance": [
+        "Match store name and location to primary merchant sources. Update supported links only and document unresolved candidates."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-01",
+      "closed_action_ids": [],
+      "implemented_action_ids": [],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "not_applicable_archive_only",
+        "base_commit": "9c1b283c5760db9283e8ecf84e3f1ab27ee7c0bb"
+      },
+      "backlog": {
+        "open": 54,
+        "completed_total": 112,
+        "completed_this_batch": 0,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-12-01-batch-111-coverage.json"
+      }
+    },
+    {
+      "batch": "112",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DB-07"
+      ],
+      "planned": "Verify webshop domains of up to four German records with missing domains and Organized Play evidence.",
       "acceptance": [
         "Match store name and location to primary merchant sources. Update supported links only and document unresolved candidates."
       ],
