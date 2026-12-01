@@ -1315,6 +1315,70 @@ def follow_comparator_leads(stores, discovery, diagnostics=None, rendered_links=
     return leads
 
 
+def load_vercel_discovery(snapshot, now):
+    """Import local discovery evidence as unverified, same-host route leads."""
+    try:
+        expected = json.loads(Path(__file__).with_name("vercel-discovery").joinpath("sources.json").read_text())
+    except (OSError, ValueError):
+        return {"status": "source_manifest_unavailable", "sources": []}
+    try:
+        payload = json.loads(snapshot.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {"status": "snapshot_unavailable", "expected": len(expected), "sources": []}
+
+    def fresh(timestamp):
+        try:
+            checked = datetime.fromisoformat(timestamp)
+            return timedelta(0) <= now - checked <= timedelta(minutes=75)
+        except (ValueError, TypeError):
+            return False
+
+    if (not isinstance(payload, dict) or payload.get("source") != "vercel-discovery"
+            or not isinstance(payload.get("results"), list)):
+        return {"status": "invalid_snapshot", "expected": len(expected), "sources": []}
+    if not fresh(payload.get("checked_at")):
+        return {"status": "stale_or_undated", "expected": len(expected), "sources": []}
+    by_url = {url: [] for url in expected}
+    unexpected = 0
+    for row in payload["results"]:
+        url = row.get("url") if isinstance(row, dict) else None
+        if not isinstance(url, str) or url not in by_url:
+            unexpected += 1
+            continue
+        by_url[url].append(row)
+
+    sources = []
+    for url, rows in by_url.items():
+        result = {"url": url, "reference_only": True, "evidence_class": "discovery_only",
+                  "onafhankelijk_bevestigd": False, "kandidaat_urls": []}
+        if len(rows) != 1:
+            result["status"] = "source_missing" if not rows else "duplicate_source"
+        else:
+            row = rows[0]
+            status = row.get("status")
+            result["checked_at"] = row.get("checked_at") if isinstance(row.get("checked_at"), str) else None
+            if not fresh(result["checked_at"]):
+                result["status"] = "stale_or_undated"
+            elif status == "reached" and isinstance(row.get("candidates"), list):
+                result["status"] = "reached"
+                result["kandidaat_urls"] = list(dict.fromkeys(
+                    lead for lead in row["candidates"][:20]
+                    if isinstance(lead, str) and candidate_route(lead) and host(lead) == host(url)
+                ))
+            elif type(status) is int and 100 <= status <= 599:
+                result.update(status="http_error", http=status)
+            elif status == "error":
+                result["status"] = "source_error"
+                if isinstance(row.get("error"), str):
+                    result["error"] = row["error"][:80]
+            else:
+                result["status"] = "invalid_source_result"
+        sources.append(result)
+    return {"status": "processed", "expected": len(expected),
+            "reported": sum(bool(rows) for rows in by_url.values()), "unexpected": unexpected,
+            "reached": sum(row["status"] == "reached" for row in sources), "sources": sources}
+
+
 def attach_discovered_routes(stores, discovery):
     """Only attach same-domain product leads; never treat discovery as stock proof."""
     urls = {}
@@ -1361,6 +1425,10 @@ def main():
     stores = list(make_stores(snapshot=Path("runs/organized-play-unresolved.json")))
     discovery = scan_discovery_sources()
     discovery.extend(follow_comparator_leads(stores, discovery))
+    snapshot = os.getenv("VERCEL_DISCOVERY_SNAPSHOT")
+    vercel_discovery = load_vercel_discovery(Path(snapshot), started) if snapshot else None
+    if vercel_discovery is not None:
+        discovery.extend(vercel_discovery["sources"])
     linked = attach_discovered_routes(stores, discovery)
     sale_routes = sale_time_routes(discovery, started)
     stores.sort(key=lambda store: store_priority(store, sale_routes))
@@ -1427,6 +1495,10 @@ def main():
         "kansen_nader_verifieren": [row for row in results if row["status"].startswith("kans_")],
         "winkels": results,
     }
+    if vercel_discovery is not None:
+        summary["vercel_discovery_dekking"] = {
+            key: value for key, value in vercel_discovery.items() if key != "sources"
+        }
     summary["kansen_nader_verifieren"].extend({"url": r["url"], "winkel": host(r["url"]), "status": "kans_onvolledig", "bron": "productontdekking", "evidence_class": "discovery_only", "onafhankelijk_bevestigd": False, "voorraadsignalen": r["voorraadsignalen"]} for r in summary["onafhankelijke_productbronnen"] if r.get("nader_verifieren"))
     assert len({row["id"] for row in results}) == len(stores), "Dubbele winkel-ID"
     stamp = started.strftime("%Y-%m-%dT%H%M%SZ")

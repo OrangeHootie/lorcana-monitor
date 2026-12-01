@@ -1,12 +1,14 @@
 """Offline compatibility test for the standalone Vercel discovery handler."""
-from datetime import datetime, timezone
+from copy import deepcopy
+from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
 import subprocess
+from tempfile import TemporaryDirectory
 import unittest
 
 from combine_report import merge_vercel
-from monitor import attach_discovered_routes, candidate_route
+from monitor import attach_discovered_routes, load_vercel_discovery
 
 
 NODE_FIXTURE = """
@@ -63,12 +65,45 @@ class VercelDiscoveryTests(unittest.TestCase):
         self.assertNotIn("candidates", timed_out)
         self.assertEqual(timed_out["error"], "TimeoutError")
 
+    def import_snapshot(self, payload, elapsed=timedelta(seconds=1)):
+        now = datetime.fromisoformat(self.fixture["payload"]["checked_at"]) + elapsed
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "snapshot.json"
+            path.write_text(json.dumps(payload), encoding="utf-8")
+            return load_vercel_discovery(path, now)
+
+    def test_rejects_wrong_origin_stale_and_future_envelope(self):
+        payload = self.fixture["payload"]
+        self.assertEqual(self.import_snapshot(payload | {"source": "vercel"})["status"], "invalid_snapshot")
+        for elapsed in (timedelta(minutes=76), timedelta(seconds=-1)):
+            with self.subTest(elapsed=elapsed):
+                self.assertEqual(self.import_snapshot(payload, elapsed)["status"], "stale_or_undated")
+
+    def test_source_rows_cannot_fabricate_coverage_or_stock(self):
+        payload = deepcopy(self.fixture["payload"])
+        duplicate, missing, reached = payload["results"][:3]
+        payload["results"].remove(missing)
+        payload["results"].append(duplicate)
+        payload["results"].append({"url": "https://elsewhere.example", "status": "reached"})
+        reached["candidates"].append("https://elsewhere.example/into-the-inkdark-collector-booster-box")
+        reached.update(identity=True, signals=["PreOrder"], nader_verifieren=True)
+        imported = self.import_snapshot(payload)
+        rows = {row["url"]: row for row in imported["sources"]}
+        self.assertEqual((imported["expected"], imported["reported"], imported["unexpected"]), (13, 12, 1))
+        self.assertEqual(rows[duplicate["url"]]["status"], "duplicate_source")
+        self.assertEqual(rows[missing["url"]]["status"], "source_missing")
+        sanitized = rows[reached["url"]]
+        self.assertEqual(len(sanitized["kandidaat_urls"]), 1)
+        self.assertNotIn("signals", sanitized)
+        self.assertNotIn("nader_verifieren", sanitized)
+        self.assertNotIn("identity", sanitized)
+
     def test_scanner_attaches_only_matching_product_candidates(self):
-        reached = [row for row in self.results if row["status"] == "reached"]
-        leads = [{"url": row["url"], "kandidaat_urls": [
-            url for url in row["candidates"] if candidate_route(url)
-        ], "reference_only": True, "evidence_class": "discovery_only",
-            "onafhankelijk_bevestigd": False} for row in reached]
+        imported = self.import_snapshot(self.fixture["payload"])
+        self.assertEqual((imported["expected"], imported["reported"], imported["reached"]), (13, 13, 11))
+        self.assertEqual(sum(row.get("http") == 403 for row in imported["sources"]), 1)
+        self.assertEqual(sum(row.get("error") == "TimeoutError" for row in imported["sources"]), 1)
+        leads = imported["sources"]
         store = {"domein": "keepseven.de", "url": "https://keepseven.de/", "fallback": []}
         unrelated = {"domein": "elsewhere.example", "url": "", "fallback": []}
         self.assertEqual(attach_discovered_routes([store, unrelated], leads), 1)
