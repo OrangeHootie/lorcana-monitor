@@ -1277,13 +1277,15 @@
   },
   "verification": {
     "validation": "verified",
-    "ci": "not_observed",
+    "ci": "success",
     "base_commit": "6b23768246504820f9b2f3ab263fabbc0fd2104e",
     "local_tests_passed": 131,
     "local_tests_run": 131,
     "scanner_stores": 278,
     "p0_stores": 59,
     "unresolved_match_records": 0,
-    "database_sha256": "5de9c51ae62b9be303d6f7fdcf178e1a3ea449d504a9e9c123aeab9fb247644f"
+    "database_sha256": "5de9c51ae62b9be303d6f7fdcf178e1a3ea449d504a9e9c123aeab9fb247644f",
+    "code_commit": "080eaccd04942b204ce6cbe6d6825d87f05b769d",
+    "github_run_id": 46598650054
   }
 }
