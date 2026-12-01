@@ -1,5 +1,5 @@
 {
-  "version": 143,
+  "version": 144,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -31,8 +31,8 @@
       "priority": "P0",
       "title": "Set 14 DE",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-01-batch-086-coverage.json",
-      "progress": "47 known German Set 14 announcements linked. Four added in Niedersachsen and Bayern. Comic Planet Osnabrück, Figuya, start-time reviews and national completeness remain open."
+      "evidence_path": "runs/2026-12-01-batch-087-coverage.json",
+      "progress": "48 known German Set 14 announcements linked. Comic Planet Osnabrück confirmed and linked, with 22:30 start pending organizer confirmation. Figuya, start-time reviews and national completeness remain open."
     },
     {
       "id": "OP-07",
@@ -311,16 +311,12 @@
       "status": "open"
     },
     {
-      "id": "JOB-01",
-      "priority": "P1",
-      "title": "Check scheduled tasks",
-      "status": "open"
-    },
-    {
       "id": "JOB-02",
       "priority": "P1",
       "title": "Avoid overlaps",
-      "status": "open"
+      "status": "in_progress",
+      "evidence_path": "runs/2026-12-01-batch-087-coverage.json",
+      "progress": "Production GitHub workflow serializes its own executions and 30 observed runs did not overlap. The independent ChatGPT schedule can use fallback. Cross-platform exclusion or deduplication remains unverified."
     },
     {
       "id": "JOB-04",
@@ -1519,12 +1515,20 @@
       "batch": "086",
       "evidence_path": "runs/2026-12-01-batch-086-coverage.json",
       "progress": "Verified durable Git-backed master backlog with 166 distinct stable action IDs, persisted action state and batch history, linked reports, and successful report synchronization in the four preceding batches."
+    },
+    {
+      "id": "JOB-01",
+      "priority": "P1",
+      "title": "Check scheduled tasks",
+      "status": "completed",
+      "batch": "087",
+      "evidence_path": "runs/2026-12-01-batch-087-coverage.json",
+      "progress": "Verified actual ChatGPT automation enablement, paused optimization, GitHub production cron and 30 executions, and Render backup service type. Recorded irregular GitHub cadence and overlap limitations under JOB-02."
     }
   ],
   "next_batch": [
-    "JOB-01",
     "JOB-02",
-    "OP-06"
+    "JOB-04"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -9454,7 +9458,7 @@
     },
     {
       "batch": "087",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "JOB-01",
         "JOB-02",
@@ -9463,6 +9467,45 @@
       "planned": "Audit the preorder schedules and overlap controls against actual configuration and recent execution history. Resolve Comic Planet Osnabrück if the official detail page is accessible.",
       "acceptance": [
         "Close JOB-01 if the relevant schedules and status are verified. Close JOB-02 only if overlapping runs are demonstrably prevented. Record any blockers and validate any scanner changes."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-01",
+      "closed_action_ids": [
+        "JOB-01"
+      ],
+      "implemented_action_ids": [],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "not_observed",
+        "base_commit": "52392e8a3ec16f5f16060c9b519fe6912617eb1d",
+        "local_tests_passed": 131,
+        "local_tests_run": 131,
+        "scanner_stores": 282,
+        "p0_stores": 59,
+        "unresolved_match_records": 0,
+        "database_sha256": "f8c5287f0587d850b48ba9adeafca185b5162977dabb73755134e2bd8d472685"
+      },
+      "backlog": {
+        "open": 60,
+        "completed_total": 106,
+        "completed_this_batch": 1,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-12-01-batch-087-coverage.json"
+      }
+    },
+    {
+      "batch": "088",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "JOB-02",
+        "JOB-04"
+      ],
+      "planned": "Trace shared run identity and fallback deduplication across GitHub and ChatGPT, and validate recovery of an interrupted batch from a persisted checkpoint.",
+      "acceptance": [
+        "Demonstrate cross-platform duplicate protection before closing JOB-02. Demonstrate interrupted batch recovery before closing JOB-04. Keep any implementation and validation on the development branch."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }

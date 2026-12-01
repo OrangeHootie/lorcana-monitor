@@ -4617,6 +4617,33 @@
       "source_scope": "official_event_detail",
       "identity_evidence_url": "https://www.heldenschmiede.eu/Versandinformationen",
       "store_url": "https://tcg.ravensburgerplay.com/stores/3f03f62b-1628-4e56-8791-c6df0e823525"
+    },
+    {
+      "country": "DE",
+      "name": "Comic Planet Osnabrück",
+      "event_date": "2027-01-03",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/999964",
+      "allocation": "unknown",
+      "shipping_nl": "unknown",
+      "priority": "P0_candidate",
+      "official_event_verified": true,
+      "event_verification_status": "official_event_verified",
+      "event_id": "999964",
+      "event_held_status": "unknown",
+      "held_result_verified": false,
+      "announcement_status": "announced",
+      "audit_date": "2026-12-01",
+      "database_id": 310,
+      "official_name": "Comic Planet Osnabrück",
+      "official_event_title": "Sunday Night Hyperia City Set Championship",
+      "official_event_address": "Hakenstraße 20, 49074 Osnabrück",
+      "product_set": "Hyperia City",
+      "set_number": 14,
+      "event_starts_local": "2027-01-03T22:30:00+01:00",
+      "source_scope": "official_event_detail",
+      "identity_evidence_url": "https://www.comicplanet.de/Filialen",
+      "store_url": "https://tcg.ravensburgerplay.com/stores/a21a60fc-8ccc-4685-9c38-41a9cd19806a",
+      "start_time_review": "Late start as displayed in Play Hub. Organizer confirmation pending."
     }
   ]
 }
