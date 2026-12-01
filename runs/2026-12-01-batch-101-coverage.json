@@ -1,0 +1,24 @@
+{
+  "batch": "101",
+  "date": "2026-12-01",
+  "scope": [
+    "INF-05"
+  ],
+  "verification": {
+    "validation": "verified",
+    "ci": "success",
+    "code_commit": "be78407debaf87f739ab55531d944342ba3f38b4",
+    "github_run_id": 46665965276,
+    "local_tests_passed": 149
+  },
+  "fixture": {
+    "sources_checked": 13,
+    "reached": 11,
+    "http_403": 1,
+    "timeout": 1,
+    "exact_coverage_baseline": "runs/2026-12-01-batch-100-coverage.json",
+    "test": "test_organized_play_vercel_discovery.py"
+  },
+  "finding": "The actual JavaScript handler was executed with mocked fetch. The Python scanner received route candidates via test-only translation. Product route filtering and same-domain matching preserved only eligible leads. Passing the raw discovery results to the stock merger yielded no candidates or stock promotion.",
+  "limitation": "No live source availability or runtime ingestion into production demonstrated. No production code change."
+}

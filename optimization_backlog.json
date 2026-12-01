@@ -1,5 +1,5 @@
 {
-  "version": 160,
+  "version": 161,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -243,8 +243,8 @@
       "priority": "P1",
       "title": "Vercel 13 sources",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-01-batch-100-coverage.json",
-      "progress": "Audited all 13 unique discovery routes. Production fallback run returned two HTTP 200 results, one exact match to the discovery source list. Production coverage of the remaining twelve discovery URLs remains unverified."
+      "evidence_path": "runs/2026-12-01-batch-101-coverage.json",
+      "progress": "All 13 configured sources and explicit failures validated with mocked JavaScript and Python compatibility tests. Live deployment and ingestion remain unverified."
     },
     {
       "id": "INF-06",
@@ -9976,13 +9976,45 @@
     },
     {
       "batch": "101",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "INF-05"
       ],
       "planned": "Verify the 13-source discovery handler offline and test how its evidence can be ingested by the development scanner.",
       "acceptance": [
         "Demonstrate result coverage by exact URL, explicit failed-source statuses, and preservation of product identity and stock-confirmation rules. Leave production deployment outside scope."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-01",
+      "closed_action_ids": [],
+      "implemented_action_ids": [],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "success",
+        "code_commit": "be78407debaf87f739ab55531d944342ba3f38b4",
+        "github_run_id": 46665965276,
+        "local_tests_passed": 149
+      },
+      "backlog": {
+        "open": 56,
+        "completed_total": 110,
+        "completed_this_batch": 0,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-12-01-batch-101-coverage.json"
+      }
+    },
+    {
+      "batch": "102",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "INF-05"
+      ],
+      "planned": "Add and validate an optional development ingestion path for Vercel discovery leads with source and freshness checks.",
+      "acceptance": [
+        "Feed only eligible product routes to the direct scanner. Preserve exact-source denominators and errors, and prevent promotion of discovery data to confirmed preorder evidence. No production deployment."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
