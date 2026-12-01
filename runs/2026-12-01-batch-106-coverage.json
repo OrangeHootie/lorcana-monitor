@@ -1,0 +1,43 @@
+{
+  "batch": "106",
+  "date": "2026-12-01",
+  "base_commit": "2db464a3be42d3028ba431b50516134e99d64903",
+  "scope": [
+    "INF-05",
+    "QA-06"
+  ],
+  "method": "Real loopback HTTP calls to the standalone handler with mocked upstream fetch responses. Tested the development snapshot loader, route attachment and Vercel stock merge with fresh in-memory store records.",
+  "healthy": {
+    "expected": 13,
+    "reported": 13,
+    "reached": 13,
+    "reached_source_hosts": 9
+  },
+  "degraded": {
+    "expected": 13,
+    "reported": 13,
+    "reached": 11,
+    "http_403": 1,
+    "timeout": 1
+  },
+  "method_status": {
+    "get": 200,
+    "post": 405
+  },
+  "rollback_signals": [
+    "source_missing",
+    "duplicate_source",
+    "stale_or_undated"
+  ],
+  "rollback": "Reloaded fresh baseline store records with the optional snapshot disabled. Baseline routes were restored and no Vercel discovery leads were attached.",
+  "stock_isolation": {
+    "category_lead_blocked": true,
+    "positive_synthetic_discovery_signal_blocked_from_stock_merge": true
+  },
+  "local_tests_passed": 153,
+  "production_deployment": false,
+  "remaining": {
+    "INF-05": "Full hosted coverage not exercised.",
+    "QA-06": "Hosted deployment and scheduler rollback not exercised."
+  }
+}

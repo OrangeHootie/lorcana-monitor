@@ -243,8 +243,8 @@
       "priority": "P1",
       "title": "Vercel 13 sources",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-01-batch-105-coverage.json",
-      "progress": "Batch 105 preserves exact URL coverage and counts reached source hosts separately. Category links cannot be attached as direct product leads, and standalone discovery data cannot enter stock merging. Local and GitHub regression checks passed; 13-source production runtime coverage remains open."
+      "evidence_path": "runs/2026-12-01-batch-106-coverage.json",
+      "progress": "Loopback rehearsal returned all 13 exact routes from 9 hosts, preserved degraded transport outcomes and validated stock isolation. Full hosted coverage remains unverified."
     },
     {
       "id": "INF-06",
@@ -305,8 +305,8 @@
       "priority": "P1",
       "title": "Safe deployment rollback",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-01-batch-099-coverage.json",
-      "progress": "Release ledger and scanner rollback tests passed in isolated Git and development CI. Production deployment rollback remains unverified."
+      "evidence_path": "runs/2026-12-01-batch-106-coverage.json",
+      "progress": "Local discovery snapshot opt-out restored baseline routes after tests for missing, duplicate and stale sources. Hosted deployment and scheduler rollback remain unverified."
     },
     {
       "id": "JOB-02",
@@ -1543,8 +1543,7 @@
     }
   ],
   "next_batch": [
-    "INF-05",
-    "QA-06"
+    "QA-07"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -10137,7 +10136,7 @@
     },
     {
       "batch": "106",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "INF-05",
         "QA-06"
@@ -10145,6 +10144,37 @@
       "planned": "Rehearse operational acceptance and rollback checks for standalone discovery against a local deployment fixture.",
       "acceptance": [
         "Demonstrate exact URL coverage, duplicate-aware source reporting, stock isolation and rollback triggers without a production deployment."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-01",
+      "closed_action_ids": [],
+      "implemented_action_ids": [],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "not_applicable_archive_only",
+        "base_commit": "2db464a3be42d3028ba431b50516134e99d64903",
+        "local_tests_passed": 153
+      },
+      "backlog": {
+        "open": 56,
+        "completed_total": 110,
+        "completed_this_batch": 0,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-12-01-batch-106-coverage.json"
+      }
+    },
+    {
+      "batch": "107",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "QA-07"
+      ],
+      "planned": "Reconcile open actions against archived implementation and validation evidence, prioritizing actions with locally verifiable acceptance criteria.",
+      "acceptance": [
+        "Close only actions whose complete acceptance has been demonstrated. Record explicit blockers and evidence for the rest."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
