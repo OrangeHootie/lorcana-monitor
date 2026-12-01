@@ -1,0 +1,47 @@
+{
+  "batch": "097",
+  "date": "2026-12-01",
+  "scope": [
+    "QA-01",
+    "QA-06"
+  ],
+  "verification": {
+    "validation": "verified",
+    "ci": "not_applicable_archive_only",
+    "base_commit": "f756719e7487fa5cf37be01b75deb9b9a25144e5",
+    "merge_tests_passed": 145,
+    "rollback_tests_passed": 145
+  },
+  "comparison": {
+    "main_commit": "c361a39d23a32d420da192de71973358a6b35c5f",
+    "development_commit": "f756719e7487fa5cf37be01b75deb9b9a25144e5",
+    "merge_base": "677bd9d7ded195a4df1c80120f75b5449fa450d5",
+    "main_only_commits": 44,
+    "development_only_commits": 485,
+    "main_changed_paths": {
+      "added": 44,
+      "modified": 4,
+      "all_under": "runs/",
+      "modified_paths": [
+        "runs/latest-direct.json",
+        "runs/latest-report.json",
+        "runs/latest-vercel.json",
+        "runs/product-route-cache.json"
+      ]
+    }
+  },
+  "rehearsal": {
+    "isolated_local_clone": true,
+    "conflicting_path": "runs/latest-report.json",
+    "resolution": "Use main scan payload and regenerate version metadata with the existing development generator.",
+    "verified": "47 other main paths byte-identical; report payload identical after removing version metadata; development database, scanner and workflow retained.",
+    "local_merge": "189826cc920d0362f99b478494f9fcce4414446c",
+    "local_revert": "81b54f48f1cb27b9a34cef7416d25eb50fc4bb33",
+    "restored_tree": "69c47aedc31547e12294b6a1801e34da04701325",
+    "rollback": "git revert -m 1 restored the exact original development tree. Rehearsal commits stayed local."
+  },
+  "open_actions": {
+    "QA-01": "Development branch refresh was rehearsed but not applied.",
+    "QA-06": "Local Git rollback verified; deployment and scheduler recovery were not exercised."
+  }
+}

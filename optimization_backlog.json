@@ -1,5 +1,5 @@
 {
-  "version": 155,
+  "version": 156,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -302,15 +302,17 @@
       "id": "QA-01",
       "priority": "P1",
       "title": "Refresh branch",
-      "status": "open",
-      "evidence_path": "runs/2026-12-01-batch-096-coverage.json",
-      "progress": "Branch comparison diverged (483 ahead, 44 behind). No refresh carried out."
+      "status": "in_progress",
+      "evidence_path": "runs/2026-12-01-batch-097-coverage.json",
+      "progress": "Development branch refresh was rehearsed but not applied."
     },
     {
       "id": "QA-06",
       "priority": "P1",
       "title": "Safe deployment rollback",
-      "status": "open"
+      "status": "in_progress",
+      "evidence_path": "runs/2026-12-01-batch-097-coverage.json",
+      "progress": "Local Git rollback verified; deployment and scheduler recovery were not exercised."
     },
     {
       "id": "JOB-02",
@@ -1538,8 +1540,7 @@
     }
   ],
   "next_batch": [
-    "QA-01",
-    "QA-06"
+    "QA-01"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -9841,7 +9842,7 @@
     },
     {
       "batch": "097",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "QA-01",
         "QA-06"
@@ -9849,6 +9850,38 @@
       "planned": "Review branch divergence and rehearse a safe reconciliation and rollback in an isolated development context.",
       "acceptance": [
         "Identify production-only operational changes before any reconciliation. Validate the rehearsal and record rollback evidence. Preserve main."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-01",
+      "closed_action_ids": [],
+      "implemented_action_ids": [],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "not_applicable_archive_only",
+        "base_commit": "f756719e7487fa5cf37be01b75deb9b9a25144e5",
+        "merge_tests_passed": 145,
+        "rollback_tests_passed": 145
+      },
+      "backlog": {
+        "open": 57,
+        "completed_total": 109,
+        "completed_this_batch": 0,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-12-01-batch-097-coverage.json"
+      }
+    },
+    {
+      "batch": "098",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "QA-01"
+      ],
+      "planned": "Refresh the development branch with main's report history using the rehearsed merge and report-resolution method.",
+      "acceptance": [
+        "Recheck both heads, preserve the production scan payload and development scanner and database, validate the merged development branch and leave main untouched."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
