@@ -9431,14 +9431,16 @@
       "added_action_ids": [],
       "verification": {
         "validation": "verified",
-        "ci": "not_observed",
+        "ci": "success",
         "base_commit": "1bad17382c74addd3925259739d77a959f137462",
         "local_tests_passed": 131,
         "local_tests_run": 131,
         "scanner_stores": 281,
         "p0_stores": 59,
         "unresolved_match_records": 0,
-        "database_sha256": "2fcfaae26deace9221b1ec477a673d7a871ec183e186c9a6fd4e89a26329f739"
+        "database_sha256": "2fcfaae26deace9221b1ec477a673d7a871ec183e186c9a6fd4e89a26329f739",
+        "code_commit": "2ceca4bd5849b87358b7460755980ec69fb9e8ed",
+        "github_run_id": 46599611954
       },
       "backlog": {
         "open": 61,
