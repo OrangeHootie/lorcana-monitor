@@ -1,5 +1,5 @@
 {
-  "version": 152,
+  "version": 153,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -345,12 +345,6 @@
       "status": "in_progress",
       "progress": "Brood en Spelen's official merchant information and events domain was verified. Missing domains 15 to 14. Social-only, tournament organiser and marketplace entries were not treated as independent webshops.",
       "evidence_path": "runs/2026-11-30-batch-050-coverage.json"
-    },
-    {
-      "id": "INF-07",
-      "priority": "P1",
-      "title": "Upgrade checkout action from deprecated Node 20 baseline and validate CI",
-      "status": "open"
     },
     {
       "id": "OP-21",
@@ -1527,10 +1521,19 @@
       "batch": "088",
       "evidence_path": "runs/2026-12-01-batch-088-coverage.json",
       "progress": "Validated manual restart from the published in-progress batch, with scope, parent and checkpoint content verified from Git before finalization."
+    },
+    {
+      "id": "INF-07",
+      "priority": "P1",
+      "title": "Upgrade checkout action from deprecated Node 20 baseline and validate CI",
+      "status": "completed",
+      "batch": "094",
+      "evidence_path": "runs/2026-12-01-batch-094-coverage.json",
+      "progress": "All nine checkout steps in the development regression workflow upgraded to pinned v7.0.1 on Node 24 and verified in CI. Production remains outside this closure."
     }
   ],
   "next_batch": [
-    "INF-07"
+    "QA-07"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -9724,13 +9727,53 @@
     },
     {
       "batch": "094",
-      "status": "in_progress",
+      "status": "completed",
       "scope": [
         "INF-07"
       ],
       "planned": "Verify the supported checkout action runtime and upgrade applicable development regressions where compatible.",
       "acceptance": [
         "Read official release notes, validate on the development branch and close INF-07 only for the scope proven by CI. Do not modify production."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-01",
+      "closed_action_ids": [
+        "INF-07"
+      ],
+      "implemented_action_ids": [
+        "INF-07"
+      ],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "success",
+        "code_commit": "2e111583c979e1e91d8e800aaa464599469a76fb",
+        "github_run_id": 46658192967,
+        "checkout_version": "7.0.1",
+        "checkout_sha": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "node_runtime": "node24",
+        "checkout_references_updated": 9,
+        "ci_offline_tests_passed": 145
+      },
+      "backlog": {
+        "open": 58,
+        "completed_total": 108,
+        "completed_this_batch": 1,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-12-01-batch-094-coverage.json"
+      }
+    },
+    {
+      "batch": "095",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "QA-07"
+      ],
+      "planned": "Verify supported Node 24 artifact actions and test artifact upload and recovery in development CI.",
+      "acceptance": [
+        "Read official release notes and verify cross-run artifact recovery end to end. Preserve production workflows."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }

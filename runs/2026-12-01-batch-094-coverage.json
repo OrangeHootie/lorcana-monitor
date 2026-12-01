@@ -1,0 +1,72 @@
+{
+  "batch": "094",
+  "date": "2026-12-01",
+  "scope": [
+    "INF-07"
+  ],
+  "verification": {
+    "validation": "verified",
+    "ci": "success",
+    "code_commit": "2e111583c979e1e91d8e800aaa464599469a76fb",
+    "github_run_id": 46658192967,
+    "checkout_version": "7.0.1",
+    "checkout_sha": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+    "node_runtime": "node24",
+    "checkout_references_updated": 9,
+    "ci_offline_tests_passed": 145
+  },
+  "scope_detail": "Organized Play regression workflow on the development branch.",
+  "official_source": "https://github.com/actions/checkout/releases/tag/v7.0.1",
+  "jobs": [
+    [
+      "changes",
+      142680259884,
+      "success"
+    ],
+    [
+      "offline-tests",
+      142680332305,
+      "success"
+    ],
+    [
+      "fallback-postgres",
+      142680332384,
+      "success"
+    ],
+    [
+      "comparator-browser-readonly",
+      142680332421,
+      "success"
+    ],
+    [
+      "p2-offline",
+      142680332488,
+      "success"
+    ],
+    [
+      "live-browser-readonly",
+      142680332515,
+      "success"
+    ],
+    [
+      "sync-report",
+      142680332518,
+      "success"
+    ],
+    [
+      "p2-live-readonly",
+      142680332519,
+      "success"
+    ],
+    [
+      "comparator-live-readonly",
+      142680332524,
+      "success"
+    ]
+  ],
+  "notes": [
+    "The CI log confirmed the pinned SHA was used for checkout.",
+    "The Node 20 warning remains for upload-artifact and download-artifact; checkout is no longer named in that warning.",
+    "Production workflows were outside the batch scope."
+  ]
+}
