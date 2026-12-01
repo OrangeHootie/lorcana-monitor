@@ -1,0 +1,132 @@
+{
+  "batch": "103",
+  "date": "2026-12-01",
+  "action": "INF-05",
+  "method": "Read-only exact URL public web fetches. Freshness follows crawl metadata. Raw HTTP status is only recorded when exposed. No Vercel execution.",
+  "manifest_commit": "81c1910ba4e960be5a6eb2fc3516a7076e2e26a8",
+  "total": 13,
+  "retrieved": 12,
+  "crawled_today": 11,
+  "older_snapshot": 1,
+  "forbidden": 1,
+  "stock_evidence_created": 0,
+  "sources": [
+    {
+      "url": "https://www.tcgsniper.nl/product/357543-disney-lorcana-into-the-inkdark-collector-booster-display",
+      "transport": "retrieved",
+      "http_status": null,
+      "crawl_age": "today",
+      "type": "comparator",
+      "relevance": "Exact collector display",
+      "evidence_ref": "turn617215089view0"
+    },
+    {
+      "url": "https://restockhero.eu/en/price-comparison/disney-lorcana/into-the-inkdark-collector-booster-box-922981",
+      "transport": "retrieved",
+      "http_status": null,
+      "crawl_age": "today",
+      "type": "comparator",
+      "relevance": "Exact collector box, product ID 922981",
+      "evidence_ref": "turn122324777view0"
+    },
+    {
+      "url": "https://cardcosmos.de/en-eu/collections/disney-lorcana-set-15-into-the-inklands",
+      "transport": "retrieved",
+      "http_status": null,
+      "crawl_age": "today",
+      "type": "set_collection",
+      "relevance": "Set 15 and collector variants",
+      "evidence_ref": "turn481833742view0"
+    },
+    {
+      "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+      "transport": "forbidden",
+      "http_status": 403,
+      "crawl_age": null,
+      "type": "retailer_product",
+      "relevance": "URL names English 12-booster display. Page content unverified",
+      "evidence_ref": "turn889882148view0"
+    },
+    {
+      "url": "https://card-pulse.org/en/blog/into-the-inkdark-preorder-prices-collector-booster/",
+      "transport": "retrieved",
+      "http_status": null,
+      "crawl_age": "today",
+      "type": "editorial",
+      "relevance": "Collector preorder price article",
+      "evidence_ref": "turn324968098view0"
+    },
+    {
+      "url": "https://restockhero.eu/preisvergleich/disney-lorcana/into-the-inkdark-collector-display-922981",
+      "transport": "retrieved",
+      "http_status": null,
+      "crawl_age": "today",
+      "type": "comparator",
+      "relevance": "Exact product, German locale of ID 922981",
+      "evidence_ref": "turn769414279view0"
+    },
+    {
+      "url": "https://keepseven.de/product-category/pre-order/",
+      "transport": "retrieved",
+      "http_status": null,
+      "crawl_age": "today",
+      "type": "retailer_category",
+      "relevance": "Contains the English 12-booster display listing",
+      "evidence_ref": "turn550336751view0"
+    },
+    {
+      "url": "https://cardcosmos.nl/collections/disney-lorcana-set-15-in-de-donkere-inkt",
+      "transport": "older_snapshot",
+      "http_status": null,
+      "crawl_age": "2 weeks",
+      "type": "set_collection",
+      "relevance": "Set 15 and collector variants in older snapshot",
+      "evidence_ref": "turn731357486view0"
+    },
+    {
+      "url": "https://lorcanaplayer.com/product/into-the-inkdark-collector-booster-box/",
+      "transport": "retrieved",
+      "http_status": null,
+      "crawl_age": "today",
+      "type": "product_reference",
+      "relevance": "Exact collector box and 12 packs",
+      "evidence_ref": "turn648822650view0"
+    },
+    {
+      "url": "https://mtcg.app/en/blog/into-the-inkdark-illustrious-cards",
+      "transport": "retrieved",
+      "http_status": null,
+      "crawl_age": "today",
+      "type": "editorial",
+      "relevance": "Collector pack and card coverage",
+      "evidence_ref": "turn159933944view0"
+    },
+    {
+      "url": "https://cardcosmos.nl/products/disney-lorcana-into-the-inklands-collector-booster-box-engels",
+      "transport": "retrieved",
+      "http_status": null,
+      "crawl_age": "today",
+      "type": "retailer_product",
+      "relevance": "English collector display title, despite legacy URL slug",
+      "evidence_ref": "turn998955053view0"
+    },
+    {
+      "url": "https://keepseven.de/product-category/expansions-disney-lorcana/in-die-dunkeltinte-into-the-inkdark/",
+      "transport": "retrieved",
+      "http_status": null,
+      "crawl_age": "today",
+      "type": "set_collection",
+      "relevance": "Set 15 listings",
+      "evidence_ref": "turn272017177view0"
+    },
+    {
+      "url": "https://business.cardsandtoys.de/Ravensburger__Display",
+      "transport": "retrieved",
+      "http_status": null,
+      "crawl_age": "today",
+      "type": "wholesale_category",
+      "relevance": "Standard English Set 15 Booster Display found",
+      "evidence_ref": "turn731556499view0"
+    }
+  ]
+}

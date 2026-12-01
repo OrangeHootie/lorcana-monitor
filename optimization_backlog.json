@@ -243,8 +243,8 @@
       "priority": "P1",
       "title": "Vercel 13 sources",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-01-batch-102-coverage.json",
-      "progress": "The development scanner can optionally ingest a validated local Vercel snapshot as route leads and record exact source coverage. No live production deployment or 13-source coverage has been demonstrated."
+      "evidence_path": "runs/2026-12-01-batch-103-coverage.json",
+      "progress": "Batch 103 audited all 13 exact public URLs: 11 same-day responses, one older snapshot and one HTTP 403. Production coverage remains unverified."
     },
     {
       "id": "INF-06",
@@ -10043,13 +10043,42 @@
     },
     {
       "batch": "103",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "INF-05"
       ],
       "planned": "Verify the 13 configured Vercel discovery routes against live public responses in a read-only, bounded check.",
       "acceptance": [
         "Record one outcome per exact source with transport and relevance separated. Do not deploy or register a source as stock evidence."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-01",
+      "closed_action_ids": [],
+      "implemented_action_ids": [],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "not_applicable_archive_only"
+      },
+      "backlog": {
+        "open": 56,
+        "completed_total": 110,
+        "completed_this_batch": 0,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-12-01-batch-103-coverage.json"
+      }
+    },
+    {
+      "batch": "104",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "INF-05"
+      ],
+      "planned": "Validate alternate discovery routes for the blocked, stale and low-relevance sources, then document readiness gaps for full Vercel coverage.",
+      "acceptance": [
+        "Record evidence for exact product routes and distinguish locale duplicates. No production deployment."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
