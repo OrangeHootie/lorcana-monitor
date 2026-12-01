@@ -1,5 +1,5 @@
 {
-  "version": 140,
+  "version": 141,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -31,8 +31,8 @@
       "priority": "P0",
       "title": "Set 14 DE",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-01-batch-083-coverage.json",
-      "progress": "30 known German Set 14 announcements linked. Keepseven linked to existing ID 7. Figuya Bikini Berlin announced by organizer; its Play Hub event ID is unverified. Card-Knights timing and national completeness remain open."
+      "evidence_path": "runs/2026-12-01-batch-084-coverage.json",
+      "progress": "38 known German Set 14 announcements linked. Eight added across Mecklenburg-Vorpommern, Saarland and Rheinland-Pfalz. Figuya, two start-time reviews and national completeness remain open."
     },
     {
       "id": "OP-07",
@@ -9331,13 +9331,49 @@
     },
     {
       "batch": "084",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "OP-06"
       ],
       "planned": "Check alternate official Berlin venue listings for Figuya Bikini Berlin and scan the regional Set 14 coverage gaps in Mecklenburg-Vorpommern, Saarland and Rheinland-Pfalz.",
       "acceptance": [
         "Confirm official event IDs and venues. Preserve unsupported leads and document sources and regions checked. Validate any scanner changes."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-01",
+      "closed_action_ids": [],
+      "implemented_action_ids": [],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "not_observed",
+        "base_commit": "99839845b39ecac744fbbd0bef49ff7e765fa538",
+        "local_tests_passed": 131,
+        "local_tests_run": 131,
+        "scanner_stores": 275,
+        "p0_stores": 59,
+        "unresolved_match_records": 0,
+        "database_sha256": "ab2978cf181b283b90d72fb3da84e6a4bec54223407b2288540d025471df6f7a"
+      },
+      "backlog": {
+        "open": 62,
+        "completed_total": 104,
+        "completed_this_batch": 0,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-12-01-batch-084-coverage.json"
+      }
+    },
+    {
+      "batch": "085",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "OP-06"
+      ],
+      "planned": "Reconcile the Fantastische Welten and Card-Knights start times and check announcement coverage in Bremen and remaining North Rhine-Westphalia venues, starting with Zauberland-Spiele.",
+      "acceptance": [
+        "Confirm exact Play Hub IDs and venues. Preserve discrepant scheduling evidence and validate any scanner changes."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
