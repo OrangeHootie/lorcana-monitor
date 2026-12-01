@@ -1,5 +1,5 @@
 {
-  "version": 154,
+  "version": 155,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -302,7 +302,9 @@
       "id": "QA-01",
       "priority": "P1",
       "title": "Refresh branch",
-      "status": "open"
+      "status": "open",
+      "evidence_path": "runs/2026-12-01-batch-096-coverage.json",
+      "progress": "Branch comparison diverged (483 ahead, 44 behind). No refresh carried out."
     },
     {
       "id": "QA-06",
@@ -325,18 +327,12 @@
       "status": "open"
     },
     {
-      "id": "KPI-04",
-      "priority": "P1",
-      "title": "Discover new actions",
-      "status": "open"
-    },
-    {
       "id": "QA-07",
       "priority": "P1",
       "title": "Audit existing functionality against backlog",
       "status": "in_progress",
-      "progress": "Development artifact actions upgraded to Node 24; CI verified cross-run recovery, nonempty SHA256 fixture, exact byte comparison and upload. Broader functionality audit remains open.",
-      "evidence_path": "runs/2026-12-01-batch-095-coverage.json"
+      "progress": "Seven actions reconciled against repository, archived batches, CI and release evidence; KPI-04 closed. Wider audit remains open.",
+      "evidence_path": "runs/2026-12-01-batch-096-coverage.json"
     },
     {
       "id": "DB-07",
@@ -1530,10 +1526,20 @@
       "batch": "094",
       "evidence_path": "runs/2026-12-01-batch-094-coverage.json",
       "progress": "All nine checkout steps in the development regression workflow upgraded to pinned v7.0.1 on Node 24 and verified in CI. Production remains outside this closure."
+    },
+    {
+      "id": "KPI-04",
+      "priority": "P1",
+      "title": "Discover new actions",
+      "status": "completed",
+      "batch": "096",
+      "evidence_path": "runs/2026-12-01-batch-096-coverage.json",
+      "progress": "Batch histories 025, 069 and 074 explicitly recorded new stable action IDs. VERSION-01 remains active, the German venue action was closed in 070, and the Belgian venue action still tracks outstanding evidence."
     }
   ],
   "next_batch": [
-    "QA-07"
+    "QA-01",
+    "QA-06"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -9801,13 +9807,48 @@
     },
     {
       "batch": "096",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
-        "QA-07"
+        "QA-07",
+        "KPI-04"
       ],
       "planned": "Reconcile existing functionality with open backlog actions and close any with demonstrable acceptance evidence.",
       "acceptance": [
         "Match each reviewed action to relevant evidence and preserve verified scope boundaries."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-01",
+      "closed_action_ids": [
+        "KPI-04"
+      ],
+      "implemented_action_ids": [],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "not_applicable_archive_only",
+        "base_commit": "7b4dc74c0aabe87f335c4c62de2090d2437a80c7",
+        "prior_ci_run_verified": 46659005822
+      },
+      "backlog": {
+        "open": 57,
+        "completed_total": 109,
+        "completed_this_batch": 1,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-12-01-batch-096-coverage.json"
+      }
+    },
+    {
+      "batch": "097",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "QA-01",
+        "QA-06"
+      ],
+      "planned": "Review branch divergence and rehearse a safe reconciliation and rollback in an isolated development context.",
+      "acceptance": [
+        "Identify production-only operational changes before any reconciliation. Validate the rehearsal and record rollback evidence. Preserve main."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }

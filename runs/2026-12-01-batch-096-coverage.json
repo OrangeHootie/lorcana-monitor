@@ -1,0 +1,72 @@
+{
+  "batch": "096",
+  "date": "2026-12-01",
+  "scope": [
+    "QA-07",
+    "KPI-04"
+  ],
+  "verification": {
+    "validation": "verified",
+    "ci": "not_applicable_archive_only",
+    "base_commit": "7b4dc74c0aabe87f335c4c62de2090d2437a80c7",
+    "prior_ci_run_verified": 46659005822
+  },
+  "reviewed_actions": [
+    {
+      "id": "KPI-04",
+      "status": "completed",
+      "finding": "Batch histories 025, 069 and 074 explicitly recorded new stable action IDs. VERSION-01 remains active, the German venue action was closed in 070, and the Belgian venue action still tracks outstanding evidence.",
+      "source": "optimization_backlog.json"
+    },
+    {
+      "id": "QA-07",
+      "status": "in_progress",
+      "finding": "Batch 095 recovery and upload validated in CI; batch 096 reconciled this subset of the master backlog.",
+      "source": "runs/2026-12-01-batch-095-coverage.json"
+    },
+    {
+      "id": "QA-01",
+      "status": "open",
+      "finding": "Branch comparison diverged (483 ahead, 44 behind). No refresh carried out.",
+      "source": "https://github.com/OrangeHootie/lorcana-monitor/compare/main...intelligence-3-public-signals"
+    },
+    {
+      "id": "QA-06",
+      "status": "open",
+      "finding": "Release gating tests are present, but a rollback rehearsal with post-rollback verification was not demonstrated.",
+      "source": "test_report_version.py"
+    },
+    {
+      "id": "JOB-02",
+      "status": "in_progress",
+      "finding": "Nominal round propagation and expiry have verified test coverage. Production callers and shared backend access still need proof.",
+      "source": "runs/2026-12-01-batch-092-coverage.json"
+    },
+    {
+      "id": "VERSION-01",
+      "status": "in_progress",
+      "finding": "Development metadata matches the latest validated CI run. The release ledger is empty in development and absent on main.",
+      "source": "runs/latest-report.json"
+    },
+    {
+      "id": "DB-BE-SET14-STORE-LINKS",
+      "status": "in_progress",
+      "finding": "Eleven venue links were resolved. The Code Geek event remains unclassified by set.",
+      "source": "runs/2026-12-01-batch-093-coverage.json"
+    }
+  ],
+  "branch_comparison": {
+    "status": "diverged",
+    "ahead_by": 483,
+    "behind_by": 44,
+    "main_commit": "c361a39d23a32d420da192de71973358a6b35c5f",
+    "development_commit": "7b4dc74c0aabe87f335c4c62de2090d2437a80c7",
+    "merge_base_commit": "677bd9d7ded195a4df1c80120f75b5449fa450d5"
+  },
+  "closed_action_ids": [
+    "KPI-04"
+  ],
+  "limitations": [
+    "Bounded audit of seven actions. No workflow, scanner, schedule, or production changes."
+  ]
+}
