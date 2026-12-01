@@ -6361,17 +6361,17 @@
   "bereikdekking": 0.4953,
   "version_sync": {
     "schema_version": 1,
-    "latest_completed_batch": "100",
-    "latest_validated_batch": "100",
+    "latest_completed_batch": "101",
+    "latest_validated_batch": "101",
     "latest_released_batch": null,
     "scanner_commit": "5d923982d46409eaa262e2b2519e9f31fb8e84d5",
     "database_sha256": "4fb078325ced004414374c468c25bb5da8a54bead5a9a850ff9d937b0df05853",
     "configuration_version": "8ac0ee3fd91f21a5fdee3a60b099b05c30b58c517c0441a3038cd8462d40cd78",
     "ci": {
-      "latest_batch_status": "not_applicable_archive_only",
-      "last_successful_batch": "099",
-      "last_successful_run_id": 46663030389,
-      "last_successful_commit": "9e5e3b4b1457be466d7db4be9e8cbb88b1606cbd"
+      "latest_batch_status": "success",
+      "last_successful_batch": "101",
+      "last_successful_run_id": 46665965276,
+      "last_successful_commit": "be78407debaf87f739ab55531d944342ba3f38b4"
     },
     "operational_optimizations": [],
     "not_operational_optimizations": [
