@@ -1,0 +1,40 @@
+{
+  "batch": "095",
+  "date": "2026-12-01",
+  "scope": [
+    "QA-07"
+  ],
+  "verification": {
+    "validation": "verified",
+    "ci": "success",
+    "code_commit": "e0265d4babd5f9a216086fc4c90af442ad598ee7",
+    "github_run_id": 46659005822,
+    "offline_tests_passed": 145
+  },
+  "artifact_actions": [
+    [
+      "upload-artifact",
+      "v7.0.2",
+      "cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+    ],
+    [
+      "download-artifact",
+      "v8.0.2",
+      "9000827ccba6bdab643e8b6fd33ac0654aef8333"
+    ]
+  ],
+  "node_runtime": "node24",
+  "recovery": {
+    "source_run": 46658192967,
+    "source_artifact": 15493851183,
+    "new_artifact": 15494266113,
+    "new_artifact_digest": "sha256:65dc2dd979844ed5c4db2f7fef89e4aa77055af7bc2ce35ca4a7b7c1395879af",
+    "verified": [
+      "Artifact downloaded across runs",
+      "Snapshot restored",
+      "Nonempty integrity fixture SHA256 and byte comparison passed",
+      "New artifact uploaded"
+    ],
+    "scope": "Verified upgrade compatibility using the previously uploaded snapshot."
+  }
+}

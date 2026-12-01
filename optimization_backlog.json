@@ -1,5 +1,5 @@
 {
-  "version": 153,
+  "version": 154,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -335,8 +335,8 @@
       "priority": "P1",
       "title": "Audit existing functionality against backlog",
       "status": "in_progress",
-      "progress": "Real CardCosmos pages exposed a pack badge parsing gap. Fix passed wrong language/count and unrelated-host regressions, and live-page replay preserves waitlist status.",
-      "evidence_path": "runs/2026-11-30-batch-053-coverage.json"
+      "progress": "Development artifact actions upgraded to Node 24; CI verified cross-run recovery, nonempty SHA256 fixture, exact byte comparison and upload. Broader functionality audit remains open.",
+      "evidence_path": "runs/2026-12-01-batch-095-coverage.json"
     },
     {
       "id": "DB-07",
@@ -9767,13 +9767,47 @@
     },
     {
       "batch": "095",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "QA-07"
       ],
       "planned": "Verify supported Node 24 artifact actions and test artifact upload and recovery in development CI.",
       "acceptance": [
         "Read official release notes and verify cross-run artifact recovery end to end. Preserve production workflows."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-01",
+      "closed_action_ids": [],
+      "implemented_action_ids": [
+        "QA-07"
+      ],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "success",
+        "code_commit": "e0265d4babd5f9a216086fc4c90af442ad598ee7",
+        "github_run_id": 46659005822,
+        "offline_tests_passed": 145
+      },
+      "backlog": {
+        "open": 58,
+        "completed_total": 108,
+        "completed_this_batch": 0,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-12-01-batch-095-coverage.json"
+      }
+    },
+    {
+      "batch": "096",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "QA-07"
+      ],
+      "planned": "Reconcile existing functionality with open backlog actions and close any with demonstrable acceptance evidence.",
+      "acceptance": [
+        "Match each reviewed action to relevant evidence and preserve verified scope boundaries."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
