@@ -215,42 +215,36 @@
       "progress": "Development scanner prioritizes the matched route in its existing tier near an explicit opening. P0 remains first. No increased frequency or schedule was authorized or tested."
     },
     {
-      "id": "INF-01",
-      "priority": "P1",
-      "title": "Review plugins",
-      "status": "open"
-    },
-    {
-      "id": "INF-02",
-      "priority": "P1",
-      "title": "Discover plugins",
-      "status": "open"
-    },
-    {
       "id": "INF-03",
       "priority": "P1",
       "title": "TinyFish",
-      "status": "open"
+      "status": "open",
+      "progress": "Plugin is installed and adapter is feature-gated. No live merchant validation or budget use in this batch.",
+      "evidence_path": "runs/2026-12-01-batch-107-coverage.json"
     },
     {
       "id": "INF-04",
       "priority": "P1",
       "title": "Firecrawl",
-      "status": "open"
+      "status": "open",
+      "progress": "Plugin is installed and merchant fallback requires the paid-fallback gate, credential and budget. No live execution in this batch.",
+      "evidence_path": "runs/2026-12-01-batch-107-coverage.json"
     },
     {
       "id": "INF-05",
       "priority": "P1",
       "title": "Vercel 13 sources",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-01-batch-106-coverage.json",
-      "progress": "Loopback rehearsal returned all 13 exact routes from 9 hosts, preserved degraded transport outcomes and validated stock isolation. Full hosted coverage remains unverified."
+      "evidence_path": "runs/2026-12-01-batch-107-coverage.json",
+      "progress": "Batch 106 loopback evidence covers 13 exact URLs; hosted coverage remains unverified."
     },
     {
       "id": "INF-06",
       "priority": "P1",
       "title": "Render recovery",
-      "status": "open"
+      "status": "open",
+      "progress": "Two targeted regressions passed for Render freshness, identity and recovery of a technical failure. A full interruption-to-recovery rehearsal and hosted recovery remain unverified.",
+      "evidence_path": "runs/2026-12-01-batch-107-coverage.json"
     },
     {
       "id": "ST-05",
@@ -305,8 +299,8 @@
       "priority": "P1",
       "title": "Safe deployment rollback",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-01-batch-106-coverage.json",
-      "progress": "Local discovery snapshot opt-out restored baseline routes after tests for missing, duplicate and stale sources. Hosted deployment and scheduler rollback remain unverified."
+      "evidence_path": "runs/2026-12-01-batch-107-coverage.json",
+      "progress": "Batch 106 restored local baseline routes; hosted deployment and scheduler rollback remain unverified."
     },
     {
       "id": "JOB-02",
@@ -327,8 +321,8 @@
       "priority": "P1",
       "title": "Audit existing functionality against backlog",
       "status": "in_progress",
-      "progress": "Seven actions reconciled against repository, archived batches, CI and release evidence; KPI-04 closed. Wider audit remains open.",
-      "evidence_path": "runs/2026-12-01-batch-096-coverage.json"
+      "progress": "Reviewed nine actions in batch 107 and closed two. The broader action reconciliation remains open.",
+      "evidence_path": "runs/2026-12-01-batch-107-coverage.json"
     },
     {
       "id": "DB-07",
@@ -405,8 +399,8 @@
       "status": "in_progress",
       "permanent": true,
       "title": "Synchronize batch versions with the hourly preorder report",
-      "progress": "Existing development CI updates version_sync in runs/latest-report.json on backlog pushes. The hourly report generator uses the same producer after an authorized release. Only a matching CI-validated commit with an explicit main release record and matching production scan ancestry can count as operational. Current implementation is on the development branch.",
-      "evidence_path": "runs/2026-11-30-batch-025-coverage.json"
+      "progress": "Development metadata is synchronized through validated batch 106 at review start. The release ledger is empty, leaving operational synchronization unverified.",
+      "evidence_path": "runs/2026-12-01-batch-107-coverage.json"
     },
     {
       "id": "DB-BE-SET14-STORE-LINKS",
@@ -1540,9 +1534,26 @@
       "evidence_path": "runs/2026-12-01-batch-098-coverage.json",
       "progress": "Merged the verified main report history into development, checked both parents and all changed blobs, preserved scanner/data and verified newly generated metadata against the preserved production report.",
       "batch": "098"
+    },
+    {
+      "id": "INF-01",
+      "priority": "P1",
+      "title": "Review plugins",
+      "status": "completed",
+      "progress": "Reviewed five installed provider plugins and their repository roles: GitHub for versioning/CI, Render for fallback reports, Vercel for discovery, TinyFish and Firecrawl for optional crawling. Supabase REST is an optional runtime integration and its ChatGPT plugin is not installed.",
+      "evidence_path": "runs/2026-12-01-batch-107-coverage.json"
+    },
+    {
+      "id": "INF-02",
+      "priority": "P1",
+      "title": "Discover plugins",
+      "status": "completed",
+      "progress": "Ran nine plugin catalog queries spanning six named providers and three capability searches. Recorded candidate availability and gaps. No installation necessary for completing discovery.",
+      "evidence_path": "runs/2026-12-01-batch-107-coverage.json"
     }
   ],
   "next_batch": [
+    "INF-06",
     "QA-07"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
@@ -10168,13 +10179,49 @@
     },
     {
       "batch": "107",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
-        "QA-07"
+        "QA-07",
+        "INF-01",
+        "INF-02"
       ],
       "planned": "Reconcile open actions against archived implementation and validation evidence, prioritizing actions with locally verifiable acceptance criteria.",
       "acceptance": [
         "Close only actions whose complete acceptance has been demonstrated. Record explicit blockers and evidence for the rest."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-01",
+      "closed_action_ids": [
+        "INF-01",
+        "INF-02"
+      ],
+      "implemented_action_ids": [],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "not_applicable_archive_only",
+        "targeted_tests_passed": 2
+      },
+      "backlog": {
+        "open": 54,
+        "completed_total": 112,
+        "completed_this_batch": 2,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-12-01-batch-107-coverage.json"
+      }
+    },
+    {
+      "batch": "108",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "INF-06",
+        "QA-07"
+      ],
+      "planned": "Rehearse a bounded Render fallback interruption and recovery using repository fixtures.",
+      "acceptance": [
+        "Demonstrate failure, stale rejection and recovery on fresh matching evidence. Record any hosted behavior still unverified."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }

@@ -1,0 +1,202 @@
+{
+  "batch": "107",
+  "date": "2026-12-01",
+  "base_commit": "4cf632542aa40542023b3fc35bfef05f2d5d5bd8",
+  "scope": [
+    "QA-07",
+    "INF-01",
+    "INF-02"
+  ],
+  "reviewed": [
+    {
+      "id": "INF-01",
+      "finding": "Reviewed five installed provider plugins and their repository roles: GitHub for versioning/CI, Render for fallback reports, Vercel for discovery, TinyFish and Firecrawl for optional crawling. Supabase REST is an optional runtime integration and its ChatGPT plugin is not installed.",
+      "status": "completed"
+    },
+    {
+      "id": "INF-02",
+      "finding": "Ran nine plugin catalog queries spanning six named providers and three capability searches. Recorded candidate availability and gaps. No installation necessary for completing discovery.",
+      "status": "completed"
+    },
+    {
+      "id": "INF-03",
+      "finding": "Plugin is installed and adapter is feature-gated. No live merchant validation or budget use in this batch.",
+      "status": "open"
+    },
+    {
+      "id": "INF-04",
+      "finding": "Plugin is installed and merchant fallback requires the paid-fallback gate, credential and budget. No live execution in this batch.",
+      "status": "open"
+    },
+    {
+      "id": "INF-06",
+      "finding": "Two targeted regressions passed for Render freshness, identity and recovery of a technical failure. A full interruption-to-recovery rehearsal and hosted recovery remain unverified.",
+      "status": "open"
+    },
+    {
+      "id": "INF-05",
+      "finding": "Batch 106 loopback evidence covers 13 exact URLs; hosted coverage remains unverified.",
+      "status": "in_progress"
+    },
+    {
+      "id": "QA-06",
+      "finding": "Batch 106 restored local baseline routes; hosted deployment and scheduler rollback remain unverified.",
+      "status": "in_progress"
+    },
+    {
+      "id": "VERSION-01",
+      "finding": "Development metadata is synchronized through validated batch 106 at review start. The release ledger is empty, leaving operational synchronization unverified.",
+      "status": "in_progress"
+    },
+    {
+      "id": "QA-07",
+      "finding": "Reviewed nine actions in batch 107 and closed two. The broader action reconciliation remains open.",
+      "status": "in_progress"
+    }
+  ],
+  "plugin_catalog": {
+    "queries": [
+      "GitHub",
+      "Render",
+      "Vercel",
+      "Firecrawl",
+      "TinyFish",
+      "Supabase",
+      "public ecommerce product stock monitoring",
+      "OCR public social announcement extraction",
+      "public web monitoring browser JavaScript"
+    ],
+    "results": [
+      [
+        {
+          "name": "GitHub",
+          "installed": true,
+          "status": "ENABLED"
+        }
+      ],
+      [
+        {
+          "name": "Render",
+          "installed": true,
+          "status": "ENABLED"
+        },
+        {
+          "name": "Documents",
+          "installed": true,
+          "status": "ENABLED"
+        }
+      ],
+      [
+        {
+          "name": "Vercel",
+          "installed": true,
+          "status": "ENABLED"
+        }
+      ],
+      [
+        {
+          "name": "Firecrawl",
+          "installed": true,
+          "status": "ENABLED"
+        }
+      ],
+      [
+        {
+          "name": "TinyFish",
+          "installed": true,
+          "status": "ENABLED"
+        }
+      ],
+      [
+        {
+          "name": "Supabase",
+          "installed": false,
+          "status": "ENABLED"
+        }
+      ],
+      [
+        {
+          "name": "Datadog (Legacy, US1)",
+          "installed": false,
+          "status": "ENABLED"
+        },
+        {
+          "name": "Shopify",
+          "installed": false,
+          "status": "ENABLED"
+        },
+        {
+          "name": "Amplitude",
+          "installed": false,
+          "status": "ENABLED"
+        },
+        {
+          "name": "Wix",
+          "installed": false,
+          "status": "ENABLED"
+        }
+      ],
+      [
+        {
+          "name": "Adobe Acrobat",
+          "installed": false,
+          "status": "ENABLED"
+        },
+        {
+          "name": "TinyFish",
+          "installed": true,
+          "status": "ENABLED"
+        },
+        {
+          "name": "Metricool",
+          "installed": false,
+          "status": "ENABLED"
+        },
+        {
+          "name": "Firecrawl",
+          "installed": true,
+          "status": "ENABLED"
+        }
+      ],
+      [
+        {
+          "name": "TinyFish",
+          "installed": true,
+          "status": "ENABLED"
+        },
+        {
+          "name": "Firecrawl",
+          "installed": true,
+          "status": "ENABLED"
+        },
+        {
+          "name": "Floot",
+          "installed": false,
+          "status": "ENABLED"
+        },
+        {
+          "name": "Render",
+          "installed": true,
+          "status": "ENABLED"
+        }
+      ]
+    ]
+  },
+  "evidence": [
+    "monitor.py",
+    "combine_report.py",
+    "supabase_storage.py",
+    "runs/2026-12-01-batch-106-coverage.json",
+    "runs/operational-release.json",
+    "runs/latest-report.json"
+  ],
+  "targeted_tests": [
+    "test_monitor.MonitorTests.test_render_merge_and_freshness",
+    "test_monitor.MonitorTests.test_render_resolves_unknown_without_overwriting_positive"
+  ],
+  "targeted_tests_passed": 2,
+  "closed_action_ids": [
+    "INF-01",
+    "INF-02"
+  ]
+}
