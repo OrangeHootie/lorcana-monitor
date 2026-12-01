@@ -243,8 +243,8 @@
       "priority": "P1",
       "title": "Vercel 13 sources",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-01-batch-104-coverage.json",
-      "progress": "Batch 104 verified an existing exact CardCosmos product route and a Keepseven category fallback, identified comparator locale duplicates and found no verified Cards & Toys collector route. Full production coverage remains unverified."
+      "evidence_path": "runs/2026-12-01-batch-105-coverage.json",
+      "progress": "Batch 105 preserves exact URL coverage and counts reached source hosts separately. Category links cannot be attached as direct product leads, and standalone discovery data cannot enter stock merging. Local and GitHub regression checks passed; 13-source production runtime coverage remains open."
     },
     {
       "id": "INF-06",
@@ -1543,7 +1543,8 @@
     }
   ],
   "next_batch": [
-    "INF-05"
+    "INF-05",
+    "QA-06"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -10101,13 +10102,49 @@
     },
     {
       "batch": "105",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "INF-05"
       ],
       "planned": "Validate duplicate-aware source accounting in the development discovery report and verify that category matches cannot become stock evidence.",
       "acceptance": [
         "Keep the exact URL transport denominator, count locale variants once for corroboration and verify with targeted regression tests."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-01",
+      "closed_action_ids": [],
+      "implemented_action_ids": [
+        "INF-05"
+      ],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "success",
+        "code_commit": "f887ce257dcc3d651c76d0eb413d8f1ab817e539",
+        "github_run_id": 46676233981,
+        "run_attempt": 1,
+        "local_tests_passed": 153
+      },
+      "backlog": {
+        "open": 56,
+        "completed_total": 110,
+        "completed_this_batch": 0,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-12-01-batch-105-coverage.json"
+      }
+    },
+    {
+      "batch": "106",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "INF-05",
+        "QA-06"
+      ],
+      "planned": "Rehearse operational acceptance and rollback checks for standalone discovery against a local deployment fixture.",
+      "acceptance": [
+        "Demonstrate exact URL coverage, duplicate-aware source reporting, stock isolation and rollback triggers without a production deployment."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }

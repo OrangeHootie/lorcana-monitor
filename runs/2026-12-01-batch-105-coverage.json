@@ -1,0 +1,17 @@
+{
+  "batch": "105",
+  "date": "2026-12-01",
+  "action": "INF-05",
+  "code_commit": "f887ce257dcc3d651c76d0eb413d8f1ab817e539",
+  "github_run_id": 46676233981,
+  "local_tests_passed": 153,
+  "focused_tests_passed": 7,
+  "findings": [
+    "The exact URL denominator remains 13 in regression fixtures, with a row for each language variant.",
+    "Reached source hosts count both RestockHero language variants once. The count describes discovery coverage, rather than buying or stock evidence.",
+    "Collection and product-category URLs are excluded from snapshot product leads. The stock-merge entry point ignores the standalone discovery envelope even if its rows include identity and preorder signals."
+  ],
+  "production_deployment": false,
+  "ci": "success",
+  "run_attempt": 1
+}
