@@ -869,13 +869,15 @@
   },
   "verification": {
     "validation": "verified",
-    "ci": "not_observed",
+    "ci": "success",
     "base_commit": "af623f52d059c1a513cef2f746f1f8d8bf33c954",
     "local_tests_passed": 131,
     "local_tests_run": 131,
     "scanner_stores": 269,
     "p0_stores": 59,
     "unresolved_match_records": 0,
-    "database_sha256": "f0fe61f43d8bba831a7d0fb9767109eec399b08d9b3f8244b53d462c519de5ef"
+    "database_sha256": "f0fe61f43d8bba831a7d0fb9767109eec399b08d9b3f8244b53d462c519de5ef",
+    "code_commit": "8ee847910d037bb6c9efd2f63fb474d85223fa10",
+    "github_run_id": 46597231369
   }
 }
