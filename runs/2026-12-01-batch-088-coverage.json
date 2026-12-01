@@ -1,0 +1,45 @@
+{
+  "batch": "088",
+  "date": "2026-12-01",
+  "scope": [
+    "JOB-02",
+    "JOB-04"
+  ],
+  "status": "checkpoint",
+  "checkpoint": {
+    "schema_version": 1,
+    "stage": "audit_collected",
+    "base_commit": "dae58a42a7d1ac9ad775796cbdadda151e9e0556",
+    "next_step": "Read this committed report and the in-progress backlog entry by checkpoint commit SHA. Verify the base, scope and artifact binding. Resume with the remaining closure checks and finalize the same batch."
+  },
+  "overlap_assessment": {
+    "github": {
+      "workflow": ".github/workflows/lorcana-preorder.yml",
+      "concurrency_group": "lorcana-preorder",
+      "cancel_in_progress": false,
+      "run_identity": "GitHub run ID and attempt identify a workflow execution. They do not identify external fallback calls."
+    },
+    "chatgpt": {
+      "preorder_schedule": "hourly",
+      "fallback": "The task reads the production report and may use a permitted fallback when the report is old or missing. No shared scanner lease is present in the inspected configuration."
+    },
+    "render": {
+      "source": "backup_monitor.py",
+      "interval_seconds": 300,
+      "guard_scope": "The lock protects process-local report state; the independent scan loop does not share the GitHub concurrency group."
+    },
+    "vercel": {
+      "source": "vercel_fallback.py",
+      "invocation": "The GitHub workflow invokes the configured fallback endpoint. The request sends authorization and Accept headers without a shared round identity."
+    },
+    "existing_deduplication": {
+      "sources": [
+        "combine_report.py",
+        "monitor.py",
+        "supabase_storage.py"
+      ],
+      "finding": "Notification or durable signal deduplication serves separate purposes and does not prevent duplicate scanner work."
+    },
+    "conclusion": "Cross-platform exclusion is not proven. A production adoption decision and shared coordination mechanism remain open under JOB-02."
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "version": 144,
+  "version": 145,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -9500,7 +9500,7 @@
     },
     {
       "batch": "088",
-      "status": "ready_for_manual_start",
+      "status": "in_progress",
       "scope": [
         "JOB-02",
         "JOB-04"
@@ -9509,7 +9509,12 @@
       "acceptance": [
         "Demonstrate cross-platform duplicate protection before closing JOB-02. Demonstrate interrupted batch recovery before closing JOB-04. Keep any implementation and validation on the development branch."
       ],
-      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "checkpoint": {
+        "evidence_path": "runs/2026-12-01-batch-088-coverage.json",
+        "stage": "audit_collected",
+        "base_commit": "dae58a42a7d1ac9ad775796cbdadda151e9e0556"
+      }
     }
   ],
   "execution_policy": {
