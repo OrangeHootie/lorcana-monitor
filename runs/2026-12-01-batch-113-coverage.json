@@ -1,0 +1,63 @@
+{
+  "batch": "113",
+  "date": "2026-12-01",
+  "base_commit": "baffbfda9cd6e402a6ceb1f977d7f326bd89f9a3",
+  "scope": [
+    "DB-07"
+  ],
+  "database": {
+    "total": 283,
+    "p0": 59,
+    "missing_domains": 24,
+    "candidates_checked": 4,
+    "verified_webshops": 0,
+    "changed_rows": 0,
+    "blob_sha": "b40f4ccc904fb3294da533f2f4631e4084e7da1e"
+  },
+  "findings": [
+    {
+      "id": 51,
+      "store": "The Game-Inn",
+      "city": "Nieuwerkerk aan den IJssel",
+      "sources": [
+        "https://www.game-inn.nl/",
+        "https://nl.linkedin.com/in/louise-hordijk",
+        "https://gouweijsselnieuws.nl/2020/11/23/game-inn-opent-bijzondere-spellenwinkel-en-spelcafe-video/"
+      ],
+      "result": "Historical webshop corroborated, but neither domain variant could be retrieved as a current merchant page."
+    },
+    {
+      "id": 142,
+      "store": "MiniHobby",
+      "city": "Capelle aan den IJssel",
+      "sources": [
+        "https://minihobby.nl/",
+        "https://www.trustprofile.com/nl/webshop/minihobby-nl_4057588",
+        "https://www.faillissementsdossier.nl/faillissement/1839968/wouden"
+      ],
+      "result": "Historical domain matches the address; neither domain variant yielded a current merchant page. The .com site belongs to a different merchant."
+    },
+    {
+      "id": 144,
+      "store": "Near Mint Gaming",
+      "city": "Steenwijk",
+      "sources": [
+        "https://www.oozo.nl/bedrijven/steenwijkerland/stad-steenwijk/centrum-steenwijk/2843417/near-mint-gaming",
+        "https://www.faillissementsdossier.nl/nieuws/25344/nieuwe-faillissementen-van-19-maart-2025",
+        "https://www.towergaming.nl/over-ons"
+      ],
+      "result": "Business directory reports dissolution in 2025 and insolvency directory lists the business. No evidence that Towergaming is a continuation of this merchant."
+    },
+    {
+      "id": 156,
+      "store": "Speelgoed en Treinen",
+      "city": "Den Helder",
+      "sources": [
+        "https://www.speelgoedentreinen.com/",
+        "https://www.justbricksdenhelder.nl/contact/"
+      ],
+      "result": "Primary merchant website confirms Marsdiepstraat 397A and shows assortment information. The linked LEGO webshop gives a different trading name and address (Keizerstraat 55). No direct webshop verified for this store."
+    }
+  ],
+  "result": "DB-07 remains in progress."
+}

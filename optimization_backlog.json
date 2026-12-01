@@ -329,8 +329,8 @@
       "priority": "P0",
       "title": "Resolve missing webshop domains",
       "status": "in_progress",
-      "progress": "Batch 112 checked four German records with Play Network profiles. Marketplace, social and unrelated merchant links were excluded from database domain updates. Current CSV: 283 rows, 59 P0, 24 missing domains overall, including Station 11 in P0.",
-      "evidence_path": "runs/2026-12-01-batch-112-coverage.json"
+      "progress": "Batch 113 checked four Dutch records. Two historical domains could not be retrieved, one business is reported dissolved and one primary site is informational with a link to a differently named LEGO shop at another address. Current CSV: 283 rows, 59 P0, 24 missing domains overall, including Station 11 in P0.",
+      "evidence_path": "runs/2026-12-01-batch-113-coverage.json"
     },
     {
       "id": "OP-21",
@@ -10365,11 +10365,41 @@
     },
     {
       "batch": "113",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "DB-07"
       ],
       "planned": "Verify webshop domains of up to four previously unreviewed Dutch records with missing domains.",
+      "acceptance": [
+        "Match store name and location to primary merchant sources. Update supported links only and document unresolved candidates."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-01",
+      "closed_action_ids": [],
+      "implemented_action_ids": [],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "not_applicable_archive_only",
+        "base_commit": "baffbfda9cd6e402a6ceb1f977d7f326bd89f9a3"
+      },
+      "backlog": {
+        "open": 54,
+        "completed_total": 112,
+        "completed_this_batch": 0,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-12-01-batch-113-coverage.json"
+      }
+    },
+    {
+      "batch": "114",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DB-07"
+      ],
+      "planned": "Verify webshop domains of up to four previously unreviewed German records with Play Network profiles.",
       "acceptance": [
         "Match store name and location to primary merchant sources. Update supported links only and document unresolved candidates."
       ],
