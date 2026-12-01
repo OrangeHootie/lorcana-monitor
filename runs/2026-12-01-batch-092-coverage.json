@@ -6,10 +6,12 @@
   "date": "2026-12-01",
   "verification": {
     "validation": "verified",
-    "ci": "not_observed",
+    "ci": "success",
     "base_commit": "3d1c718b95fb637862b6446c3379f2fb4800e31a",
     "local_tests_passed": 145,
-    "local_tests_run": 145
+    "local_tests_run": 145,
+    "code_commit": "10f1b88fa17df8e0581988eddbb57a1b9871dded",
+    "github_run_id": 46656616225
   },
   "round_tests": [
     "A scheduled 08:17 CET attempt executed at 09:13 CET still claims 07:00 UTC.",
