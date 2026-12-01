@@ -22,10 +22,14 @@
   ],
   "verification": {
     "validation": "verified",
-    "ci": "not_observed",
+    "ci": "success",
     "base_commit": "7e0b46d0762192c3f0560fa3faad37260a410f60",
     "local_tests_passed": 143,
     "local_tests_run": 143,
-    "sql_runtime_validation": "pending_github_actions"
+    "sql_runtime_validation": "passed_postgresql_16_16",
+    "code_commit": "70eb3358aa4cc0ce80e9722f1c03cf3cec5eb077",
+    "github_run_id": 46607400590,
+    "postgres_job_id": 142503664598,
+    "initial_workflow_change_filter_corrected": true
   }
 }
