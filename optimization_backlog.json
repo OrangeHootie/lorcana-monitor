@@ -1,5 +1,5 @@
 {
-  "version": 156,
+  "version": 157,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -9875,7 +9875,7 @@
     },
     {
       "batch": "098",
-      "status": "ready_for_manual_start",
+      "status": "in_progress",
       "scope": [
         "QA-01"
       ],
