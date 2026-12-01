@@ -25,10 +25,12 @@
   },
   "verification": {
     "validation": "verified",
-    "ci": "not_observed",
+    "ci": "success",
     "base_commit": "dec11a0333da18c1c7492683b102d943e7b75ff7",
     "local_tests_passed": 136,
     "local_tests_run": 136,
-    "fallback_claim_tests_passed": 5
+    "fallback_claim_tests_passed": 5,
+    "code_commit": "f127272580da92a8bf5ab9a4b3fed7796bac702a",
+    "github_run_id": 46602133430
   }
 }
