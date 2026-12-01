@@ -1,5 +1,5 @@
 {
-  "version": 142,
+  "version": 143,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -31,8 +31,8 @@
       "priority": "P0",
       "title": "Set 14 DE",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-01-batch-085-coverage.json",
-      "progress": "43 known German Set 14 announcements linked. Five added in Nordrhein-Westfalen; Bremen directory did not add events. Figuya, four start-time reviews and national completeness remain open."
+      "evidence_path": "runs/2026-12-01-batch-086-coverage.json",
+      "progress": "47 known German Set 14 announcements linked. Four added in Niedersachsen and Bayern. Comic Planet Osnabrück, Figuya, start-time reviews and national completeness remain open."
     },
     {
       "id": "OP-07",
@@ -323,12 +323,6 @@
       "status": "open"
     },
     {
-      "id": "JOB-03",
-      "priority": "P1",
-      "title": "Persistent backlog",
-      "status": "open"
-    },
-    {
       "id": "JOB-04",
       "priority": "P1",
       "title": "Resume unfinished batches",
@@ -443,8 +437,8 @@
       "title": "Resolve Belgian Set 14 venue identity and Code Geek set confirmation",
       "priority": "P0",
       "status": "in_progress",
-      "evidence_path": "runs/2026-11-30-batch-075-coverage.json",
-      "progress": "All eleven confirmed venue links resolved. Only the set identity for Code Geek event 1232264 remains unverified."
+      "evidence_path": "runs/2026-12-01-batch-086-coverage.json",
+      "progress": "All eleven confirmed venue links resolved in batch 075. Batch 086 verified that Code Geek event 1232264 identifies the event as a Set Championship on Play Hub but names no set. Exact set identity remains open."
     }
   ],
   "completed": [
@@ -1516,9 +1510,20 @@
       "evidence_path": "runs/2026-11-30-batch-075-coverage.json",
       "progress": "All 50 confirmed announcements in the audited Belgian snapshot linked. The generically titled Code Geek candidate was documented separately pending set evidence.",
       "batch": "075"
+    },
+    {
+      "id": "JOB-03",
+      "priority": "P1",
+      "title": "Persistent backlog",
+      "status": "completed",
+      "batch": "086",
+      "evidence_path": "runs/2026-12-01-batch-086-coverage.json",
+      "progress": "Verified durable Git-backed master backlog with 166 distinct stable action IDs, persisted action state and batch history, linked reports, and successful report synchronization in the four preceding batches."
     }
   ],
   "next_batch": [
+    "JOB-01",
+    "JOB-02",
     "OP-06"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
@@ -9407,13 +9412,55 @@
     },
     {
       "batch": "086",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
-        "OP-06"
+        "OP-06",
+        "JOB-03",
+        "DB-BE-SET14-STORE-LINKS"
       ],
       "planned": "Check organizer sources for the Kings Shop TCG and Heroes INN start times, then expand bounded German Set 14 coverage in Lower Saxony and Bavaria.",
       "acceptance": [
         "Confirm exact Play Hub IDs and venues. Preserve discrepant scheduling evidence and validate any scanner changes."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-01",
+      "closed_action_ids": [
+        "JOB-03"
+      ],
+      "implemented_action_ids": [],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "not_observed",
+        "base_commit": "1bad17382c74addd3925259739d77a959f137462",
+        "local_tests_passed": 131,
+        "local_tests_run": 131,
+        "scanner_stores": 281,
+        "p0_stores": 59,
+        "unresolved_match_records": 0,
+        "database_sha256": "2fcfaae26deace9221b1ec477a673d7a871ec183e186c9a6fd4e89a26329f739"
+      },
+      "backlog": {
+        "open": 61,
+        "completed_total": 105,
+        "completed_this_batch": 1,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-12-01-batch-086-coverage.json"
+      }
+    },
+    {
+      "batch": "087",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "JOB-01",
+        "JOB-02",
+        "OP-06"
+      ],
+      "planned": "Audit the preorder schedules and overlap controls against actual configuration and recent execution history. Resolve Comic Planet Osnabrück if the official detail page is accessible.",
+      "acceptance": [
+        "Close JOB-01 if the relevant schedules and status are verified. Close JOB-02 only if overlapping runs are demonstrably prevented. Record any blockers and validate any scanner changes."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
