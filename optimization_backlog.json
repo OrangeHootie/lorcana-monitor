@@ -1,5 +1,5 @@
 {
-  "version": 136,
+  "version": 137,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -31,8 +31,8 @@
       "priority": "P0",
       "title": "Set 14 DE",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-01-batch-079-coverage.json",
-      "progress": "19 known German Set 14 announcements linked. Four new venue IDs. Five additional leads await first-party Play Hub confirmation. National completeness remains open."
+      "evidence_path": "runs/2026-12-01-batch-080-coverage.json",
+      "progress": "24 known German Set 14 announcements linked. All five batch 079 leads officially verified. Two new directory leads and two schedule discrepancies remain open; national completeness unverified."
     },
     {
       "id": "OP-07",
@@ -9179,13 +9179,49 @@
     },
     {
       "batch": "080",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "OP-06"
       ],
       "planned": "Reconcile five unresolved German Hyperia City announcement leads with their official Play Hub calendars.",
       "acceptance": [
         "Confirm event title, date, organizer and venue before linking. Record unresolved leads and validate updated scanner data."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-01",
+      "closed_action_ids": [],
+      "implemented_action_ids": [],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "not_observed",
+        "base_commit": "bf23bb16f0be2abb518e873719a45da6a252ee9c",
+        "local_tests_passed": 131,
+        "local_tests_run": 131,
+        "scanner_stores": 264,
+        "p0_stores": 59,
+        "unresolved_match_records": 0,
+        "database_sha256": "fe81d0cf20c750710047fdb95b56ef3f175ead708027e67aac3f5ded15a80d6f"
+      },
+      "backlog": {
+        "open": 62,
+        "completed_total": 104,
+        "completed_this_batch": 0,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-12-01-batch-080-coverage.json"
+      }
+    },
+    {
+      "batch": "081",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "OP-06"
+      ],
+      "planned": "Check Cards&Arts and Next Turn Cards&Games in Play Hub and reconcile the Card-Knights start-time and Zum Waschbaeren weekday discrepancies.",
+      "acceptance": [
+        "Link only verified organizers and venues. Preserve both source values if a schedule discrepancy remains. Validate any scanner changes."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
