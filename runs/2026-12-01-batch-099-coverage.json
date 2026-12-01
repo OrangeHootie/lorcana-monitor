@@ -1,0 +1,24 @@
+{
+  "batch": "099",
+  "date": "2026-12-01",
+  "scope": [
+    "QA-06"
+  ],
+  "verification": {
+    "validation": "verified",
+    "ci": "success",
+    "code_commit": "9e5e3b4b1457be466d7db4be9e8cbb88b1606cbd",
+    "github_run_id": 46663030389,
+    "offline_tests_passed": 146
+  },
+  "rehearsal": {
+    "test": "test_revert_release_restores_scanner_inputs_and_clears_operational_metadata",
+    "checks": [
+      "The release appears only with a matching ledger entry and scanner ancestry.",
+      "Reverting the ledger and scanner change restores the prior tree and database hash.",
+      "The restored scanner commit is reported and the operational release clears even though the implementation remains an ancestor.",
+      "The validated batch and scan payload survive rollback."
+    ]
+  },
+  "limitation": "Isolated Git fixture; no production deployment or rollback tested."
+}

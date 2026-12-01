@@ -1,5 +1,5 @@
 {
-  "version": 158,
+  "version": 159,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -303,8 +303,8 @@
       "priority": "P1",
       "title": "Safe deployment rollback",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-01-batch-097-coverage.json",
-      "progress": "Local Git rollback verified; deployment and scheduler recovery were not exercised."
+      "evidence_path": "runs/2026-12-01-batch-099-coverage.json",
+      "progress": "Release ledger and scanner rollback tests passed in isolated Git and development CI. Production deployment rollback remains unverified."
     },
     {
       "id": "JOB-02",
@@ -1541,7 +1541,7 @@
     }
   ],
   "next_batch": [
-    "QA-06"
+    "INF-05"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -9910,13 +9910,45 @@
     },
     {
       "batch": "099",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "QA-06"
       ],
       "planned": "Verify remaining rollback requirements with a development-only rehearsal of version release and rollback metadata.",
       "acceptance": [
         "Demonstrate the metadata and scanner selection behavior in an isolated rehearsal and keep production deployment outside scope."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-01",
+      "closed_action_ids": [],
+      "implemented_action_ids": [],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "success",
+        "code_commit": "9e5e3b4b1457be466d7db4be9e8cbb88b1606cbd",
+        "github_run_id": 46663030389,
+        "offline_tests_passed": 146
+      },
+      "backlog": {
+        "open": 56,
+        "completed_total": 110,
+        "completed_this_batch": 0,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-12-01-batch-099-coverage.json"
+      }
+    },
+    {
+      "batch": "100",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "INF-05"
+      ],
+      "planned": "Verify Vercel fallback coverage against its 13 configured sources and the latest recorded run.",
+      "acceptance": [
+        "Confirm exact source identities and actual recorded coverage. Close INF-05 only if the stated coverage is verified."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
