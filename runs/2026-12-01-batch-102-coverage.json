@@ -1,0 +1,23 @@
+{
+  "batch": "102",
+  "date": "2026-12-01",
+  "scope": [
+    "INF-05"
+  ],
+  "verification": {
+    "validation": "verified",
+    "ci": "success",
+    "code_commit": "bd9aa71ae4c9043dd22919f86ade1b07dbac6f2c",
+    "github_run_id": 46666707740,
+    "run_attempt": 2,
+    "local_tests_passed": 151
+  },
+  "feature": {
+    "entry": "VERCEL_DISCOVERY_SNAPSHOT",
+    "shared_manifest": "vercel-discovery/sources.json",
+    "max_age_minutes": 75,
+    "results": "Exact configured sources are accounted for individually. Missing, duplicate, stale and failed source rows are recorded. Only same-host product route candidates reach direct checking; external stock and identity claims are discarded."
+  },
+  "ci_note": "Initial comparator browser job failed downloading Ubuntu font packages. Failed-job retry succeeded.",
+  "limitation": "Snapshot file input is optional and was tested with mock evidence. Production deployment and live 13-source verification remain open."
+}
