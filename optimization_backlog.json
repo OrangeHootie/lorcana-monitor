@@ -1,5 +1,5 @@
 {
-  "version": 134,
+  "version": 135,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -31,8 +31,8 @@
       "priority": "P0",
       "title": "Set 14 DE",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-01-batch-077-coverage.json",
-      "progress": "15 official German announcements verified, five linked. Ten await matching or registering a venue ID. Resolve the Sidequest postcode discrepancy and continue validating national coverage."
+      "evidence_path": "runs/2026-12-01-batch-078-coverage.json",
+      "progress": "All 15 verified German Set 14 announcements linked. Ten new verification-queue stores added. National completeness and held results are still open."
     },
     {
       "id": "OP-07",
@@ -9097,13 +9097,52 @@
     },
     {
       "batch": "078",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "OP-06"
       ],
       "planned": "Reconcile verified German Set 14 venues without store IDs and resolve the Sidequest address discrepancy.",
       "acceptance": [
         "Link only a verified organizer and venue. Register new candidates only with identity and deduplication evidence. Validate scanner data and preserve P0 protections."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-01",
+      "closed_action_ids": [],
+      "implemented_action_ids": [],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "not_observed",
+        "base_commit": "10a41ed927b690fdbfb160730d34bd565ec10200",
+        "local_tests_passed": 131,
+        "local_tests_run": 131,
+        "scanner_stores": 256,
+        "p0_stores": 59,
+        "unresolved_match_records": 0,
+        "standalone_announced_weights": {
+          "5": 10
+        },
+        "database_sha256": "1230d83653d03c5c4fbb1b4b59fb3a72297417aaffb5dc1325c9e4bc7a9f4d4e"
+      },
+      "backlog": {
+        "open": 62,
+        "completed_total": 104,
+        "completed_this_batch": 0,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-12-01-batch-078-coverage.json"
+      }
+    },
+    {
+      "batch": "079",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "OP-06"
+      ],
+      "planned": "Check for additional German Set 14 Hyperia City announcements beyond the 15 linked events, with bounded Play Hub and directory coverage.",
+      "acceptance": [
+        "Deduplicate official event IDs and link only verified organizers and venues. Record which regions and sources were checked."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
