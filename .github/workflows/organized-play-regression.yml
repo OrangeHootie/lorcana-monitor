@@ -117,7 +117,7 @@ jobs:
         run: |
           python3 -c 'import json,pathlib; p=pathlib.Path("recovered-snapshot/organized-play-unresolved.json"); assert not p.exists() or isinstance(json.loads(p.read_text())["records"],list); print("SCANNER_ARTIFACT_RECOVERY",p.exists())'
           if test -f recovered-snapshot/organized-play-unresolved.json; then cp recovered-snapshot/organized-play-unresolved.json runs/organized-play-unresolved.json; fi
-          python3 -c 'import monitor; from pathlib import Path; assert len(list(monitor.make_stores(snapshot=Path("runs/organized-play-unresolved.json")))) == 221'
+          python3 -c 'import monitor; from pathlib import Path; baseline = [store["id"] for store in monitor.make_stores()]; recovered = [store["id"] for store in monitor.make_stores(snapshot=Path("runs/organized-play-unresolved.json"))]; assert baseline and recovered == baseline'
           test -f runs/organized-play-unresolved.json
       - name: Verify nonempty cross-run integrity fixture
         run: |
