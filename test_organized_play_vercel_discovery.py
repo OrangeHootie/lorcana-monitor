@@ -111,11 +111,33 @@ class VercelDiscoveryTests(unittest.TestCase):
         self.assertEqual(store["fallback"], ["https://keepseven.de/"])
         self.assertEqual(unrelated["url"], "")
 
+    def test_locale_urls_keep_transport_rows_and_share_source_host(self):
+        payload = deepcopy(self.fixture["payload"])
+        variants = [row for row in payload["results"] if "restockhero.eu" in row["url"]]
+        self.assertEqual(len(variants), 2)
+        reached_hosts = self.import_snapshot(payload)["reached_source_hosts"]
+        variants[0]["status"] = 403
+        imported = self.import_snapshot(payload)
+        self.assertEqual((imported["expected"], imported["reported"], imported["reached"]), (13, 13, 10))
+        self.assertEqual(imported["reached_source_hosts"], reached_hosts)
+
+    def test_category_match_cannot_attach_as_a_product_route(self):
+        payload = deepcopy(self.fixture["payload"])
+        category = "https://keepseven.de/product-category/into-the-inkdark-collector-booster-box"
+        row = next(row for row in payload["results"] if "keepseven.de" in row["url"])
+        row["candidates"] = [category]
+        imported = self.import_snapshot(payload)
+        self.assertEqual(next(source for source in imported["sources"] if source["url"] == row["url"])
+                         ["kandidaat_urls"], [])
+
     def test_discovery_payload_cannot_confirm_stock(self):
         row = next(row for row in self.results if row["status"] == "reached")
         self.assertTrue(row["candidates"])
         shop = {"id": 1, "winkel": "Fixture", "land": "NL", "status": "onbekend"}
+        payload = deepcopy(self.fixture["payload"])
+        record = next(record for record in payload["results"] if record["url"] == row["url"])
+        record.update(identity=True, signals=["PreOrder"])
         findings = merge_vercel({row["url"].rstrip("/"): [shop]},
-                                {"data": self.fixture["payload"]}, datetime.now(timezone.utc), None)
+                                {"data": payload}, datetime.now(timezone.utc), None)
         self.assertEqual(findings, ([], []))
         self.assertEqual(shop["status"], "onbekend")

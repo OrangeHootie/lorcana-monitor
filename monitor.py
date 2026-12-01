@@ -1364,6 +1364,9 @@ def load_vercel_discovery(snapshot, now):
                 result["kandidaat_urls"] = list(dict.fromkeys(
                     lead for lead in row["candidates"][:20]
                     if isinstance(lead, str) and candidate_route(lead) and host(lead) == host(url)
+                    and not set(urlsplit(lead).path.lower().split("/")) & {
+                        "collections", "product-category",
+                    }
                 ))
             elif type(status) is int and 100 <= status <= 599:
                 result.update(status="http_error", http=status)
@@ -1374,9 +1377,13 @@ def load_vercel_discovery(snapshot, now):
             else:
                 result["status"] = "invalid_source_result"
         sources.append(result)
+    # The allowlisted host identifies a discovery source across locale URLs.
+    # This counter measures source coverage, never stock corroboration.
+    reached_source_hosts = {host(row["url"]) for row in sources if row["status"] == "reached"}
     return {"status": "processed", "expected": len(expected),
             "reported": sum(bool(rows) for rows in by_url.values()), "unexpected": unexpected,
-            "reached": sum(row["status"] == "reached" for row in sources), "sources": sources}
+            "reached": sum(row["status"] == "reached" for row in sources),
+            "reached_source_hosts": len(reached_source_hosts), "sources": sources}
 
 
 def attach_discovered_routes(stores, discovery):

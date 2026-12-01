@@ -43,8 +43,11 @@ def classify_conflict(candidate, shop, now, direct_time, external_time):
     return candidate
 
 def merge_vercel(by_url, vercel, now, direct_time):
+    data = vercel.get("data", {})
+    if data.get("source") == "vercel-discovery":
+        return [], []
     findings = defaultdict(list)
-    for evidence in vercel.get("data", {}).get("results", []):
+    for evidence in data.get("results", []):
         url = evidence.get("url", "").rstrip("/")
         if url in by_url and evidence.get("identity") is True and evidence not in findings[url]:
             findings[url].append(evidence)
