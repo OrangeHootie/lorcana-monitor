@@ -243,8 +243,8 @@
       "priority": "P1",
       "title": "Render recovery",
       "status": "in_progress",
-      "progress": "Local backup cycle and health endpoint verified through an upstream timeout, stale evidence rejection, fresh matching recovery, and a refused connection. Actual hosted recovery remains unverified.",
-      "evidence_path": "runs/2026-12-01-batch-108-coverage.json"
+      "progress": "Batch 109 observed hosted cold start followed by two starting payloads with zero shops. The archived shop-check also recorded starting with zero Render evidence. Hosted incident, fresh output and subsequent recovery remain unverified.",
+      "evidence_path": "runs/2026-12-01-batch-109-coverage.json"
     },
     {
       "id": "ST-05",
@@ -1553,7 +1553,7 @@
     }
   ],
   "next_batch": [
-    "INF-06"
+    "DB-07"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -10245,13 +10245,43 @@
     },
     {
       "batch": "109",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "INF-06"
       ],
       "planned": "Check hosted Render health and archived incident evidence, read-only.",
       "acceptance": [
         "Verify current health and freshness. Close recovery only if a real hosted incident and subsequent fresh recovery are evidenced."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-01",
+      "closed_action_ids": [],
+      "implemented_action_ids": [],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "not_applicable_archive_only",
+        "base_commit": "7f82bab25f216ffca550994eda728d548dc97044"
+      },
+      "backlog": {
+        "open": 54,
+        "completed_total": 112,
+        "completed_this_batch": 0,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-12-01-batch-109-coverage.json"
+      }
+    },
+    {
+      "batch": "110",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DB-07"
+      ],
+      "planned": "Verify remaining missing P0 webshop domains against public primary merchant evidence in a targeted pass.",
+      "acceptance": [
+        "Update only store links supported by a primary merchant source. Record candidates that remain unresolved."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }

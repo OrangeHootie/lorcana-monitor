@@ -1,0 +1,30 @@
+{
+  "batch": "109",
+  "date": "2026-12-01",
+  "base_commit": "7f82bab25f216ffca550994eda728d548dc97044",
+  "scope": [
+    "INF-06"
+  ],
+  "observations": {
+    "hosted_health": {
+      "url": "https://lorcana-monitor-backup.onrender.com/health",
+      "local_time": "approximately 16:25 Europe/Amsterdam",
+      "response_sequence": [
+        "Application loading / service waking up",
+        "JSON status starting, 0 shops",
+        "JSON status starting, 0 shops on recheck"
+      ],
+      "fresh_payload_verified": false
+    },
+    "archived_scan": {
+      "report_utc": "2026-12-01T12:30:51.142615+00:00",
+      "github_run_id": "46646405918",
+      "shop_check_job_conclusion": "success",
+      "render_status": "starting",
+      "render_evidence_count": 0
+    },
+    "prior_rehearsal": "runs/2026-12-01-batch-108-coverage.json",
+    "render_logs": "Render connector requires confirmation of workspace selection before service logs can be read."
+  },
+  "conclusion": "Hosted endpoint reachable. Cold start and a successful GitHub shop-check with Render status starting do not establish a hosted incident or fresh recovery. INF-06 remains in progress."
+}
