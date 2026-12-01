@@ -9599,13 +9599,15 @@
       "added_action_ids": [],
       "verification": {
         "validation": "verified",
-        "ci": "not_observed",
+        "ci": "success",
         "base_commit": "58cc22894afa791f47feee6d8a9a3977c846eba6",
         "local_tests_passed": 142,
         "local_tests_run": 142,
         "added_regressions": 6,
         "remote_claims_validation": "mocked_only",
-        "sql_runtime_validation": "not_run_no_postgresql_runtime"
+        "sql_runtime_validation": "not_run_no_postgresql_runtime",
+        "code_commit": "49a3335599f832e762e381feb11f00f22060604f",
+        "github_run_id": 46605683721
       },
       "backlog": {
         "open": 59,
