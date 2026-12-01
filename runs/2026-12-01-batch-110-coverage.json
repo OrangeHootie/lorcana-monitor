@@ -1,0 +1,48 @@
+{
+  "batch": "110",
+  "date": "2026-12-01",
+  "base_commit": "08fcff13135c54d7459077face253c8789744447",
+  "scope": [
+    "DB-07"
+  ],
+  "database": {
+    "total": 283,
+    "p0": 59,
+    "missing_domain_total": 24,
+    "missing_domain_p0": 1,
+    "p0_candidates_checked": 1,
+    "changed_rows": 0,
+    "blob_sha": "b40f4ccc904fb3294da533f2f4631e4084e7da1e"
+  },
+  "findings": [
+    {
+      "store_id": 242,
+      "store": "Station 11",
+      "city": "Ans",
+      "status": "webshop_unverified",
+      "sources": [
+        {
+          "url": "https://tcg.ravensburgerplay.com/stores/21763701-7936-4acc-b6a8-e45f49925c1c",
+          "result": "Publisher confirms the physical store and Organized Play & Retail. The named link goes to Google, with no merchant webshop shown."
+        },
+        {
+          "url": "https://www.ans-ville.be/vivre-a/ans-infos/ans-infos/2022/310-juin.pdf#page=18",
+          "result": "Municipal listing matches address and points to Facebook."
+        },
+        {
+          "url": "https://www.wanna-play.be/fr/o/station-11/",
+          "result": "Retail directory matches address and provides contact information."
+        },
+        {
+          "url": "https://findyourlgs.com/stores/station-11-ans",
+          "result": "Search index shows a website label; page returned HTTP 402 to the retrieval tool, so the destination could not be verified."
+        },
+        {
+          "url": "https://www.facebook.com/Station-11",
+          "result": "Linked by municipality; page retrieval unavailable."
+        }
+      ]
+    }
+  ],
+  "result": "No primary merchant source verified a webshop for the only P0 record with an empty domain. DB-07 remains in progress."
+}

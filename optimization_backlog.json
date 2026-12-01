@@ -329,8 +329,8 @@
       "priority": "P0",
       "title": "Resolve missing webshop domains",
       "status": "in_progress",
-      "progress": "Brood en Spelen's official merchant information and events domain was verified. Missing domains 15 to 14. Social-only, tournament organiser and marketplace entries were not treated as independent webshops.",
-      "evidence_path": "runs/2026-11-30-batch-050-coverage.json"
+      "progress": "Batch 110 checked the only missing P0 domain, Station 11 (242). Publisher confirms the physical store; the municipality links Facebook. No verified merchant webshop. Current CSV: 283 rows, 59 P0, 24 missing domains overall, including one P0.",
+      "evidence_path": "runs/2026-12-01-batch-110-coverage.json"
     },
     {
       "id": "OP-21",
@@ -10275,13 +10275,43 @@
     },
     {
       "batch": "110",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "DB-07"
       ],
       "planned": "Verify remaining missing P0 webshop domains against public primary merchant evidence in a targeted pass.",
       "acceptance": [
         "Update only store links supported by a primary merchant source. Record candidates that remain unresolved."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-01",
+      "closed_action_ids": [],
+      "implemented_action_ids": [],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "not_applicable_archive_only",
+        "base_commit": "08fcff13135c54d7459077face253c8789744447"
+      },
+      "backlog": {
+        "open": 54,
+        "completed_total": 112,
+        "completed_this_batch": 0,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-12-01-batch-110-coverage.json"
+      }
+    },
+    {
+      "batch": "111",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DB-07"
+      ],
+      "planned": "Verify webshop domains of up to four Belgian store records outside P0, prioritizing those with Organized Play history.",
+      "acceptance": [
+        "Match store name and location to primary merchant sources. Update supported links only and document unresolved candidates."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
