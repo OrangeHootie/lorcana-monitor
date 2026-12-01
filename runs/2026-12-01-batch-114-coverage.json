@@ -1,0 +1,81 @@
+{
+  "batch": "114",
+  "date": "2026-12-01",
+  "base_commit": "e5d36ee52759545d765514e9ad1e507bc19ec090",
+  "scope": [
+    "DB-07"
+  ],
+  "database": {
+    "total": 283,
+    "p0": 59,
+    "missing_domains_before": 24,
+    "missing_domains_after": 22,
+    "candidates_checked": 4,
+    "verified_webshops": 2,
+    "changed_ids": [
+      296,
+      308
+    ],
+    "sha256": "a2b2b5b3f156a629f6cf06646038e22eb37d67815bb403f77fda9a58423c1687"
+  },
+  "verification": {
+    "csv_integrity_passed": true,
+    "scanner_load_passed": true,
+    "organized_play_tests_passed": 16,
+    "broader_suite": {
+      "total": 72,
+      "passed": 70,
+      "unchanged_baseline_failures": [
+        "test_comparator_is_not_confirmed_stock",
+        "test_positive_discovery_signals"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": 296,
+      "store": "Yugi-Oase-Store",
+      "city": "Meißen",
+      "sources": [
+        "https://tcg.ravensburgerplay.com/stores/408c2fb0-0607-46af-82e1-7e75ca513575",
+        "https://www.pokemon-dresden.de/contact",
+        "https://yugi-oase.de/pages/yugi-oase-store",
+        "https://yugi-oase.de/collections/disney-lorcana-produkte"
+      ],
+      "verified_domain": "yugi-oase.de",
+      "result": "The merchant's Shopify shop has a dedicated Yugi-Oase-Store page and a Lorcana product section. The local Pokémon community contact page matches the Meißen venue address."
+    },
+    {
+      "id": 300,
+      "store": "Black Trading Store",
+      "city": "Ludwigshafen",
+      "sources": [
+        "https://tcg.ravensburgerplay.com/stores/4873e803-23aa-4ae4-9e89-c4801fc26c13",
+        "https://www.findglocal.com/DE/Ludwigshafen/971511096051688/Blacktradingstore"
+      ],
+      "result": "Directory mirrors the same venue and points to blacktradingstore.com, which could not be retrieved. No verified current webshop."
+    },
+    {
+      "id": 305,
+      "store": "AT Cards Lüdinghausen",
+      "city": "Lüdinghausen",
+      "sources": [
+        "https://tcg.ravensburgerplay.com/stores/8f8ac581-f54d-4300-af1c-b3590b8b6a9b",
+        "https://andys-pokeshop.de/"
+      ],
+      "result": "Play Network matches Münsterstraße 10 and lists an email at this domain. The website timed out and no active merchant webshop was verified."
+    },
+    {
+      "id": 308,
+      "store": "TAPPZEIT Verden",
+      "city": "Verden (Aller)",
+      "sources": [
+        "https://tcg.ravensburgerplay.com/stores/4d5c8301-2b1a-4b3a-8478-2a9008ca9516",
+        "https://www.tappzeit.de/info/disneylorcana.html"
+      ],
+      "verified_domain": "tappzeit.de",
+      "result": "Play Network directly links the merchant domain from the matching venue. Indexed merchant Lorcana catalog and local reporting corroborate the online shop. Direct retrieval showed a browser check."
+    }
+  ],
+  "result": "DB-07 remains in progress. Domain matches only. Product orderability and shipping to the Netherlands were not verified."
+}
