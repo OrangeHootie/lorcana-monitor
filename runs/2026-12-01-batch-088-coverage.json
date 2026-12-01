@@ -5,7 +5,7 @@
     "JOB-02",
     "JOB-04"
   ],
-  "status": "checkpoint",
+  "status": "completed",
   "checkpoint": {
     "schema_version": 1,
     "stage": "audit_collected",
@@ -41,5 +41,28 @@
       "finding": "Notification or durable signal deduplication serves separate purposes and does not prevent duplicate scanner work."
     },
     "conclusion": "Cross-platform exclusion is not proven. A production adoption decision and shared coordination mechanism remain open under JOB-02."
-  }
+  },
+  "recovery": {
+    "checkpoint_commit": "93e027608bed135af392f89e5a1086ca0f92cc4a",
+    "status_before_resume": "in_progress",
+    "checkpoint_stage": "audit_collected",
+    "method": "Started a fresh execution context and reconstructed the batch from branch head and two immutable Git file reads. Validated the parent SHA, action scope, batch identity and artifact binding. Only the two metadata files were present in the checkpoint diff. Reused the persisted overlap audit to finalize the same batch.",
+    "interpretation": "Demonstrates manual resume from a published checkpoint; automatic restart and work before checkpoint publication are outside this result."
+  },
+  "verification": {
+    "validation": "verified",
+    "ci": "not_applicable_archive_only",
+    "base_commit": "dae58a42a7d1ac9ad775796cbdadda151e9e0556",
+    "checkpoint_commit": "93e027608bed135af392f89e5a1086ca0f92cc4a",
+    "checkpoint_readback_verified": true,
+    "checkpoint_parent_verified": true,
+    "checks_repeated_after_resume": 0,
+    "scanner_files_changed": false
+  },
+  "action_closures": [
+    {
+      "id": "JOB-04",
+      "evidence": "Recovery of batch 088 from a remotely persisted in-progress checkpoint."
+    }
+  ]
 }

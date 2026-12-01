@@ -1,5 +1,5 @@
 {
-  "version": 145,
+  "version": 146,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -315,14 +315,8 @@
       "priority": "P1",
       "title": "Avoid overlaps",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-01-batch-087-coverage.json",
-      "progress": "Production GitHub workflow serializes its own executions and 30 observed runs did not overlap. The independent ChatGPT schedule can use fallback. Cross-platform exclusion or deduplication remains unverified."
-    },
-    {
-      "id": "JOB-04",
-      "priority": "P1",
-      "title": "Resume unfinished batches",
-      "status": "open"
+      "evidence_path": "runs/2026-12-01-batch-088-coverage.json",
+      "progress": "GitHub concurrency is workflow-scoped. ChatGPT fallback and the independent Render loop have no demonstrated shared lease; the Vercel call passes no shared round ID. Alert deduplication does not prevent duplicate scanning."
     },
     {
       "id": "KPI-02",
@@ -1524,11 +1518,19 @@
       "batch": "087",
       "evidence_path": "runs/2026-12-01-batch-087-coverage.json",
       "progress": "Verified actual ChatGPT automation enablement, paused optimization, GitHub production cron and 30 executions, and Render backup service type. Recorded irregular GitHub cadence and overlap limitations under JOB-02."
+    },
+    {
+      "id": "JOB-04",
+      "priority": "P1",
+      "title": "Resume unfinished batches",
+      "status": "completed",
+      "batch": "088",
+      "evidence_path": "runs/2026-12-01-batch-088-coverage.json",
+      "progress": "Validated manual restart from the published in-progress batch, with scope, parent and checkpoint content verified from Git before finalization."
     }
   ],
   "next_batch": [
-    "JOB-02",
-    "JOB-04"
+    "JOB-02"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -9500,7 +9502,7 @@
     },
     {
       "batch": "088",
-      "status": "in_progress",
+      "status": "completed",
       "scope": [
         "JOB-02",
         "JOB-04"
@@ -9514,7 +9516,44 @@
         "evidence_path": "runs/2026-12-01-batch-088-coverage.json",
         "stage": "audit_collected",
         "base_commit": "dae58a42a7d1ac9ad775796cbdadda151e9e0556"
+      },
+      "date": "2026-12-01",
+      "closed_action_ids": [
+        "JOB-04"
+      ],
+      "implemented_action_ids": [],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "not_applicable_archive_only",
+        "base_commit": "dae58a42a7d1ac9ad775796cbdadda151e9e0556",
+        "checkpoint_commit": "93e027608bed135af392f89e5a1086ca0f92cc4a",
+        "checkpoint_readback_verified": true,
+        "checkpoint_parent_verified": true,
+        "checks_repeated_after_resume": 0,
+        "scanner_files_changed": false
+      },
+      "backlog": {
+        "open": 59,
+        "completed_total": 107,
+        "completed_this_batch": 1,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-12-01-batch-088-coverage.json"
       }
+    },
+    {
+      "batch": "089",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "JOB-02"
+      ],
+      "planned": "Prototype and test a shared round identity and cross-platform fallback claim on the development branch.",
+      "acceptance": [
+        "Demonstrate duplicate prevention and safe retry in an offline scenario. Keep production overlap open until all applicable paths use a shared guard in production."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ],
   "execution_policy": {
@@ -9526,6 +9565,7 @@
     "checks": "Avoid duplicate code/connector/browser checks that answer the same question. Retry only material failures with a bounded targeted retry. Keep time-sensitive exact availability observations distinct from reused policy evidence.",
     "reporting": "Report actual denominators, closed or added actions, exceptions and a single next-batch button. Keep hourly optimization paused.",
     "version_sync": "Record completed batch and exact verification metadata in batch_history. Use implemented_action_ids for code changes; audit-only closures are separate. Archive pushes refresh the development report automatically. The existing hourly workflow reads only backlog data from development. Production releases require explicit authorization and a batch plus implementation_commit entry in runs/operational-release.json on main. Do not create additional schedules or count unapproved changes as operational.",
-    "closure_focus": "Prioritize work by preorder impact and likelihood of evidence-backed closure. Start each batch with explicit action IDs, completion criteria, and a feasible validation method. Fix and retest within the same batch where feasible, and independently validate related actions that can be closed with the same evidence. Record the exact blocker for each unfinished action and advance another in-scope, closable action when a dependency blocks progress. Never close an action on a simulation alone when its acceptance requires live evidence."
+    "closure_focus": "Prioritize work by preorder impact and likelihood of evidence-backed closure. Start each batch with explicit action IDs, completion criteria, and a feasible validation method. Fix and retest within the same batch where feasible, and independently validate related actions that can be closed with the same evidence. Record the exact blocker for each unfinished action and advance another in-scope, closable action when a dependency blocks progress. Never close an action on a simulation alone when its acceptance requires live evidence.",
+    "resume_checkpoint": "For an interrupted manual batch, read the current development branch and its in-progress backlog entry. Load the referenced checkpoint at its commit and check the batch ID, scope and base commit. Reuse completed evidence and run only pending checks before finalizing the same batch."
   }
 }
