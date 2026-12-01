@@ -10,6 +10,7 @@ import json
 import re
 import sqlite3
 import time
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, build_opener
 from uuid import uuid4
 
@@ -109,8 +110,17 @@ class SupabaseFallbackClaims:
                                    "Authorization": "Bearer " + self.service_key,
                                    "Content-Type": "application/json"},
                           method="POST")
-        with self.opener.open(request, timeout=8) as response:
-            result = json.loads(response.read(1024))
+        for attempt in range(2):
+            try:
+                with self.opener.open(request, timeout=8) as response:
+                    result = json.loads(response.read(1024))
+                break
+            except HTTPError as error:
+                if attempt or error.code not in {502, 503, 504}:
+                    raise
+            except (TimeoutError, ConnectionError, URLError):
+                if attempt:
+                    raise
         if type(result) is not bool:
             raise ValueError("Invalid fallback coordinator response")
         return result

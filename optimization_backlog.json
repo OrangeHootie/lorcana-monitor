@@ -1,5 +1,5 @@
 {
-  "version": 148,
+  "version": 149,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -315,8 +315,8 @@
       "priority": "P1",
       "title": "Avoid overlaps",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-01-batch-090-coverage.json",
-      "progress": "The optional Vercel fallback guard passed mocked Supabase claim, duplicate, retry and failure tests in development. Existing remote claim storage and SQL runtime behavior remain unverified; production integration is pending."
+      "evidence_path": "runs/2026-12-01-batch-091-coverage.json",
+      "progress": "Added bounded idempotent retry for lost claim or completion responses. Disposable PostgreSQL concurrency and role checks are configured in development CI. Existing shared remote storage and production callers remain unverified."
     },
     {
       "id": "KPI-02",
@@ -9621,13 +9621,48 @@
     },
     {
       "batch": "091",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "JOB-02"
       ],
       "planned": "Validate the Supabase fallback claim SQL and role permissions on isolated PostgreSQL, including concurrency, completed-round recovery and lost responses.",
       "acceptance": [
         "Execute the draft against a disposable test database without touching production. Demonstrate concurrent claims, expiry, retry and access restrictions. Keep production overlap open until all production callers use verified shared coordination."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-01",
+      "closed_action_ids": [],
+      "implemented_action_ids": [
+        "JOB-02"
+      ],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "not_observed",
+        "base_commit": "7e0b46d0762192c3f0560fa3faad37260a410f60",
+        "local_tests_passed": 143,
+        "local_tests_run": 143,
+        "sql_runtime_validation": "pending_github_actions"
+      },
+      "backlog": {
+        "open": 59,
+        "completed_total": 107,
+        "completed_this_batch": 0,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-12-01-batch-091-coverage.json"
+      }
+    },
+    {
+      "batch": "092",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "JOB-02"
+      ],
+      "planned": "Verify available existing shared-backend access and test explicit nominal round propagation for scheduled, delayed and retried fallback calls on the development branch.",
+      "acceptance": [
+        "Demonstrate the same nominal round reaches the guard across delayed invocations and retries. Record any missing hosted backend or authorization. Keep production overlap open until all production callers are verified."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }

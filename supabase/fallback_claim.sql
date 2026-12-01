@@ -22,8 +22,14 @@ as $$
           and p_round = date_trunc('hour', p_round, 'UTC')
         on conflict (round_id) do update
             set token = excluded.token,
-                expires_at = clock_timestamp() + make_interval(secs => p_lease_seconds)
-            where not current_claim.completed and current_claim.expires_at <= clock_timestamp()
+                expires_at = case
+                    when current_claim.token = excluded.token
+                        and current_claim.expires_at > clock_timestamp()
+                    then current_claim.expires_at
+                    else clock_timestamp() + make_interval(secs => p_lease_seconds)
+                end
+            where not current_claim.completed
+                and (current_claim.token = excluded.token or current_claim.expires_at <= clock_timestamp())
         returning 1
     )
     select exists (select 1 from owned);
@@ -37,8 +43,8 @@ as $$
     with owned as (
         update public.preorder_fallback_claim
         set completed = true
-        where round_id = p_round and token = p_token and not completed
-          and expires_at > clock_timestamp()
+        where round_id = p_round and token = p_token
+          and (completed or expires_at > clock_timestamp())
         returning 1
     )
     select exists (select 1 from owned);

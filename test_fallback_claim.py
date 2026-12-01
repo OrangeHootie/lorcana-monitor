@@ -167,3 +167,21 @@ class SupabaseClaimAdapterTests(unittest.TestCase):
         self.assertEqual(json.loads(first.data),
                          {"p_round": round_id, "p_token": token, "p_lease_seconds": 90})
         self.assertEqual(json.loads(second.data), {"p_round": round_id, "p_token": token})
+
+    def test_rpc_retries_lost_response_with_same_token(self):
+        from unittest.mock import MagicMock
+        from urllib.error import URLError
+        from fallback_claim import SupabaseFallbackClaims
+
+        opener = MagicMock()
+        response = opener.open.return_value.__enter__.return_value
+        response.read.side_effect = [TimeoutError(), b"true", URLError("reset"), b"true"]
+        claims = SupabaseFallbackClaims("https://claims.supabase.co", "test-key", opener)
+        round_id = "2026-12-01T07:00:00+00:00"
+
+        token = claims.claim(round_id, 90)
+        self.assertTrue(claims.complete(round_id, token))
+        requests = [entry.args[0] for entry in opener.open.call_args_list]
+        self.assertEqual(len(requests), 4)
+        self.assertEqual(requests[0].data, requests[1].data)
+        self.assertEqual(requests[2].data, requests[3].data)

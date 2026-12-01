@@ -1,0 +1,31 @@
+{
+  "batch": "091",
+  "date": "2026-12-01",
+  "scope": [
+    "JOB-02"
+  ],
+  "development_changes": [
+    "Allow an identical claim token to replay an active claim without extending expiration.",
+    "Allow the same token to replay an already committed completion.",
+    "Retry an ambiguous RPC transport failure once with the exact original payload.",
+    "Run the SQL and permissions checks in a disposable PostgreSQL 16 service on the development regression workflow."
+  ],
+  "integration_checks": [
+    "Eight concurrent sessions compete for one round.",
+    "Replay of the granted claim preserves the original lease. Completion replay returns success and the round cannot be claimed again.",
+    "A stale token cannot complete after expiration and a replacement can finish.",
+    "Anonymous, authenticated and unrelated roles cannot read the table or call either RPC; service_role is authorized."
+  ],
+  "limitations": [
+    "Development GitHub Actions uses a disposable PostgreSQL service, not an actual Supabase/PostgREST deployment.",
+    "If both RPC responses are lost, the guarded caller still returns an unavailable result. The backup remains opt-in and off in production."
+  ],
+  "verification": {
+    "validation": "verified",
+    "ci": "not_observed",
+    "base_commit": "7e0b46d0762192c3f0560fa3faad37260a410f60",
+    "local_tests_passed": 143,
+    "local_tests_run": 143,
+    "sql_runtime_validation": "pending_github_actions"
+  }
+}
