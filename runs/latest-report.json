@@ -6253,8 +6253,8 @@
   "bereikdekking": 0.6792,
   "version_sync": {
     "schema_version": 1,
-    "latest_completed_batch": "074",
-    "latest_validated_batch": "074",
+    "latest_completed_batch": "075",
+    "latest_validated_batch": "075",
     "latest_released_batch": null,
     "scanner_commit": "85a278f1b87519cd9c0a02e98890c8bdd795b6aa",
     "database_sha256": "4fb078325ced004414374c468c25bb5da8a54bead5a9a850ff9d937b0df05853",
@@ -6278,6 +6278,7 @@
       "DB-09",
       "DB-BAZAAR-OF-MAGIC",
       "DB-BE-SET13-STORE-LINKS",
+      "DB-BE-SET14-STORE-LINKS",
       "DB-DE-NRW-SET13-STORE-LINKS",
       "DISC-02",
       "DISC-03",
