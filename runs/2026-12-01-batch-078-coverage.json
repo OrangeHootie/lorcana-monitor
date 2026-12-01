@@ -440,7 +440,7 @@
   },
   "verification": {
     "validation": "verified",
-    "ci": "not_observed",
+    "ci": "success",
     "base_commit": "10a41ed927b690fdbfb160730d34bd565ec10200",
     "local_tests_passed": 131,
     "local_tests_run": 131,
@@ -450,7 +450,12 @@
     "standalone_announced_weights": {
       "5": 10
     },
-    "database_sha256": "1230d83653d03c5c4fbb1b4b59fb3a72297417aaffb5dc1325c9e4bc7a9f4d4e"
+    "database_sha256": "1230d83653d03c5c4fbb1b4b59fb3a72297417aaffb5dc1325c9e4bc7a9f4d4e",
+    "code_commit": "7abcf09a1b5fd4c269e59a04cf69e0d96b1e8d86",
+    "github_run_id": 46594078912,
+    "data_commit": "1f836b779a084aabda227afea92f64e9e72e144d",
+    "initial_ci_run_id": 46593961229,
+    "initial_ci_failure": "Recovered snapshot check hard-coded 221 stores. Follow-up CI compares scanner store IDs before and after recovery."
   },
   "previous_validation_note": "Batch 077 comparator test failures were due to the incomplete local checkout missing public_signals.py. Batch 077 baseline passed all 131 tests once all dependencies and fixtures were present."
 }
