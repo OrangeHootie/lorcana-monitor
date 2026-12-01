@@ -1,5 +1,5 @@
 {
-  "version": 149,
+  "version": 150,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -315,8 +315,8 @@
       "priority": "P1",
       "title": "Avoid overlaps",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-01-batch-091-coverage.json",
-      "progress": "Idempotent claim and completion retries passed concurrent and role-based tests on PostgreSQL 16.16 in development CI. Existing shared remote storage, nominal-round propagation and production callers still need verification."
+      "evidence_path": "runs/2026-12-01-batch-092-coverage.json",
+      "progress": "Delayed and retried fallback calls preserve the explicit nominal UTC round in development tests. Shared hosted coordinator access and production caller integration remain unverified."
     },
     {
       "id": "KPI-02",
@@ -1530,7 +1530,7 @@
     }
   ],
   "next_batch": [
-    "JOB-02"
+    "DB-BE-SET14-STORE-LINKS"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -9660,13 +9660,45 @@
     },
     {
       "batch": "092",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "JOB-02"
       ],
       "planned": "Verify available existing shared-backend access and test explicit nominal round propagation for scheduled, delayed and retried fallback calls on the development branch.",
       "acceptance": [
         "Demonstrate the same nominal round reaches the guard across delayed invocations and retries. Record any missing hosted backend or authorization. Keep production overlap open until all production callers are verified."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-01",
+      "closed_action_ids": [],
+      "implemented_action_ids": [],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "not_observed",
+        "base_commit": "3d1c718b95fb637862b6446c3379f2fb4800e31a",
+        "local_tests_passed": 145,
+        "local_tests_run": 145
+      },
+      "backlog": {
+        "open": 59,
+        "completed_total": 107,
+        "completed_this_batch": 0,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-12-01-batch-092-coverage.json"
+      }
+    },
+    {
+      "batch": "093",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DB-BE-SET14-STORE-LINKS"
+      ],
+      "planned": "Verify the set for Code Geek Tournai event 1232264 using organizer and Play Hub evidence and close the venue action if confirmed.",
+      "acceptance": [
+        "Require explicit evidence for the set identity tied to the same event. Keep the action open if the evidence only confirms the event format."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }

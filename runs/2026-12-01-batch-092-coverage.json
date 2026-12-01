@@ -1,0 +1,26 @@
+{
+  "batch": "092",
+  "scope": [
+    "JOB-02"
+  ],
+  "date": "2026-12-01",
+  "verification": {
+    "validation": "verified",
+    "ci": "not_observed",
+    "base_commit": "3d1c718b95fb637862b6446c3379f2fb4800e31a",
+    "local_tests_passed": 145,
+    "local_tests_run": 145
+  },
+  "round_tests": [
+    "A scheduled 08:17 CET attempt executed at 09:13 CET still claims 07:00 UTC.",
+    "A retry carries the matching 07:25:20 UTC schedule and reuses the 07:00 UTC round after expiry.",
+    "An explicitly scheduled next hour starts a distinct claim.",
+    "Missing, naive or malformed scheduling input blocks guarded calls."
+  ],
+  "backend_review": {
+    "render_key_value_instances": 0,
+    "vercel_marketplace_integrations": 0,
+    "supabase": "No Supabase connector or environment configuration available to validate an existing hosted instance."
+  },
+  "limitation": "Development tests mock the shared backend. Production callers still need to supply a trusted nominal schedule, and shared storage access has not been demonstrated."
+}

@@ -115,6 +115,39 @@ class RemoteFallbackTests(unittest.TestCase):
         self.assertEqual(first["status"], "ok")
         self.request.assert_called_once()
 
+    def test_delayed_attempt_and_retry_keep_original_round(self):
+        import os
+
+        self.request.side_effect = [{"status": "error"}, {"status": "ok", "data": {}}]
+        scheduled = datetime.fromisoformat(self.env["FALLBACK_SCHEDULED_FOR"])
+        self.now = scheduled.timestamp() + 56 * 60  # execution fell in the next UTC hour
+        first = self.fallback.check()
+        self.now += 90
+        os.environ["FALLBACK_SCHEDULED_FOR"] = "2026-12-01T07:25:20Z"
+        retry = self.fallback.check()
+
+        self.assertEqual(first["status"], "error")
+        self.assertEqual(retry["status"], "ok")
+        self.assertEqual(first["round_id"], "2026-12-01T07:00:00+00:00")
+        self.assertEqual(retry["round_id"], first["round_id"])
+
+        os.environ["FALLBACK_SCHEDULED_FOR"] = "2026-12-01T08:17:00Z"
+        self.request.side_effect = None
+        self.assertEqual(self.fallback.check()["round_id"], "2026-12-01T08:00:00+00:00")
+
+    def test_missing_or_unqualified_schedule_stops_guarded_work(self):
+        import os
+
+        for value in (None, "2026-12-01T08:17:00", "invalid"):
+            with self.subTest(value=value):
+                if value is None:
+                    os.environ.pop("FALLBACK_SCHEDULED_FOR", None)
+                else:
+                    os.environ["FALLBACK_SCHEDULED_FOR"] = value
+                self.assertEqual(self.fallback.check()["status"], "fallback_guard_unavailable")
+        self.backend.assert_not_called()
+        self.request.assert_not_called()
+
     def test_failure_retains_claim_until_retry_is_safe(self):
         self.request.side_effect = [{"status": "error"}, {"status": "ok", "data": {}}]
         self.assertEqual(self.fallback.check()["status"], "error")
