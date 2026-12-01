@@ -1,5 +1,5 @@
 {
-  "version": 137,
+  "version": 138,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -31,8 +31,8 @@
       "priority": "P0",
       "title": "Set 14 DE",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-01-batch-080-coverage.json",
-      "progress": "24 known German Set 14 announcements linked. All five batch 079 leads officially verified. Two new directory leads and two schedule discrepancies remain open; national completeness unverified."
+      "evidence_path": "runs/2026-12-01-batch-081-coverage.json",
+      "progress": "26 known German Set 14 announcements linked. Cards&Arts and Next Turn confirmed. Zum Waschbaeren calendar date cross-checked. Card-Knights actual start and national completeness remain open."
     },
     {
       "id": "OP-07",
@@ -9217,13 +9217,49 @@
     },
     {
       "batch": "081",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "OP-06"
       ],
       "planned": "Check Cards&Arts and Next Turn Cards&Games in Play Hub and reconcile the Card-Knights start-time and Zum Waschbaeren weekday discrepancies.",
       "acceptance": [
         "Link only verified organizers and venues. Preserve both source values if a schedule discrepancy remains. Validate any scanner changes."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-01",
+      "closed_action_ids": [],
+      "implemented_action_ids": [],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "not_observed",
+        "base_commit": "3b280816cfa46b3fd9e4170c6e470abbc3f61550",
+        "local_tests_passed": 131,
+        "local_tests_run": 131,
+        "scanner_stores": 266,
+        "p0_stores": 59,
+        "unresolved_match_records": 0,
+        "database_sha256": "cf842eb457b0471bcbe03ca81e6f291b756da3080c2dbc956154227ade337c1f"
+      },
+      "backlog": {
+        "open": 62,
+        "completed_total": 104,
+        "completed_this_batch": 0,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-12-01-batch-081-coverage.json"
+      }
+    },
+    {
+      "batch": "082",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "OP-06"
+      ],
+      "planned": "Extend the bounded German Set 14 search to Berlin, Hamburg, Schleswig-Holstein, Saxony and Thuringia and check for a corrected Card-Knights start time.",
+      "acceptance": [
+        "Record coverage by state, deduplicate official event IDs and link only verified organizers and venues. Keep the start-time conflict open unless a source explicitly resolves it."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
