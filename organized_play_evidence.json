@@ -4142,6 +4142,32 @@
       "source_scope": "official_event_detail",
       "identity_evidence_url": "https://comic-attack.de/impressum/",
       "store_url": "https://tcg.ravensburgerplay.com/stores/f386dd10-de2c-4e33-b997-4a9e25ec5235"
+    },
+    {
+      "country": "DE",
+      "name": "Keepseven",
+      "event_date": "2027-01-16",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/1219942",
+      "allocation": "unknown",
+      "shipping_nl": "unknown",
+      "priority": "P0_candidate",
+      "official_event_verified": true,
+      "event_verification_status": "official_event_verified",
+      "event_id": "1219942",
+      "event_held_status": "unknown",
+      "held_result_verified": false,
+      "announcement_status": "announced",
+      "audit_date": "2026-12-01",
+      "database_id": 7,
+      "official_name": "KEEPSEVEN LGS",
+      "official_event_title": "Saturday Morning Hyperia City Set Championship",
+      "official_event_address": "Königstraße 34, 23552 Lübeck",
+      "product_set": "Hyperia City",
+      "set_number": 14,
+      "event_starts_local": "2027-01-16T11:00:00+01:00",
+      "source_scope": "official_store_calendar",
+      "identity_evidence_url": "https://keepseven.de/events/tickets/freies-tauschen-spielen-7-2026-12-19/",
+      "store_url": "https://tcg.ravensburgerplay.com/stores/8a7868ef-7430-493b-8f57-aa7d6e53c016"
     }
   ]
 }

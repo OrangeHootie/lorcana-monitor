@@ -1,5 +1,5 @@
 {
-  "version": 139,
+  "version": 140,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -31,8 +31,8 @@
       "priority": "P0",
       "title": "Set 14 DE",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-01-batch-082-coverage.json",
-      "progress": "29 known German Set 14 announcements linked. Three added across Hamburg, Saxony and Thuringia. Figuya Berlin and Keepseven Lübeck require official Play Hub IDs. Card-Knights timing and national completeness remain open."
+      "evidence_path": "runs/2026-12-01-batch-083-coverage.json",
+      "progress": "30 known German Set 14 announcements linked. Keepseven linked to existing ID 7. Figuya Bikini Berlin announced by organizer; its Play Hub event ID is unverified. Card-Knights timing and national completeness remain open."
     },
     {
       "id": "OP-07",
@@ -9293,13 +9293,49 @@
     },
     {
       "batch": "083",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "OP-06"
       ],
       "planned": "Reconcile Figuya Bikini Berlin and Keepseven Lübeck organizer announcements with official Play Hub store calendars.",
       "acceptance": [
         "Confirm official event IDs and venues. Preserve candidate evidence if a listing cannot be verified. Validate any scanner changes."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-01",
+      "closed_action_ids": [],
+      "implemented_action_ids": [],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "not_observed",
+        "base_commit": "af623f52d059c1a513cef2f746f1f8d8bf33c954",
+        "local_tests_passed": 131,
+        "local_tests_run": 131,
+        "scanner_stores": 269,
+        "p0_stores": 59,
+        "unresolved_match_records": 0,
+        "database_sha256": "f0fe61f43d8bba831a7d0fb9767109eec399b08d9b3f8244b53d462c519de5ef"
+      },
+      "backlog": {
+        "open": 62,
+        "completed_total": 104,
+        "completed_this_batch": 0,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-12-01-batch-083-coverage.json"
+      }
+    },
+    {
+      "batch": "084",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "OP-06"
+      ],
+      "planned": "Check alternate official Berlin venue listings for Figuya Bikini Berlin and scan the regional Set 14 coverage gaps in Mecklenburg-Vorpommern, Saarland and Rheinland-Pfalz.",
+      "acceptance": [
+        "Confirm official event IDs and venues. Preserve unsupported leads and document sources and regions checked. Validate any scanner changes."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
