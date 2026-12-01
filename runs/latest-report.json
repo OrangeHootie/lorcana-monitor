@@ -6260,10 +6260,10 @@
     "database_sha256": "4fb078325ced004414374c468c25bb5da8a54bead5a9a850ff9d937b0df05853",
     "configuration_version": "9892c3701cb19edd9871a662b96983e9d45715afa6a78bb75224b270f8ec7dd9",
     "ci": {
-      "latest_batch_status": "not_observed",
-      "last_successful_batch": "087",
-      "last_successful_run_id": 46600369343,
-      "last_successful_commit": "9c3ef820ba722f3a78dc1d58bfc98153d7d6b577"
+      "latest_batch_status": "success",
+      "last_successful_batch": "089",
+      "last_successful_run_id": 46602133430,
+      "last_successful_commit": "f127272580da92a8bf5ab9a4b3fed7796bac702a"
     },
     "operational_optimizations": [],
     "not_operational_optimizations": [
@@ -6284,6 +6284,7 @@
       "DISC-03",
       "DISC-07",
       "DISC-09",
+      "JOB-02",
       "MSG-01",
       "MSG-02",
       "MSG-04",
