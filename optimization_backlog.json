@@ -1,5 +1,5 @@
 {
-  "version": 131,
+  "version": 132,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -25,14 +25,6 @@
       "status": "open",
       "evidence_path": "runs/2026-11-30-batch-071-coverage.json",
       "progress": "All 18 known German Set 13 Championships are now linked to store IDs. National completeness remains unverified. Heldenwelt held status still unknown."
-    },
-    {
-      "id": "OP-05",
-      "priority": "P0",
-      "title": "Set 14 BE",
-      "status": "open",
-      "evidence_path": "runs/2026-11-30-batch-074-coverage.json",
-      "progress": "50 confirmed Belgian Hyperia City announcements, including 24 found via Wallonia/Brussels filters. Linked 39 to current stores. Eleven venue links and one event set identity remain unresolved."
     },
     {
       "id": "OP-06",
@@ -448,8 +440,9 @@
       "id": "DB-BE-SET14-STORE-LINKS",
       "title": "Resolve Belgian Set 14 venue identity and Code Geek set confirmation",
       "priority": "P0",
-      "status": "open",
-      "evidence_path": "runs/2026-11-30-batch-074-coverage.json"
+      "status": "in_progress",
+      "evidence_path": "runs/2026-11-30-batch-075-coverage.json",
+      "progress": "All eleven confirmed venue links resolved. Only the set identity for Code Geek event 1232264 remains unverified."
     }
   ],
   "completed": [
@@ -1512,10 +1505,19 @@
       "evidence_path": "runs/2026-11-30-batch-073-coverage.json",
       "progress": "All 38 Dutch Set 14 announcements from the November 30 directory snapshot verified in official Play Hub and linked to store IDs. Future discoveries and changes remain under OP-21.",
       "batch": "073"
+    },
+    {
+      "id": "OP-05",
+      "priority": "P0",
+      "title": "Set 14 BE",
+      "status": "completed",
+      "evidence_path": "runs/2026-11-30-batch-075-coverage.json",
+      "progress": "All 50 confirmed announcements in the audited Belgian snapshot linked. The generically titled Code Geek candidate was documented separately pending set evidence.",
+      "batch": "075"
     }
   ],
   "next_batch": [
-    "DB-BE-SET14-STORE-LINKS"
+    "OP-06"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -8973,13 +8975,54 @@
     },
     {
       "batch": "075",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "DB-BE-SET14-STORE-LINKS"
       ],
       "planned": "Verify remaining Belgian Set 14 venue mappings and determine whether the Code Geek listing belongs to Hyperia City.",
       "acceptance": [
         "Use official shop pages and Play Hub identifiers; distinguish branches within shared merchants. Link supported records, capture unresolved evidence and run data regression tests."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-01",
+      "closed_action_ids": [
+        "OP-05"
+      ],
+      "implemented_action_ids": [
+        "DB-BE-SET14-STORE-LINKS"
+      ],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "not_observed",
+        "code_commit": "7f7cdb1fce0b84b100ef815b4245999653e8c422",
+        "local_tests_passed": 112,
+        "scanner_stores": 246,
+        "p0_stores": 59,
+        "unresolved_match_records": 0,
+        "standalone_announced_weights": {
+          "5": 50
+        }
+      },
+      "backlog": {
+        "open": 62,
+        "completed_total": 104,
+        "completed_this_batch": 1,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-11-30-batch-075-coverage.json"
+      }
+    },
+    {
+      "batch": "076",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "OP-06"
+      ],
+      "planned": "Verify German Set 14 Hyperia City announcements and link official Play Hub event IDs to known stores.",
+      "acceptance": [
+        "Check German and English event titles, deduplicate official event IDs and validate any scanner evidence changes. Record unverified coverage separately."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
