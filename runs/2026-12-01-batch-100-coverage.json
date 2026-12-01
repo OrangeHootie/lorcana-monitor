@@ -1,0 +1,74 @@
+{
+  "batch": "100",
+  "date": "2026-12-01",
+  "scope": [
+    "INF-05"
+  ],
+  "verification": {
+    "validation": "verified",
+    "ci": "not_applicable_archive_only",
+    "base_commit": "f49f479aacc907b3d0395eac2400d8ba40bac957",
+    "production_run_verified": 46646405918,
+    "production_job_verified": 142638716777
+  },
+  "discovery": {
+    "path": "vercel-discovery/api/discover.js",
+    "source_count": 13,
+    "sources": [
+      "https://www.tcgsniper.nl/product/357543-disney-lorcana-into-the-inkdark-collector-booster-display",
+      "https://restockhero.eu/en/price-comparison/disney-lorcana/into-the-inkdark-collector-booster-box-922981",
+      "https://cardcosmos.de/en-eu/collections/disney-lorcana-set-15-into-the-inklands",
+      "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+      "https://card-pulse.org/en/blog/into-the-inkdark-preorder-prices-collector-booster/",
+      "https://restockhero.eu/preisvergleich/disney-lorcana/into-the-inkdark-collector-display-922981",
+      "https://keepseven.de/product-category/pre-order/",
+      "https://cardcosmos.nl/collections/disney-lorcana-set-15-in-de-donkere-inkt",
+      "https://lorcanaplayer.com/product/into-the-inkdark-collector-booster-box/",
+      "https://mtcg.app/en/blog/into-the-inkdark-illustrious-cards",
+      "https://cardcosmos.nl/products/disney-lorcana-into-the-inklands-collector-booster-box-engels",
+      "https://keepseven.de/product-category/expansions-disney-lorcana/in-die-dunkeltinte-into-the-inkdark/",
+      "https://business.cardsandtoys.de/Ravensburger__Display"
+    ]
+  },
+  "recorded_fallback": {
+    "path": "runs/latest-vercel.json",
+    "checked_at": "2026-12-01T12:30:32.554Z",
+    "source": "vercel",
+    "results": [
+      {
+        "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+        "http": 200,
+        "status": "nader_verifieren"
+      },
+      {
+        "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+        "http": 200,
+        "status": "nader_verifieren"
+      }
+    ],
+    "matching": [
+      "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/"
+    ],
+    "missing": [
+      "https://www.tcgsniper.nl/product/357543-disney-lorcana-into-the-inkdark-collector-booster-display",
+      "https://restockhero.eu/en/price-comparison/disney-lorcana/into-the-inkdark-collector-booster-box-922981",
+      "https://cardcosmos.de/en-eu/collections/disney-lorcana-set-15-into-the-inklands",
+      "https://card-pulse.org/en/blog/into-the-inkdark-preorder-prices-collector-booster/",
+      "https://restockhero.eu/preisvergleich/disney-lorcana/into-the-inkdark-collector-display-922981",
+      "https://keepseven.de/product-category/pre-order/",
+      "https://cardcosmos.nl/collections/disney-lorcana-set-15-in-de-donkere-inkt",
+      "https://lorcanaplayer.com/product/into-the-inkdark-collector-booster-box/",
+      "https://mtcg.app/en/blog/into-the-inkdark-illustrious-cards",
+      "https://cardcosmos.nl/products/disney-lorcana-into-the-inklands-collector-booster-box-engels",
+      "https://keepseven.de/product-category/expansions-disney-lorcana/in-die-dunkeltinte-into-the-inkdark/",
+      "https://business.cardsandtoys.de/Ravensburger__Display"
+    ],
+    "extra": [
+      "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/"
+    ],
+    "job_log": [
+      "2026-12-01T12:30:32.6079470Z Vercel fallback: ok HTTP  results 2"
+    ]
+  },
+  "finding": "The standalone discovery handler returns source vercel-discovery. The production client calls /api/check and expects source vercel. Recorded coverage overlaps one of the 13 configured discovery URLs; successful fallback transport does not validate all configured sources."
+}
