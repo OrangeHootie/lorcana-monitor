@@ -1,5 +1,5 @@
 {
-  "version": 135,
+  "version": 136,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -31,8 +31,8 @@
       "priority": "P0",
       "title": "Set 14 DE",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-01-batch-078-coverage.json",
-      "progress": "All 15 verified German Set 14 announcements linked. Ten new verification-queue stores added. National completeness and held results are still open."
+      "evidence_path": "runs/2026-12-01-batch-079-coverage.json",
+      "progress": "19 known German Set 14 announcements linked. Four new venue IDs. Five additional leads await first-party Play Hub confirmation. National completeness remains open."
     },
     {
       "id": "OP-07",
@@ -9141,13 +9141,49 @@
     },
     {
       "batch": "079",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "OP-06"
       ],
       "planned": "Check for additional German Set 14 Hyperia City announcements beyond the 15 linked events, with bounded Play Hub and directory coverage.",
       "acceptance": [
         "Deduplicate official event IDs and link only verified organizers and venues. Record which regions and sources were checked."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-01",
+      "closed_action_ids": [],
+      "implemented_action_ids": [],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "not_observed",
+        "base_commit": "cb508bc3067a3001c1cb200cbe12c9872b3e36bf",
+        "local_tests_passed": 131,
+        "local_tests_run": 131,
+        "scanner_stores": 260,
+        "p0_stores": 59,
+        "unresolved_match_records": 0,
+        "database_sha256": "fd5d035ee3a4793aabef7f3ac9e7169079383adba255f9b8a3134f6375a8f8b6"
+      },
+      "backlog": {
+        "open": 62,
+        "completed_total": 104,
+        "completed_this_batch": 0,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-12-01-batch-079-coverage.json"
+      }
+    },
+    {
+      "batch": "080",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "OP-06"
+      ],
+      "planned": "Reconcile five unresolved German Hyperia City announcement leads with their official Play Hub calendars.",
+      "acceptance": [
+        "Confirm event title, date, organizer and venue before linking. Record unresolved leads and validate updated scanner data."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
