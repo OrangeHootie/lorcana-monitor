@@ -1,5 +1,5 @@
 {
-  "version": 141,
+  "version": 142,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -31,8 +31,8 @@
       "priority": "P0",
       "title": "Set 14 DE",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-01-batch-084-coverage.json",
-      "progress": "38 known German Set 14 announcements linked. Eight added across Mecklenburg-Vorpommern, Saarland and Rheinland-Pfalz. Figuya, two start-time reviews and national completeness remain open."
+      "evidence_path": "runs/2026-12-01-batch-085-coverage.json",
+      "progress": "43 known German Set 14 announcements linked. Five added in Nordrhein-Westfalen; Bremen directory did not add events. Figuya, four start-time reviews and national completeness remain open."
     },
     {
       "id": "OP-07",
@@ -9369,11 +9369,47 @@
     },
     {
       "batch": "085",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "OP-06"
       ],
       "planned": "Reconcile the Fantastische Welten and Card-Knights start times and check announcement coverage in Bremen and remaining North Rhine-Westphalia venues, starting with Zauberland-Spiele.",
+      "acceptance": [
+        "Confirm exact Play Hub IDs and venues. Preserve discrepant scheduling evidence and validate any scanner changes."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-01",
+      "closed_action_ids": [],
+      "implemented_action_ids": [],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "not_observed",
+        "base_commit": "6b23768246504820f9b2f3ab263fabbc0fd2104e",
+        "local_tests_passed": 131,
+        "local_tests_run": 131,
+        "scanner_stores": 278,
+        "p0_stores": 59,
+        "unresolved_match_records": 0,
+        "database_sha256": "5de9c51ae62b9be303d6f7fdcf178e1a3ea449d504a9e9c123aeab9fb247644f"
+      },
+      "backlog": {
+        "open": 62,
+        "completed_total": 104,
+        "completed_this_batch": 0,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-12-01-batch-085-coverage.json"
+      }
+    },
+    {
+      "batch": "086",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "OP-06"
+      ],
+      "planned": "Check organizer sources for the Kings Shop TCG and Heroes INN start times, then expand bounded German Set 14 coverage in Lower Saxony and Bavaria.",
       "acceptance": [
         "Confirm exact Play Hub IDs and venues. Preserve discrepant scheduling evidence and validate any scanner changes."
       ],
