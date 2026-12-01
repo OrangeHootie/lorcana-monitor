@@ -1,0 +1,67 @@
+{
+  "batch": "112",
+  "date": "2026-12-01",
+  "base_commit": "c16b105cf1b05c10aa5bb836118a23c3fe78fdf8",
+  "scope": [
+    "DB-07"
+  ],
+  "database": {
+    "total": 283,
+    "p0": 59,
+    "missing_domains": 24,
+    "candidates_checked": 4,
+    "verified_webshops": 0,
+    "changed_rows": 0,
+    "blob_sha": "b40f4ccc904fb3294da533f2f4631e4084e7da1e"
+  },
+  "findings": [
+    {
+      "id": 258,
+      "store": "Heldenwelt",
+      "city": "Magdeburg",
+      "address": "Sternstraße 28, 39104 Magdeburg",
+      "sources": [
+        "https://tcg.ravensburgerplay.com/stores/70bcbea1-1e61-4501-970e-ce099251e276",
+        "https://unityleague.gg/organizer/308"
+      ],
+      "result": "Organizer profile publishes Facebook and WhatsApp. No merchant webshop verified."
+    },
+    {
+      "id": 281,
+      "store": "Spieleburg Kassel",
+      "city": "Kassel",
+      "address": "Wilhelmsstraße 5, 34117 Kassel",
+      "sources": [
+        "https://tcg.ravensburgerplay.com/stores/a95f2921-6d73-49d5-ae7a-424fdb62d95d",
+        "https://hoher-spielwert.de/spieleburg/",
+        "https://www.seetroll.de/",
+        "https://spieleburg.gmbh/"
+      ],
+      "result": "The directory website leads to Seetroll, whose site lists Friedrichshafen and Konstanz. The separate campaign shop was inaccessible. The spieleburg.gmbh email domain could not be verified as a webshop."
+    },
+    {
+      "id": 284,
+      "store": "TCGATZENJENS LOCAL STORE",
+      "city": "Halle (Saale)",
+      "address": "Sonneberger Straße 20, 06116 Halle (Saale)",
+      "sources": [
+        "https://tcg.ravensburgerplay.com/stores/2e1f6596-b2bf-4c6b-8ae7-bbc7771f3a38",
+        "https://linktr.ee/tcgatzenjens"
+      ],
+      "result": "Merchant profile links Cardmarket and contact/social channels. No independent merchant webshop verified."
+    },
+    {
+      "id": 294,
+      "store": "Next Turn Cards&Games",
+      "city": "Göppingen",
+      "address": "Bleichstraße 5, 73033 Göppingen",
+      "sources": [
+        "https://tcg.ravensburgerplay.com/stores/d9b90d9a-651c-46e9-913b-dcbf9285d840",
+        "https://nextturn.de/",
+        "https://boosterbude.info/"
+      ],
+      "result": "Play Network links Instagram. The email domain was inaccessible as a website. Cards2Go is listed at Bleichstraße 25, whereas Next Turn is at Bleichstraße 5. No merchant webshop verified."
+    }
+  ],
+  "result": "DB-07 remains in progress."
+}
