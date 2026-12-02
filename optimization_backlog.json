@@ -1,5 +1,5 @@
 {
-  "version": 184,
+  "version": 185,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -187,8 +187,8 @@
       "priority": "P0",
       "title": "Alternative routes",
       "status": "in_progress",
-      "progress": "Five verification URLs reached manually; TCG GEEK has conflicting availability vs old report. Production verification remains pending.",
-      "evidence_path": "runs/2026-12-02-batch-134-gap-audit.json"
+      "progress": "TCG GEEK currently displays sold out alongside a catalog placeholder and stock alert. Classification fixture planned.",
+      "evidence_path": "runs/2026-12-02-batch-135-dispatch-release-audit.json"
     },
     {
       "id": "SCAN-01",
@@ -243,8 +243,8 @@
       "priority": "P1",
       "title": "Render recovery",
       "status": "in_progress",
-      "progress": "Last pre-release report accepted four Render results and added zero known statuses; await two production rounds.",
-      "evidence_path": "runs/2026-12-02-batch-134-gap-audit.json"
+      "progress": "Awaiting first combined production report using released code; hosted deployment already confirmed.",
+      "evidence_path": "runs/2026-12-02-batch-135-dispatch-release-audit.json"
     },
     {
       "id": "ST-05",
@@ -307,8 +307,8 @@
       "priority": "P1",
       "title": "Avoid overlaps",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-02-batch-134-gap-audit.json",
-      "progress": "Post-release publication absent; diagnose dispatch and supported recovery."
+      "evidence_path": "runs/2026-12-02-batch-135-dispatch-release-audit.json",
+      "progress": "GitHub dispatch configured, no production run following the release observed. Standard public runner compute is free; manual access remains missing."
     },
     {
       "id": "KPI-02",
@@ -399,8 +399,8 @@
       "status": "in_progress",
       "permanent": true,
       "title": "Synchronize batch versions with the hourly preorder report",
-      "progress": "37 IDs pending in development manifest; release ledger returned 404. Reconcile against operational proof.",
-      "evidence_path": "runs/2026-12-02-batch-134-gap-audit.json"
+      "progress": "37 pending IDs documented. Main release ledger missing, and production report writer still lacks version_sync. Exact release mapping drafted.",
+      "evidence_path": "runs/2026-12-02-batch-135-dispatch-release-audit.json"
     },
     {
       "id": "DB-BE-SET14-STORE-LINKS",
@@ -10971,7 +10971,7 @@
     },
     {
       "batch": "135",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "JOB-02",
         "VERSION-01",
@@ -10979,6 +10979,25 @@
         "DB-03"
       ],
       "planned": "Diagnose missed GitHub schedule and approved zero-cost manual dispatch options. Reconcile production release evidence and the 37 development manifest IDs. Validate the first newer report when available and record TCG GEEK status mismatch.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-02",
+      "coverage": {
+        "evidence_path": "runs/2026-12-02-batch-135-dispatch-release-audit.json"
+      },
+      "verification": {
+        "validation": "verified dispatch and release audit"
+      },
+      "closed_action_ids": []
+    },
+    {
+      "batch": "136",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DB-03",
+        "QA-07",
+        "JOB-02"
+      ],
+      "planned": "Reproduce TCG GEEK placeholder plus stock-alert behavior and verify classification in a regression test. Recheck the first post-release production report if available.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ],

@@ -1,0 +1,96 @@
+{
+  "batch": "135",
+  "date": "2026-12-02",
+  "production": {
+    "main": "fc4fdecbac3a980e00df2e002d2e4656b36d97fc",
+    "latest_report_utc": "2026-12-02T18:05:31.965748+00:00",
+    "latest_report_run": "46935450383",
+    "latest_report_scan_commit": "de0625f8a2c5b867634bd99987d70bd18aa929ed",
+    "post_release_workflow_run_observed": false
+  },
+  "dispatch": {
+    "cron_utc": "17 * * * *",
+    "manual_trigger_declared": true,
+    "runner": "ubuntu-latest",
+    "repository_public": true,
+    "standard_runner_compute_cost": "Free according to Github public repository billing rules",
+    "paid_fallback": false,
+    "firecrawl_max_calls": 0,
+    "optional_external_provider_quota": "unverified",
+    "current_manual_dispatch": "No dispatch action in connector; requires authenticated GitHub Actions access. No rerun of an old workflow definition."
+  },
+  "release": {
+    "main_ledger_http": 404,
+    "manifest_latest_validated": "123",
+    "manifest_latest_released": null,
+    "pending_ids": [
+      "AL-07",
+      "API-04",
+      "API-05",
+      "API-08",
+      "API-09",
+      "API-11",
+      "DB-03",
+      "DB-07",
+      "DB-09",
+      "DB-BAZAAR-OF-MAGIC",
+      "DB-BE-SET13-STORE-LINKS",
+      "DB-BE-SET14-STORE-LINKS",
+      "DB-DE-NRW-SET13-STORE-LINKS",
+      "DISC-02",
+      "DISC-03",
+      "DISC-07",
+      "DISC-09",
+      "INF-05",
+      "INF-07",
+      "JOB-02",
+      "MSG-01",
+      "MSG-02",
+      "MSG-04",
+      "OP-04",
+      "OP-18",
+      "QA-07",
+      "QA-12",
+      "QA-16",
+      "QA-SHARED-WEBSHOP-VERCEL",
+      "SCAN-01",
+      "SCAN-03",
+      "SCAN-05",
+      "SCAN-06",
+      "ST-03",
+      "ST-04",
+      "ST-05",
+      "VERSION-01"
+    ],
+    "observed_production_deployments": [
+      {
+        "batch": "125",
+        "scanner_commit": "1ffd4395f29fe7efd08e61abc2ac1ae18005117a",
+        "report_run_id": "46934573616",
+        "scope": "Report-only deployment suppression verified in production"
+      },
+      {
+        "batch": "133",
+        "scanner_commit": "fc4fdecbac3a980e00df2e002d2e4656b36d97fc",
+        "scope": "Exact merchant-only backport is live; combined report pending"
+      }
+    ],
+    "candidate_for_future_ledger": {
+      "batch": "133",
+      "implementation_commit": "fc4fdecbac3a980e00df2e002d2e4656b36d97fc"
+    },
+    "acceptance": "Ledger entry needs exact candidate validation and post-release report ancestry. Production report writer on main does not emit version_sync; integrate separately under VERSION-01."
+  },
+  "tcggeek": {
+    "http": 200,
+    "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+    "observed": [
+      "product-level UITVERKOCHT label",
+      "stock alert",
+      "price and stock to be added later",
+      "English 12-pack"
+    ],
+    "previous_status": "binnenkort",
+    "conclusion": "Product placeholder and availability label coexist. No active order proven; reproduce classification from a scoped fixture."
+  }
+}
