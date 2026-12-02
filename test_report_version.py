@@ -132,6 +132,36 @@ class ReportVersionTests(unittest.TestCase):
                 version.add_version_overview(report, hourly=True)
                 self.assertIsNone(report["version_sync"]["latest_approved_release"])
 
+    def test_production_entrypoint_writes_versions_and_preserves_shop_rows(self):
+        import runpy
+        from urllib.error import URLError
+        import monitor  # Keep the scanner import available after the fixture changes cwd.
+
+        source_dir = Path(__file__).resolve().parent
+        direct = {"totaal": 1, "direct_geprobeerd": 1, "winkels": [
+            {"id": 1, "winkel": "Fixture", "land": "NL", "status": "onbekend",
+             "url": "https://example.com/", "eigen_site": True},
+        ]}
+        Path("runs/latest-direct.json").write_text(json.dumps(direct), encoding="utf-8")
+        Path("runs/latest-vercel.json").write_text("{}", encoding="utf-8")
+        ledger = {"releases": [{"batch": "133", "implementation_commit": self.scanner}]}
+        Path(version.RELEASES).write_text(json.dumps(ledger), encoding="utf-8")
+        self.git("add", version.RELEASES)
+        self.git("commit", "-qm", "Write release fixture")
+        scanner = self.git("rev-parse", "HEAD")
+        # Use the actual writer and merge with a locally simulated Render error.
+        with patch.dict(os.environ, {"GITHUB_ACTIONS": "true", "GITHUB_RUN_ID": "fixture"}), patch(
+            "urllib.request.build_opener", side_effect=URLError("fixture")
+        ):
+            runpy.run_path(str(source_dir / "combine_report.py"), run_name="__main__")
+        report = json.loads(Path("runs/latest-report.json").read_text(encoding="utf-8"))
+        self.assertEqual(report["github_run_id"], "fixture")
+        self.assertEqual(report["code_commit"], scanner)
+        self.assertEqual([row["id"] for row in report["winkels"]], [1])
+        self.assertEqual(report["render_status"], "error")
+        self.assertEqual(report["version_sync"]["production_report_scanner_commit"], scanner)
+        self.assertTrue(report["version_sync"]["latest_approved_release"]["observed_in_production_report"])
+
     def test_missing_development_ref_does_not_interrupt_hourly_report(self):
         report = self.report.copy()
         version.add_version_overview(report, hourly=True)

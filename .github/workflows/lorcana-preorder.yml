@@ -7,6 +7,9 @@ on:
   push:
     paths:
       - '.github/workflows/lorcana-preorder.yml'
+      - 'combine_report.py'
+      - 'report_version.py'
+      - 'runs/operational-release.json'
 
 permissions:
   contents: write
@@ -28,6 +31,8 @@ jobs:
         run: |
           python3 -m pip install playwright 'posthog>=8,<9'
           python3 -m playwright install --with-deps chromium
+      - name: Test de versierapportage
+        run: python3 -m unittest -q test_report_version
       - name: Controleer winkels
         env:
           TINYFISH_API_KEY: ${{ secrets.TINYFISH_API_KEY }}
