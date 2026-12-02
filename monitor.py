@@ -455,16 +455,16 @@ def inspect_store(store):
         title = preferred_product_title(page.title, page.heading)
         primary = RELATED_PRODUCTS.split(visible, maxsplit=1)[0]
         identity = target_identity(title, primary)
-        cardcosmos_sold_out = (
+        explicit_sold_out = (
             identity
-            and final_url in CARDCOSMOS_COLLECTOR_ROUTES
+            and final_url in (FEENTURM_COLLECTOR_ROUTE, *CARDCOSMOS_COLLECTOR_ROUTES)
             and re.search(r"\b(?:sold out|ausverkauft|uitverkocht)\b", primary, re.I)
         )
         if identity:
             result.update(product_title=title, product_identity_text="12 Collector Boosters English")
             if WAITLIST.search(primary):
                 return result | {"status":"binnenkort","wachtlijst":True,"actieve_bestelknop":False}
-            if not cardcosmos_sold_out and re.search(r"prijs en voorraad volgen|prijs en voorraad worden toegevoegd|preis und verfügbarkeit stehen noch nicht fest|bald verfügbar",primary,re.I):
+            if not explicit_sold_out and re.search(r"prijs en voorraad volgen|prijs en voorraad worden toegevoegd|preis und verfügbarkeit stehen noch nicht fest|bald verfügbar",primary,re.I):
                 return result | {"status":"binnenkort","actieve_bestelknop":False}
         else:
             result.pop("product_title", None)
@@ -482,10 +482,10 @@ def inspect_store(store):
             currency = offer.get("priceCurrency")
             if availability in OPEN:
                 status = "kans_onvolledig"
-                if cardcosmos_sold_out or any(str(other["availability"]).split("/")[-1].lower() not in OPEN for other in offers):
+                if explicit_sold_out or any(str(other["availability"]).split("/")[-1].lower() not in OPEN for other in offers):
                     result["bewijs_conflict"] = True
                 return result | {"status": status, "prijs": price, "valuta": currency, "http_offer_url": final_url, "http_offer_availability": availability} | offer_shipping_evidence(offer, final_url)
-        if cardcosmos_sold_out:
+        if explicit_sold_out:
             return result | {"status": "uitverkocht", "actieve_bestelknop": False}
         if offers and all(str(item["availability"]).split("/")[-1].lower() in CLOSED for item in offers):
             return result | {"status": "uitverkocht"}
