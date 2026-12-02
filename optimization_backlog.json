@@ -1,5 +1,5 @@
 {
-  "version": 165,
+  "version": 166,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -243,8 +243,8 @@
       "priority": "P1",
       "title": "Render recovery",
       "status": "in_progress",
-      "progress": "The HTTP 503 wake-up page is a platform response; archived application JSON shows the service also reached the HTTP handler during earlier rounds, before any scan result was published. No confirmed last successful hosted cycle or failing application stage. Render logs require explicit workspace selection confirmation.",
-      "evidence_path": "runs/2026-12-02-batch-121-coverage.json"
+      "progress": "All three report-publication commits triggered automatic Render deployments. Successful five-route cycles occurred after each affected report, so the observed starting snapshots preceded available output. Last logged successful cycle 12:44:48Z; cycle summaries do not establish verified product statuses or the exact cause of later 503s.",
+      "evidence_path": "runs/2026-12-02-batch-122-coverage.json"
     },
     {
       "id": "ST-05",
@@ -10664,13 +10664,41 @@
     },
     {
       "batch": "122",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "INF-06"
       ],
       "planned": "Read authorized Render logs and correlate the last usable backup cycle and startup stages with the observed publication gaps.",
       "acceptance": [
         "Identify earliest observable failure and update INF-06."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-02",
+      "coverage": {
+        "evidence_path": "runs/2026-12-02-batch-122-coverage.json"
+      },
+      "verification": {
+        "validation": "verified hosted logs",
+        "ci": "not_applicable_archive_only"
+      },
+      "closed_action_ids": [],
+      "added_action_ids": [],
+      "backlog": {
+        "open": 54,
+        "completed_total": 112,
+        "completed_this_batch": 0,
+        "added_this_batch": 0
+      }
+    },
+    {
+      "batch": "123",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "INF-06"
+      ],
+      "planned": "Implement and test a bounded retry for Render starting or HTTP 503 on the development branch, retaining evidence freshness guards and the existing runtime budget.",
+      "acceptance": [
+        "Prove recovery of just-missed first cycle using fixtures; bound repeated failures."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }

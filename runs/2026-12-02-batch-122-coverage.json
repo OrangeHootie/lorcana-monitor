@@ -1,0 +1,131 @@
+{
+  "batch": "122",
+  "date": "2026-12-02",
+  "base_commit": "8b9e585294eee05630be63662785bf1f128a0331",
+  "cycles": [
+    {
+      "cycle": "2026-12-02T06:20:28.912809+00:00",
+      "status": "ok",
+      "total": 5,
+      "gap_since_success_seconds": null,
+      "error": null
+    },
+    {
+      "cycle": "2026-12-02T06:21:13.577859+00:00",
+      "status": "ok",
+      "total": 5,
+      "gap_since_success_seconds": null,
+      "error": null
+    },
+    {
+      "cycle": "2026-12-02T06:26:12.302225+00:00",
+      "status": "ok",
+      "total": 5,
+      "gap_since_success_seconds": 287.828577,
+      "error": null
+    },
+    {
+      "cycle": "2026-12-02T06:31:13.906099+00:00",
+      "status": "ok",
+      "total": 5,
+      "gap_since_success_seconds": 289.104309,
+      "error": null
+    },
+    {
+      "cycle": "2026-12-02T09:47:32.456753+00:00",
+      "status": "ok",
+      "total": 5,
+      "gap_since_success_seconds": null,
+      "error": null
+    },
+    {
+      "cycle": "2026-12-02T09:48:07.840527+00:00",
+      "status": "ok",
+      "total": 5,
+      "gap_since_success_seconds": null,
+      "error": null
+    },
+    {
+      "cycle": "2026-12-02T09:53:07.305237+00:00",
+      "status": "ok",
+      "total": 5,
+      "gap_since_success_seconds": 288.164127,
+      "error": null
+    },
+    {
+      "cycle": "2026-12-02T09:58:05.848239+00:00",
+      "status": "ok",
+      "total": 5,
+      "gap_since_success_seconds": 288.699548,
+      "error": null
+    },
+    {
+      "cycle": "2026-12-02T12:24:10.049016+00:00",
+      "status": "ok",
+      "total": 5,
+      "gap_since_success_seconds": null,
+      "error": null
+    },
+    {
+      "cycle": "2026-12-02T12:24:47.700871+00:00",
+      "status": "ok",
+      "total": 5,
+      "gap_since_success_seconds": null,
+      "error": null
+    },
+    {
+      "cycle": "2026-12-02T12:29:47.565891+00:00",
+      "status": "ok",
+      "total": 5,
+      "gap_since_success_seconds": 286.685312,
+      "error": null
+    },
+    {
+      "cycle": "2026-12-02T12:34:46.689382+00:00",
+      "status": "ok",
+      "total": 5,
+      "gap_since_success_seconds": 286.820414,
+      "error": null
+    },
+    {
+      "cycle": "2026-12-02T12:39:46.036196+00:00",
+      "status": "ok",
+      "total": 5,
+      "gap_since_success_seconds": 287.697017,
+      "error": null
+    },
+    {
+      "cycle": "2026-12-02T12:44:48.096407+00:00",
+      "status": "ok",
+      "total": 5,
+      "gap_since_success_seconds": 288.350301,
+      "error": null
+    }
+  ],
+  "deployments": [
+    {
+      "commit": "0810c40566d15979d900394be39dd67958c6d3bc",
+      "trigger": "new_commit",
+      "started": "2026-12-02T12:24:04.969404Z",
+      "finished": "2026-12-02T12:24:39.218545Z"
+    },
+    {
+      "commit": "3cd0dc8d020d75fbfab6b2a5898d92bffd31a1b7",
+      "trigger": "new_commit",
+      "started": "2026-12-02T09:47:29.196723Z",
+      "finished": "2026-12-02T09:48:01.154857Z"
+    },
+    {
+      "commit": "a9f4aae9d7e89a497f019405c5783ceff67f976a",
+      "trigger": "new_commit",
+      "started": "2026-12-02T06:20:22.120268Z",
+      "finished": "2026-12-02T06:21:05.110183Z"
+    }
+  ],
+  "latest_round": {
+    "health_utc": "12:24:01.748Z",
+    "first_cycle_utc": "12:24:10.049Z",
+    "delta_seconds": 8.301
+  },
+  "finding": "All three report-publication commits triggered automatic Render deployments. Successful five-route cycles occurred after each affected report, so the observed starting snapshots preceded available output. Last logged successful cycle 12:44:48Z; cycle summaries do not establish verified product statuses or the exact cause of later 503s."
+}
