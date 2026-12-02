@@ -1,0 +1,36 @@
+{
+  "batch": "119",
+  "date": "2026-12-02",
+  "base_commit": "1b298f17774194845e258c09747d81ebd279a16e",
+  "scope": [
+    "JOB-02",
+    "INF-06"
+  ],
+  "local_rehearsal": {
+    "coordination_tests_passed": 14,
+    "simulated_retry_seconds": 90,
+    "concurrent_workers": 8,
+    "winners": 1,
+    "fixture_restore": "Copied repository snapshot to temporary storage, compared SHA256 and checked ordered scan IDs before/after (282). No new Actions artifact download.",
+    "render_freshness_seconds": {
+      "rejected": [
+        3600,
+        901,
+        -1
+      ],
+      "accepted": [
+        900,
+        90
+      ]
+    }
+  },
+  "hosted": {
+    "health_url": "https://lorcana-monitor-backup.onrender.com/health",
+    "observation": "HTTP 503 Application loading. No timestamped shop payload.",
+    "latest_primary_run": "46880285336",
+    "report_utc": "2026-12-02T12:24:01.797387+00:00",
+    "render_status": "starting",
+    "render_evidence": 0
+  },
+  "conclusion": "Fixture recovery and deduplication verified. Actual hosted time to usable evidence and automatic recovery from a missed production dispatch remain unverified."
+}
