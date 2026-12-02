@@ -1,5 +1,5 @@
 {
-  "version": 172,
+  "version": 173,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -243,8 +243,8 @@
       "priority": "P1",
       "title": "Render recovery",
       "status": "in_progress",
-      "progress": "First production report marked [skip render] published without replacing live Render deployment. Backup coverage and freshness remain open.",
-      "evidence_path": "runs/2026-12-02-batch-125-release.json"
+      "progress": "One fresh hosted cycle: five routes scanned, four matching confirmations, zero incremental known statuses.",
+      "evidence_path": "runs/2026-12-02-batch-126-render-coverage.json"
     },
     {
       "id": "ST-05",
@@ -10775,11 +10775,28 @@
     },
     {
       "batch": "126",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "INF-06"
       ],
       "planned": "Measure Render backup evidence and freshness after report-only deploy suppression.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-02",
+      "coverage": {
+        "evidence_path": "runs/2026-12-02-batch-126-render-coverage.json"
+      },
+      "verification": {
+        "validation": "verified production report and hosted logs",
+        "github_run_id": "46934573616"
+      }
+    },
+    {
+      "batch": "127",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "INF-06"
+      ],
+      "planned": "Identify the fifth Render route and evaluate verified candidates for incremental product-status coverage.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ],

@@ -1,0 +1,48 @@
+{
+  "batch": "126",
+  "date": "2026-12-02",
+  "run_id": "46934573616",
+  "report_utc": "2026-12-02T17:49:37.769566+00:00",
+  "render_cycle": {
+    "cycle": "2026-12-02T17:47:44.234943+00:00",
+    "status": "ok",
+    "total": 5,
+    "gap_since_success_seconds": null,
+    "error": null
+  },
+  "cycle_age_at_publication_seconds": 113.535,
+  "primary_scope": 212,
+  "render_matched": [
+    {
+      "id": 7,
+      "shop": "Keepseven",
+      "render": "binnenkort",
+      "direct": "binnenkort",
+      "combined": "binnenkort"
+    },
+    {
+      "id": 8,
+      "shop": "TBHstore",
+      "render": "binnenkort",
+      "direct": "binnenkort",
+      "combined": "binnenkort"
+    },
+    {
+      "id": 168,
+      "shop": "Cardknights",
+      "render": "uitverkocht",
+      "direct": "uitverkocht",
+      "combined": "uitverkocht"
+    },
+    {
+      "id": 173,
+      "shop": "TCG GEEK",
+      "render": "binnenkort",
+      "direct": "binnenkort",
+      "combined": "binnenkort"
+    }
+  ],
+  "known_direct": 5,
+  "known_combined": 5,
+  "limitation": "Single production round; the fifth route's result and lasting availability were not established."
+}
