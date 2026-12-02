@@ -1,0 +1,172 @@
+{
+  "batch": "134",
+  "date": "2026-12-02",
+  "report": {
+    "utc": "2026-12-02T18:05:31.965748+00:00",
+    "code": "de0625f8a2c5b867634bd99987d70bd18aa929ed",
+    "id": "46935450383",
+    "known": 5,
+    "scope": 212,
+    "render_matches": 4
+  },
+  "database": {
+    "database": 213,
+    "unique": 213,
+    "priority": {
+      "P0": 52,
+      "verificatie": 160,
+      "uitgesloten": 1
+    },
+    "per_land": {
+      "NL": 129,
+      "DE": 21,
+      "BE": 63
+    },
+    "shipping": {
+      "NL_te_verifieren": 187,
+      "NL_bevestigd": 23,
+      "NL_geen_verzending": 3
+    },
+    "physical": {
+      "ja": 52,
+      "ongeverifieerd": 160,
+      "nee": 1
+    },
+    "reports_unique": 212,
+    "missing": [
+      [
+        "11",
+        "Brothers in Cards"
+      ]
+    ],
+    "unexpected": [],
+    "p0": {
+      "n": 52,
+      "matched": 52,
+      "reached": 39,
+      "known": 1
+    },
+    "primary_known": 5
+  },
+  "manual_verification": {
+    "requested_minimum": 5,
+    "http_200": 5,
+    "shops": [
+      {
+        "id": 7,
+        "shop": "Keepseven",
+        "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+        "http": 200,
+        "title": "# Disney Lorcana Into the Inkdark Collector Display (12 Boosters) Englisch",
+        "signals": [
+          "JOIN WAITLIST!",
+          "JOIN WAITLIST!",
+          "JOIN WAITLIST!",
+          "JOIN WAITLIST!",
+          "JOIN WAITLIST!"
+        ]
+      },
+      {
+        "id": 8,
+        "shop": "TBHstore",
+        "url": "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/",
+        "http": 200,
+        "title": "# (Pre-order) Disney Lorcana TCG - Into the Inkdark Collector Booster Box",
+        "signals": [
+          "Coming soon"
+        ]
+      },
+      {
+        "id": 55,
+        "shop": "Feenturm",
+        "url": "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1",
+        "http": 200,
+        "title": "# Disney Lorcana TCG - Into the Inkdark - Collector Booster Display (12 Booster) - EN",
+        "signals": [
+          "Ausverkauft",
+          "Ausverkauft"
+        ]
+      },
+      {
+        "id": 168,
+        "shop": "Cardknights",
+        "url": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng",
+        "http": 200,
+        "title": "# Disney Lorcana: Into the Inkdark – Collector Booster Display (ENG)",
+        "signals": [
+          "Ausverkauft"
+        ]
+      },
+      {
+        "id": 173,
+        "shop": "TCG GEEK",
+        "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+        "http": 200,
+        "title": "# Disney Lorcana Into the Inkdark Collector Booster Box",
+        "signals": [
+          "UITVERKOCHT [🔍](https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/#)![Disney Lorcana Into the Inkdark Collector Booster Box](https://tcggeek.nl/wp-content/uploads/2026/",
+          "UITVERKOCHT",
+          "- UITVERKOCHT [![Pokémon Flowing Fists Half Booster Box](https://tcggeek.nl/wp-content/uploads/2026/11/booster-box-1-300x410.webp)](https://tcggeek.nl/product/pokemon-flowing-fists-half-booster-box/)",
+          "- UITVERKOCHT [![Pokémon Journey Together Booster Box](https://tcggeek.nl/wp-content/uploads/2026/02/JTG-Booster-Box.png)](https://tcggeek.nl/product/pokemon-journey-together-booster-box/)",
+          "- UITVERKOCHT [![Pokémon Mega Evolution Enhanced Booster Box](https://tcggeek.nl/wp-content/uploads/2026/07/mega-evolution-booster-box-18-boosters-mega-evolution-2-300x300.jpg)](https://tcggeek.nl/pro"
+        ]
+      }
+    ],
+    "scope": "Separate, targeted read-only batch checks; not counted as production scan."
+  },
+  "official": {
+    "url": "https://disneylorcana.com/en/news/2026/09/disney-lorcana-trading-card-game-heads-to-hyperia-city/",
+    "result": "Selected Play Hub stores plus Disney parks and stores named; direct Dutch order route not established."
+  },
+  "recovery_budget": {
+    "paid_fallback": 0,
+    "firecrawl_calls_in_prod": 0,
+    "remaining_github_or_hosted_quota": "unverified"
+  },
+  "version": {
+    "latest_completed": "132",
+    "latest_validated": "123",
+    "latest_released": null,
+    "pending_ids": [
+      "AL-07",
+      "API-04",
+      "API-05",
+      "API-08",
+      "API-09",
+      "API-11",
+      "DB-03",
+      "DB-07",
+      "DB-09",
+      "DB-BAZAAR-OF-MAGIC",
+      "DB-BE-SET13-STORE-LINKS",
+      "DB-BE-SET14-STORE-LINKS",
+      "DB-DE-NRW-SET13-STORE-LINKS",
+      "DISC-02",
+      "DISC-03",
+      "DISC-07",
+      "DISC-09",
+      "INF-05",
+      "INF-07",
+      "JOB-02",
+      "MSG-01",
+      "MSG-02",
+      "MSG-04",
+      "OP-04",
+      "OP-18",
+      "QA-07",
+      "QA-12",
+      "QA-16",
+      "QA-SHARED-WEBSHOP-VERCEL",
+      "SCAN-01",
+      "SCAN-03",
+      "SCAN-05",
+      "SCAN-06",
+      "ST-03",
+      "ST-04",
+      "ST-05",
+      "VERSION-01"
+    ],
+    "production_release_ledger": "404"
+  },
+  "pending": "First production report after batch 133 release, then two-round verification. TCG GEEK shows explicit sold-out on targeted product page, versus old upcoming status."
+}
