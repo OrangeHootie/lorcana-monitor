@@ -1,5 +1,5 @@
 {
-  "version": 168,
+  "version": 169,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -10752,7 +10752,7 @@
     },
     {
       "batch": "125",
-      "status": "ready_for_manual_start",
+      "status": "in_progress",
       "scope": [
         "INF-06"
       ],
@@ -10760,7 +10760,15 @@
       "acceptance": [
         "Confirm report publication leaves deployment unchanged and mixed runtime changes remain eligible."
       ],
-      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "verification": {
+        "observed_service_update_utc": "2026-12-02T16:33:49.369436Z",
+        "observed_ignored_paths": [
+          "runs/*-uurlijkse-preordercheck.csv runs/latest-direct.json runs/latest-report.json runs/latest-vercel.json runs/product-route-cache.json"
+        ],
+        "latest_main_commit": "12299001a733356a608e48a0bf402ca0af0ea159",
+        "result": "Single space-separated entry; requires five separate ignored paths. No later report commit yet."
+      }
     }
   ],
   "execution_policy": {
