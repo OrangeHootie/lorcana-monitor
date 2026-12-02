@@ -1,5 +1,5 @@
 {
-  "version": 180,
+  "version": 181,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -187,8 +187,8 @@
       "priority": "P0",
       "title": "Alternative routes",
       "status": "in_progress",
-      "progress": "Targeted backport prepared on main-derived branch; 48 local tests passed. Release pending explicit approval.",
-      "evidence_path": "runs/2026-12-02-batch-132-release-candidate.json"
+      "progress": "Release live on main and Render. First hosted cycle verified six routes including Feenturm and CardCosmos; first combined report pending.",
+      "evidence_path": "runs/2026-12-02-batch-133-release.json"
     },
     {
       "id": "SCAN-01",
@@ -243,8 +243,8 @@
       "priority": "P1",
       "title": "Render recovery",
       "status": "in_progress",
-      "progress": "Targeted backport prepared on main-derived branch; 48 local tests passed. Release pending explicit approval.",
-      "evidence_path": "runs/2026-12-02-batch-132-release-candidate.json"
+      "progress": "Release live on main and Render. First hosted cycle verified six routes including Feenturm and CardCosmos; first combined report pending.",
+      "evidence_path": "runs/2026-12-02-batch-133-release.json"
     },
     {
       "id": "ST-05",
@@ -10910,7 +10910,29 @@
         "production_commit": "fc4fdecbac3a980e00df2e002d2e4656b36d97fc",
         "render_deploy": "dep-dc86j03rjlhs73ebnsjg",
         "prior_report_run": "46935450383",
-        "validation": "pending first report using release commit"
+        "validation": "pending first report using release commit",
+        "render_live_utc": "2026-12-02T18:55:29.321092Z",
+        "first_cycle_utc": "2026-12-02T18:55:36.982134+00:00",
+        "routes": 6,
+        "verified_shop_results": [
+          {
+            "shop": "Feenturm",
+            "status": "uitverkocht",
+            "title": "Disney Lorcana TCG - Into the Inkdark - Collector Booster Display (12 Booster) - EN",
+            "identity": "12 Collector Boosters English"
+          },
+          {
+            "shop": "CardCosmos",
+            "status": "binnenkort",
+            "title": "Disney Lorcana - Into the Inkdark Collector Booster Box - English",
+            "identity": "12 Collector Boosters English"
+          }
+        ],
+        "last_observed_combined_report": {
+          "time": "2026-12-02T18:05:31.965748+00:00",
+          "code": "de0625f8a2c5b867634bd99987d70bd18aa929ed",
+          "id": "46935450383"
+        }
       }
     }
   ],

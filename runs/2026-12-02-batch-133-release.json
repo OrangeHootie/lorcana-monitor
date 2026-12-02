@@ -3,5 +3,27 @@
   "production_commit": "fc4fdecbac3a980e00df2e002d2e4656b36d97fc",
   "render_deploy": "dep-dc86j03rjlhs73ebnsjg",
   "prior_report_run": "46935450383",
-  "validation": "pending first report using release commit"
+  "validation": "pending first report using release commit",
+  "render_live_utc": "2026-12-02T18:55:29.321092Z",
+  "first_cycle_utc": "2026-12-02T18:55:36.982134+00:00",
+  "routes": 6,
+  "verified_shop_results": [
+    {
+      "shop": "Feenturm",
+      "status": "uitverkocht",
+      "title": "Disney Lorcana TCG - Into the Inkdark - Collector Booster Display (12 Booster) - EN",
+      "identity": "12 Collector Boosters English"
+    },
+    {
+      "shop": "CardCosmos",
+      "status": "binnenkort",
+      "title": "Disney Lorcana - Into the Inkdark Collector Booster Box - English",
+      "identity": "12 Collector Boosters English"
+    }
+  ],
+  "last_observed_combined_report": {
+    "time": "2026-12-02T18:05:31.965748+00:00",
+    "code": "de0625f8a2c5b867634bd99987d70bd18aa929ed",
+    "id": "46935450383"
+  }
 }
