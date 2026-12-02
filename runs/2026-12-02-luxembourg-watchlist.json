@@ -23,7 +23,10 @@
       312,
       313
     ],
-    "activation": "Reuse existing hourly preorder check once the Set 16 product and launch are verified and the user wants it enabled."
+    "activation": "Reuse existing hourly preorder check once the Set 16 product and launch are verified and the user wants it enabled.",
+    "official_title": "Cosmic Quest",
+    "official_window": "Q2 2027, exact date unannounced",
+    "official_url": "https://disneylorcana.com/en/product/cosmic-quest/"
   },
   "sources": [
     "https://letzshop.lu/en/vendors/le-reservoir",
@@ -31,5 +34,10 @@
     "https://www.meeplemonastery.lu/en_GB/shop/disney-lorcana-fabled-booster-display-24-packs-1180",
     "https://letzshop.lu/en/ueber-uns"
   ],
-  "validation": "CSV has 286 unique IDs; scanner loads two validated Luxembourg domains at verification priority, retains unresolved lead in registry and reports LU coverage separately."
+  "validation": "CSV has 286 unique IDs; scanner loads two validated Luxembourg domains at verification priority, retains unresolved lead in registry and reports LU coverage separately.",
+  "regression": {
+    "local_passed": 73,
+    "baseline_reproduced_failures": 2,
+    "ci": "No run visible at check"
+  }
 }
