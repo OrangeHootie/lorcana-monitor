@@ -2,7 +2,7 @@
   "status": "ok",
   "data": {
     "source": "vercel",
-    "checked_at": "2026-12-02T17:49:37.425Z",
+    "checked_at": "2026-12-02T18:05:31.207Z",
     "results": [
       {
         "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
@@ -14,11 +14,8 @@
       },
       {
         "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
-        "http": 200,
-        "title": "Into the Inkdark Collector Booster Display Englisch | Lorcana",
-        "identity": true,
-        "signals": [],
-        "status": "nader_verifieren"
+        "status": "onbekend",
+        "error": "TimeoutError"
       }
     ]
   }
