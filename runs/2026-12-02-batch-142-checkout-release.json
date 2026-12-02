@@ -1,0 +1,28 @@
+{
+  "batch": "142",
+  "date": "2026-12-02",
+  "production_commit": "cf3c14ac73c4ea49c52f3523f49a8ffbc1e7cf00",
+  "initial_run": {
+    "id": 46961585840,
+    "job": 143750828791,
+    "guard": "failure",
+    "scan": "skipped",
+    "reason": "Triggered commit not visible in four fetch attempts",
+    "requested_retry_status_at_last_check": "queued"
+  },
+  "successful_push_run": {
+    "id": 46961917166,
+    "job": 143752040133,
+    "guard": "success",
+    "version_tests": 7,
+    "scanner_tests": 46,
+    "publication_commit": "222484c20ad2d9cc2c0b481176b1ca23ee97dde7",
+    "scanner_commit": "cf3c14ac73c4ea49c52f3523f49a8ffbc1e7cf00",
+    "utc": "2026-12-02T20:21:10.348238+00:00",
+    "known": 6,
+    "scope": 212,
+    "render_matches": 6
+  },
+  "render_live_after_publication": "dep-dc87qbek1f9s739uusm0",
+  "qualification": "Initial guard failed safely. A later push run on the same release succeeded on the first fetch. Automatic recovery within the same run and scheduled cadence remain unverified."
+}
