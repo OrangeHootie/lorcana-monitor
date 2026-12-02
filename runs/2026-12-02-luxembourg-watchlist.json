@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-02",
+  "store_ids": [
+    311,
+    312,
+    313
+  ],
+  "scan_eligible": [
+    311,
+    312
+  ],
+  "identity_pending": [
+    313
+  ],
+  "set15": {
+    "organized_play": "Community lead only. Official event or store record not verified.",
+    "collector_allocation": "unknown",
+    "dutch_shipping": "unknown"
+  },
+  "set16": {
+    "carry_forward_store_ids": [
+      311,
+      312,
+      313
+    ],
+    "activation": "Reuse existing hourly preorder check once the Set 16 product and launch are verified and the user wants it enabled."
+  },
+  "sources": [
+    "https://letzshop.lu/en/vendors/le-reservoir",
+    "https://www.meeplemonastery.lu/en_GB/the-store",
+    "https://www.meeplemonastery.lu/en_GB/shop/disney-lorcana-fabled-booster-display-24-packs-1180",
+    "https://letzshop.lu/en/ueber-uns"
+  ],
+  "validation": "CSV has 286 unique IDs; scanner loads two validated Luxembourg domains at verification priority, retains unresolved lead in registry and reports LU coverage separately."
+}

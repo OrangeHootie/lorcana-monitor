@@ -214,7 +214,7 @@ def primary_coverage(shops, planned):
     result["unieke_ids_gevalideerd"] = len(rows) == len(shops) == planned
     result["per_land"] = {
         land: counts([row for row in rows if row.get("land") == land])
-        for land in ("NL", "BE", "DE")
+        for land in ("NL", "BE", "DE", "LU")
     }
     result["p0"] = None
     if result["unieke_ids_gevalideerd"] and all(row.get("prioriteit") for row in rows):
@@ -222,7 +222,7 @@ def primary_coverage(shops, planned):
         result["p0"] = counts(p0)
         result["p0"]["per_land"] = {
             land: counts([row for row in p0 if row.get("land") == land])
-            for land in ("NL", "BE", "DE")
+            for land in ("NL", "BE", "DE", "LU")
         }
     return result
 

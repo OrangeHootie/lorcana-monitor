@@ -1,5 +1,5 @@
 {
-  "version": 182,
+  "version": 183,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -409,6 +409,14 @@
       "status": "in_progress",
       "evidence_path": "runs/2026-12-01-batch-093-coverage.json",
       "progress": "Eleven confirmed venue links resolved in batch 075. Batch 093 verified the specific January event again; official event text confirms championship format but does not state the set. Public sources did not identify this event as Hyperia City."
+    },
+    {
+      "id": "DB-LU-SET15-16",
+      "priority": "P1",
+      "title": "Verify Luxembourg Organized Play, Collector Booster availability and shipping for sets 15–16",
+      "status": "in_progress",
+      "progress": "Three user leads registered. Verify official OP and exact collector routes, shipping and unidentified merchant; reuse stores for Set 16 in existing hourly check.",
+      "evidence_path": "runs/2026-12-02-luxembourg-watchlist.json"
     }
   ],
   "completed": [

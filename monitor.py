@@ -658,7 +658,7 @@ google_lock = threading.Lock()
 google_blocked_until = 0.0
 
 def product_search_query(store):
-    scope = ("site:" + store["domein"]) if store["domein"] else ('"' + store["winkel"] + '" ' + {"NL":"Nederland","DE":"Deutschland","BE":"België"}[store["land"]])
+    scope = ("site:" + store["domein"]) if store["domein"] else ('"' + store["winkel"] + '" ' + {"NL":"Nederland","DE":"Deutschland","BE":"België","LU":"Luxembourg"}[store["land"]])
     sku = ' OR "281026-1"' if store["domein"] == "tbhstore.eu" else ""
     return scope + ' Lorcana (("Into the Inkdark" OR "In die Dunkeltinte" OR "donkere inkt" OR "encre sombre") (collector OR sammler) OR "4005555051169" OR "RAV12005116" OR "RAVS1505116"' + sku + ')'
 
@@ -944,7 +944,9 @@ def make_stores(snapshot=None, online_only=False):
         cached = {}
     cached = {**cached, **load_route_cache()}
     for position, row in enumerate((load_organized_play_rows(read_csv(DATABASE), snapshot=snapshot) if snapshot is not None else load_organized_play_rows(read_csv(DATABASE)))):
-        if row["land"] not in {"NL", "DE", "BE"}:
+        if row["land"] not in {"NL", "DE", "BE", "LU"}:
+            continue
+        if row["land"] == "LU" and not row["domein"].strip():
             continue
         if (row.get("controleprioriteit") == "uitgesloten") != online_only or row["winkel"].casefold() == "cardjinx":
             continue
