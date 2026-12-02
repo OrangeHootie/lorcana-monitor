@@ -27,6 +27,26 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
+      - name: Controleer vrijgavecommit
+        id: verify_release
+        if: github.event_name == 'push'
+        shell: bash
+        env:
+          RELEASE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          for attempt in 1 2 3 4; do
+            if git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main &&
+               git merge-base --is-ancestor "$RELEASE_SHA" refs/remotes/origin/main; then
+              git merge --ff-only refs/remotes/origin/main
+              git merge-base --is-ancestor "$RELEASE_SHA" HEAD
+              exit 0
+            fi
+            if [[ "$attempt" -lt 4 ]]; then sleep 5; fi
+          done
+          echo "::error::Triggered release commit is not visible on main"
+          exit 1
       - name: Install browser fallback
         run: |
           python3 -m pip install playwright 'posthog>=8,<9'
@@ -51,7 +71,7 @@ jobs:
           python3 -m unittest -v test_monitor
           python3 monitor.py | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Vercel onafhankelijke controle
-        if: always()
+        if: always() && (github.event_name != 'push' || steps.verify_release.outcome == 'success')
         env:
           VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
           VERCEL_FALLBACK_URL: ${{ vars.VERCEL_FALLBACK_URL }}
