@@ -4,6 +4,8 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 import subprocess
+from time import monotonic, sleep
+from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import build_opener, Request, HTTPRedirectHandler
 from report_version import add_version_overview, write_report
@@ -13,11 +15,25 @@ class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs): return None
 
 def fetch_render():
-    try:
-        with build_opener(NoRedirect()).open(Request('https://lorcana-monitor-backup.onrender.com/health',headers={'Accept':'application/json'}),timeout=45) as response:
-            return json.loads(response.read(200000))
-    except Exception as exc:
-        return {'status':'error','error':type(exc).__name__}
+    deadline = monotonic() + 45
+    retry_delay = 10
+    opener = build_opener(NoRedirect())
+    request = Request(
+        "https://lorcana-monitor-backup.onrender.com/health",
+        headers={"Accept": "application/json"},
+    )
+    for attempt in range(2):
+        try:
+            with opener.open(request, timeout=deadline - monotonic()) as response:
+                result = json.loads(response.read(200000))
+            retryable = isinstance(result, dict) and result.get("status") == "starting"
+        except Exception as exc:
+            result = {"status": "error", "error": type(exc).__name__}
+            retryable = isinstance(exc, HTTPError) and exc.code == 503
+        if attempt or not retryable or deadline - monotonic() <= retry_delay + 1:
+            return result
+        sleep(retry_delay)
+
 
 def fresh_render(data, now):
     try:

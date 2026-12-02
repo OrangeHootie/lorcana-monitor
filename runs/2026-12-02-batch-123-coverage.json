@@ -1,0 +1,7 @@
+{
+  "batch": "123",
+  "date": "2026-12-02",
+  "base_commit": "d8e6f66b399d37d8acf4dc772a2d1725b76e9775",
+  "change": "One retry after ten seconds on starting or HTTP 503 when sufficient time remains in original 45-second timeout budget. Freshness validation still applied during merge.",
+  "local_tests_passed": 17
+}
