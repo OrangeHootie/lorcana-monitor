@@ -1,5 +1,5 @@
 {
-  "version": 193,
+  "version": 194,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -299,8 +299,8 @@
       "priority": "P1",
       "title": "Avoid overlaps",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-02-batch-140-release.json",
-      "progress": "First push run used stale main checkout, retry succeeded. Normal scheduler and deterministic push checkout still require validation."
+      "evidence_path": "runs/2026-12-02-batch-141-checkout-guard.json",
+      "progress": "Main-based candidate rejects stale push checkouts and passed four real Git cases; await release."
     },
     {
       "id": "KPI-02",
@@ -391,8 +391,8 @@
       "status": "in_progress",
       "permanent": true,
       "title": "Synchronize batch versions with the hourly preorder report",
-      "progress": "Release-aware metadata published correctly in production; full manifest reconciliation remains open.",
-      "evidence_path": "runs/2026-12-02-batch-140-release.json"
+      "progress": "Production manifest confirms batch 133 ancestry and identifies 37 untreated action IDs; no credits added without proof.",
+      "evidence_path": "runs/2026-12-02-batch-141-checkout-guard.json"
     },
     {
       "id": "DB-BE-SET14-STORE-LINKS",
@@ -11112,12 +11112,32 @@
     },
     {
       "batch": "141",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "JOB-02",
         "VERSION-01"
       ],
       "planned": "Reproduce push-start checkout lag and prepare a verified guard that checks the triggered commit is available before scanning, preserving report publishing behavior. Review release-manifest evidence.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-02",
+      "coverage": {
+        "evidence_path": "runs/2026-12-02-batch-141-checkout-guard.json"
+      },
+      "verification": {
+        "validation": "verified",
+        "local_rehearsal_cases": 4,
+        "production_candidate_commit": "cf3c14ac73c4ea49c52f3523f49a8ffbc1e7cf00"
+      },
+      "closed_action_ids": []
+    },
+    {
+      "batch": "142",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "JOB-02",
+        "VERSION-01"
+      ],
+      "planned": "With explicit approval, release the tested push-checkout guard, verify the release check, scan publication and Render deployment behavior.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ],

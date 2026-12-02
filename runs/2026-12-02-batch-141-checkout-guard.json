@@ -1,0 +1,32 @@
+{
+  "batch": "141",
+  "date": "2026-12-02",
+  "main_base": "a279fe6e755c282587ec4864071b8fe8994b12b1",
+  "candidate": {
+    "branch": "batch-141-verify-push-checkout",
+    "commit": "cf3c14ac73c4ea49c52f3523f49a8ffbc1e7cf00"
+  },
+  "tests": [
+    "visible release starts immediately",
+    "stale main recovers when the release becomes visible",
+    "missing release fails before any scan",
+    "newer main descendant is scanned and main remains attached"
+  ],
+  "runner_behavior": {
+    "maximum_fetch_attempts": 4,
+    "delay_seconds": 5,
+    "requires_release_ancestry": true,
+    "fast_forward_only": true
+  },
+  "report": {
+    "utc": "2026-12-02T20:13:18.653928+00:00",
+    "run_id": "46959686211",
+    "approved_release": {
+      "batch": "133",
+      "implementation_commit": "fc4fdecbac3a980e00df2e002d2e4656b36d97fc",
+      "observed_in_production_report": true
+    },
+    "pending_optimization_count": 37
+  },
+  "production_validation": "pending explicit approval and a successful push-triggered run"
+}
