@@ -20,5 +20,19 @@
     "run_id": "46935450383",
     "utc": "2026-12-02T18:05:31.965748+00:00",
     "code": "de0625f8a2c5b867634bd99987d70bd18aa929ed"
+  },
+  "verification": {
+    "validation": "verified",
+    "ci": "success",
+    "code_commit": "6017455de447b4af868a3dfcf698c1bcc5b75ee3",
+    "github_run_id": 46958220821,
+    "local_tests_passed": 6
+  },
+  "coverage_regression_repair": {
+    "database_ids": 286,
+    "scanner_ids": 284,
+    "p0": 59,
+    "unverified_lux_id": 313,
+    "initial_run_id": 46957847375
   }
 }
