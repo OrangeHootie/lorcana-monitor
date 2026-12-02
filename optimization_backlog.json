@@ -10485,9 +10485,11 @@
       "added_action_ids": [],
       "verification": {
         "validation": "verified",
-        "ci": "pending",
+        "ci": "success",
         "local_tests_passed": 18,
-        "base_commit": "1bd97e933e1addd89406a38c9cec58781d22c9cf"
+        "base_commit": "1bd97e933e1addd89406a38c9cec58781d22c9cf",
+        "code_commit": "f946474aa44b78a1a759659dde4b1316931cd9d1",
+        "github_run_id": 46882086487
       },
       "backlog": {
         "open": 54,

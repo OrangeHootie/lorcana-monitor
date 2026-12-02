@@ -50,8 +50,57 @@
   ],
   "verification": {
     "local_tests_passed": 18,
-    "ci": "pending",
-    "database_sha256": "b85de51b77f4ae8c2b33049c9e75f1a0f4b3b44bedc6ab308d959e2799953bbb"
+    "ci": "success",
+    "database_sha256": "b85de51b77f4ae8c2b33049c9e75f1a0f4b3b44bedc6ab308d959e2799953bbb",
+    "code_commit": "f946474aa44b78a1a759659dde4b1316931cd9d1",
+    "github_run_id": 46882086487,
+    "jobs": [
+      {
+        "id": 143463510135,
+        "name": "changes",
+        "conclusion": "success"
+      },
+      {
+        "id": 143463578556,
+        "name": "p2-offline",
+        "conclusion": "success"
+      },
+      {
+        "id": 143463578585,
+        "name": "live-browser-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 143463578716,
+        "name": "offline-tests",
+        "conclusion": "success"
+      },
+      {
+        "id": 143463578720,
+        "name": "comparator-live-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 143463578765,
+        "name": "sync-report",
+        "conclusion": "success"
+      },
+      {
+        "id": 143463578794,
+        "name": "p2-live-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 143463579206,
+        "name": "comparator-browser-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 143463581045,
+        "name": "fallback-postgres",
+        "conclusion": "skipped"
+      }
+    ]
   },
   "remaining": [
     "Prove effective target-product improvement and maintain freshness in existing rounds.",
