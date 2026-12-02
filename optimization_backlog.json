@@ -1,5 +1,5 @@
 {
-  "version": 191,
+  "version": 192,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -187,8 +187,8 @@
       "priority": "P0",
       "title": "Alternative routes",
       "status": "in_progress",
-      "progress": "TCG GEEK exact identity and catalog placeholder tested, correctly non-orderable upcoming in both paths. 24-pack fixture rejected.",
-      "evidence_path": "runs/2026-12-02-batch-136-tcggeek.json"
+      "progress": "Production reports accepted exact Feenturm and CardCosmos Render evidence. Broader alternative-route coverage remains open.",
+      "evidence_path": "runs/2026-12-02-batch-140-release.json"
     },
     {
       "id": "SCAN-01",
@@ -237,14 +237,6 @@
       "status": "in_progress",
       "evidence_path": "runs/2026-12-02-batch-117-coverage.json",
       "progress": "Three archived production Vercel reports each returned two candidate URLs requiring verification. Combined known status matched direct totals (4, 4, 5), with no measured net coverage gain."
-    },
-    {
-      "id": "INF-06",
-      "priority": "P1",
-      "title": "Render recovery",
-      "status": "in_progress",
-      "progress": "Awaiting first combined production report using released code; hosted deployment already confirmed.",
-      "evidence_path": "runs/2026-12-02-batch-135-dispatch-release-audit.json"
     },
     {
       "id": "ST-05",
@@ -307,8 +299,8 @@
       "priority": "P1",
       "title": "Avoid overlaps",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-02-batch-139-release-readiness.json",
-      "progress": "Main-based candidate passed 55 local tests and workflow checks. A push to main would trigger a guarded scan, pending release approval and production verification."
+      "evidence_path": "runs/2026-12-02-batch-140-release.json",
+      "progress": "First push run used stale main checkout, retry succeeded. Normal scheduler and deterministic push checkout still require validation."
     },
     {
       "id": "KPI-02",
@@ -399,8 +391,8 @@
       "status": "in_progress",
       "permanent": true,
       "title": "Synchronize batch versions with the hourly preorder report",
-      "progress": "Main-based candidate passed 55 local tests and workflow checks. A push to main would trigger a guarded scan, pending release approval and production verification.",
-      "evidence_path": "runs/2026-12-02-batch-139-release-readiness.json"
+      "progress": "Release-aware metadata published correctly in production; full manifest reconciliation remains open.",
+      "evidence_path": "runs/2026-12-02-batch-140-release.json"
     },
     {
       "id": "DB-BE-SET14-STORE-LINKS",
@@ -1558,6 +1550,14 @@
       "status": "completed",
       "progress": "Ran nine plugin catalog queries spanning six named providers and three capability searches. Recorded candidate availability and gaps. No installation necessary for completing discovery.",
       "evidence_path": "runs/2026-12-01-batch-107-coverage.json"
+    },
+    {
+      "id": "INF-06",
+      "priority": "P1",
+      "title": "Render recovery",
+      "status": "completed",
+      "progress": "Hosted recovery verified after release. Both production reports consumed fresh Render output for six routes; one round gained a known status. Scheduler cadence tracked by JOB-02.",
+      "evidence_path": "runs/2026-12-02-batch-140-release.json"
     }
   ],
   "next_batch": [
@@ -10903,7 +10903,7 @@
     },
     {
       "batch": "133",
-      "status": "in_progress",
+      "status": "completed",
       "scope": [
         "INF-06",
         "DB-03"
@@ -10918,7 +10918,7 @@
         "production_commit": "fc4fdecbac3a980e00df2e002d2e4656b36d97fc",
         "render_deploy": "dep-dc86j03rjlhs73ebnsjg",
         "prior_report_run": "46935450383",
-        "validation": "pending first report using release commit",
+        "validation": "verified",
         "render_live_utc": "2026-12-02T18:55:29.321092Z",
         "first_cycle_utc": "2026-12-02T18:55:36.982134+00:00",
         "routes": 6,
@@ -10942,8 +10942,14 @@
           "id": "46935450383"
         },
         "report_check_utc": "2026-12-02T18:57:32Z",
-        "report_validation_blocker": "No post-release combined report or workflow run was visible at check time."
-      }
+        "report_validation_blocker": "No post-release combined report or workflow run was visible at check time.",
+        "production_report_runs": [
+          "46959906427",
+          "46959686211"
+        ],
+        "followup_evidence": "runs/2026-12-02-batch-140-release.json"
+      },
+      "date": "2026-12-02"
     },
     {
       "batch": "134",
@@ -10965,7 +10971,8 @@
       "verification": {
         "validation": "verified audit; post-release scan acceptance deferred",
         "closed_action_ids": [],
-        "manual_shop_checks": 5
+        "manual_shop_checks": 5,
+        "post_release_reconciliation": "runs/2026-12-02-batch-140-release.json"
       },
       "closed_action_ids": []
     },
@@ -11075,7 +11082,7 @@
     },
     {
       "batch": "140",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "VERSION-01",
         "JOB-02",
@@ -11083,6 +11090,32 @@
         "DB-03"
       ],
       "planned": "With explicit user approval, release the tested version-metadata candidate on main. Verify push-triggered report and check both merchant results, freshness and incremental coverage for batch 133.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-02",
+      "coverage": {
+        "evidence_path": "runs/2026-12-02-batch-140-release.json"
+      },
+      "verification": {
+        "validation": "verified",
+        "ci": "success",
+        "code_commit": "389ba590479a843363b18c31bc1a8ab99311fada",
+        "github_run_id": 46959686211
+      },
+      "closed_action_ids": [
+        "INF-06"
+      ],
+      "implemented_action_ids": [
+        "VERSION-01"
+      ]
+    },
+    {
+      "batch": "141",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "JOB-02",
+        "VERSION-01"
+      ],
+      "planned": "Reproduce push-start checkout lag and prepare a verified guard that checks the triggered commit is available before scanning, preserving report publishing behavior. Review release-manifest evidence.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ],

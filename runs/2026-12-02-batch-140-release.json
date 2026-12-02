@@ -1,0 +1,94 @@
+{
+  "batch": "140",
+  "production_release": "389ba590479a843363b18c31bc1a8ab99311fada",
+  "deploy": "dep-dc87lauk1f9s739ukuog",
+  "first_attempt": {
+    "run_id": 46959686211,
+    "conclusion": "failure",
+    "cause": "Runner fetched prior main commit before publication propagated; new version test absent."
+  },
+  "rerun": {
+    "run_id": 46959686211,
+    "attempt": 2,
+    "conclusion": "success"
+  },
+  "rounds": [
+    {
+      "publication_commit": "b3f00a6087cfcb0574226c7eaa66f12d80d15600",
+      "report_utc": "2026-12-02T20:10:48.606890+00:00",
+      "workflow_run_id": "46959906427",
+      "attempt": "1",
+      "scanner_commit": "389ba590479a843363b18c31bc1a8ab99311fada",
+      "known_direct": 5,
+      "known_combined": 6,
+      "render_status": "ok",
+      "render_accepted": 6,
+      "render_cycle": "2026-12-02T20:09:03.186164+00:00",
+      "age_at_publication_seconds": 105,
+      "render_added": [
+        [
+          173,
+          "TCG GEEK",
+          "binnenkort"
+        ]
+      ],
+      "merchant_proof": [
+        {
+          "id": 9,
+          "shop": "CardCosmos",
+          "status": "binnenkort",
+          "render_status": "binnenkort",
+          "identity": "12 Collector Boosters English"
+        },
+        {
+          "id": 55,
+          "shop": "Feenturm",
+          "status": "uitverkocht",
+          "render_status": "uitverkocht",
+          "identity": "12 Collector Boosters English"
+        }
+      ],
+      "release": {
+        "batch": "133",
+        "implementation_commit": "fc4fdecbac3a980e00df2e002d2e4656b36d97fc",
+        "observed_in_production_report": true
+      }
+    },
+    {
+      "publication_commit": "a279fe6e755c282587ec4864071b8fe8994b12b1",
+      "report_utc": "2026-12-02T20:13:18.653928+00:00",
+      "workflow_run_id": "46959686211",
+      "attempt": "2",
+      "scanner_commit": "b3f00a6087cfcb0574226c7eaa66f12d80d15600",
+      "known_direct": 6,
+      "known_combined": 6,
+      "render_status": "ok",
+      "render_accepted": 6,
+      "render_cycle": "2026-12-02T20:09:03.186164+00:00",
+      "age_at_publication_seconds": 255,
+      "render_added": [],
+      "merchant_proof": [
+        {
+          "id": 9,
+          "shop": "CardCosmos",
+          "status": "binnenkort",
+          "render_status": "binnenkort",
+          "identity": "12 Collector Boosters English"
+        },
+        {
+          "id": 55,
+          "shop": "Feenturm",
+          "status": "uitverkocht",
+          "render_status": "uitverkocht",
+          "identity": "12 Collector Boosters English"
+        }
+      ],
+      "release": {
+        "batch": "133",
+        "implementation_commit": "fc4fdecbac3a980e00df2e002d2e4656b36d97fc",
+        "observed_in_production_report": true
+      }
+    }
+  ],
+  "limits": "Two reports used the same fresh Render cycle; distinct reruns do not establish sustainable scheduled cadence."
+}
