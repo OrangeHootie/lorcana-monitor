@@ -572,6 +572,36 @@ class DiscoveryRouteLinkTests(unittest.TestCase):
         self.assertEqual(shop["fallback"],["https://example.com/"])
         self.assertEqual(m.attach_discovered_routes([shop],leads),0)
 
+
+class PrimaryCoverageTests(unittest.TestCase):
+    def test_primary_coverage_keeps_reach_and_product_status_separate(self):
+        from combine_report import primary_coverage
+
+        rows = [
+            {"id": 1, "land": "NL", "prioriteit": "P0", "poging": True,
+             "eigen_site": True, "status": "onbekend"},
+            {"id": 2, "land": "DE", "prioriteit": "P0", "poging": False,
+             "eigen_site": False, "status": "technische_fout"},
+            {"id": 3, "land": "BE", "prioriteit": "verificatie", "poging": True,
+             "eigen_site": True, "status": "uitverkocht"},
+        ]
+        result = primary_coverage(rows, 3)
+        self.assertTrue(result["unieke_ids_gevalideerd"])
+        self.assertEqual(result["productstatus_bekend"], 1)
+        self.assertEqual(result["p0"]["pogingen"], 1)
+        self.assertEqual(result["p0"]["productstatus_bekend"], 0)
+        self.assertEqual(result["per_land"]["DE"]["bereikt"], 0)
+
+    def test_duplicate_or_unclassified_rows_do_not_certify_p0_coverage(self):
+        from combine_report import primary_coverage
+
+        row = {"id": 1, "land": "NL", "poging": True}
+        self.assertIsNone(primary_coverage([row], 1)["p0"])
+        result = primary_coverage([row, row], 2)
+        self.assertFalse(result["unieke_ids_gevalideerd"])
+        self.assertEqual(result["pogingen"], 1)
+        self.assertIsNone(result["p0"])
+
 if __name__=="__main__":
     unittest.main()
 

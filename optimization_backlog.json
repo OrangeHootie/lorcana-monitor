@@ -187,16 +187,16 @@
       "priority": "P0",
       "title": "Alternative routes",
       "status": "in_progress",
-      "progress": "Verified and corrected HoloTableHub ID 171 from an unavailable host to the merchant's exact product URL. Generalized opaque redirect handling and other merchants remain outside this verified route.",
-      "evidence_path": "runs/2026-11-30-batch-055-coverage.json"
+      "progress": "Batch 117 priority: replay four high-priority unresolved routes, including exact CardCosmos and TBHstore leads where identity is verified. Record failure class, exact variant/pack/language, reach and product status before/after. Never count category pages, search hits or waitlists as orderable.",
+      "evidence_path": "runs/2026-12-02-batch-116-coverage.json"
     },
     {
       "id": "SCAN-01",
       "priority": "P0",
       "title": "Dynamic P0+",
       "status": "in_progress",
-      "evidence_path": "runs/2026-11-30-batch-048-coverage.json",
-      "progress": "Five P0 storefront records verified using public business or municipality pages. Exact P0 IDs retained, raising physical evidence coverage from 8 to 13 of 59; 46 still unverified."
+      "evidence_path": "runs/2026-12-02-batch-116-coverage.json",
+      "progress": "Production report 46880285336 contained all 52 P0 IDs from the main CSV, with 37 reached and 1 known product status. Development CSV has 59 P0 IDs. Compare ID sets and check physical/P0 eligibility and merchant grouping before any authorized release."
     },
     {
       "id": "SCAN-02",
@@ -235,16 +235,16 @@
       "priority": "P1",
       "title": "Vercel 13 sources",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-01-batch-107-coverage.json",
-      "progress": "Batch 106 loopback evidence covers 13 exact URLs; hosted coverage remains unverified."
+      "evidence_path": "runs/2026-12-02-batch-116-coverage.json",
+      "progress": "Separate service health, checked source URLs and evidence usable for exact target status. Measure newly resolved stores and keep comparator-only leads outside primary coverage."
     },
     {
       "id": "INF-06",
       "priority": "P1",
       "title": "Render recovery",
       "status": "in_progress",
-      "progress": "Batch 109 observed hosted cold start followed by two starting payloads with zero shops. The archived shop-check also recorded starting with zero Render evidence. Hosted incident, fresh output and subsequent recovery remain unverified.",
-      "evidence_path": "runs/2026-12-01-batch-109-coverage.json"
+      "progress": "Production run 46880285336 reported Render starting, with zero usable evidence. Validate fresh matching hosted output in existing schedule and preserve warm-up/stale/error reasons.",
+      "evidence_path": "runs/2026-12-02-batch-116-coverage.json"
     },
     {
       "id": "ST-05",
@@ -307,8 +307,8 @@
       "priority": "P1",
       "title": "Avoid overlaps",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-01-batch-092-coverage.json",
-      "progress": "Delayed and retried fallback calls preserve the explicit nominal UTC round in development tests. Shared hosted coordinator access and production caller integration remain unverified."
+      "evidence_path": "runs/2026-12-02-batch-116-coverage.json",
+      "progress": "Compare at least three scheduled round IDs, scheduled/start/end and publication timestamps; establish why prior rounds exceed 75 minutes before tuning. Evaluate existing artifact recovery and a bounded retry for late publication without scheduling a duplicate scanner."
     },
     {
       "id": "KPI-02",
@@ -321,8 +321,8 @@
       "priority": "P1",
       "title": "Audit existing functionality against backlog",
       "status": "in_progress",
-      "progress": "Batch 108 verified local Render recovery behavior and kept INF-06 open pending hosted evidence.",
-      "evidence_path": "runs/2026-12-01-batch-108-coverage.json"
+      "progress": "Batch 116 reproduced the coverage warning from production run 46880285336. Development now reports primary attempts, reach and known product status independently of fallback, with unique ID checks and P0/country breakdown. Validate current and stale round behavior and improvement against the baseline before release.",
+      "evidence_path": "runs/2026-12-02-batch-116-coverage.json"
     },
     {
       "id": "DB-07",
@@ -343,8 +343,8 @@
       "title": "Verify remaining webshop and shipping evidence",
       "priority": "P0",
       "status": "in_progress",
-      "progress": "Verified De Dondersteen Netherlands delivery with a live guest quote of EUR 4.99 for a different preorder. P0 coverage 16 of 59. Reviewed five Belgian storefronts without verifying Dutch delivery.",
-      "evidence_path": "runs/2026-11-30-batch-066-coverage.json"
+      "progress": "Yugi-Oase confirms Netherlands shipping at EUR 13.90 under its general policy. TAPPZEIT publishes Europe/global tariffs but no Netherlands-specific destination was verified. Product-level shipping and checkout remain unknown.",
+      "evidence_path": "runs/2026-12-02-batch-116-coverage.json"
     },
     {
       "id": "QA-16",
@@ -399,8 +399,8 @@
       "status": "in_progress",
       "permanent": true,
       "title": "Synchronize batch versions with the hourly preorder report",
-      "progress": "Development metadata is synchronized through validated batch 106 at review start. The release ledger is empty, leaving operational synchronization unverified.",
-      "evidence_path": "runs/2026-12-01-batch-107-coverage.json"
+      "progress": "Production and development have different catalogues (213 vs 283 CSV rows) and P0 sets (52 vs 59). Compare scanner commit, database digest and effective eligible IDs. Require CI, bounded read-only comparison and an explicit release decision before promoting development.",
+      "evidence_path": "runs/2026-12-02-batch-116-coverage.json"
     },
     {
       "id": "DB-BE-SET14-STORE-LINKS",
@@ -1553,7 +1553,9 @@
     }
   ],
   "next_batch": [
-    "DB-09"
+    "DB-03",
+    "SCAN-01",
+    "JOB-02"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -10464,13 +10466,50 @@
     },
     {
       "batch": "116",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
-        "DB-09"
+        "DB-09",
+        "QA-07"
       ],
       "planned": "Verify Netherlands shipping policies for the two German webshop domains added in batch 114, Yugi-Oase and TAPPZEIT.",
       "acceptance": [
         "Record Netherlands-specific primary shipping evidence where available, keeping policy and product-level orderability distinct."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-02",
+      "closed_action_ids": [],
+      "implemented_action_ids": [
+        "DB-09",
+        "QA-07"
+      ],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "pending",
+        "local_tests_passed": 18,
+        "base_commit": "1bd97e933e1addd89406a38c9cec58781d22c9cf"
+      },
+      "backlog": {
+        "open": 54,
+        "completed_total": 112,
+        "completed_this_batch": 0,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-12-02-batch-116-coverage.json"
+      }
+    },
+    {
+      "batch": "117",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DB-03",
+        "SCAN-01",
+        "JOB-02"
+      ],
+      "planned": "Replay four unresolved priority routes, reconcile active P0 IDs and audit three round timestamps. Then measure hosted fallback contribution under INF-05/INF-06 and prepare the VERSION-01 release comparison.",
+      "acceptance": [
+        "Record before-and-after exact product status, timing and P0 coverage without degrading existing scope or changing production."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }

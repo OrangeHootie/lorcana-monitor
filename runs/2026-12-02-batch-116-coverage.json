@@ -1,0 +1,61 @@
+{
+  "batch": "116",
+  "date": "2026-12-02",
+  "base_commit": "1bd97e933e1addd89406a38c9cec58781d22c9cf",
+  "production": {
+    "run_id": "46880285336",
+    "report_utc": "2026-12-02T12:24:01.797387+00:00",
+    "code_commit": "3cd0dc8d020d75fbfab6b2a5898d92bffd31a1b7",
+    "attempts": 212,
+    "reached": 138,
+    "known": 4,
+    "unknown": 208,
+    "p0": {
+      "target": 52,
+      "attempts": 52,
+      "reached": 37,
+      "known": 1
+    },
+    "csv": {
+      "main": 213,
+      "dev": 283,
+      "mainP0": 52,
+      "devP0": 59,
+      "devMissingFromScan": 71,
+      "mainP0Seen": 52,
+      "physical": 52
+    },
+    "render_status": "starting",
+    "render_evidence": 0,
+    "vercel_status": "ok",
+    "profiles": {
+      "http_403": 17,
+      "other": 20,
+      "no_route": 37
+    }
+  },
+  "shipping": [
+    {
+      "id": 296,
+      "status": "confirmed_policy",
+      "eur": 13.9,
+      "url": "https://yugi-oase.de/policies/shipping-policy"
+    },
+    {
+      "id": 308,
+      "status": "NL_te_verifieren",
+      "europe_up_to_2kg_eur": 14.5,
+      "url": "https://www.tappzeit.de/info/versandkosten.html"
+    }
+  ],
+  "verification": {
+    "local_tests_passed": 18,
+    "ci": "pending",
+    "database_sha256": "b85de51b77f4ae8c2b33049c9e75f1a0f4b3b44bedc6ab308d959e2799953bbb"
+  },
+  "remaining": [
+    "Prove effective target-product improvement and maintain freshness in existing rounds.",
+    "Verify TAPPZEIT Netherlands-specific delivery and exact-product orderability.",
+    "Validate hosted fallback contribution and compare pre-release production against development."
+  ]
+}

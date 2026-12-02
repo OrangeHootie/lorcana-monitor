@@ -175,8 +175,45 @@ def early_warnings(discovery):
     return list(by_url.values())
 
 
+def primary_coverage(shops, planned):
+    """Count primary observations before merging external evidence."""
+    def counts(rows):
+        return {
+            "in_rapport": len(rows),
+            "pogingen": sum(row.get("poging") is True for row in rows),
+            "bereikt": sum(row.get("eigen_site") is True for row in rows),
+            "productstatus_bekend": sum(
+                row.get("status") in {"uitverkocht", "binnenkort", "kans_open"}
+                for row in rows
+            ),
+        }
+
+    by_id = {}
+    for row in shops:
+        if type(row.get("id")) is int:
+            by_id.setdefault(row["id"], row)
+    rows = list(by_id.values())
+    result = counts(rows)
+    result["beoogd"] = planned
+    result["unieke_ids_gevalideerd"] = len(rows) == len(shops) == planned
+    result["per_land"] = {
+        land: counts([row for row in rows if row.get("land") == land])
+        for land in ("NL", "BE", "DE")
+    }
+    result["p0"] = None
+    if result["unieke_ids_gevalideerd"] and all(row.get("prioriteit") for row in rows):
+        p0 = [row for row in rows if row["prioriteit"] == "P0"]
+        result["p0"] = counts(p0)
+        result["p0"]["per_land"] = {
+            land: counts([row for row in p0 if row.get("land") == land])
+            for land in ("NL", "BE", "DE")
+        }
+    return result
+
+
 def merge(direct, vercel, run_id, render=None, previous_notification_state=None):
     shops=direct["winkels"]
+    coverage = primary_coverage(shops, direct["totaal"])
     assert len(shops)==direct["totaal"]
     partial = direct["direct_geprobeerd"] != direct["totaal"]
     assert len({s["id"] for s in shops})==len(shops)
@@ -250,7 +287,7 @@ def merge(direct, vercel, run_id, render=None, previous_notification_state=None)
             webshop_id=shop.get("webshop_id", ""),
             productstatus_bereik=shop.get("productstatus_bereik"),
         )
-    return dict(direct,vroege_signalen=early_warnings(direct.get("onafhankelijke_productbronnen", [])),notification_state=notification_state,notification_candidates=notification_candidates,scan_onvolledig=partial,productstatus_bekend=known,onbeslist=len(shops)-known,render_status=render.get("status"),render_error=render.get("error"),render_bewijzen=render_count,winkelprofielen=profiles,github_run_id=run_id,github_run_attempt=os.getenv("GITHUB_RUN_ATTEMPT",""),vercel_status=vercel.get("status"),vercel_gedeeld_webshop_bewijs=shared_vercel_evidence,kansen_nader_verifieren=candidates,rapport_utc=datetime.now(timezone.utc).isoformat(), code_commit=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip() if os.getenv("GITHUB_ACTIONS") == "true" else None, productstatusdekking=round(known/max(1,len(shops)),4), bereikdekking=round(sum(bool(s.get("eigen_site")) for s in shops)/max(1,len(shops)),4))
+    return dict(direct,primaire_dekking=coverage,vroege_signalen=early_warnings(direct.get("onafhankelijke_productbronnen", [])),notification_state=notification_state,notification_candidates=notification_candidates,scan_onvolledig=partial,productstatus_bekend=known,onbeslist=len(shops)-known,render_status=render.get("status"),render_error=render.get("error"),render_bewijzen=render_count,winkelprofielen=profiles,github_run_id=run_id,github_run_attempt=os.getenv("GITHUB_RUN_ATTEMPT",""),vercel_status=vercel.get("status"),vercel_gedeeld_webshop_bewijs=shared_vercel_evidence,kansen_nader_verifieren=candidates,rapport_utc=datetime.now(timezone.utc).isoformat(), code_commit=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip() if os.getenv("GITHUB_ACTIONS") == "true" else None, productstatusdekking=round(known/max(1,len(shops)),4), bereikdekking=round(sum(bool(s.get("eigen_site")) for s in shops)/max(1,len(shops)),4))
 
 if __name__=="__main__":
     p=Path("runs")

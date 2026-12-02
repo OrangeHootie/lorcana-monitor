@@ -1466,7 +1466,7 @@ def main():
                 row.update(
                     id=store["id"], winkel=store["winkel"], land=store["land"],
                     fysieke_lgs_status=store["fysieke_lgs_status"],
-                    webshop_id=store["webshop_id"],
+                    webshop_id=store["webshop_id"], prioriteit=store["prioriteit"],
                     gedeeld_webshop_bewijs_van=group[0]["id"],
                     organized_play_evidence=report_event_evidence(store),
                 )
