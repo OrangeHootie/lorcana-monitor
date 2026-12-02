@@ -329,8 +329,8 @@
       "priority": "P0",
       "title": "Resolve missing webshop domains",
       "status": "in_progress",
-      "progress": "Batch 114 added verified merchant domains for Yugi-Oase-Store (296) and TAPPZEIT Verden (308). Black Trading Store and AT Cards remain unresolved. Current CSV: 283 rows, 59 P0, 22 missing domains overall, including Station 11 in P0.",
-      "evidence_path": "runs/2026-12-01-batch-114-coverage.json"
+      "progress": "Batch 115 reviewed the three remaining previously unreviewed Belgian records with Play Network profiles: Ludicolor, Spellcasters and Youplacity Games. A primary information site was verified for Youplacity; no retail webshop was verified. 22 domain fields remain empty, including 10 Belgian records.",
+      "evidence_path": "runs/2026-12-02-batch-115-coverage.json"
     },
     {
       "id": "OP-21",
@@ -1553,7 +1553,7 @@
     }
   ],
   "next_batch": [
-    "DB-07"
+    "DB-09"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -10412,13 +10412,15 @@
       "added_action_ids": [],
       "verification": {
         "validation": "verified",
-        "ci": "pending",
+        "ci": "success",
         "local_tests_passed": 70,
         "baseline_failures": [
           "test_comparator_is_not_confirmed_stock",
           "test_positive_discovery_signals"
         ],
-        "base_commit": "e5d36ee52759545d765514e9ad1e507bc19ec090"
+        "base_commit": "e5d36ee52759545d765514e9ad1e507bc19ec090",
+        "code_commit": "7a58077be7cb6b674eca22d167de55efb6994882",
+        "github_run_id": 46682397307
       },
       "backlog": {
         "open": 54,
@@ -10432,13 +10434,43 @@
     },
     {
       "batch": "115",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "DB-07"
       ],
       "planned": "Verify webshop domains of up to four previously unreviewed Belgian records with Play Network profiles.",
       "acceptance": [
         "Match store name and location to primary merchant sources. Update supported links only and document unresolved candidates."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-02",
+      "closed_action_ids": [],
+      "implemented_action_ids": [],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "not_applicable_archive_only",
+        "base_commit": "dd1ed5f100e890bb2b67bcf406ca35628426a780"
+      },
+      "backlog": {
+        "open": 54,
+        "completed_total": 112,
+        "completed_this_batch": 0,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-12-02-batch-115-coverage.json"
+      }
+    },
+    {
+      "batch": "116",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DB-09"
+      ],
+      "planned": "Verify Netherlands shipping policies for the two German webshop domains added in batch 114, Yugi-Oase and TAPPZEIT.",
+      "acceptance": [
+        "Record Netherlands-specific primary shipping evidence where available, keeping policy and product-level orderability distinct."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }

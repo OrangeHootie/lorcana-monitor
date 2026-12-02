@@ -1,0 +1,104 @@
+{
+  "batch": "115",
+  "date": "2026-12-02",
+  "base_commit": "dd1ed5f100e890bb2b67bcf406ca35628426a780",
+  "scope": [
+    "DB-07"
+  ],
+  "database": {
+    "total": 283,
+    "p0": 59,
+    "missing_domains": 22,
+    "missing_belgian_domains": 10,
+    "candidates_checked": 3,
+    "verified_webshops": 0,
+    "changed_rows": 0,
+    "blob_sha": "8e7c2db17615069e7dcc9fec1a53c04f5fbd2870"
+  },
+  "findings": [
+    {
+      "id": 225,
+      "store": "Ludicolor",
+      "city": "Flémalle",
+      "sources": [
+        "https://tcg.ravensburgerplay.com/stores/882ca5d8-23aa-4bc4-b02e-835bfbc18871",
+        "https://topdeck.gg/ludicolor"
+      ],
+      "result": "Play Network confirms Rue de la Horre 45 and links YouTube. The event platform confirms the address. No primary retail webshop verified."
+    },
+    {
+      "id": 265,
+      "store": "Spellcasters",
+      "city": "Blankenberge",
+      "sources": [
+        "https://tcg.ravensburgerplay.com/stores/71f503f0-dbf5-4dbf-998c-88bc8a57deba",
+        "https://spellcasters.be/"
+      ],
+      "result": "Play Network confirms Bakkersstraat 36 and links Facebook. The email domain could not be retrieved as a merchant website."
+    },
+    {
+      "id": 271,
+      "store": "Youplacity games",
+      "city": "Ath",
+      "sources": [
+        "https://tcg.ravensburgerplay.com/stores/3af805d0-041b-4623-89dc-09bf699434e8",
+        "https://youplacitygames.odoo.com/",
+        "https://youplacitygames.odoo.com/shop"
+      ],
+      "result": "The merchant site confirms Rue du Pont Quelin 8 and mentions Lorcana. No purchase flow was visible in the retrieved site and the shop path could not be retrieved. No retail webshop verified."
+    }
+  ],
+  "selection": "Three previously unreviewed Belgian records with Play Network profiles remained. IDs 60 and 63 were reviewed in batch 050, ID 242 in batch 110, and IDs 200, 209, 217 and 235 in batch 111.",
+  "prior_batch_ci": {
+    "run_id": 46682397307,
+    "implementation_commit": "7a58077be7cb6b674eca22d167de55efb6994882",
+    "jobs": [
+      {
+        "id": 142767046372,
+        "name": "changes",
+        "conclusion": "success"
+      },
+      {
+        "id": 142767138474,
+        "name": "live-browser-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 142767138475,
+        "name": "offline-tests",
+        "conclusion": "success"
+      },
+      {
+        "id": 142767138537,
+        "name": "comparator-browser-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 142767138539,
+        "name": "p2-offline",
+        "conclusion": "success"
+      },
+      {
+        "id": 142767138541,
+        "name": "comparator-live-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 142767138572,
+        "name": "sync-report",
+        "conclusion": "success"
+      },
+      {
+        "id": 142767138661,
+        "name": "p2-live-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 142767141465,
+        "name": "fallback-postgres",
+        "conclusion": "skipped"
+      }
+    ]
+  },
+  "result": "DB-07 remains in progress."
+}
