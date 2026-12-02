@@ -29,6 +29,7 @@ jobs:
           fetch-depth: 0
       - name: Controleer vrijgavecommit
         id: verify_release
+        timeout-minutes: 3
         if: github.event_name == 'push'
         shell: bash
         env:
@@ -36,14 +37,14 @@ jobs:
         run: |
           set -euo pipefail
           [[ "$RELEASE_SHA" =~ ^[0-9a-f]{40}$ ]]
-          for attempt in 1 2 3 4; do
+          for attempt in {1..13}; do
             if git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main &&
                git merge-base --is-ancestor "$RELEASE_SHA" refs/remotes/origin/main; then
               git merge --ff-only refs/remotes/origin/main
               git merge-base --is-ancestor "$RELEASE_SHA" HEAD
               exit 0
             fi
-            if [[ "$attempt" -lt 4 ]]; then sleep 5; fi
+            if [[ "$attempt" -lt 13 ]]; then sleep 10; fi
           done
           echo "::error::Triggered release commit is not visible on main"
           exit 1
