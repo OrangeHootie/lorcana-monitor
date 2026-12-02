@@ -58,6 +58,23 @@ def scan_versions(report):
     }
 
 
+def latest_approved_release(release_ledger, production_commit):
+    for entry in reversed((release_ledger or {}).get("releases", [])):
+        commit = entry.get("implementation_commit")
+        batch = entry.get("batch")
+        if isinstance(batch, str) and isinstance(commit, str) and SHA.fullmatch(commit):
+            return {
+                "batch": batch,
+                "implementation_commit": commit,
+                "observed_in_production_report": (
+                    ancestor(commit, production_commit)
+                    if isinstance(production_commit, str) and SHA.fullmatch(production_commit)
+                    else None
+                ),
+            }
+    return None
+
+
 def version_overview(report, backlog, release_ledger, production_report, *, hourly):
     completed = [batch for batch in backlog.get("batch_history", []) if batch.get("status") == "completed"]
     latest = completed[-1] if completed else {}
@@ -77,7 +94,7 @@ def version_overview(report, backlog, release_ledger, production_report, *, hour
     # Only the release ledger read from main can authorize a production batch.
     production_commit = (report if hourly else production_report).get("code_commit")
     approved = {(release["batch"], release["implementation_commit"])
-                for release in release_ledger.get("releases", [])}
+                for release in (release_ledger or {}).get("releases", [])}
     live, pending = [], []
     ancestry_cache = {}
     for action, (entry, commit, ci_passed) in implemented.items():
@@ -93,6 +110,9 @@ def version_overview(report, backlog, release_ledger, production_report, *, hour
     last_ci = passed[-1] if passed else {}
     return {
         "schema_version": 1,
+        "production_report_scanner_commit": production_commit,
+        "release_ledger_status": "available" if release_ledger is not None else "unavailable",
+        "latest_approved_release": latest_approved_release(release_ledger, production_commit),
         "latest_completed_batch": latest.get("batch"),
         "latest_validated_batch": validated[-1]["batch"] if validated else None,
         "latest_released_batch": next((entry["batch"] for entry in reversed(completed)
@@ -115,7 +135,7 @@ def add_version_overview(report, *, hourly=False):
     if backlog is None and not hourly:
         raise RuntimeError("Optimization backlog unavailable from the development ref")
     production_report = {} if hourly else git_json(PRODUCTION, "runs/latest-report.json") or {}
-    ledger = git_json(revision, RELEASES) or {}
+    ledger = git_json(revision, RELEASES)
     report["version_sync"] = version_overview(
         report, backlog or {}, ledger, production_report, hourly=hourly,
     )

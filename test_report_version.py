@@ -54,7 +54,11 @@ class ReportVersionTests(unittest.TestCase):
         hourly = self.report.copy()
         version.add_version_overview(hourly, hourly=True)
         synced = json.loads(saved.read_text(encoding="utf-8"))
-        self.assertEqual(synced, hourly)
+        self.assertIsNone(synced["version_sync"]["production_report_scanner_commit"])
+        self.assertEqual(hourly["version_sync"]["production_report_scanner_commit"], self.scanner)
+        self.assertEqual(synced | {"version_sync": synced["version_sync"] | {
+            "production_report_scanner_commit": self.scanner
+        }}, hourly)
         self.assertEqual(synced["winkels"], self.report["winkels"])
         self.assertEqual(synced["rapport_utc"], self.report["rapport_utc"])
         meta = synced["version_sync"]
@@ -93,6 +97,30 @@ class ReportVersionTests(unittest.TestCase):
         rejected = version.version_overview(missing_commit, self.backlog(), ledger, {}, hourly=True)
         self.assertIsNone(rejected["latest_released_batch"])
         self.assertEqual(rejected["not_operational_optimizations"], ["VERSION-01"])
+
+    def test_approved_release_is_distinct_from_older_product_report(self):
+        old = self.scanner
+        Path(version.DATABASE).write_bytes(b"release inputs")
+        self.git("commit", "-qam", "New implementation")
+        released = self.git("rev-parse", "HEAD")
+        ledger = {"releases": [{"batch": "027", "implementation_commit": released}]}
+        meta = version.version_overview(self.report, self.backlog(), ledger,
+                                       {"code_commit": old}, hourly=False)
+        self.assertEqual(meta["release_ledger_status"], "available")
+        self.assertEqual(meta["production_report_scanner_commit"], old)
+        self.assertEqual(meta["latest_approved_release"], {
+            "batch": "027", "implementation_commit": released,
+            "observed_in_production_report": False,
+        })
+        self.assertIsNone(meta["latest_released_batch"])
+
+        current = version.version_overview(self.report, self.backlog(), ledger,
+                                          {"code_commit": released}, hourly=False)
+        self.assertTrue(current["latest_approved_release"]["observed_in_production_report"])
+        unavailable = version.version_overview(self.report, self.backlog(), None,
+                                              {"code_commit": old}, hourly=False)
+        self.assertEqual(unavailable["release_ledger_status"], "unavailable")
+        self.assertIsNone(unavailable["latest_approved_release"])
 
     def test_missing_development_ref_does_not_interrupt_hourly_report(self):
         report = self.report.copy()

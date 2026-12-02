@@ -1,5 +1,5 @@
 {
-  "version": 187,
+  "version": 188,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -399,8 +399,8 @@
       "status": "in_progress",
       "permanent": true,
       "title": "Synchronize batch versions with the hourly preorder report",
-      "progress": "37 pending IDs documented. Main release ledger missing, and production report writer still lacks version_sync. Exact release mapping drafted.",
-      "evidence_path": "runs/2026-12-02-batch-135-dispatch-release-audit.json"
+      "progress": "Development manifest exposes exact production report SHA and latest approved release ancestry separately; main ledger and production writer integration pending.",
+      "evidence_path": "runs/2026-12-02-batch-137-version-sync.json"
     },
     {
       "id": "DB-BE-SET14-STORE-LINKS",
@@ -11014,12 +11014,30 @@
     },
     {
       "batch": "137",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "VERSION-01",
         "JOB-02"
       ],
       "planned": "Prototype exact release metadata integration on the development branch and validate stale report versus deployed code distinction. Recheck production dispatch.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-02",
+      "coverage": {
+        "evidence_path": "runs/2026-12-02-batch-137-version-sync.json"
+      },
+      "verification": {
+        "local_tests_passed": 5
+      },
+      "closed_action_ids": []
+    },
+    {
+      "batch": "138",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "VERSION-01",
+        "JOB-02"
+      ],
+      "planned": "Prepare release ledger integration and verify the hourly production writer can expose release-aware metadata on a main-derived candidate. Recheck scheduled production scan.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ],
