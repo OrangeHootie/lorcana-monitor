@@ -1,5 +1,5 @@
 {
-  "version": 167,
+  "version": 168,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -243,8 +243,8 @@
       "priority": "P1",
       "title": "Render recovery",
       "status": "in_progress",
-      "progress": "One retry after ten seconds on starting or HTTP 503 when sufficient time remains in original 45-second timeout budget. Freshness validation still applied during merge.",
-      "evidence_path": "runs/2026-12-02-batch-123-coverage.json"
+      "progress": "Draft targeted Render ignore filter passed three historical publication replays and seven mixed-change cases. Production validation pending.",
+      "evidence_path": "runs/2026-12-02-batch-124-coverage.json"
     },
     {
       "id": "ST-05",
@@ -10723,13 +10723,42 @@
     },
     {
       "batch": "124",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "INF-06"
       ],
       "planned": "Assess whether Render automatic deploys can ignore report-only commits and draft a targeted filter for review.",
       "acceptance": [
         "Identify deploy-relevant paths and test report-only and mixed changes."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-02",
+      "coverage": {
+        "evidence_path": "runs/2026-12-02-batch-124-coverage.json"
+      },
+      "verification": {
+        "validation": "verified documented rule replay",
+        "cases": 10,
+        "ci": "not_applicable_archive_only"
+      },
+      "closed_action_ids": [],
+      "added_action_ids": [],
+      "backlog": {
+        "open": 54,
+        "completed_total": 112,
+        "completed_this_batch": 0,
+        "added_this_batch": 0
+      }
+    },
+    {
+      "batch": "125",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "INF-06"
+      ],
+      "planned": "Verify current Render filter settings and, if explicitly authorized, apply the batch 124 filter and observe the next report-only publication.",
+      "acceptance": [
+        "Confirm report publication leaves deployment unchanged and mixed runtime changes remain eligible."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }

@@ -1,0 +1,128 @@
+{
+  "batch": "124",
+  "date": "2026-12-02",
+  "base_commit": "31f556734361a349fe08735ef92e784d709a4170",
+  "proposed_filter": {
+    "ignoredPaths": [
+      "runs/*-uurlijkse-preordercheck.csv",
+      "runs/latest-direct.json",
+      "runs/latest-report.json",
+      "runs/latest-vercel.json",
+      "runs/product-route-cache.json"
+    ]
+  },
+  "source": "https://render.com/docs/monorepo-support#filter-rules",
+  "checks": [
+    {
+      "paths": [
+        "runs/2026-12-02T122200Z-uurlijkse-preordercheck.csv",
+        "runs/latest-direct.json",
+        "runs/latest-report.json",
+        "runs/latest-vercel.json",
+        "runs/product-route-cache.json"
+      ],
+      "commit": "0810c40566d15979d900394be39dd67958c6d3bc",
+      "expected": false
+    },
+    {
+      "paths": [
+        "runs/2026-12-02T094517Z-uurlijkse-preordercheck.csv",
+        "runs/latest-direct.json",
+        "runs/latest-report.json",
+        "runs/latest-vercel.json",
+        "runs/product-route-cache.json"
+      ],
+      "commit": "3cd0dc8d020d75fbfab6b2a5898d92bffd31a1b7",
+      "expected": false
+    },
+    {
+      "paths": [
+        "runs/2026-12-02T061841Z-uurlijkse-preordercheck.csv",
+        "runs/latest-direct.json",
+        "runs/latest-report.json",
+        "runs/latest-vercel.json",
+        "runs/product-route-cache.json"
+      ],
+      "commit": "a9f4aae9d7e89a497f019405c5783ceff67f976a",
+      "expected": false
+    },
+    {
+      "paths": [
+        "runs/2026-12-02T122200Z-uurlijkse-preordercheck.csv",
+        "runs/latest-direct.json",
+        "runs/latest-report.json",
+        "runs/latest-vercel.json",
+        "runs/product-route-cache.json",
+        "backup_monitor.py"
+      ],
+      "expected": true
+    },
+    {
+      "paths": [
+        "runs/2026-12-02T122200Z-uurlijkse-preordercheck.csv",
+        "runs/latest-direct.json",
+        "runs/latest-report.json",
+        "runs/latest-vercel.json",
+        "runs/product-route-cache.json",
+        "fast_monitor.py"
+      ],
+      "expected": true
+    },
+    {
+      "paths": [
+        "runs/2026-12-02T122200Z-uurlijkse-preordercheck.csv",
+        "runs/latest-direct.json",
+        "runs/latest-report.json",
+        "runs/latest-vercel.json",
+        "runs/product-route-cache.json",
+        "monitor.py"
+      ],
+      "expected": true
+    },
+    {
+      "paths": [
+        "runs/2026-12-02T122200Z-uurlijkse-preordercheck.csv",
+        "runs/latest-direct.json",
+        "runs/latest-report.json",
+        "runs/latest-vercel.json",
+        "runs/product-route-cache.json",
+        "test_monitor.py"
+      ],
+      "expected": true
+    },
+    {
+      "paths": [
+        "runs/2026-12-02T122200Z-uurlijkse-preordercheck.csv",
+        "runs/latest-direct.json",
+        "runs/latest-report.json",
+        "runs/latest-vercel.json",
+        "runs/product-route-cache.json",
+        "lorcana_winkeldatabase.csv"
+      ],
+      "expected": true
+    },
+    {
+      "paths": [
+        "runs/2026-12-02T122200Z-uurlijkse-preordercheck.csv",
+        "runs/latest-direct.json",
+        "runs/latest-report.json",
+        "runs/latest-vercel.json",
+        "runs/product-route-cache.json",
+        "runs/other.json"
+      ],
+      "expected": true
+    },
+    {
+      "paths": [
+        "runs/2026-12-02T122200Z-uurlijkse-preordercheck.csv",
+        "runs/latest-direct.json",
+        "runs/latest-report.json",
+        "runs/latest-vercel.json",
+        "runs/product-route-cache.json",
+        "runs/nested/check-uurlijkse-preordercheck.csv"
+      ],
+      "expected": true
+    }
+  ],
+  "notes": "Keep all other paths deploy-eligible. Backup monitor fetches runs/product-route-cache.json from main on each cycle and falls back to local file on upstream failure. Review existing settings before applying; model tested documented semantics only. No Render configuration mutation."
+}
