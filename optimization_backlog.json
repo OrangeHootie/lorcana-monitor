@@ -1,5 +1,5 @@
 {
-  "version": 177,
+  "version": 178,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -10853,13 +10853,20 @@
     },
     {
       "batch": "131",
-      "status": "ready_for_manual_start",
+      "status": "in_progress",
       "scope": [
         "INF-06",
         "DB-03"
       ],
       "planned": "Validate full GitHub CI and prepare a narrow production release for Feenturm and CardCosmos with explicit approval.",
-      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "coverage": {
+        "evidence_path": "runs/2026-12-02-batch-131-release-scope.json"
+      },
+      "verification": {
+        "local_tests_passed": 20,
+        "ci": "pending"
+      }
     }
   ],
   "execution_policy": {

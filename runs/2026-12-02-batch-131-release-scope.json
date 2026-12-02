@@ -1,0 +1,14 @@
+{
+  "batch": "131",
+  "main_baseline": "de0625f8a2c5b867634bd99987d70bd18aa929ed",
+  "development_baseline": "481350103fa23b6b09d511b16f246f8e1262aa45",
+  "local_targeted_tests": 20,
+  "release_scope": [
+    "Backport exact Feenturm and CardCosmos aliases and identity checks into current main monitor.py",
+    "Require explicit identity in combine_report.py for CardCosmos legacy URLs",
+    "Update only Feenturm row 55 with verified product and shipping evidence",
+    "Run isolated regression of 12 vs 24 packs, waitlist and conflicting availability before release"
+  ],
+  "deployment_validation": "After authorized merge, compare Render evidence and incremental statuses in the next production report.",
+  "ci": "No run was found for the batch 130 SHA; dev workflow amended to trigger on both regression test files."
+}
