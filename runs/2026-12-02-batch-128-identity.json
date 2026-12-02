@@ -1,0 +1,18 @@
+{
+  "batch": "128",
+  "local_tests": 6,
+  "cardcosmos": "Both aliases: 12 English packs accepted, 24 packs rejected by merge; baseline admitted evidence from 24-pack fixture without upgrading status.",
+  "feenturm": {
+    "same_merchant": true,
+    "proof": [
+      "https://feenturm.de/policies/contact-information",
+      "https://feenturm.live/policies/contact-information"
+    ],
+    "matching": [
+      "operator",
+      "address",
+      "telephone"
+    ],
+    "route_live_validation": "pending"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "version": 174,
+  "version": 175,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -187,8 +187,8 @@
       "priority": "P0",
       "title": "Alternative routes",
       "status": "in_progress",
-      "progress": "Batch 118 reproduced and fixed CardCosmos sold-out precedence on the development branch. Keepseven waitlist and product identity guards remain effective. Live improvement awaits release.",
-      "evidence_path": "runs/2026-12-02-batch-118-coverage.json"
+      "progress": "CardCosmos identity required in Render merge; end-to-end fixture passed. Feenturm domains match official operator records; direct product route remains pending.",
+      "evidence_path": "runs/2026-12-02-batch-128-identity.json"
     },
     {
       "id": "SCAN-01",
@@ -243,8 +243,8 @@
       "priority": "P1",
       "title": "Render recovery",
       "status": "in_progress",
-      "progress": "Fifth Render route identified as CardCosmos. Its legacy slug requires explicit product identity evidence before merge. Feenturm is a candidate; no operational additions.",
-      "evidence_path": "runs/2026-12-02-batch-127-render-routes.json"
+      "progress": "CardCosmos identity required in Render merge; end-to-end fixture passed. Feenturm domains match official operator records; direct product route remains pending.",
+      "evidence_path": "runs/2026-12-02-batch-128-identity.json"
     },
     {
       "id": "ST-05",
@@ -10805,12 +10805,29 @@
     },
     {
       "batch": "128",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "INF-06",
         "DB-03"
       ],
       "planned": "Rehearse passing verified exact product identity from the backup scanner to the merge for CardCosmos and verify the Feenturm domain link.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-02",
+      "coverage": {
+        "evidence_path": "runs/2026-12-02-batch-128-identity.json"
+      },
+      "verification": {
+        "local_tests_passed": 6
+      }
+    },
+    {
+      "batch": "129",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "INF-06",
+        "DB-03"
+      ],
+      "planned": "Verify the exact Feenturm product route directly and check Dutch delivery; assess incremental backup coverage.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ],
