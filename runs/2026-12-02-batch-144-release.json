@@ -12,5 +12,31 @@
     "scanner_commit": "cf3c14ac73c4ea49c52f3523f49a8ffbc1e7cf00",
     "utc": "2026-12-02T20:21:10.348238+00:00"
   },
-  "validation": "pending runner assignment and product report"
+  "validation": "verified",
+  "same_run_recovery": {
+    "github_run_id": 46963060137,
+    "job_id": 143756222551,
+    "release_requested_utc": "2026-12-02T20:25:08.0695747Z",
+    "fast_forward_utc": "2026-12-02T20:27:01.1489515Z",
+    "elapsed_seconds": 113.079,
+    "report_utc": "2026-12-02T20:34:53.290272+00:00",
+    "code_commit": "c28340ef6a6014663edbb846427b017eee1a069e"
+  },
+  "queued_run_outcome": {
+    "github_run_id": 46963415830,
+    "job_id": 143763043872,
+    "conclusion": "success",
+    "guard": "success"
+  },
+  "latest_report": {
+    "run_id": "46963415830",
+    "utc": "2026-12-02T20:38:33.334697+00:00",
+    "code_commit": "040e8c267884dbd495ed525391ada9020550f497",
+    "known": 6,
+    "total": 212,
+    "render_matches": 6
+  },
+  "publication_commit": "1bd4de30494e10850c2582ac140e5c239a136fa3",
+  "publication_message": "Record latest direct Lorcana shop check [skip render]",
+  "render_live_commit": "c28340ef6a6014663edbb846427b017eee1a069e"
 }
