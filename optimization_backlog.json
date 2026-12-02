@@ -10706,6 +10706,10 @@
         "evidence_path": "runs/2026-12-02-batch-123-coverage.json"
       },
       "verification": {
+        "validation": "verified",
+        "ci": "success",
+        "code_commit": "a85c5cffbc7abc668adb44cf2bb88c55e907c948",
+        "github_run_id": 46892032632,
         "local_tests_passed": 17
       },
       "closed_action_ids": [],
