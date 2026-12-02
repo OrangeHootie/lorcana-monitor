@@ -11,5 +11,17 @@
   "development_prototype": "Add explicit production report scanner SHA, release ledger availability, and latest ledger approval with ancestry observation. Keep deployment proof and operational action accounting separate.",
   "tests": {
     "local_passed": 5
+  },
+  "verification": {
+    "validation": "verified",
+    "ci": "success",
+    "code_commit": "4ef9f94cc4a7554daa8b959e8e0acd2ef76c1a37",
+    "github_run_id": 46958730108,
+    "local_tests_passed": 5
+  },
+  "readback": {
+    "production_report_scanner_commit": "de0625f8a2c5b867634bd99987d70bd18aa929ed",
+    "release_ledger_status": "unavailable",
+    "latest_approved_release": null
   }
 }
