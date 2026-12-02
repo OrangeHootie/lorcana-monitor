@@ -1,0 +1,220 @@
+{
+  "batch": "117",
+  "date": "2026-12-02",
+  "base_commit": "198df9da7bac10957aafea933c9f3170218b8924",
+  "scope": [
+    "DB-03",
+    "SCAN-01",
+    "JOB-02"
+  ],
+  "observations": {
+    "routes": [
+      {
+        "id": 9,
+        "store": "CardCosmos",
+        "before": "binnenkort",
+        "after": "sold_out",
+        "url": "https://cardcosmos.de/en-eu/products/disney-lorcana-into-the-inklands-collector-booster-box-english",
+        "evidence": "Same route as production. Primary page shows Sold Out and 12 Collector Booster packs. A later observation may reflect a changed page or a classification difference."
+      },
+      {
+        "id": 8,
+        "store": "TBHstore",
+        "before": "binnenkort",
+        "after": "binnenkort",
+        "url": "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/",
+        "evidence": "Primary exact page shows Coming soon, English and 12 Collector Boosters."
+      },
+      {
+        "id": 7,
+        "store": "Keepseven",
+        "before": "binnenkort_waitlist",
+        "after": "unverified_live_status",
+        "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+        "evidence": "Exact page retrieval failed. Merchant category shows listing and price only. Preserve archived waiting list and avoid fresh stock claim."
+      },
+      {
+        "id": 55,
+        "store": "Feenturm",
+        "before": "onbekend",
+        "after": "sold_out_category_only",
+        "url": "https://feenturm.live/collections/disney-lorcana-in-die-dunkeltinte-into-the-inkdark",
+        "evidence": "Merchant category shows exact named listing sold out at EUR 419.88. Exact PDP retrieval and .live to .de identity linkage not verified. Do not count as primary status for store ID 55."
+      }
+    ],
+    "sets": {
+      "prodRows": 213,
+      "devRows": 283,
+      "prodP0": 52,
+      "devP0": 59,
+      "onlyDev": [
+        [
+          "241",
+          "Outpost Antwerp"
+        ],
+        [
+          "242",
+          "Station 11"
+        ],
+        [
+          "243",
+          "Dragon Comics"
+        ],
+        [
+          "244",
+          "FUNtainment Berlin"
+        ],
+        [
+          "245",
+          "Cardinvestor Düsseldorf"
+        ],
+        [
+          "246",
+          "Spieletastisch"
+        ],
+        [
+          "247",
+          "X-Comics Saarbrücken"
+        ]
+      ],
+      "onlyProd": [],
+      "prodOutsideScan": [
+        [
+          "11",
+          "Brothers in Cards"
+        ]
+      ],
+      "merchants": [
+        [
+          "7",
+          "keepseven.de",
+          "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+          ""
+        ],
+        [
+          "8",
+          "tbhstore.eu",
+          "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/",
+          ""
+        ],
+        [
+          "9",
+          "cardcosmos.de",
+          "https://cardcosmos.de/products/disney-lorcana-into-the-inkdark-collector-booster-box-englisch",
+          ""
+        ],
+        [
+          "55",
+          "feenturm.de",
+          "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1",
+          "https://feenturm.de/collections/disney-lorcana-in-die-dunkeltinte-into-the-inkdark"
+        ]
+      ]
+    },
+    "rounds": [
+      {
+        "id": "46880285336",
+        "commit": "0810c40566d15979d900394be39dd67958c6d3bc",
+        "job": "success",
+        "nominal_cron_slot": "2026-12-02T12:17:00.000Z",
+        "actual_trigger": "unverified",
+        "started": "2026-12-02T12:22:00.538105+00:00",
+        "ended": "2026-12-02T12:23:45.689220+00:00",
+        "published": "2026-12-02T12:24:01.797387+00:00",
+        "scan_seconds": 105,
+        "nominal_to_publish_seconds": 422,
+        "primary_known": 4,
+        "combined_known": 4,
+        "render": {
+          "status": "starting",
+          "evidence": 0
+        },
+        "vercel": {
+          "status": "ok",
+          "results": [
+            {
+              "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+              "status": "nader_verifieren"
+            },
+            {
+              "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+              "status": "nader_verifieren"
+            }
+          ]
+        }
+      },
+      {
+        "id": "46854101815",
+        "commit": "3cd0dc8d020d75fbfab6b2a5898d92bffd31a1b7",
+        "job": "success",
+        "nominal_cron_slot": "2026-12-02T09:17:00.000Z",
+        "actual_trigger": "unverified",
+        "started": "2026-12-02T09:45:17.573330+00:00",
+        "ended": "2026-12-02T09:47:06.414968+00:00",
+        "published": "2026-12-02T09:47:26.228076+00:00",
+        "scan_seconds": 109,
+        "nominal_to_publish_seconds": 1826,
+        "primary_known": 4,
+        "combined_known": 4,
+        "render": {
+          "status": "starting",
+          "evidence": 0
+        },
+        "vercel": {
+          "status": "ok",
+          "results": [
+            {
+              "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+              "status": "nader_verifieren"
+            },
+            {
+              "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+              "status": "nader_verifieren"
+            }
+          ]
+        }
+      },
+      {
+        "id": "46823483533",
+        "commit": "a9f4aae9d7e89a497f019405c5783ceff67f976a",
+        "job": "success",
+        "nominal_cron_slot": "2026-12-02T06:17:00.000Z",
+        "actual_trigger": "unverified",
+        "started": "2026-12-02T06:18:41.695563+00:00",
+        "ended": "2026-12-02T06:19:59.760039+00:00",
+        "published": "2026-12-02T06:20:19.268533+00:00",
+        "scan_seconds": 78,
+        "nominal_to_publish_seconds": 199,
+        "primary_known": 5,
+        "combined_known": 5,
+        "render": {
+          "status": "starting",
+          "evidence": 0
+        },
+        "vercel": {
+          "status": "ok",
+          "results": [
+            {
+              "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+              "status": "nader_verifieren"
+            },
+            {
+              "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+              "status": "nader_verifieren"
+            }
+          ]
+        }
+      }
+    ],
+    "publication_gaps_minutes": [
+      157,
+      207
+    ],
+    "cadence_limitation": "Three successful publications were reconstructed from Git commits and job results. Missing hourly publications visible between these snapshots do not establish which scheduled jobs ran or why a report was absent.",
+    "release": "No production release ledger was retrieved; comparison is evidence for later authorized release only."
+  },
+  "verification": {
+    "method": "Read-only comparison of three archived direct, combined and Vercel reports and corresponding workflow jobs; primary-source storefront observations.",
+    "ci": "not_applicable_archive_only"
+  }
+}
