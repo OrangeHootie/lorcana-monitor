@@ -1,0 +1,66 @@
+{
+  "batch": "143",
+  "date": "2026-12-02",
+  "main_base": "222484c20ad2d9cc2c0b481176b1ca23ee97dde7",
+  "candidate": {
+    "branch": "batch-143-checkout-retry-window",
+    "commit": "c28340ef6a6014663edbb846427b017eee1a069e",
+    "readback": "c28340ef6a6014663edbb846427b017eee1a069e"
+  },
+  "observed_checkout_window": {
+    "guard_started_utc": "20:17:16.9027951",
+    "last_unavailable_utc": "20:17:34.1910279",
+    "first_visible_utc": "20:19:00.7970669",
+    "visibility_after_guard_start_seconds_range": [
+      17.288,
+      103.895
+    ],
+    "exact_instant_unknown": true
+  },
+  "proposed": {
+    "fetch_attempts": 13,
+    "interval_seconds": 10,
+    "total_sleep_seconds": 120,
+    "step_timeout_seconds": 180
+  },
+  "local_git_proofs": [
+    "immediate success",
+    "same-run success at simulated 100 seconds",
+    "same-run success at simulated 120 seconds",
+    "failure before any scanning at 120 seconds without visible release"
+  ],
+  "scheduled_runs": [
+    {
+      "id": 46959983504,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "created_at": "2026-12-02T20:08:39Z"
+    },
+    {
+      "id": 46935450383,
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-02T18:02:53Z"
+    },
+    {
+      "id": 46914559947,
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-02T15:26:16Z"
+    },
+    {
+      "id": 46880285336,
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-02T12:21:32Z"
+    },
+    {
+      "id": 46854101815,
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-02T09:44:51Z"
+    }
+  ],
+  "cancelled_run_jobs": [],
+  "scope": "Push checkout only; scheduled cadence remains unverified."
+}

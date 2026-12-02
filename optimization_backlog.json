@@ -1,5 +1,5 @@
 {
-  "version": 195,
+  "version": 196,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -299,8 +299,8 @@
       "priority": "P1",
       "title": "Avoid overlaps",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-02-batch-142-checkout-release.json",
-      "progress": "Production guard safely blocked stale checkout and a later push run published the verified version. Same-run recovery and nominal cadence still open."
+      "evidence_path": "runs/2026-12-02-batch-143-checkout-retry-window.json",
+      "progress": "Observed checkout visibility between 17s and 104s after guard start. Proposed 120s bounded wait passed four local Git cases; production and cadence pending."
     },
     {
       "id": "KPI-02",
@@ -11153,12 +11153,31 @@
     },
     {
       "batch": "143",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "JOB-02",
         "VERSION-01"
       ],
       "planned": "Measure checkout visibility lag from the production logs, rehearse a retry budget that tolerates it in one run, and verify scheduled publication cadence.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-02",
+      "coverage": {
+        "evidence_path": "runs/2026-12-02-batch-143-checkout-retry-window.json"
+      },
+      "verification": {
+        "validation": "verified",
+        "local_rehearsal_cases": 4,
+        "production_candidate_commit": "c28340ef6a6014663edbb846427b017eee1a069e"
+      },
+      "closed_action_ids": []
+    },
+    {
+      "batch": "144",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "JOB-02"
+      ],
+      "planned": "With explicit approval, release the widened checkout window and verify same-run production publication. Keep the existing hourly cadence and scan conditions.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ],
