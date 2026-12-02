@@ -1,5 +1,5 @@
 {
-  "version": 175,
+  "version": 176,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -187,8 +187,8 @@
       "priority": "P0",
       "title": "Alternative routes",
       "status": "in_progress",
-      "progress": "CardCosmos identity required in Render merge; end-to-end fixture passed. Feenturm domains match official operator records; direct product route remains pending.",
-      "evidence_path": "runs/2026-12-02-batch-128-identity.json"
+      "progress": "Feenturm exact product and Dutch shipping policy verified. Selector and identity work; minimal availability fixture still yields unknown.",
+      "evidence_path": "runs/2026-12-02-batch-129-feenturm.json"
     },
     {
       "id": "SCAN-01",
@@ -243,8 +243,8 @@
       "priority": "P1",
       "title": "Render recovery",
       "status": "in_progress",
-      "progress": "CardCosmos identity required in Render merge; end-to-end fixture passed. Feenturm domains match official operator records; direct product route remains pending.",
-      "evidence_path": "runs/2026-12-02-batch-128-identity.json"
+      "progress": "Feenturm exact product and Dutch shipping policy verified. Selector and identity work; minimal availability fixture still yields unknown.",
+      "evidence_path": "runs/2026-12-02-batch-129-feenturm.json"
     },
     {
       "id": "ST-05",
@@ -10822,12 +10822,26 @@
     },
     {
       "batch": "129",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "INF-06",
         "DB-03"
       ],
       "planned": "Verify the exact Feenturm product route directly and check Dutch delivery; assess incremental backup coverage.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-02",
+      "coverage": {
+        "evidence_path": "runs/2026-12-02-batch-129-feenturm.json"
+      }
+    },
+    {
+      "batch": "130",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "INF-06",
+        "DB-03"
+      ],
+      "planned": "Reproduce Feenturm availability from the merchant page and fix confirmed fallback classification on the development branch.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ],

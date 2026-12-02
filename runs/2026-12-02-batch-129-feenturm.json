@@ -1,0 +1,21 @@
+{
+  "batch": "129",
+  "date": "2026-12-02",
+  "shop_id": 55,
+  "product_url": "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1",
+  "http": 200,
+  "identity": "English Into the Inkdark Collector Booster Display, 12 boosters",
+  "merchant_status": "sold out",
+  "price_eur": 419.88,
+  "shipping": {
+    "url": "https://feenturm.de/policies/shipping-policy",
+    "eu_including_nl_eur": 16.99,
+    "scope": "general store policy"
+  },
+  "backup_rehearsal": {
+    "selector_accepts_route": true,
+    "extracts_exact_identity": true,
+    "fixture_visible_sold_out_button_status": "onbekend",
+    "incremental_known_status_proven": false
+  }
+}
