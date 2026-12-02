@@ -1,0 +1,34 @@
+{
+  "batch": "121",
+  "date": "2026-12-02",
+  "base_commit": "b62b1fde500e199c2b2ee9add0b87ee99d4c0d09",
+  "observed_utc": "2026-12-02T13:24:57Z",
+  "public_probes": [
+    {
+      "http": 503,
+      "body": "Application loading",
+      "platform_banner_last_line": "08:25:12 Steady hands. Clean logs. Your app is almost live ..."
+    },
+    {
+      "http": 503,
+      "body": "Application loading",
+      "platform_banner_last_line": "08:25:24 Steady hands. Clean logs. Your app is almost live ..."
+    }
+  ],
+  "production_publications_utc": [
+    "06:20:19",
+    "09:47:26",
+    "12:24:01"
+  ],
+  "production_runs": [
+    46823483533,
+    46854101815,
+    46880285336
+  ],
+  "all_publications_render": {
+    "status": "starting",
+    "evidence": 0
+  },
+  "conclusion": "The HTTP 503 wake-up page is a platform response; archived application JSON shows the service also reached the HTTP handler during earlier rounds, before any scan result was published. No confirmed last successful hosted cycle or failing application stage. Render logs require explicit workspace selection confirmation.",
+  "validation": "Read-only observations; no runtime changes."
+}
