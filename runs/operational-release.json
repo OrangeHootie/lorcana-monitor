@@ -1,0 +1,12 @@
+{
+  "releases": [
+    {
+      "batch": "125",
+      "implementation_commit": "1ffd4395f29fe7efd08e61abc2ac1ae18005117a"
+    },
+    {
+      "batch": "133",
+      "implementation_commit": "fc4fdecbac3a980e00df2e002d2e4656b36d97fc"
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+import json
+import os
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import report_version as version
+
+
+class ReportVersionTests(unittest.TestCase):
+    def setUp(self):
+        workspace = tempfile.TemporaryDirectory()
+        self.addCleanup(workspace.cleanup)
+        previous = Path.cwd()
+        os.chdir(workspace.name)
+        self.addCleanup(os.chdir, previous)
+        self.git("init", "-q")
+        self.git("config", "user.name", "Fixture")
+        self.git("config", "user.email", "fixture@example.com")
+        Path("runs").mkdir()
+        Path(version.DATABASE).write_bytes(b"original database bytes\n")
+        Path(version.CONFIG_FILES[-1]).write_text('{"routes":[]}', encoding="utf-8")
+        self.git("add", ".")
+        self.git("commit", "-qm", "Scanner fixture")
+        self.scanner = self.git("rev-parse", "HEAD")
+        self.report = {"code_commit": self.scanner, "winkels": [{"id": 1}], "rapport_utc": "existing timestamp"}
+
+    def git(self, *args):
+        return subprocess.check_output(["git", *args], text=True).strip()
+
+    def backlog(self):
+        return {"batch_history": [
+            {"batch": "025", "status": "completed", "implemented_action_ids": ["VERSION-01"],
+             "verification": {"ci": "success", "github_run_id": 123, "code_commit": self.scanner}},
+            {"batch": "026", "status": "completed", "verification": {"ci": "not_triggered"}},
+            {"batch": "027", "status": "ready_for_manual_start"},
+        ]}
+
+    def test_archive_then_hourly_scan_use_same_batches_and_input_bytes(self):
+        path = Path(version.BACKLOG)
+        path.write_text(json.dumps(self.backlog()), encoding="utf-8")
+        self.git("add", ".")
+        self.git("commit", "-qm", "Archive a completed batch")
+        self.git("update-ref", version.DEVELOPMENT, "HEAD")
+        self.git("update-ref", version.PRODUCTION, self.scanner)
+        Path(version.DATABASE).write_bytes(b"post-scan mutations")
+
+        saved = Path("runs/latest-report.json")
+        archive = self.report.copy()
+        version.add_version_overview(archive)
+        version.write_report(saved, archive)
+        hourly = self.report.copy()
+        version.add_version_overview(hourly, hourly=True)
+        synced = json.loads(saved.read_text(encoding="utf-8"))
+        self.assertIsNone(synced["version_sync"]["production_report_scanner_commit"])
+        self.assertEqual(hourly["version_sync"]["production_report_scanner_commit"], self.scanner)
+        self.assertEqual(synced | {"version_sync": synced["version_sync"] | {
+            "production_report_scanner_commit": self.scanner
+        }}, hourly)
+        self.assertEqual(synced["winkels"], self.report["winkels"])
+        self.assertEqual(synced["rapport_utc"], self.report["rapport_utc"])
+        meta = synced["version_sync"]
+        self.assertEqual(meta["latest_completed_batch"], "026")
+        self.assertEqual(meta["latest_validated_batch"], "025")
+        self.assertIsNone(meta["latest_released_batch"])
+        self.assertEqual(meta["ci"]["latest_batch_status"], "not_triggered")
+        self.assertEqual(meta["ci"]["last_successful_run_id"], 123)
+        self.assertEqual(meta["database_sha256"], version.sha256(b"original database bytes\n"))
+        self.assertEqual(meta["not_operational_optimizations"], ["VERSION-01"])
+        self.assertEqual(meta["sync_status"], "current")
+
+    def test_release_needs_main_ledger_and_scanner_ancestry(self):
+        # A hypothetical development release declaration takes no effect until on main.
+        Path(version.BACKLOG).write_text(json.dumps(self.backlog()), encoding="utf-8")
+        ledger = {"releases": [{"batch": "025", "implementation_commit": self.scanner}]}
+        Path(version.RELEASES).write_text(json.dumps(ledger), encoding="utf-8")
+        self.git("add", ".")
+        self.git("commit", "-qm", "Add release fixture")
+        self.git("update-ref", version.PRODUCTION, self.scanner)
+        report = self.report.copy()
+        version.add_version_overview(report)
+        self.assertEqual(report["version_sync"]["operational_optimizations"], [])
+
+        self.git("update-ref", version.PRODUCTION, "HEAD")
+        with patch.object(version, "git_json", wraps=version.git_json) as read:
+            version.add_version_overview(report)
+        read.assert_any_call(version.PRODUCTION, version.RELEASES)
+        self.assertIsNone(report["version_sync"]["latest_released_batch"])
+
+        report["code_commit"] = self.git("rev-parse", "HEAD")
+        accepted = version.version_overview(report, self.backlog(), ledger, {}, hourly=True)
+        self.assertEqual(accepted["latest_released_batch"], "025")
+        self.assertEqual(accepted["operational_optimizations"], ["VERSION-01"])
+        missing_commit = report | {"code_commit": "0" * 40}
+        rejected = version.version_overview(missing_commit, self.backlog(), ledger, {}, hourly=True)
+        self.assertIsNone(rejected["latest_released_batch"])
+        self.assertEqual(rejected["not_operational_optimizations"], ["VERSION-01"])
+
+    def test_approved_release_is_distinct_from_older_product_report(self):
+        old = self.scanner
+        Path(version.DATABASE).write_bytes(b"release inputs")
+        self.git("commit", "-qam", "New implementation")
+        released = self.git("rev-parse", "HEAD")
+        ledger = {"releases": [{"batch": "027", "implementation_commit": released}]}
+        meta = version.version_overview(self.report, self.backlog(), ledger,
+                                       {"code_commit": old}, hourly=False)
+        self.assertEqual(meta["release_ledger_status"], "available")
+        self.assertEqual(meta["production_report_scanner_commit"], old)
+        self.assertEqual(meta["latest_approved_release"], {
+            "batch": "027", "implementation_commit": released,
+            "observed_in_production_report": False,
+        })
+        self.assertIsNone(meta["latest_released_batch"])
+
+        current = version.version_overview(self.report, self.backlog(), ledger,
+                                          {"code_commit": released}, hourly=False)
+        self.assertTrue(current["latest_approved_release"]["observed_in_production_report"])
+        unavailable = version.version_overview(self.report, self.backlog(), None,
+                                              {"code_commit": old}, hourly=False)
+        self.assertEqual(unavailable["release_ledger_status"], "unavailable")
+        self.assertIsNone(unavailable["latest_approved_release"])
+
+    def test_unavailable_or_incomplete_ledger_cannot_break_hourly_report(self):
+        for value in ("{", "[]", '{"releases":[null, {"batch":"133"}]}'):
+            with self.subTest(value=value):
+                Path(version.RELEASES).write_text(value, encoding="utf-8")
+                self.git("add", version.RELEASES)
+                self.git("commit", "-qm", "Write incomplete release register")
+                report = self.report.copy()
+                version.add_version_overview(report, hourly=True)
+                self.assertIsNone(report["version_sync"]["latest_approved_release"])
+
+    def test_missing_development_ref_does_not_interrupt_hourly_report(self):
+        report = self.report.copy()
+        version.add_version_overview(report, hourly=True)
+        self.assertEqual(report["version_sync"]["sync_status"], "backlog_unavailable")
+        self.assertEqual(report["version_sync"]["scanner_commit"], self.scanner)
+        self.assertIsNone(report["version_sync"]["latest_completed_batch"])
+
+    def test_revert_release_restores_scanner_inputs_and_clears_operational_metadata(self):
+        database = Path(version.DATABASE)
+        database.write_bytes(b"released database bytes\n")
+        self.git("add", ".")
+        self.git("commit", "-qm", "Implement scanner change")
+        implementation = self.git("rev-parse", "HEAD")
+
+        backlog = self.backlog()
+        backlog["batch_history"][0]["verification"]["code_commit"] = implementation
+        Path(version.BACKLOG).write_text(json.dumps(backlog), encoding="utf-8")
+        self.git("add", ".")
+        self.git("commit", "-qm", "Archive validated implementation")
+        self.git("update-ref", version.DEVELOPMENT, "HEAD")
+        self.git("checkout", "--detach", self.scanner)
+        self.git("cherry-pick", implementation)
+        Path(version.RELEASES).write_text(json.dumps({"releases": [
+            {"batch": "025", "implementation_commit": implementation}
+        ]}), encoding="utf-8")
+        self.git("add", ".")
+        self.git("commit", "-qm", "Approve fixture release")
+        release = self.git("rev-parse", "HEAD")
+        self.assertTrue(version.ancestor(implementation, release))
+        released = self.report | {"code_commit": release}
+        version.add_version_overview(released, hourly=True)
+        self.assertEqual(released["version_sync"]["latest_released_batch"], "025")
+        self.assertEqual(released["version_sync"]["operational_optimizations"], ["VERSION-01"])
+        self.assertEqual(released["version_sync"]["database_sha256"],
+                         version.sha256(b"released database bytes\n"))
+
+        self.git("revert", "--no-edit", release, implementation)
+        rollback = self.git("rev-parse", "HEAD")
+        self.assertTrue(version.ancestor(implementation, rollback))
+        self.assertEqual(self.git("rev-parse", "HEAD^{tree}"),
+                         self.git("rev-parse", self.scanner + "^{tree}"))
+        restored = self.report | {"code_commit": rollback}
+        version.add_version_overview(restored, hourly=True)
+        meta = restored["version_sync"]
+        self.assertEqual(meta["scanner_commit"], rollback)
+        self.assertEqual(meta["database_sha256"], version.sha256(b"original database bytes\n"))
+        self.assertEqual(meta["operational_optimizations"], [])
+        self.assertEqual(meta["not_operational_optimizations"], ["VERSION-01"])
+        self.assertIsNone(meta["latest_released_batch"])
+        self.assertEqual(meta["latest_validated_batch"], "025")
+        self.assertEqual(restored["winkels"], self.report["winkels"])
