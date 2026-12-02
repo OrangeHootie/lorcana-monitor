@@ -78,7 +78,18 @@ jobs:
           if [ -f runs/latest-vercel.json ]; then git add runs/latest-vercel.json; fi
           if [ -f runs/latest-report.json ]; then git add runs/latest-report.json; fi
           git diff --cached --quiet && exit 0
-          git commit -m 'Record latest direct Lorcana shop check'
+          message='Record latest direct Lorcana shop check'
+          while IFS= read -r -d '' path; do
+            case "$path" in
+              runs/latest-direct.json|runs/latest-report.json|runs/latest-vercel.json|runs/product-route-cache.json|runs/positive-signals.jsonl) ;;
+              runs/*/*) break ;;
+              runs/*-uurlijkse-preordercheck.csv) ;;
+              *) break ;;
+            esac
+            continue
+          done < <(git diff --cached --name-only --no-renames -z)
+          if [[ -z "$path" ]]; then message="$message [skip render]"; fi
+          git commit -m "$message"
           for attempt in 1 2 3; do
             if git push; then exit 0; fi
             if ! git pull --rebase --autostash; then

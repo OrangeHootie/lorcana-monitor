@@ -1,5 +1,5 @@
 {
-  "version": 169,
+  "version": 170,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -10767,7 +10767,9 @@
           "runs/*-uurlijkse-preordercheck.csv runs/latest-direct.json runs/latest-report.json runs/latest-vercel.json runs/product-route-cache.json"
         ],
         "latest_main_commit": "12299001a733356a608e48a0bf402ca0af0ea159",
-        "result": "Single space-separated entry; requires five separate ignored paths. No later report commit yet."
+        "result": "Single space-separated entry; requires five separate ignored paths. No later report commit yet.",
+        "alternative_path": "runs/2026-12-02-batch-125-alternative.json",
+        "status": "development_validated_production_pending"
       }
     }
   ],

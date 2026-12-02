@@ -1,0 +1,6 @@
+{
+  "batch": "125",
+  "alternative": "Render-native [skip render] on report-only commits",
+  "tests": 4,
+  "production": "pending release and observed report publication"
+}
