@@ -1,5 +1,5 @@
 {
-  "version": 189,
+  "version": 190,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -399,8 +399,8 @@
       "status": "in_progress",
       "permanent": true,
       "title": "Synchronize batch versions with the hourly preorder report",
-      "progress": "Development manifest exposes exact production report SHA and latest approved release ancestry separately; main ledger and production writer integration pending.",
-      "evidence_path": "runs/2026-12-02-batch-137-version-sync.json"
+      "progress": "Main-derived release candidate adds version_sync and records authorized release commits. Local writer and ledger tests passed; candidate CI and release remain pending.",
+      "evidence_path": "runs/2026-12-02-batch-138-production-writer.json"
     },
     {
       "id": "DB-BE-SET14-STORE-LINKS",
@@ -11036,12 +11036,32 @@
     },
     {
       "batch": "138",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "VERSION-01",
         "JOB-02"
       ],
       "planned": "Prepare release ledger integration and verify the hourly production writer can expose release-aware metadata on a main-derived candidate. Recheck scheduled production scan.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-02",
+      "coverage": {
+        "evidence_path": "runs/2026-12-02-batch-138-production-writer.json"
+      },
+      "verification": {
+        "validation": "verified",
+        "local_tests_passed": 7,
+        "production_candidate_commit": "cbcad253ea5d54edd899cadc22ffb9173cdb1b53"
+      },
+      "closed_action_ids": []
+    },
+    {
+      "batch": "139",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "VERSION-01",
+        "JOB-02"
+      ],
+      "planned": "Validate production writer candidate against the latest main and plan one explicitly approved release with immediate report verification.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ],

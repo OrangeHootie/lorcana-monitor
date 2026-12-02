@@ -1,0 +1,44 @@
+{
+  "batch": "138",
+  "date": "2026-12-02",
+  "main_base": "fc4fdecbac3a980e00df2e002d2e4656b36d97fc",
+  "candidate": {
+    "branch": "batch-138-production-version-report",
+    "commit": "cbcad253ea5d54edd899cadc22ffb9173cdb1b53"
+  },
+  "scope": [
+    "production writer adds version_sync before atomic save",
+    "proposed ledger records the two explicitly approved releases (125 and 133)",
+    "invalid or absent ledger input is handled without blocking the hourly report"
+  ],
+  "verification": {
+    "local_unit_tests": 6,
+    "production_entrypoint_fixture": "passed",
+    "github_ci_for_candidate": "not verified"
+  },
+  "production_report": {
+    "code_commit": "de0625f8a2c5b867634bd99987d70bd18aa929ed",
+    "utc": "2026-12-02T18:05:31.965748+00:00",
+    "run_id": "46935450383"
+  },
+  "observed_workflow_runs": [
+    {
+      "id": 46935450383,
+      "status": "completed",
+      "event": "schedule",
+      "head_sha": "de0625f8a2c5b867634bd99987d70bd18aa929ed"
+    },
+    {
+      "id": 46934573616,
+      "status": "completed",
+      "event": "push",
+      "head_sha": "1ffd4395f29fe7efd08e61abc2ac1ae18005117a"
+    },
+    {
+      "id": 46914559947,
+      "status": "completed",
+      "event": "schedule",
+      "head_sha": "0810c40566d15979d900394be39dd67958c6d3bc"
+    }
+  ]
+}
