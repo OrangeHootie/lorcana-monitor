@@ -1,0 +1,24 @@
+{
+  "batch": "136",
+  "date": "2026-12-02",
+  "source": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+  "observed_http": 200,
+  "observations": [
+    "English 12-pack",
+    "price and stock follow",
+    "sold-out label",
+    "stock alert"
+  ],
+  "targeted_tests_passed": 6,
+  "fixture": {
+    "direct": "binnenkort",
+    "external": "binnenkort",
+    "order_evidence": false,
+    "wrong_pack_size": "onbekend"
+  },
+  "latest_report": {
+    "run_id": "46935450383",
+    "utc": "2026-12-02T18:05:31.965748+00:00",
+    "code": "de0625f8a2c5b867634bd99987d70bd18aa929ed"
+  }
+}
