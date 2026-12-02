@@ -10618,8 +10618,12 @@
         "evidence_path": "runs/2026-12-02-batch-120-coverage.json"
       },
       "verification": {
-        "local_tests_passed": 15,
-        "base_commit": "2cd8d25af861050539d88316ef97a9b6f52643d2"
+        "validation": "verified",
+        "ci": "success",
+        "code_commit": "32911e108c6c65933fb4236c28cc744518dcf86d",
+        "github_run_id": 46890070819,
+        "base_commit": "2cd8d25af861050539d88316ef97a9b6f52643d2",
+        "local_tests_passed": 15
       },
       "backlog": {
         "open": 54,
