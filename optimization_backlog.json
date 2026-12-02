@@ -1,5 +1,5 @@
 {
-  "version": 181,
+  "version": 182,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -10932,8 +10932,24 @@
           "time": "2026-12-02T18:05:31.965748+00:00",
           "code": "de0625f8a2c5b867634bd99987d70bd18aa929ed",
           "id": "46935450383"
-        }
+        },
+        "report_check_utc": "2026-12-02T18:57:32Z",
+        "report_validation_blocker": "No post-release combined report or workflow run was visible at check time."
       }
+    },
+    {
+      "batch": "134",
+      "status": "ready_for_manual_start",
+      "depends_on": "133",
+      "scope": [
+        "INF-06",
+        "DB-03"
+      ],
+      "planned": "Reconcile consecutive production reports after the merchant release and decide INF-06 closure from timestamped Render cycles and measured incremental coverage. Use the same evidence to verify Feenturm and CardCosmos progress under DB-03.",
+      "acceptance": [
+        "Confirm report code ancestry, timestamp freshness within 15 minutes, accepted evidence counts and additional known product statuses in two separate production rounds. Record the exact blocker for each action whose criteria remain unmet."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ],
   "execution_policy": {
@@ -10943,9 +10959,9 @@
     "evidence": "Use targeted scans by default. Reserve full scans for a changed coverage denominator, suspected regression or requested baseline. Batch independent reads and store raw observations outside the chat; use concise summaries.",
     "verification": "Run CI when changes touch scanner code, workflows or operational data, or when explicitly requested. For archive-only changes verify the archived artifact and commit readback and cite earlier CI only for unchanged inputs if useful.",
     "checks": "Avoid duplicate code/connector/browser checks that answer the same question. Retry only material failures with a bounded targeted retry. Keep time-sensitive exact availability observations distinct from reused policy evidence.",
-    "reporting": "Report actual denominators, closed or added actions, exceptions and a single next-batch button. Keep hourly optimization paused.",
+    "reporting": "Report actual denominators and an action balance after every batch: completed, added, and open action IDs with exact blockers. Show one clickable next-batch question on every completion; for an incomplete batch show a continuation button. Keep hourly optimization paused.",
     "version_sync": "Record completed batch and exact verification metadata in batch_history. Use implemented_action_ids for code changes; audit-only closures are separate. Archive pushes refresh the development report automatically. The existing hourly workflow reads only backlog data from development. Production releases require explicit authorization and a batch plus implementation_commit entry in runs/operational-release.json on main. Do not create additional schedules or count unapproved changes as operational.",
-    "closure_focus": "Prioritize work by preorder impact and likelihood of evidence-backed closure. Start each batch with explicit action IDs, completion criteria, and a feasible validation method. Fix and retest within the same batch where feasible, and independently validate related actions that can be closed with the same evidence. Record the exact blocker for each unfinished action and advance another in-scope, closable action when a dependency blocks progress. Never close an action on a simulation alone when its acceptance requires live evidence.",
+    "closure_focus": "Prioritize work by preorder impact and likelihood of evidence-backed closure. Start each batch with explicit action IDs, completion criteria, and a feasible validation method. Fix and retest within the same batch where feasible, and independently validate related actions that can be closed with the same evidence. Record the exact blocker for each unfinished action and advance another in-scope, closable action when a dependency blocks progress. Never close an action on a simulation alone when its acceptance requires live evidence. When a batch closes zero actions, state why and make the next batch target a bounded acceptance test for an existing open action; distinguish released functionality from verified operational outcome.",
     "resume_checkpoint": "For an interrupted manual batch, read the current development branch and its in-progress backlog entry. Load the referenced checkpoint at its commit and check the batch ID, scope and base commit. Reuse completed evidence and run only pending checks before finalizing the same batch."
   }
 }
