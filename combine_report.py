@@ -4,7 +4,7 @@ from pathlib import Path
 import subprocess
 from urllib.parse import urlsplit
 from urllib.request import build_opener, Request, HTTPRedirectHandler
-from monitor import product_url_allowed, candidate_route, same_site, host, EXACT, COLLECTOR, PACKS, ENGLISH, apply_shipping
+from monitor import CARDCOSMOS_COLLECTOR_ROUTES, FEENTURM_COLLECTOR_ROUTE, product_url_allowed, candidate_route, same_site, host, EXACT, COLLECTOR, PACKS, ENGLISH, apply_shipping
 
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs): return None
@@ -73,7 +73,7 @@ def merge(direct, vercel, run_id, render=None):
             shop=by_id.get(evidence.get("id"))
             if not shop or shop["winkel"]!=evidence.get("winkel") or shop.get("land")!=evidence.get("land"): continue
             url=evidence.get("url","")
-            if not candidate_route(url):
+            if url in (FEENTURM_COLLECTOR_ROUTE, *CARDCOSMOS_COLLECTOR_ROUTES) or not candidate_route(url):
                 title = evidence.get("product_title", "")
                 detail = evidence.get("product_identity_text", "")
                 if not (product_url_allowed(url) and EXACT.search(title) and COLLECTOR.search(title) and PACKS.search(detail) and ENGLISH.search(detail)):

@@ -15,12 +15,83 @@ from urllib.request import Request, urlopen, HTTPRedirectHandler, build_opener
 DATABASE = Path("lorcana_winkeldatabase.csv")
 TRIAL = Path("runs/2026-11-27-eenmalige-preorderproef.csv")
 LATEST = Path("runs/latest-direct.json")
+FEENTURM_COLLECTOR_ROUTE = "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1"
+CARDCOSMOS_COLLECTOR_ROUTES = (
+    "https://cardcosmos.de/en-eu/products/disney-lorcana-into-the-inklands-collector-booster-box-english",
+    "https://cardcosmos.de/en/products/disney-lorcana-into-the-inklands-collector-booster-box-english",
+)
 EXACT = re.compile(r"inkdark|donkere[\s_-]+inkt|dunkeltinte|encre[\s_-]+sombre", re.I)
 COLLECTOR = re.compile(r"collector[\s_-]+(?:boosters?[\s_-]+)?(?:box|display)|(?:display|présentoir|bo[iî]te)[\s_-]+(?:de[\s_-]+)?(?:boosters?[\s_-]+)?collector", re.I)
 PACKS = re.compile(r"\b12\s*(?:x\s*)?(?:collector[\s-]+boosters?|boosters?[\s-]+collector|sammler[\s-]*boosters?)\b", re.I)
 ENGLISH = re.compile(r"\b(?:engels(?:talig)?|english|englisch|anglais|EN)\b", re.I)
 OPEN = {"instock", "preorder", "limitedavailability", "onlineonly"}
 CLOSED = {"outofstock", "soldout", "discontinued"}
+
+
+OTHER_LANGUAGE = re.compile(
+    r"\b(?:(?i:german|deutsch|duits|allemand|french|fran[çc]ais|frans|"
+    r"japanese|japanisch|japonais|chinees|chinese|chinesisch|italian|italienisch|"
+    r"spanish|spanisch|espagnol)|DE|FR|JP|CN|ZH|IT|ES)\b"
+)
+LANGUAGE_FIELD = re.compile(r"\b(?:language|sprache|taal|langue)\s*:?\s*([\w-]+)", re.I)
+EXPLICIT_LANGUAGE_FIELD = re.compile(r"\b(?:language|sprache|taal|langue)\s*:\s*([\w-]+)", re.I)
+OTHER_PACKAGING = re.compile(
+    r"\b(?:single|loose)[\s-]+(?:collector[\s-]+)?boosters?\b|"
+    r"\b(?:sealed|master|shipping)[\s-]+case\b|"
+    r"\bcase\s+of\s+\d+\s+(?:collector[\s-]+(?:booster[\s-]+)?)?(?:displays?|box(?:es)?)\b|"
+    r"\b(?:[2-9]|[1-9]\d+)\s*(?:[x×]\s*)?(?:collector[\s-]+(?:booster[\s-]+)?)?(?:displays?|box(?:es)?)\b",
+    re.I,
+)
+BOOSTER_QUANTITY = re.compile(r"\b(\d+)\s*(?:[x×]\s*)?(?:collector[\s-]+)?(?:boosters?|packs?)\b", re.I)
+RELATED_PRODUCTS = re.compile(
+    r"\b(?:gerelateerde (?:producten|artikelen)|related (?:products|items)|ähnliche produkte|"
+    r"kunden kauften auch|produits associés|sofort lieferbare alternativen|ook interessant)\b", re.I,
+)
+
+WAITLIST = re.compile(
+    r"\b(?:waiting list|waitlist|warteliste|wachtlijst|"
+    r"notify me|benachrichtige mich|houd mij op de hoogte)\b", re.I,
+)
+
+
+def collector_title(title):
+    return (
+        EXACT.search(title) and COLLECTOR.search(title)
+        and not OTHER_LANGUAGE.search(title) and not OTHER_PACKAGING.search(title)
+        and all(int(qty) == 12 for qty in BOOSTER_QUANTITY.findall(title))
+    )
+
+
+def target_identity(title, description):
+    if not collector_title(title):
+        return False
+    primary = RELATED_PRODUCTS.split(description, maxsplit=1)[0]
+    packs = list(PACKS.finditer(primary))
+    if not packs and re.search(r"\b(?:display|box)\s*\(12\)", title, re.I):
+        packs = list(re.finditer(r"\b12\s+boosters?\b", primary, re.I))
+    snippets = [primary[max(0, pack.start() - 125):pack.end() + 125] for pack in packs]
+    language_labels = EXPLICIT_LANGUAGE_FIELD.findall(primary)
+    language_labels.extend(language for snippet in snippets for language in LANGUAGE_FIELD.findall(snippet))
+    if any(OTHER_LANGUAGE.fullmatch(label) for label in language_labels):
+        return False
+    if any(OTHER_PACKAGING.search(snippet) for snippet in snippets):
+        return False
+    if ENGLISH.search(title):
+        # Some storefronts put the pack count in a short badge immediately after the product title.
+        badge = re.search(re.escape(title.strip()) + r"\s+12\s+boosters?\s*·\s*(?:English|Englisch|Engels|EN)\b",
+                          primary, re.I)
+        return bool(packs or BOOSTER_QUANTITY.search(title) or badge)
+    if any(ENGLISH.fullmatch(label) for label in language_labels):
+        return bool(packs or BOOSTER_QUANTITY.search(title))
+    return any(
+        ENGLISH.search(primary[max(0, pack.start() - 30):pack.end() + 50])
+        and not OTHER_LANGUAGE.search(primary[max(0, pack.start() - 30):pack.end() + 50])
+        for pack in packs
+    )
+
+
+def preferred_product_title(title, heading):
+    return heading if EXACT.search(heading) or COLLECTOR.search(heading) else title
 
 
 class ShopPage(HTMLParser):
@@ -31,6 +102,8 @@ class ShopPage(HTMLParser):
         self.visible = []
         self.title = ''
         self.in_title = False
+        self.heading = ''
+        self.in_heading = False
         self.script = False
         self.json_script = False
         self.style = False
@@ -38,6 +111,7 @@ class ShopPage(HTMLParser):
     def handle_starttag(self, tag, attrs):
         fields = dict(attrs)
         if tag == 'title': self.in_title = True
+        if tag == 'h1': self.in_heading = True
         if tag == "a" and fields.get("href"):
             self.links.append(fields["href"])
         if tag == "script":
@@ -48,6 +122,7 @@ class ShopPage(HTMLParser):
 
     def handle_endtag(self, tag):
         if tag == 'title': self.in_title = False
+        if tag == 'h1': self.in_heading = False
         if tag == "script":
             self.script = self.json_script = False
         if tag == "style":
@@ -55,6 +130,7 @@ class ShopPage(HTMLParser):
 
     def handle_data(self, data):
         if self.in_title: self.title += data
+        if self.in_heading: self.heading += data
         if self.json_script:
             try:
                 self.structured.append(json.loads(data))
@@ -107,7 +183,7 @@ def safe_read_url(url):
 def product_url_allowed(url):
     try:
         safe_read_url(url)
-        return not bool(re.search(r"24[-_ ](?:boosters?|packs)",urlsplit(url).path,re.I))
+        return url == FEENTURM_COLLECTOR_ROUTE or not bool(re.search(r"24[-_ ](?:boosters?|packs)",urlsplit(url).path,re.I))
     except (ValueError, TypeError):
         return False
 
@@ -253,25 +329,44 @@ def inspect_store(store):
             errors.append("Browsercontrole")
             continue
         result |= {"eigen_site": True, "status": "onbekend", "url": final_url}
-        if EXACT.search(page.title) and COLLECTOR.search(page.title) and PACKS.search(visible) and ENGLISH.search(visible) and re.search(r"join (?:the )?waiting list|join waitlist|warteliste|wachtlijst",visible,re.I):
-            return result | {"status":"binnenkort","wachtlijst":True,"actieve_bestelknop":False}
-        if EXACT.search(page.title) and COLLECTOR.search(page.title) and PACKS.search(visible) and ENGLISH.search(visible):
-            if re.search(r"prijs en voorraad volgen|prijs en voorraad worden toegevoegd|preis und verfügbarkeit stehen noch nicht fest|bald verfügbar",visible,re.I):
-                return result | {"status":"binnenkort","actieve_bestelknop":False}
-        identity = bool(EXACT.search(page.title) and COLLECTOR.search(page.title) and PACKS.search(visible) and ENGLISH.search(visible))
-        offers = list(offers_for(page)) if identity else []
-        if identity:
-            result.update(product_title=page.title, product_identity_text="12 Collector Boosters English")
+        exact_route = final_url in (FEENTURM_COLLECTOR_ROUTE, *CARDCOSMOS_COLLECTOR_ROUTES)
+        title = preferred_product_title(page.title, page.heading) if exact_route else page.title
+        primary = RELATED_PRODUCTS.split(visible, maxsplit=1)[0] if exact_route else visible
+        explicit_sold_out = False
+        if exact_route:
+            identity = target_identity(title, primary)
+            if identity:
+                result.update(product_title=title, product_identity_text="12 Collector Boosters English")
+                if WAITLIST.search(primary):
+                    return result | {"status": "binnenkort", "wachtlijst": True, "actieve_bestelknop": False}
+                explicit_sold_out = bool(re.search(r"\b(?:sold out|ausverkauft|uitverkocht)\b", primary, re.I))
+            offers = list(offers_for(page)) if identity else []
+        else:
+            if EXACT.search(page.title) and COLLECTOR.search(page.title) and PACKS.search(visible) and ENGLISH.search(visible) and re.search(r"join (?:the )?waiting list|join waitlist|warteliste|wachtlijst",visible,re.I):
+                return result | {"status":"binnenkort","wachtlijst":True,"actieve_bestelknop":False}
+            if EXACT.search(page.title) and COLLECTOR.search(page.title) and PACKS.search(visible) and ENGLISH.search(visible):
+                if re.search(r"prijs en voorraad volgen|prijs en voorraad worden toegevoegd|preis und verfügbarkeit stehen noch nicht fest|bald verfügbar",visible,re.I):
+                    return result | {"status":"binnenkort","actieve_bestelknop":False}
+            identity = bool(EXACT.search(page.title) and COLLECTOR.search(page.title) and PACKS.search(visible) and ENGLISH.search(visible))
+            offers = list(offers_for(page)) if identity else []
+            if identity:
+                result.update(product_title=page.title, product_identity_text="12 Collector Boosters English")
         for offer in offers:
             availability = str(offer["availability"]).split("/")[-1].lower()
             price = offer.get("price")
             currency = offer.get("priceCurrency")
             if availability in OPEN:
+                if explicit_sold_out:
+                    result["bewijs_conflict"] = True
                 status = "kans_onvolledig"
                 return result | {"status": status, "prijs": price, "valuta": currency}
+        if explicit_sold_out:
+            return result | {"status": "uitverkocht", "actieve_bestelknop": False}
+        if identity and exact_route and re.search(r"coming soon|bald verfügbar|binnenkort beschikbaar", primary, re.I):
+            return result | {"status": "binnenkort"}
         if offers and PACKS.search(visible) and ENGLISH.search(visible) and all(str(item["availability"]).split("/")[-1].lower() in CLOSED for item in offers):
             return result | {"status": "uitverkocht"}
-        if EXACT.search(visible) and COLLECTOR.search(visible) and PACKS.search(visible):
+        if not exact_route and EXACT.search(visible) and COLLECTOR.search(visible) and PACKS.search(visible):
             if EXACT.search(page.title) and COLLECTOR.search(page.title) and ENGLISH.search(visible) and re.search(r"coming soon|binnenkort beschikbaar|preis und verfügbarkeit stehen noch nicht fest|bald verfügbar", visible, re.I):
                 return result | {"status": "binnenkort"}
         candidates = [
@@ -556,6 +651,8 @@ def search_fallback(store, result):
 
 
 def candidate_route(url):
+    if url in (FEENTURM_COLLECTOR_ROUTE, *CARDCOSMOS_COLLECTOR_ROUTES):
+        return product_url_allowed(url)
     return bool(url and product_url_allowed(url) and COLLECTOR.search(url) and EXACT.search(url) and "inklands" not in url.lower())
 
 def browser_candidate(store, result):
