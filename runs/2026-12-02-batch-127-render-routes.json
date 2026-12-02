@@ -1,0 +1,25 @@
+{
+  "batch": "127",
+  "date": "2026-12-02",
+  "render_cycle": "2026-12-02T17:47:44.234943+00:00",
+  "fifth": {
+    "shop": "CardCosmos",
+    "id": 9,
+    "status": "binnenkort",
+    "reason": "Legacy Into the Inklands slug and payload lacks product title and identity text required by strict merge fallback."
+  },
+  "candidates": [
+    {
+      "shop": "Feenturm",
+      "url": "https://feenturm.live/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1",
+      "status": "candidate",
+      "note": "Indexed merchant page describes 12 English collector boosters and sold-out; direct open failed; the database uses feenturm.de. No operational credit."
+    },
+    {
+      "shop": "TCGSniper",
+      "status": "discovery only",
+      "note": "Comparator with no directly attributable merchant evidence."
+    }
+  ],
+  "added_routes": 0
+}
