@@ -1,0 +1,9 @@
+{
+  "batch": "132",
+  "main_base": "dd28948c0d8479477acc267a6cd7382ccc63af34",
+  "candidate_branch": "batch-132-feenturm-cardcosmos",
+  "candidate_commit": "fc4fdecbac3a980e00df2e002d2e4656b36d97fc",
+  "local_tests_passed": 48,
+  "production_release": "awaiting approval",
+  "prior_dev_ci_run": 46935195088
+}
