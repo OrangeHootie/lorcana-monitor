@@ -455,11 +455,16 @@ def inspect_store(store):
         title = preferred_product_title(page.title, page.heading)
         primary = RELATED_PRODUCTS.split(visible, maxsplit=1)[0]
         identity = target_identity(title, primary)
+        cardcosmos_sold_out = (
+            identity
+            and final_url in CARDCOSMOS_COLLECTOR_ROUTES
+            and re.search(r"\b(?:sold out|ausverkauft|uitverkocht)\b", primary, re.I)
+        )
         if identity:
             result.update(product_title=title, product_identity_text="12 Collector Boosters English")
             if WAITLIST.search(primary):
                 return result | {"status":"binnenkort","wachtlijst":True,"actieve_bestelknop":False}
-            if re.search(r"prijs en voorraad volgen|prijs en voorraad worden toegevoegd|preis und verfügbarkeit stehen noch nicht fest|bald verfügbar",primary,re.I):
+            if not cardcosmos_sold_out and re.search(r"prijs en voorraad volgen|prijs en voorraad worden toegevoegd|preis und verfügbarkeit stehen noch nicht fest|bald verfügbar",primary,re.I):
                 return result | {"status":"binnenkort","actieve_bestelknop":False}
         else:
             result.pop("product_title", None)
@@ -477,9 +482,11 @@ def inspect_store(store):
             currency = offer.get("priceCurrency")
             if availability in OPEN:
                 status = "kans_onvolledig"
-                if any(str(other["availability"]).split("/")[-1].lower() not in OPEN for other in offers):
+                if cardcosmos_sold_out or any(str(other["availability"]).split("/")[-1].lower() not in OPEN for other in offers):
                     result["bewijs_conflict"] = True
                 return result | {"status": status, "prijs": price, "valuta": currency, "http_offer_url": final_url, "http_offer_availability": availability} | offer_shipping_evidence(offer, final_url)
+        if cardcosmos_sold_out:
+            return result | {"status": "uitverkocht", "actieve_bestelknop": False}
         if offers and all(str(item["availability"]).split("/")[-1].lower() in CLOSED for item in offers):
             return result | {"status": "uitverkocht"}
         if identity and re.search(r"coming soon|binnenkort beschikbaar|preis und verfügbarkeit stehen noch nicht fest|bald verfügbar|pas encore en stock", primary, re.I):
@@ -600,7 +607,7 @@ def apply_fetch(store, result, hits):
             result["status"] = "kans_onvolledig" if positive else "onbekend"
             if negative and not positive:
                 result["status"] = "uitverkocht"
-            if soon and not positive:
+            if soon and not positive and not (negative and url in CARDCOSMOS_COLLECTOR_ROUTES):
                 result["status"] = "binnenkort"
             if WAITLIST.search(primary) or re.search(r"preis und verfügbarkeit stehen noch nicht fest|bald verfügbar\s*[–-]\s*preis folgt", primary, re.I):
                 result.update(status="binnenkort", wachtlijst=True, actieve_bestelknop=False)

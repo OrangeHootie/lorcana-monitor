@@ -1,0 +1,46 @@
+{
+  "batch": "118",
+  "date": "2026-12-02",
+  "base_commit": "33988737111bae6b07b5dc79a5c3d2b542d96e42",
+  "scope": [
+    "DB-03",
+    "QA-07",
+    "JOB-02"
+  ],
+  "classification": {
+    "source": "https://cardcosmos.de/en-eu/products/disney-lorcana-into-the-inklands-collector-booster-box-english",
+    "reproduction": "Exact English 12-pack sold-out label combined with coming-soon text previously returned binnenkort.",
+    "result": "Exact CardCosmos routes prioritize explicit sold-out evidence over generic upcoming text. The waiting list and variant guards remain effective; positive structured evidence alongside the sold-out label remains conflicting."
+  },
+  "scheduler": {
+    "workflow": "https://github.com/OrangeHootie/lorcana-monitor/actions/workflows/lorcana-preorder.yml",
+    "runs": [
+      {
+        "id": "46823483533",
+        "number": 121,
+        "displayed_utc": "2026-12-02T06:17:25Z",
+        "event": "Scheduled",
+        "conclusion": "success"
+      },
+      {
+        "id": "46854101815",
+        "number": 122,
+        "displayed_utc": "2026-12-02T09:44:51Z",
+        "event": "Scheduled",
+        "conclusion": "success"
+      },
+      {
+        "id": "46880285336",
+        "number": 123,
+        "displayed_utc": "2026-12-02T12:21:32Z",
+        "event": "Scheduled",
+        "conclusion": "success"
+      }
+    ],
+    "finding": "Consecutive GitHub workflow numbers show no intervening run records. The cause of missing dispatches and the nominal slot associated with run 122 remain unverified."
+  },
+  "verification": {
+    "local_tests_passed": 50,
+    "ci": "pending"
+  }
+}

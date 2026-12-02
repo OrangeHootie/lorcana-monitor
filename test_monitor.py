@@ -447,6 +447,32 @@ class CardCosmosAliasTests(unittest.TestCase):
                 self.assertEqual(result["status"], expected)
                 self.assertFalse(result.get("actieve_bestelknop", False))
 
+    def test_explicit_sold_out_beats_release_teaser_on_exact_cardcosmos_route(self):
+        url = m.CARDCOSMOS_COLLECTOR_ROUTES[1]
+        title = "Disney Lorcana - Into the Inkdark Collector Booster Box - English"
+        store = dict(id=9, winkel="CardCosmos", land="DE", domein="cardcosmos.de",
+                     url=url, fallback=[], platform_checked=True)
+        for label, notice, expected, waitlist in (
+            ("12 Collector Booster packs", "Coming soon", "uitverkocht", False),
+            ("12 Collector Booster packs", "Join waiting list", "binnenkort", True),
+            ("24 Collector Booster packs", "Coming soon", "onbekend", False),
+        ):
+            with self.subTest(label=label, notice=notice):
+                page = m.ShopPage()
+                page.feed(f"<h1>{title}</h1><p>{label}</p>"
+                          f"<button disabled>Sold Out</button><p>{notice}</p>")
+                with patch.object(m, "read_page", return_value=(url, page)), patch.object(
+                    m, "search_fallback", side_effect=lambda _, row: row
+                ):
+                    direct = m.inspect_store(store)
+                fallback = m.apply_fetch(store, {"status": "onbekend"}, [{
+                    "url": url, "title": title, "text": " ".join(page.visible)
+                }])
+                for result in (direct, fallback):
+                    self.assertEqual(result["status"], expected)
+                    self.assertEqual(bool(result.get("wachtlijst")), waitlist)
+                    self.assertFalse(result.get("actieve_bestelknop", False))
+
     def assert_direct_identity(self, url, domain):
         from unittest.mock import patch
         store=dict(id=9,winkel="Fixture",land="DE",domein=domain,url=url,fallback=[],platform_checked=True)

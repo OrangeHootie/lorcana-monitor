@@ -187,8 +187,8 @@
       "priority": "P0",
       "title": "Alternative routes",
       "status": "in_progress",
-      "progress": "Batch 117 replayed CardCosmos, TBHstore, Keepseven and Feenturm. CardCosmos same URL returned Sold Out while archived result was binnenkort; TBHstore reproduced binnenkort; Keepseven PDP inaccessible; Feenturm .live category sold out but PDP and .de linkage unverified. Next: classifier regression with conflicting release and availability evidence.",
-      "evidence_path": "runs/2026-12-02-batch-117-coverage.json"
+      "progress": "Batch 118 reproduced and fixed CardCosmos sold-out precedence on the development branch. Keepseven waitlist and product identity guards remain effective. Live improvement awaits release.",
+      "evidence_path": "runs/2026-12-02-batch-118-coverage.json"
     },
     {
       "id": "SCAN-01",
@@ -307,8 +307,8 @@
       "priority": "P1",
       "title": "Avoid overlaps",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-02-batch-117-coverage.json",
-      "progress": "Three successful archived jobs scanned in 78–109 seconds; publication gaps were about 157 and 207 minutes. Compare scheduler dispatch metadata with expected :17 UTC slots and archival gaps before proposing retries or changes."
+      "evidence_path": "runs/2026-12-02-batch-118-coverage.json",
+      "progress": "GitHub lists consecutive successful scheduled runs #121–123 at 06:17:25Z, 09:44:51Z and 12:21:32Z. No intervening runs were registered. Batch 119 will verify recovery from a missed dispatch using existing artifact and round controls."
     },
     {
       "id": "KPI-02",
@@ -321,8 +321,8 @@
       "priority": "P1",
       "title": "Audit existing functionality against backlog",
       "status": "in_progress",
-      "progress": "Batch 116 reproduced the coverage warning from production run 46880285336. Development now reports primary attempts, reach and known product status independently of fallback, with unique ID checks and P0/country breakdown. Validate current and stale round behavior and improvement against the baseline before release.",
-      "evidence_path": "runs/2026-12-02-batch-116-coverage.json"
+      "progress": "Batch 118 added realistic exact-route availability regression coverage including sold-out versus upcoming, waitlist and rejected 24-pack identity.",
+      "evidence_path": "runs/2026-12-02-batch-118-coverage.json"
     },
     {
       "id": "DB-07",
@@ -1553,9 +1553,8 @@
     }
   ],
   "next_batch": [
-    "DB-03",
-    "QA-07",
-    "JOB-02"
+    "JOB-02",
+    "INF-06"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -10535,7 +10534,7 @@
     },
     {
       "batch": "118",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "DB-03",
         "QA-07",
@@ -10544,6 +10543,41 @@
       "planned": "Replay exact CardCosmos availability classification using realistic HTML fixtures and fix confirmed precedence problems. Inspect scheduler execution history for the missing hourly publications.",
       "acceptance": [
         "Preserve waitlist and exact product guards; prove behavior in regression tests. Distinguish delayed, failed and absent workflow runs from missing report publications wherever observable."
+      ],
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-02",
+      "closed_action_ids": [],
+      "implemented_action_ids": [
+        "DB-03",
+        "QA-07"
+      ],
+      "added_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "pending",
+        "local_tests_passed": 50,
+        "base_commit": "33988737111bae6b07b5dc79a5c3d2b542d96e42"
+      },
+      "backlog": {
+        "open": 54,
+        "completed_total": 112,
+        "completed_this_batch": 0,
+        "added_this_batch": 0
+      },
+      "coverage": {
+        "evidence_path": "runs/2026-12-02-batch-118-coverage.json"
+      }
+    },
+    {
+      "batch": "119",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "JOB-02",
+        "INF-06"
+      ],
+      "planned": "Rehearse recovery from a missing scheduled scan using existing artifact and round controls and measure hosted fallback freshness.",
+      "acceptance": [
+        "Demonstrate stale evidence rejection and timely safe recovery without duplicate tasks, preserving existing production scheduling."
       ],
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
