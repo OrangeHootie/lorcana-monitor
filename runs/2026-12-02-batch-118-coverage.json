@@ -41,6 +41,55 @@
   },
   "verification": {
     "local_tests_passed": 50,
-    "ci": "pending"
+    "ci": "success",
+    "code_commit": "1983d44909eabb8ea9581acd4aff8bd9f042d6d4",
+    "github_run_id": 46884229945,
+    "jobs": [
+      {
+        "id": 143471014966,
+        "name": "changes",
+        "conclusion": "success"
+      },
+      {
+        "id": 143471083566,
+        "name": "live-browser-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 143471083642,
+        "name": "p2-offline",
+        "conclusion": "success"
+      },
+      {
+        "id": 143471083686,
+        "name": "p2-live-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 143471083792,
+        "name": "offline-tests",
+        "conclusion": "success"
+      },
+      {
+        "id": 143471083806,
+        "name": "comparator-live-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 143471083846,
+        "name": "comparator-browser-readonly",
+        "conclusion": "success"
+      },
+      {
+        "id": 143471083854,
+        "name": "sync-report",
+        "conclusion": "success"
+      },
+      {
+        "id": 143471087715,
+        "name": "fallback-postgres",
+        "conclusion": "skipped"
+      }
+    ]
   }
 }
