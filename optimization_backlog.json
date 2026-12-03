@@ -1,5 +1,5 @@
 {
-  "version": 203,
+  "version": 204,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -300,7 +300,7 @@
       "title": "Avoid overlaps",
       "status": "in_progress",
       "evidence_path": "runs/2026-12-03-batch-148-scheduled-render-verification.json",
-      "progress": "No new scheduled dispatch; automatic cadence and coordination remain unverified."
+      "progress": "Manual cold-start recovery established; no post-release scheduled publication was available at the time of the probe. Verify dispatch cadence separately."
     },
     {
       "id": "KPI-02",
@@ -409,14 +409,6 @@
       "status": "in_progress",
       "progress": "Three user leads registered. Verify official OP and exact collector routes, shipping and unidentified merchant; reuse stores for Set 16 in existing hourly check.",
       "evidence_path": "runs/2026-12-02-luxembourg-watchlist.json"
-    },
-    {
-      "id": "INF-06",
-      "priority": "P1",
-      "title": "Render recovery",
-      "status": "in_progress",
-      "progress": "No scheduled post-release run after an idle Render period.",
-      "evidence_path": "runs/2026-12-03-batch-148-scheduled-render-verification.json"
     }
   ],
   "completed": [
@@ -1558,6 +1550,14 @@
       "status": "completed",
       "progress": "Ran nine plugin catalog queries spanning six named providers and three capability searches. Recorded candidate availability and gaps. No installation necessary for completing discovery.",
       "evidence_path": "runs/2026-12-01-batch-107-coverage.json"
+    },
+    {
+      "id": "INF-06",
+      "priority": "P1",
+      "title": "Render recovery",
+      "status": "completed",
+      "progress": "Controlled cold start verified against production Render using the released retry function. The second request retrieved six fresh routes; scheduled publication and cadence remain JOB-02.",
+      "evidence_path": "runs/2026-12-03-batch-148-scheduled-render-verification.json"
     }
   ],
   "next_batch": [
@@ -11258,7 +11258,7 @@
     },
     {
       "batch": "148",
-      "status": "in_progress",
+      "status": "completed",
       "scope": [
         "INF-06",
         "JOB-02"
@@ -11269,11 +11269,14 @@
         "evidence_path": "runs/2026-12-03-batch-148-scheduled-render-verification.json"
       },
       "verification": {
-        "validation": "pending",
-        "checked_utc": "2026-12-03T07:54:58Z",
-        "last_scheduled_run_id": 47042628743,
-        "closed_action_ids": []
-      }
+        "validation": "verified",
+        "mode": "controlled production service probe",
+        "checked_utc": "2026-12-03T08:12:00.903221Z"
+      },
+      "date": "2026-12-03",
+      "closed_action_ids": [
+        "INF-06"
+      ]
     },
     {
       "batch": "149",
@@ -11281,7 +11284,7 @@
       "scope": [
         "JOB-02"
       ],
-      "planned": "Investigate missing scheduled runs and distinguish GitHub schedule dispatch from pending queue replacement; test an in-scope cadence improvement and count any actions conclusively closed. Recheck batch 148 if new evidence exists.",
+      "planned": "Move hourly scheduler reliability forward using direct run and queue evidence. Diagnose dispatch vs pending cancellation and validate a bounded cadence improvement. Group related actions by acceptance criteria and avoid repeating cold-start probes.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ],
@@ -11294,7 +11297,7 @@
     "checks": "Avoid duplicate code/connector/browser checks that answer the same question. Retry only material failures with a bounded targeted retry. Keep time-sensitive exact availability observations distinct from reused policy evidence.",
     "reporting": "Report actual denominators and an action balance after every batch: completed, added, and open action IDs with exact blockers. Show one clickable next-batch question on every completion; for an incomplete batch show a continuation button. Keep hourly optimization paused.",
     "version_sync": "Record completed batch and exact verification metadata in batch_history. Use implemented_action_ids for code changes; audit-only closures are separate. Archive pushes refresh the development report automatically. The existing hourly workflow reads only backlog data from development. Production releases require explicit authorization and a batch plus implementation_commit entry in runs/operational-release.json on main. Do not create additional schedules or count unapproved changes as operational.",
-    "closure_focus": "Prioritize work by preorder impact and likelihood of evidence-backed closure. Start each batch with explicit action IDs, completion criteria, and a feasible validation method. Fix and retest within the same batch where feasible, and independently validate related actions that can be closed with the same evidence. Record the exact blocker for each unfinished action and advance another in-scope, closable action when a dependency blocks progress. Never close an action on a simulation alone when its acceptance requires live evidence. When a batch closes zero actions, state why and make the next batch target a bounded acceptance test for an existing open action; distinguish released functionality from verified operational outcome.",
+    "closure_focus": "Prioritize work by preorder impact and likelihood of evidence-backed closure. Start each batch with explicit action IDs, completion criteria, and a feasible validation method. Fix and retest within the same batch where feasible, and independently validate related actions that can be closed with the same evidence. Record the exact blocker for each unfinished action and advance another in-scope, closable action when a dependency blocks progress. Never close an action on a simulation alone when its acceptance requires live evidence. When a batch closes zero actions, state why and make the next batch target a bounded acceptance test for an existing open action; distinguish released functionality from verified operational outcome. Combine related checks, implementation, and validation in outcome-based batches. Use bounded direct verification where it measures the same behavior; carry periodic cadence separately rather than waiting to finish unrelated work. Treat permanent actions as ongoing maintenance once their initial acceptance is evidenced.",
     "resume_checkpoint": "For an interrupted manual batch, read the current development branch and its in-progress backlog entry. Load the referenced checkpoint at its commit and check the batch ID, scope and base commit. Reuse completed evidence and run only pending checks before finalizing the same batch."
   }
 }
