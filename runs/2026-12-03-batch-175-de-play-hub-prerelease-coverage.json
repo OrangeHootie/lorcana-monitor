@@ -1,0 +1,93 @@
+{
+  "batch": "175",
+  "date": "2026-12-03",
+  "implementation_commit": "3b264d59de7c935f8641edd001ce64d49ac41d8d",
+  "ci": {
+    "run_id": 47191854161,
+    "conclusion": "success",
+    "jobs_passed": 7,
+    "local_tests_passed": 174
+  },
+  "german_index": {
+    "url": "https://lorcanamap.org/de/nds",
+    "indexed_view_accessible": true,
+    "direct_http": 403,
+    "automatic_scan_enabled": false
+  },
+  "official_store_pages": {
+    "http": 200,
+    "static_event_detail_links": 0
+  },
+  "prerelease_sample": [
+    {
+      "id": "1008144",
+      "country": "NL",
+      "store": "Speldorado",
+      "url": "https://tcg.ravensburgerplay.com/events/1008144",
+      "report_type": "prerelease",
+      "held": false,
+      "new_de_record": false,
+      "official_direct_http": null
+    },
+    {
+      "id": "1007178",
+      "country": "BE",
+      "store": "Pawntheon",
+      "url": "https://tcg.ravensburgerplay.com/events/1007178",
+      "report_type": "prerelease",
+      "held": false,
+      "new_de_record": false,
+      "official_direct_http": null
+    },
+    {
+      "id": "1229661",
+      "country": "DE",
+      "store": "TAPPZEIT Verden",
+      "url": "https://tcg.ravensburgerplay.com/events/1229661",
+      "report_type": "prerelease",
+      "held": false,
+      "new_de_record": true,
+      "official_direct_http": 200
+    },
+    {
+      "id": "1000019",
+      "country": "DE",
+      "store": "Comic Planet Osnabrück",
+      "url": "https://tcg.ravensburgerplay.com/events/1000019",
+      "report_type": "prerelease",
+      "held": false,
+      "new_de_record": true,
+      "official_direct_http": 200
+    }
+  ],
+  "historical_sample": [
+    {
+      "id": "867160",
+      "country": "NL",
+      "roster": 14,
+      "http": 200,
+      "publisher_completed": true,
+      "url": "https://tcg.ravensburgerplay.com/events/867160"
+    },
+    {
+      "id": "777758",
+      "country": "BE",
+      "roster": 19,
+      "http": 200,
+      "publisher_completed": true,
+      "url": "https://tcg.ravensburgerplay.com/events/777758"
+    },
+    {
+      "id": "856707",
+      "country": "DE",
+      "roster": 29,
+      "http": 200,
+      "publisher_completed": true,
+      "url": "https://tcg.ravensburgerplay.com/events/856707"
+    }
+  ],
+  "closed_action_ids": [
+    "OP-07"
+  ],
+  "added_action_ids": []
+}

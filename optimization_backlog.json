@@ -35,14 +35,6 @@
       "progress": "48 known German Set 14 announcements linked. Comic Planet Osnabrück confirmed and linked, with 22:30 start pending organizer confirmation. Figuya, start-time reviews and national completeness remain open."
     },
     {
-      "id": "OP-07",
-      "priority": "P0",
-      "title": "Prereleases",
-      "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-174-live-calendar-discovery.json",
-      "progress": "Six previously unrecorded NL/BE prereleases discovered and reported without Championship weight. German source coverage and recurring production ingestion remain open."
-    },
-    {
       "id": "OP-08",
       "priority": "P0",
       "title": "Legendary Standard",
@@ -53,8 +45,8 @@
       "priority": "P0",
       "title": "Play Hub monitoring",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-174-live-calendar-discovery.json",
-      "progress": "Public calendar and official event-detail checks connected to the existing scanner behind opt-in. Verified NL/BE end to end; broader German coverage and production enablement remain open."
+      "evidence_path": "runs/2026-12-03-batch-175-de-play-hub-prerelease-coverage.json",
+      "progress": "German Lorcanamap index can be read through search but returns 403 to the scanner. Official German event details and store profiles return 200; store profiles do not expose static event detail links. German recurring discovery and production enablement remain open."
     },
     {
       "id": "AL-02",
@@ -347,7 +339,7 @@
     {
       "id": "QA-16-event-pages",
       "title": "Reverify historical event pages using actual retrieved sources",
-      "status": "open",
+      "status": "in_progress",
       "evidence": {
         "date": "2026-11-28",
         "event_ids": [
@@ -373,7 +365,9 @@
           "807225"
         ],
         "scope": "Listing only; held results and allocation unknown"
-      }
+      },
+      "evidence_path": "runs/2026-12-03-batch-175-de-play-hub-prerelease-coverage.json",
+      "progress": "Three historical publisher pages re-fetched successfully, one for each country. Each has explicit Event Completed state and a roster. Remaining historical sample breadth is open."
     },
     {
       "id": "DB-BE-SET14-STORE-LINKS",
@@ -1567,6 +1561,15 @@
       "evidence_path": "runs/2026-12-03-batch-174-live-calendar-discovery.json",
       "progress": "Existing development scanner entry point automatically discovered, verified, linked and reported five previously unrecorded future Championship IDs. Regional coverage and production enablement remain tracked in OP-09.",
       "batch": "174"
+    },
+    {
+      "id": "OP-07",
+      "priority": "P0",
+      "title": "Prereleases",
+      "status": "completed",
+      "evidence_path": "runs/2026-12-03-batch-175-de-play-hub-prerelease-coverage.json",
+      "progress": "Typed prerelease ingestion validated in NL, BE and DE. Two German publisher event IDs matched official store IDs and appear in the development report without championship weighting. Recurring production monitoring is tracked under OP-09.",
+      "batch": "175"
     }
   ],
   "next_batch": [
@@ -11954,13 +11957,43 @@
     },
     {
       "batch": "175",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "OP-09",
         "OP-07",
         "QA-16-event-pages"
       ],
       "planned": "Find and verify a German public event-index route with real official IDs. Validate all three countries with existing parser and ingestion checks, including prerelease classification and recurring discovery gaps. Prepare production use only when evidence and coverage warrant it.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-03",
+      "coverage": {
+        "evidence_path": "runs/2026-12-03-batch-175-de-play-hub-prerelease-coverage.json",
+        "prerelease_countries_verified": 3,
+        "new_de_prereleases": 2,
+        "historical_pages_reverified": 3
+      },
+      "verification": {
+        "validation": "verified",
+        "ci": "success",
+        "code_commit": "3b264d59de7c935f8641edd001ce64d49ac41d8d",
+        "github_run_id": 47191854161
+      },
+      "implemented_action_ids": [
+        "OP-07"
+      ],
+      "closed_action_ids": [
+        "OP-07"
+      ]
+    },
+    {
+      "batch": "176",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DB-07",
+        "DB-09",
+        "DB-03"
+      ],
+      "planned": "Use a shared queue of priority stores with genuinely unresolved webshop domains or shipping evidence. Verify domain, ordering route and NL policy together per store, consolidate proven database updates into one CI run, and document the outstanding denominator and blockers. Keep the German event-index access blocker under OP-09 without repeating the same losing probe.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ],
@@ -12087,7 +12120,16 @@
         }
       ],
       "decision_rule": "Treat the master list as the work queue. For each batch select compatible action IDs with shared evidence and a realistic path to closure. Group implementation, validation and production verification in one batch when already authorized. If an external blocker emerges, record it with the dependency and evidence, then move to another closable action in the same scope. Do not mark overlaps closed without verified coverage or turn blocked actions into new batch loops.",
-      "progress_target": "Aim to settle two to four related actions per batch where evidence supports it. Count verified closures separately from externally blocked actions. Report both counts, exact IDs, next dependency, and remaining estimate. The target does not override the evidence required to close an action."
+      "progress_target": "Aim to settle two to four related actions per batch where evidence supports it. Count verified closures separately from externally blocked actions. Report both counts, exact IDs, next dependency, and remaining estimate. The target does not override the evidence required to close an action.",
+      "progress_review": {
+        "as_of_batch": "175",
+        "batches": 4,
+        "closed": 3,
+        "open": 50,
+        "pace_per_batch": 0.75,
+        "batches_if_observed_pace_holds": 67,
+        "initial_18_to_28_requires": "roughly two closures per batch on average; not demonstrated yet"
+      }
     }
   }
 }
