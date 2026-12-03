@@ -1,0 +1,25 @@
+{
+  "batch": "150",
+  "date": "2026-12-03",
+  "production_release": "eb19b6540e6048537d9db933180ee18673d51551",
+  "publication_commit": "bf7b097101d6d9f18f749251f3addaf07dc31e13",
+  "github_run_id": 47065214219,
+  "trigger": "push",
+  "report_utc": "2026-12-03T08:20:06.576991+00:00",
+  "scanner_commit": "eb19b6540e6048537d9db933180ee18673d51551",
+  "known_primary": 5,
+  "known_combined": 6,
+  "total": 212,
+  "render_matches": 6,
+  "render_live_commit": "eb19b6540e6048537d9db933180ee18673d51551",
+  "tests": {
+    "report_and_slot": 16,
+    "scanner": 46,
+    "production_run": "success"
+  },
+  "replayed_slot_decisions": [
+    "2026-12-03T08:47:00Z skip",
+    "2026-12-03T09:47:00Z scan"
+  ],
+  "scope_limit": "Deployed guard evaluated against the actual report and simulated clock. GitHub has not yet been observed to start either scheduled recovery branch."
+}

@@ -1,5 +1,5 @@
 {
-  "version": 205,
+  "version": 206,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -299,8 +299,8 @@
       "priority": "P1",
       "title": "Avoid overlaps",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-149-hourly-recovery.json",
-      "progress": "Release candidate supplies a second in-workflow schedule opportunity guarded by same-hour complete scan check. Production behavior and regular cadence remain open."
+      "evidence_path": "runs/2026-12-03-batch-150-hourly-recovery-release.json",
+      "progress": "Hourly backup trigger live. Production push workflow succeeded and actual report replays confirmed same-hour skip and next-hour scan. Scheduled behavior still pending."
     },
     {
       "id": "KPI-02",
@@ -11299,11 +11299,32 @@
     },
     {
       "batch": "150",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "JOB-02"
       ],
       "planned": "With explicit approval, release the guarded :47 recovery trigger and verify that the workflow skips after a complete same-hour report and otherwise publishes a scan. Observe regular cadence separately.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-03",
+      "coverage": {
+        "evidence_path": "runs/2026-12-03-batch-150-hourly-recovery-release.json"
+      },
+      "verification": {
+        "validation": "verified",
+        "ci": "success",
+        "code_commit": "eb19b6540e6048537d9db933180ee18673d51551",
+        "github_run_id": 47065214219
+      },
+      "closed_action_ids": []
+    },
+    {
+      "batch": "151",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "JOB-02",
+        "SCAN-01"
+      ],
+      "planned": "Verify any observed :17 and :47 production events without waiting in chat. Independently audit a bounded P0 group for missing routes and close demonstrably complete existing actions.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ],
