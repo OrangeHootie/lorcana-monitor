@@ -1,5 +1,5 @@
 {
-  "version": 213,
+  "version": 214,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -183,7 +183,7 @@
       "priority": "P0",
       "title": "Alternative routes",
       "status": "in_progress",
-      "progress": "Batch 181 released the Dragon Comics / Toysplanets exact English 12-pack route and French identity/stock recognition. Live candidate check returned sold out. Station 11 and X-Comics remain outside the release because a usable retailer route has not been verified.",
+      "progress": "Batch 181 released the Dragon Comics / Toysplanets exact English 12-pack route and French identity/stock recognition. Live candidate check returned sold out. Station 11 and X-Comics remain outside the release because a usable retailer route has not been verified. Production run 47200444664 reproduced exact identity and sold-out status without a confirmed order signal.",
       "evidence_path": "runs/2026-12-03-batch-181-priority-shipping-dragon-comics-production.json"
     },
     {
@@ -317,7 +317,7 @@
       "title": "Verify remaining webshop and shipping evidence",
       "priority": "P0",
       "status": "in_progress",
-      "progress": "Batch 181 released the eleven merchant-level NL shipping classifications validated in batch 180. The production CSV now has 23 P0 records with unresolved shipping, down from 33 after adding Dragon Comics with shipping still unverified. Product-specific and preorder shipping and broader store coverage remain open.",
+      "progress": "Batch 181 released the eleven merchant-level NL shipping classifications validated in batch 180. The production CSV now has 23 P0 records with unresolved shipping, down from 33 after adding Dragon Comics with shipping still unverified. Product-specific and preorder shipping and broader store coverage remain open. All eleven shipping classifications were read back from the direct and combined production reports.",
       "evidence_path": "runs/2026-12-03-batch-181-priority-shipping-dragon-comics-production.json"
     },
     {
@@ -12244,7 +12244,12 @@
         "new_exact_product_routes": 1,
         "main_P0_shipping_pending": 23,
         "main_P0_shipping_pending_before": 33,
-        "production_database_rows": 214
+        "production_database_rows": 214,
+        "production_shops_attempted": 213,
+        "production_shops_reached": 146,
+        "production_shipping_records_verified": 11,
+        "production_exact_route_status": "uitverkocht",
+        "production_notification_candidates": 0
       },
       "verification": {
         "validation": "verified",
@@ -12253,7 +12258,10 @@
         "github_run_id": 47200444450,
         "ci_head_commit": "e7126e8a4b837ba5d07647615d23d4d6fe105d2d",
         "production_run_id": 47200444664,
-        "production_commit": "e7126e8a4b837ba5d07647615d23d4d6fe105d2d"
+        "production_commit": "e7126e8a4b837ba5d07647615d23d4d6fe105d2d",
+        "production_observed": true,
+        "production_database_sha256": "7e383ecd08307d035b28acd971942be12276272ad20a0f9d628e9e0e77a4c8d3",
+        "production_report_metadata_commit": "8661ca4c54f7eb29db3c4592b2a92dc82a52262f"
       },
       "implemented_action_ids": [
         "DB-03",
