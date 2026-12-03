@@ -1,0 +1,831 @@
+{
+  "batch": "189",
+  "date": "2026-12-03",
+  "coverage": {
+    "shipping_and_lu_store_records": 28,
+    "unique_domains": 23,
+    "domains_reached": 19,
+    "targeted_product_or_catalogue_probes": 10,
+    "catalogue_routes_fixed": 1,
+    "new_dutch_shipping_confirmations": 0,
+    "exact_orderable_offers": 0
+  },
+  "store_checks": {
+    "shops": [
+      {
+        "winkel_id": "5",
+        "winkel": "Tabletop Kingdom",
+        "domein": "tabletopkingdom.nl",
+        "land": "NL"
+      },
+      {
+        "winkel_id": "14",
+        "winkel": "4 Your Games",
+        "domein": "4yourgames.nl",
+        "land": "NL"
+      },
+      {
+        "winkel_id": "19",
+        "winkel": "Bonfire Collectibles",
+        "domein": "bonfirecollectibles.com",
+        "land": "NL"
+      },
+      {
+        "winkel_id": "29",
+        "winkel": "De Schildknaap",
+        "domein": "deschildknaap.nl",
+        "land": "NL"
+      },
+      {
+        "winkel_id": "32",
+        "winkel": "De Zilveren Vos",
+        "domein": "dezilverenvos.nl",
+        "land": "NL"
+      },
+      {
+        "winkel_id": "33",
+        "winkel": "Dobbel & Dwars",
+        "domein": "dobbelendwars.nl",
+        "land": "NL"
+      },
+      {
+        "winkel_id": "37",
+        "winkel": "Halte 13",
+        "domein": "halte13.nl",
+        "land": "NL"
+      },
+      {
+        "winkel_id": "39",
+        "winkel": "Hoge Ogen",
+        "domein": "hogeogen-alphen.nl",
+        "land": "NL"
+      },
+      {
+        "winkel_id": "42",
+        "winkel": "Labyrinth",
+        "domein": "labyrinth.shop",
+        "land": "NL"
+      },
+      {
+        "winkel_id": "52",
+        "winkel": "The Happy Halfling",
+        "domein": "thehappyhalfling.com",
+        "land": "NL"
+      },
+      {
+        "winkel_id": "68",
+        "winkel": "flash-cards",
+        "domein": "flash-cards.be",
+        "land": "BE"
+      },
+      {
+        "winkel_id": "69",
+        "winkel": "Game Vault",
+        "domein": "webshop.gamevault.be",
+        "land": "BE"
+      },
+      {
+        "winkel_id": "73",
+        "winkel": "Stacks Brugge",
+        "domein": "games.stacks.be",
+        "land": "BE"
+      },
+      {
+        "winkel_id": "154",
+        "winkel": "Side7",
+        "domein": "side7.nl",
+        "land": "NL"
+      },
+      {
+        "winkel_id": "158",
+        "winkel": "Spelkwartier",
+        "domein": "spelkwartier.nl",
+        "land": "NL"
+      },
+      {
+        "winkel_id": "180",
+        "winkel": "Tabletop Kingdom Haarlem",
+        "domein": "tabletopkingdom.nl",
+        "land": "NL"
+      },
+      {
+        "winkel_id": "181",
+        "winkel": "Tabletop Kingdom Rotterdam",
+        "domein": "tabletopkingdom.nl",
+        "land": "NL"
+      },
+      {
+        "winkel_id": "216",
+        "winkel": "Koffie & Spel",
+        "domein": "koffie-spel.be",
+        "land": "BE"
+      },
+      {
+        "winkel_id": "227",
+        "winkel": "Ludotrotter Charleroi",
+        "domein": "jeux-de-societe.be",
+        "land": "BE"
+      },
+      {
+        "winkel_id": "230",
+        "winkel": "Ludotrotter Nivelles",
+        "domein": "jeux-de-societe.be",
+        "land": "BE"
+      },
+      {
+        "winkel_id": "234",
+        "winkel": "Nexus Games",
+        "domein": "nexusgames.be",
+        "land": "BE"
+      },
+      {
+        "winkel_id": "236",
+        "winkel": "Oberonn",
+        "domein": "oberonn.be",
+        "land": "BE"
+      },
+      {
+        "winkel_id": "242",
+        "winkel": "Station 11",
+        "domein": "",
+        "land": "BE"
+      },
+      {
+        "winkel_id": "243",
+        "winkel": "Dragon Comics",
+        "domein": "toysplanets.be",
+        "land": "BE"
+      },
+      {
+        "winkel_id": "247",
+        "winkel": "X-Comics Saarbrücken",
+        "domein": "x-comics.de",
+        "land": "DE"
+      },
+      {
+        "winkel_id": "311",
+        "winkel": "Le Réservoir",
+        "domein": "reservoir.lu",
+        "land": "LU"
+      },
+      {
+        "winkel_id": "312",
+        "winkel": "Meeple Monastery",
+        "domein": "meeplemonastery.lu",
+        "land": "LU"
+      },
+      {
+        "winkel_id": "313",
+        "winkel": "Bei den Manstrapp",
+        "domein": "",
+        "land": "LU"
+      }
+    ],
+    "audits": {
+      "4yourgames.nl": {
+        "home": "https://4yourgames.nl/",
+        "status": 200,
+        "pages": [
+          {
+            "url": "https://4yourgames.nl/algemene-voorwaarden/",
+            "status": 200,
+            "matches": [
+              "ducten in de winkelwagen. Algemene voorwaarden Deze Algemene Voorwaarden van de Nederlandse Thuiswinkel Organisatie zijn tot stand gekomen in overleg met de Consumentenbond in het kader van",
+              "leren en indien gewenst herstellen; de eventuele andere talen waarin, naast het Nederlands, de overeenkomst kan worden gesloten; de gedragscodes waaraan de ondernemer zich heeft onderworpen",
+              "de consument waarop deze algemene voorwaarden betrekking hebben, is uitsluitend Nederlands recht van toepassing. Artikel 16 – Aanvullende of afwijkende bepalingen Aanvullende dan wel van de"
+            ]
+          }
+        ]
+      },
+      "bonfirecollectibles.com": {
+        "home": "https://www.bonfirecollectibles.com/",
+        "status": 200,
+        "pages": [
+          {
+            "url": "https://www.bonfirecollectibles.com/algemene-voorwaarden/",
+            "status": 200,
+            "matches": [
+              "nvaarding van het aanbod zijn verbonden. Dit betreft in het bijzonder: de prijs inclusief belastingen; de eventuele kosten van verzending; de wijze waarop de overeenkomst tot stand zal komen en welke handelingen daarvoor nodig zijn; het al dan niet van toepassing zijn van het herroepingsrecht; de wijze van betaling, aflevering en uitvoering van de overeenkomst; de termijn voor aanvaarding van het aanbod, dan wel de termijn waarbinnen de ondernemer de prijs garandeert; de hoogte van het tarief voor communicatie op afstand indien de kosten van het gebruik van de techniek voor communicatie op afstand worden berekend op een andere grondslag dan het reguliere basistarief voor het gebruikte communicatiemiddel; of de overeenkomst na de totstandkoming wordt gearchiveerd, en zo ja op welke deze voor de consument te raadplegen is; de manier waarop de consument, voor het sluiten van de overeenkomst, de door hem in het kader van de overeenkomst verstrekte gegevens kan controleren en indien gewenst herstellen; de eventuele andere talen waarin, naast het Nederlands, de overeenkomst kan worden gesloten; de gedragscodes waaraan de ondernemer zich heeft onderworpen en de wijze waarop de consument deze gedragscodes langs elektronische weg kan raadplegen; en de minimale duur van de overeenkomst op afstand in geval van een duurtransactie. Artikel 5 – De overeenkomst De overeenkomst komt, onder voorbehoud van het bepaalde in lid 4, tot stand op het moment van aanvaarding door de consument van het aanbod en het voldoen aan de daarbij gestelde voorwaarden. Indien de consument het aanbod langs elektronische weg heeft aanvaard, bevestigt de ondernemer onverwijld langs elektronische weg de ontvangst van de aanvaarding van het aanbod. Zolang de overeenkomst van deze aanvaarding niet door de ondernemer is bevestigd, kan de consument de overeenkomst ontbinden. Indien de overeenkomst elektronisch tot stand komt, treft de ondernemer passende technische en organisatorische maatregelen ter beveiliging van de elektronische overdracht van data en zorgt hij voor een veilige webomgeving. Indien de consument elektronisch kan betalen, zal de ondernemer daartoe passende veiligheidsmaatregelen in acht nemen. De ondernemer kan zich – binnen wettelijke kaders – op de hoogte stellen of de consument aan zijn betalingsverplichtingen kan voldoen, evenals van al die feiten en factoren die van belang zijn voor een verantwoord aangaan van de overeenkomst op afstand. Indien de ondernemer op grond van dit onderzoek goede gronden heeft om de overeenkomst niet aan te gaan, is hij gerechtigd gemotiveerd een bestelling of aanvraag te weigeren of aan de uitvoering bijzondere voorwaarden te verbinden. In geval van een duurtransactie is de bepaling in het vorige lid slechts van toepassing op de eerste levering. Iedere overeenkomst wordt aangegaan onder de opschortende voorwaarden van voldoende beschikbaarheid van de betreffende producten. Artikel 6 – Herroepingsrecht Bij levering van producten: Bij de aankoop van producten heeft de consument de mogelijkheid de overeenkomst zonder opgave van redenen te ontbinden gedurende 14 dagen. Deze bedenktermijn gaat in vanaf het moment dat de overeenkomst word gesloten. Tijdens de bedenktijd zal de consument zorgvuldig omgaan met het product en de verpakking. Hij zal het product slechts in die mate uitpakken of gebruiken voor zover dat nodig is om te kunnen beoordelen of hij het product wenst te behouden. Indien hij van zijn herroepingsrecht gebruik maakt, zal hij het product met alle geleverde toebehoren en – indien redelijkerwijze mogelijk – in de originele staat en verpakking aan de ondernemer retourneren, conform de door de ondernemer verstrekte redelijke en duidelijke instructies. Wanneer de consument gebruik wenst te maken van zijn herroepingsrecht is hij verplicht dit binnen 14 dagen, na het sluiten van de overeenkomst, kenbaar te maken aan de ondernemer. Het kenbaar maken dient de consument te doen middels het modelformulier of door middel van een ander communicatiemiddel zoals per e-mail. Nadat de consument kenbaar heeft gemaakt gebruik te willen maken van zijn herroepingsrecht dient de klant het product binnen 14 dagen retour te sturen. De consument dient te bewijzen dat de geleverde zaken tijdig zijn teruggestuurd, bijvoorbeeld door middel van een bewijs van verzending. Indien de klant na afloop van de in lid 2 en 3 genoemde termijnen niet kenbaar heeft gemaakt ge",
+              "de consument waarop deze algemene voorwaarden betrekking hebben, is uitsluitend Nederlands recht van toepassing. Ook indien de consument woonachtig is in het buitenland. Het Weens Koopverdr"
+            ]
+          }
+        ]
+      },
+      "deschildknaap.nl": {
+        "home": "https://deschildknaap.nl/",
+        "status": 200,
+        "pages": []
+      },
+      "dezilverenvos.nl": {
+        "home": "https://www.dezilverenvos.nl/",
+        "status": 200,
+        "pages": []
+      },
+      "dobbelendwars.nl": {
+        "home": "https://dobbelendwars.nl/",
+        "status": "TimeoutError",
+        "pages": []
+      },
+      "flash-cards.be": {
+        "home": "https://flash-cards.be/",
+        "status": 403,
+        "pages": []
+      },
+      "games.stacks.be": {
+        "home": "https://games.stacks.be/",
+        "status": 200,
+        "pages": []
+      },
+      "halte13.nl": {
+        "home": "https://halte13.nl/",
+        "status": 200,
+        "pages": [
+          {
+            "url": "https://halte13.nl/algemene-voorwaarden-2/",
+            "status": 404,
+            "matches": []
+          }
+        ]
+      },
+      "hogeogen-alphen.nl": {
+        "home": "https://hogeogen-alphen.nl/",
+        "status": 200,
+        "pages": []
+      },
+      "jeux-de-societe.be": {
+        "home": "https://jeux-de-societe.be/",
+        "status": 200,
+        "pages": []
+      },
+      "koffie-spel.be": {
+        "home": "https://www.koffie-spel.be/",
+        "status": 200,
+        "pages": []
+      },
+      "labyrinth.shop": {
+        "home": "https://labyrinth.shop/",
+        "status": 200,
+        "pages": [
+          {
+            "url": "https://labyrinth.shop/algemene-voorwaarden/",
+            "status": 200,
+            "matches": [
+              ". We reageren binnen 14 dagen. Op deze voorwaarden en al onze overeenkomsten is Nederlands recht van toepassing. Komen we er samen niet uit, dan kan een geschil worden voorgelegd aan de rec"
+            ]
+          }
+        ]
+      },
+      "meeplemonastery.lu": {
+        "home": "https://meeplemonastery.lu/",
+        "status": 503,
+        "pages": []
+      },
+      "nexusgames.be": {
+        "home": "https://nexusgames.be/",
+        "status": 200,
+        "pages": [
+          {
+            "url": "https://nexusgames.be/algemene-voorwaarden/",
+            "status": 200,
+            "matches": []
+          }
+        ]
+      },
+      "oberonn.be": {
+        "home": "https://www.oberonn.be/",
+        "status": 200,
+        "pages": []
+      },
+      "reservoir.lu": {
+        "home": "https://www.lereservoir.lu/",
+        "status": 200,
+        "pages": [
+          {
+            "url": "https://www.lereservoir.lu/compte-page-login.html",
+            "status": 200,
+            "matches": []
+          },
+          {
+            "url": "https://www.lereservoir.lu/texte-page-livraison.html",
+            "status": 200,
+            "matches": []
+          }
+        ]
+      },
+      "side7.nl": {
+        "home": "https://side7.nl/",
+        "status": 200,
+        "pages": [
+          {
+            "url": "https://side7.nl/policies/shipping-policy",
+            "status": 200,
+            "matches": [
+              "ERVICE ABOUT US ABOUT US Who are we? Algemene voorwaarden Log in Country/region Netherlands |\n      EUR\n      € Search Belgium EUR\n                  € Germany EUR\n                  € Netherla",
+              "\n      € Search Belgium EUR\n                  € Germany EUR\n                  € Netherlands EUR\n                  € Poland PLN\n                  zł Austria EUR\n                € Belgium EUR\n ",
+              "\n                € Italy EUR\n                € Luxembourg EUR\n                € Netherlands EUR\n                € Norway NOK\n                kr Poland PLN\n                zł Portugal EUR\n    ",
+              "EVENTS GRADING SERVICE ABOUT US Who are we? Algemene voorwaarden Country/region Netherlands |\n      EUR\n      € Search Belgium EUR\n                  € Germany EUR\n                  € Netherla",
+              "\n      € Search Belgium EUR\n                  € Germany EUR\n                  € Netherlands EUR\n                  € Poland PLN\n                  zł Austria EUR\n                € Belgium EUR\n ",
+              "\n                € Italy EUR\n                € Luxembourg EUR\n                € Netherlands EUR\n                € Norway NOK\n                kr Poland PLN\n                zł Portugal EUR\n    ",
+              "hipping Policy Refund Policy Terms of Service Facebook Instagram Country/region Netherlands |\n      EUR\n      € Search Belgium EUR\n                  € Germany EUR\n                  € Netherla",
+              "\n      € Search Belgium EUR\n                  € Germany EUR\n                  € Netherlands EUR\n                  € Poland PLN\n                  zł Austria EUR\n                € Belgium EUR\n ",
+              "\n                € Italy EUR\n                € Luxembourg EUR\n                € Netherlands EUR\n                € Norway NOK\n                kr Poland PLN\n                zł Portugal EUR\n    "
+            ]
+          },
+          {
+            "url": "https://side7.nl/pages/algemene-voorwaarden",
+            "status": 200,
+            "matches": [
+              "ERVICE ABOUT US ABOUT US Who are we? Algemene voorwaarden Log in Country/region Netherlands |\n      EUR\n      € Search Belgium EUR\n                  € Germany EUR\n                  € Netherla",
+              "\n      € Search Belgium EUR\n                  € Germany EUR\n                  € Netherlands EUR\n                  € Poland PLN\n                  zł Austria EUR\n                € Belgium EUR\n ",
+              "\n                € Italy EUR\n                € Luxembourg EUR\n                € Netherlands EUR\n                € Norway NOK\n                kr Poland PLN\n                zł Portugal EUR\n    ",
+              "EVENTS GRADING SERVICE ABOUT US Who are we? Algemene voorwaarden Country/region Netherlands |\n      EUR\n      € Search Belgium EUR\n                  € Germany EUR\n                  € Netherla",
+              "\n      € Search Belgium EUR\n                  € Germany EUR\n                  € Netherlands EUR\n                  € Poland PLN\n                  zł Austria EUR\n                € Belgium EUR\n ",
+              "\n                € Italy EUR\n                € Luxembourg EUR\n                € Netherlands EUR\n                € Norway NOK\n                kr Poland PLN\n                zł Portugal EUR\n    ",
+              "titeit van de ondernemer Side7 Van Boetzelaerstraat 10B 2406BG, Alphen a/d Rijn Nederland T +31 (0)6 44 55 3997 E info@side7.nl KVK 90794494 BTW nummer NL865455090B01 Artikel 3 - Toepasseli",
+              "nvaarding van het aanbod zijn verbonden. Dit betreft in het bijzonder: de prijs inclusief belastingen; de eventuele kosten van verzending; de wijze waarop de overeenkomst tot stand zal komen en welke handelingen daarvoor nodig zijn; het al dan niet van toepassing zijn van het herroepingsrecht; de wijze van betaling, aflevering en uitvoering van de overeenkomst; de termijn voor aanvaarding van het aanbod, dan wel de termijn waarbinnen de ondernemer de prijs garandeert; de hoogte van het tarief voor communicatie op afstand indien de kosten van het gebruik van de techniek voor communicatie op afstand worden berekend op een andere grondslag dan het reguliere basistarief voor het gebruikte communicatiemiddel; of de overeenkomst na de totstandkoming wordt gearchiveerd, en zo ja op welke deze voor de consument te raadplegen is; de manier waarop de consument, voor het sluiten van de overeenkomst, de door hem in het kader van de overeenkomst verstrekte gegevens kan controleren en indien gewenst herstellen; de eventuele andere talen waarin, naast het Nederlands, de overeenkomst kan worden gesloten; de gedragscodes waaraan de ondernemer zich heeft onderworpen en de wijze waarop de consument deze gedragscodes langs elektronische weg kan raadplegen; en de minimale duur van de overeenkomst op afstand in geval van een duurtransactie. Artikel 5 - De overeenkomst De overeenkomst komt, onder voorbehoud van het bepaalde in lid 4, tot stand op het moment van aanvaarding door de consument van het aanbod en het voldoen aan de daarbij gestelde voorwaarden. Indien de consument het aanbod langs elektronische weg heeft aanvaard, bevestigt de ondernemer onverwijld langs elektronische weg de ontvangst van de aanvaarding van het aanbod. Zolang de overeenkomst van deze aanvaarding niet door de ondernemer is bevestigd, kan de consument de overeenkomst ontbinden. Indien de overeenkomst elektronisch tot stand komt, treft de ondernemer passende technische en organisatorische maatregelen ter beveiliging van de elektronische overdracht van data en zorgt hij voor een veilige webomgeving. Indien de consument elektronisch kan betalen, zal de ondernemer daartoe passende veiligheidsmaatregelen in acht nemen. De ondernemer kan zich - binnen wettelijke kaders - op de hoogte stellen of de consument aan zijn betalingsverplichtingen kan voldoen, evenals van al die feiten en factoren die van belang zijn voor een verantwoord aangaan van de overeenkomst op afstand. Indien de ondernemer op grond van dit onderzoek goede gronden heeft om de overeenkomst niet aan te gaan, is hij gerechtigd gemotiveerd een bestelling of aanvraag te weigeren of aan de uitvoering bijzondere voorwaarden te verbinden. De ondernemer zal bij het product of dienst aan de consument de volgende informatie, schriftelijk of op zodanige wijze dat deze door de consument op een toegankelijke manier kan worden opgeslagen op een duurzame gegevensdrager, meesturen: het bezoekadres van de vestiging van de ondernemer waar de consument met klachten terecht kan; de voorwaarden waaronder en de wijze waarop de consument van het herroepingsrecht gebruik kan maken, dan wel een duidelijke melding inzake het uitgesloten zijn van het herroepingsrecht; de informatie over garanties en bestaande service na aankoop; de in artikel 4 lid 3 van deze voorwaarden opgenomen gegevens, tenzij de ondernemer deze gegevens al aan de consument heeft verstrekt vóór de uitvoering van de overeenkomst; de vereisten voor opzegging van de overeenkomst indien de overeenkomst een duur heeft van meer dan één jaar of van onbepaalde duur is. In geval van een duurtransactie is de bepaling in het vorige lid slechts van toepassing op de eerste levering. Iedere overeenkomst wordt aangegaan onder de opschortende voorwaarden van voldoende beschikbaarheid van de betreffende producten. Artikel 6 - Herroepingsrecht Bij levering van producten: Bij de aankoop van producten heeft de consument de mogelijkheid de overeenkomst zonder opgave van redenen te ontbinden gedurende 14 dagen. Deze bedenktermijn gaat in op de dag na ontvangst van het product door de consument of een vooraf door de consument aangewezen en aan de ondernemer bekend gemaakte vertegenwoordiger. Tijdens de bedenktijd zal de consument zorgvuldig omgaan met het product en de verpakking. Hij zal het product slechts in die mate uitpakken of gebruiken voor zover dat nodig is om te kunnen beoordelen of hij het product wenst te behouden. Indien hij van zijn herroepingsrecht gebruik maakt, zal hij het product met alle geleverde toebehoren en - indien redelijkerwijze mogelijk - in de originele staat en verpakking aan de ondernemer retourneren, conform de door de ondernemer verstrekte redelijke en duidelijke instructies. Wanneer de consument gebruik wenst te maken van zijn herroepingsrecht is hij verplicht dit binnen 14 dagen, na ontvangst van het product, kenbaar te maken aan de ondernemer. Het kenbaar maken dient de consument te doen middels het modelformulier of door middel van een ander communicatiemiddel zoals per e-mail. Nadat de consument kenbaar heeft gemaakt gebruik te willen maken van zijn herroepingsrecht dient de klant het product binnen 14 dagen retour te sturen. De consument dient te bewijzen dat de geleverde zaken tijdig zijn teruggestuurd, bijvoorbeeld door middel van een bewijs van verzending. Indien de klant na afloop van de in lid 2 en 3 genoemde termijnen niet kenbaar heeft gemaakt ge",
+              "de consument waarop deze algemene voorwaarden betrekking hebben, is uitsluitend Nederlands recht van toepassing. Ook indien de consument woonachtig is in het buitenland. Het Weens Koopverdr",
+              "hipping Policy Refund Policy Terms of Service Facebook Instagram Country/region Netherlands |\n      EUR\n      € Search Belgium EUR\n                  € Germany EUR\n                  € Netherla",
+              "\n      € Search Belgium EUR\n                  € Germany EUR\n                  € Netherlands EUR\n                  € Poland PLN\n                  zł Austria EUR\n                € Belgium EUR\n ",
+              "\n                € Italy EUR\n                € Luxembourg EUR\n                € Netherlands EUR\n                € Norway NOK\n                kr Poland PLN\n                zł Portugal EUR\n    "
+            ]
+          }
+        ]
+      },
+      "spelkwartier.nl": {
+        "home": "https://spelkwartier.nl/",
+        "status": 200,
+        "pages": [
+          {
+            "url": "https://spelkwartier.nl/algemene-voorwaarden",
+            "status": 200,
+            "matches": [
+              " naam: -  Spelkwartier Vestigingsadres: Steenstraat 4 6828 CJ Arnhem Gelderland Nederland Telefoonnummer: +31(0)263517669 Bereikbaarheid: Maandag                          12.00 uur tot 18.0",
+              "tvangstbevestiging. 2. De ondernemer vergoedt alle betalingen van de consument, inclusief eventuele leveringskosten door de ondernemer in rekening gebracht voor het geretourneerde product, onverwijld doch binnen 14 dagen volgend op de dag waarop de consument hem de herroeping meldt. Tenzij de ondernemer aanbiedt het product zelf af te halen, mag hij wachten met terugbetalen tot hij het product heeft ontvangen of tot de consument aantoont dat hij het product heeft teruggezonden, naar gelang welk tijdstip eerder valt. 3. De ondernemer gebruikt voor terugbetaling hetzelfde betaalmiddel dat de consument heeft gebruikt, tenzij de consument instemt met een andere methode. De terugbetaling is kosteloos voor de consument. 4. Als de consument heeft gekozen voor een duurdere methode van levering dan de goedkoopste standaardlevering, hoeft de ondernemer de bijkomende kosten voor de duurdere methode niet terug te betalen. Artikel 10 - Uitsluiting herroepingsrecht De ondernemer kan de navolgende producten en diensten uitsluiten van het herroepingsrecht, maar alleen als de ondernemer dit duidelijk bij het aanbod, althans tijdig voor het sluiten van de overeenkomst, heeft vermeld: 1. Producten of diensten waarvan de prijs gebonden is aan schommelingen op de financiële markt waarop de ondernemer geen invloed heeft en die zich binnen de herroepingstermijn kunnen voordoen 2. Overeenkomsten die gesloten zijn tijdens een openbare veiling. Onder een openbare veiling wordt verstaan een verkoopmethode waarbij producten, digitale inhoud en/of diensten door de ondernemer worden aangeboden aan de consument die persoonlijk aanwezig is of de mogelijkheid krijgt persoonlijk aanwezig te zijn op de veiling, onder leiding van een veilingmeester, en waarbij de succesvolle bieder verplicht is de producten, digitale inhoud en/of diensten af te nemen; 3. Dienstenovereenkomsten, na volledige uitvoering van de dienst, maar alleen als: a. de uitvoering is begonnen met uitdrukkelijke voorafgaande instemming van de consument; en b. de consument heeft verklaard dat hij zijn herroepingsrecht verliest zodra de ondernemer de overeenkomst volledig heeft uitgevoerd; 4. Pakketreizen als bedoeld in artikel 7:500 BW en overeenkomsten van personenvervoer; 5. Dienstenovereenkomsten voor terbeschikkingstelling van accommodatie, als in de overeenkomst een bepaalde datum of periode van uitvoering is voorzien en anders dan voor woondoeleinden, goederenvervoer, autoverhuurdiensten en catering; 6. Overeenkomsten met betrekking tot vrijetijdsbesteding, als in de overeenkomst een bepaalde datum of periode van uitvoering daarvan is voorzien; 7. Volgens specificaties van de consument vervaardigde producten, die niet geprefabriceerd zijn en die worden vervaardigd op basis van een individuele keuze of beslissing van de consument, of die duidelijk voor een specifieke persoon bestemd zijn; 8. Producten die snel bederven of een beperkte houdbaarheid hebben; 9. Verzegelde producten die om redenen van gezondheidsbescherming of hygiëne niet geschikt zijn om te worden teruggezonden en waarvan de verzegeling na levering is verbroken; 10. Producten die na levering door hun aard onherroepelijk vermengd zijn met andere producten; 11. Alcoholische dranken waarvan de prijs is overeengekomen bij het sluiten van de overeenkomst, maar waarvan de levering slechts kan plaatsvinden na 30 dagen, en waarvan de werkelijke waarde afhankelijk is van schommelingen van de markt waarop de ondernemer geen invloed heeft; 12. Verzegelde audio-, video-opnamen en computerprogrammatuur, waarvan de verzegeling na levering is verbroken; 13. Kranten, tijdschriften of magazines, met uitzondering van abonnementen hierop; 14. De levering van digitale inhoud anders dan op een materiële drager, maar alleen als: a. de uitvoering is begonnen met uitdrukkelijke voorafgaande instemming van de consument; en b. de consument heeft verklaard dat hij hiermee zijn herroepingsrecht verliest. Artikel 11 - De prijs 1. Gedurende de in het aanbod vermelde geldigheidsduur worden de prijzen van de aangeboden producten en/of diensten niet verhoogd, behoudens prijswijzigingen als gevolg van veranderingen in btw-tarieven. 2. In afwijking van het vorige lid kan de ondernemer producten of diensten waarvan de prijzen gebonden zijn aan schommelingen op de financiële markt en waar de ondernemer geen invloed op heeft, met variabele prijzen aanbieden. Deze gebondenheid aan schommelingen en het feit dat eventueel vermelde prijzen richtprijzen zijn, worden bij het aanbod vermeld. 3. Prijsverhogingen binnen 3 maanden na de totstandkoming van de overeenkomst zijn alleen toegestaan indien zij het gevolg zijn van wettelijke regelingen of bepalingen. 4. Prijsverhogingen vanaf 3 maanden na de totstandkoming van de overeenkomst zijn alleen toegestaan indien de ondernemer dit bedongen heeft en: a. deze het gevolg zijn van wettelijke regelingen of bepalingen; of b. de consument de bevoegdheid heeft de overeenkomst op te zeggen met ingang van de dag waarop de prijsverhoging ingaat. 5. De in het aanbod van producten of diensten genoemde prijzen zijn inclusief btw. Artikel 12 - Nakoming overeenkomst en extra garantie 1. De ondernemer staat er voor in dat de producten en/of diensten voldoen aan de overeenkomst, de in het aanbod vermelde specificaties, aan de redelijke eisen van deugdelijkheid en/of bruikbaarheid en de op de datum van de totstandkoming van de overeenkomst bestaande wettelijke bepalingen en/of overheidsvoorschriften. Indien overeengekomen staat de ondernemer er tevens voor in dat het product geschikt is voor ander dan normaal gebruik. 2. Een door de ondernemer, diens toeleverancier, fabrikant of importeur verstrekte extra garantie beperkt nimmer de wettelijke rechten en vorderingen die de consument op grond van de overeenkomst tegenover de ondernemer kan doen gelden indien de ondernemer is tekortgeschoten in de nakoming van zijn deel van de overeenkomst. 3. Onder extra garantie wordt verstaan iedere verbintenis van de ondernemer, diens toeleverancier, importeur of producent waarin deze aan de consument bepaalde rechten of vorderingen toekent die verder gaan dan waartoe deze wettelijk verplicht is in geval hij is tekortgeschoten in de nakoming van zijn deel van de overeenkomst. Artikel 13 - Levering en uitvoering 1. De ondernemer zal de grootst mogelijke zorgvuldigheid in acht nemen bij het in ontvangst nemen en bij de uitvoering van bestellingen van producten en bij de beoordeling van aanvragen tot verlening van diensten. 2. Als plaats van levering geldt het adres dat de consument aan de ondernemer kenbaar heeft gemaakt. 3. Met inachtneming van hetgeen hierover in artikel 4 van deze algemene voorwaarden is vermeld, zal de ondernemer geaccepteerde bestellingen met bekwame spoed doch uiterlijk binnen 30 dagen uitvoeren, tenzij een andere leveringstermijn is overeengekomen. Indien de bezorging vertraging ondervindt, of indien een bestelling niet dan wel slechts gedeeltelijk kan worden uitgevoerd, ontvangt de consument hiervan uiterlijk 30 dagen nadat hij de bestelling geplaatst heeft bericht. De consument heeft in dat geval het recht om de overeenkomst zonder kosten te ontbinden en recht op eventuele schadevergoeding. 4. Na ontbinding conform het vorige lid zal de ondernemer het bedrag dat de consument betaald heeft onverwijld terugbetalen. 5. Het risico van beschadiging en/of vermissing van producten berust bij de ondernemer tot het moment van bezorging aan de consument of een vooraf aangewezen en aan de ondernemer bekend gemaakte vertegenwoordiger, tenzij uitdrukkelijk anders is overeengekomen. Artikel 14 - Duurtransacties: duur, opzegging en verlenging Opzegging: 1. De consument kan een overeenkomst die voor onbepaalde tijd is aangegaan en die strekt tot het geregeld afleveren van producten (elektriciteit daaronder begrepen) of diensten, te allen tijde opzeggen met inachtneming van daartoe overeengekomen opzeggingsregels en een opzegtermijn van ten hoogste één maand. 2. De consument kan een overeenkomst die voor bepaalde tijd is aangegaan en die strekt tot het geregeld afleveren van producten (elektriciteit daaronder begrepen) of diensten, te allen tijde tegen het einde van de bepaalde duur opzeggen met inachtneming van daartoe overeengekomen opzeggingsregels en een opzegtermijn van ten hoogste één maand. 3. De consument kan de in de vorige leden genoemde overeenkomsten: a. te allen tijde opzeggen en niet beperkt worden tot opzegging op een bepaald tijdstip of in een bepaalde periode; b. tenminste opzeggen op dezelfde wijze als zij door hem zijn aangegaan; c. altijd opzeggen met dezelfde opzegtermijn als de ondernemer voor zichzelf heeft bedongen. Verlenging: 4. Een overeenkomst die voor bepaalde tijd is aangegaan en die strekt tot het geregeld afleveren van producten (elektriciteit daaronder begrepen) of diensten, mag niet stilzwijgend worden verlengd of vernieuwd voor een bepaalde duur. 5. In afwijking van het vorige lid mag een overeenkomst die voor bepaalde tijd is aangegaan en die strekt tot het geregeld afleveren van dag- nieuws- en weekbladen en tijdschriften stilzwijgend worden verlengd voor een bepaalde duur van maximaal drie maanden, als de consument deze verlengde overeenkomst tegen het einde van de verlenging kan opzeggen met een opzegtermijn van ten hoogste één maand. 6. Een overeenkomst die voor bepaalde tijd is aangegaan en die strekt tot het geregeld afleveren van producten of diensten, mag alleen stilzwijgend voor onbepaalde duur worden verlengd als de consument te allen tijde mag opzeggen met een opzegtermijn van ten hoogste één maand. De opzegtermijn is ten hoogste drie maanden in geval de overeenkomst strekt tot het geregeld, maar minder dan eenmaal per maand, afleveren van dag-, nieuws- en weekbladen en tijdschriften. 7. Een overeenkomst met beperkte duur tot het geregeld ter kennismaking afleveren van dag-, nieuws- en weekbladen en tijdschriften (proef- of kennismakingsabonnement) wordt niet stilzwijgend voortgezet en eindigt automatisch na afloop van de proef- of kennismakingsperiode. Duur: 8. Als een overeenkomst een duur van meer dan een jaar heeft, mag de consument na een jaar de overeenkomst te allen tijde met een opzegtermijn van ten hoogste één maand opzeggen, tenzij de redelijkheid en billijkheid zich tegen opzegging vóór het einde van de overeengekomen duur verzetten. Artikel 15 - Betaling 1. Voor zover niet anders is bepaald in de overeenkomst of aanvullende voorwaarden, dienen de door de consument verschuldigde bedragen te worden voldaan binnen 14 dagen na het ingaan van de bedenktermijn, of bij het ontbreken van een bedenktermijn binnen 14 dagen na het sluiten van de overeenkomst. In geval van een overeenkomst tot het verlenen van een dienst, vangt deze termijn aan op de dag nadat de consument de bevestiging van de overeenkomst heeft ontvangen. 2. Bij de verkoop van producten aan consumenten mag de consument in algemene voorwaarden nimmer verplicht worden tot vooruitbetaling van meer dan 50%. Wanneer vooruitbetaling is bedongen, kan de consument geen enkel recht doen gelden aangaande de uitvoering van de desbetreffende bestelling of dienst(en), alvorens de bedongen vooruitbetaling heeft plaatsgevonden. 3. De consument heeft de plicht om onjuistheden in verstrekte of vermelde betaalgegevens onverwijld aan de ondernemer te melden. 4. Indien de consument niet tijdig aan zijn betalingsverplichting(en) voldoet, is deze, nadat hij door de ondernemer is gewezen op de te late betaling en de ondernemer de consument een termijn van 14 dagen heeft gegund om alsnog aan zijn betalingsverplichtingen te voldoen, na het uitblijven van betaling binnen deze 14-dagen-termijn, over het nog verschuldigde bedrag de wettelijke rente verschuldigd en is de ondernemer gerechtigd de door hem gemaakte buitengerechtelijke incassokosten in rekening te brengen. Deze incassokosten bedragen maximaal: 15% over openstaande bedragen tot € 2.500,=; 10% over de daaropvolgende € 2.500,= en 5% over de volgende € 5.000,= met een minimum van € 40,=. De ondernemer kan ten voordele van de consument afwijken van genoemde bedragen en percentages. Artikel 16 - Klachtenregeling 1. De ondernemer beschikt over een voldoende bekend gemaakte klachtenprocedure en behandelt de klacht overeenkomstig deze klachtenprocedure. 2. Klachten over de uitvoering van de overeenkomst moeten binnen bekwame tijd nadat de consument de gebreken heeft geconstateerd, volledig en duidelijk omschreven worden ingediend bij de ondernemer. 3. Bij de ondernemer ingediende klachten worden binnen een termijn van 14 dagen gerekend vanaf de datum van ontvangst beantwoord. Als een klacht een voorzienbaar langere verwerkingstijd vraagt, wordt door de ondernemer binnen de termijn van 14 dagen geantwoord met een bericht van ontvangst en een indicatie wanneer de consument een meer uitvoerig antwoord kan verwachten. 4. De consument dient de ondernemer in ieder geval 4 weken de tijd te geven om de klacht in onderling overleg op te lossen. Na deze termijn ontstaat een geschil dat vatbaar is voor de geschillenregeling. Artikel 17 - Geschillen 1. Op overeenkomsten tussen de ondernemer en de consument waarop deze algemene voorwaarden betrekking hebben, is uitsluitend Nederlands recht van toepassing. 2. Geschillen tussen de consument en de ondernemer over de totstandkoming of uitvoering van overeenkomsten met betrekking tot door deze ondernemer te leveren of geleverde producten en diensten, kunnen, met inachtneming van het hierna bepaalde, zowel door de consument als de ondernemer worden voorgelegd aan de Geschillencommissie Thuiswinkel, Postbus 90600, 2509 LP te Den Haag (www.sgc.nl). 3. Een geschil wordt door de Geschillencommissie slechts in behandeling genomen, indien de consument zijn klacht eerst binnen bekwame tijd aan de ondernemer heeft voorgelegd. 4. Leidt de klacht niet tot een oplossing dan moet het geschil uiterlijk 12 maanden na de datum waarop de consument de klacht bij de ondernemer indiende, schriftelijk of in een andere door de Commissie te bepalen vorm bij de Geschillencommissie aanhangig worden gemaakt. 5. Wanneer de consument een geschil wil voorleggen aan de Geschillencommissie, is de ondernemer aan deze keuze gebonden. Bij voorkeur meldt de consument dit eerst aan de ondernemer. 6. Wanneer de ondernemer een geschil wil voorleggen aan de Geschillencommissie, zal de consument binnen vijf weken na een daartoe door de ondernemer schriftelijk gedaan verzoek, schriftelijk dienen uit te spreken of hij zulks ook wenst dan wel het geschil wil laten behandelen door de daartoe bevoegde rechter. Verneemt de ondernemer de keuze van de consument niet binnen de termijn van vijf weken, dan is de ondernemer gerechtigd het geschil voor te leggen aan de bevoegde rechter. 7. De Geschillencommissie doet uitspraak onder de voorwaarden zoals deze zijn vastgesteld in het reglement van de Geschillencommissie (www.degeschillencommissie.nl/over-ons/de-commissies/2404/thuiswinkel). De beslissingen van de Geschillencommissie geschieden bij wege van bindend advies. 8. De Geschillencommissie zal een geschil niet behandelen of de behandeling staken, indien aan de ondernemer surseance van betaling is verleend, deze in staat van faillissement is geraakt of zijn bedrijfsactiviteiten feitelijk heeft beëindigd, voordat een geschil door de commissie op de zitting is behandeld en een einduitspraak is gewezen. Artikel 18 - Aanvullende of afwijkende bepalingen Aanvullende dan wel van deze algemene voorwaarden afwijkende bepalingen mogen niet ten nadele van de consument zijn en dienen schriftelijk te worden vastgelegd dan wel op zodanige wijze dat deze door de consument op een toegankelijke manier kunnen worden Hier kan je ons vinden! Spelkwartier Steenstraat 4 6824CJ Arnhem Openingstijden Maandag 12:00 - 18:00 Dinsdag 10:00 - 18:00 Woensdag 10:00 - 18:00 Donderdag 10:00 - 21:00 Vrijdag 10:00 - 21:00 Zaterdag 10:00 - 18:00 Zondag 12:00 - 17:00 We helpen je graag! 026-3517669 (ook te gebruiken voor WhatsApp) vragen@spelkwartier.nl Volg je ons al? Over ons Algemene voorwaarden Privacyverklaring Contactformulier Naam * E-mail * Titel * Bericht * Verzenden Artikel is toegevoegd aan je winkelwagen Verder naar bestellen Verder winkelen"
+            ]
+          }
+        ]
+      },
+      "tabletopkingdom.nl": {
+        "home": "https://tabletopkingdom.nl/",
+        "status": 200,
+        "pages": []
+      },
+      "thehappyhalfling.com": {
+        "home": "https://thehappyhalfling.com/",
+        "status": 200,
+        "pages": [
+          {
+            "url": "https://thehappyhalfling.com/pages/algemene-voorwaarden",
+            "status": 200,
+            "matches": []
+          },
+          {
+            "url": "https://thehappyhalfling.com/pages/verzenden-retourneren",
+            "status": 200,
+            "matches": []
+          }
+        ]
+      },
+      "toysplanets.be": {
+        "home": "https://www.toysplanets.be/",
+        "status": 200,
+        "pages": [
+          {
+            "url": "https://www.toysplanets.be/terms-and-conditions",
+            "status": 200,
+            "matches": []
+          },
+          {
+            "url": "https://www.toysplanets.be/delivery-and-returns",
+            "status": 200,
+            "matches": []
+          }
+        ]
+      },
+      "webshop.gamevault.be": {
+        "home": "https://webshop.gamevault.be/",
+        "status": 200,
+        "pages": []
+      },
+      "x-comics.de": {
+        "home": "https://x-comics.de/",
+        "status": 403,
+        "pages": []
+      }
+    }
+  },
+  "domain_leads": [
+    [
+      "Station 11",
+      "https://www.wanna-play.be/fr/o/station-11/",
+      "Address matches; no first-party catalogue verified."
+    ],
+    [
+      "The Game-Inn",
+      "https://www.game-inn.nl/",
+      "Historical address-matched route returned HTTP 404."
+    ],
+    [
+      "Black Trading Store",
+      "https://blacktradingstore.de/",
+      "Linked domain redirects to this holding page; no catalogue."
+    ],
+    [
+      "TCGATZENJENS",
+      "https://linktr.ee/tcgatzenjens",
+      "Retailer profile links an external marketplace; no separate catalogue verified."
+    ],
+    [
+      "Njoy Games",
+      "https://www.monscentreville.be/commerces/njoy-games/",
+      "Address matched, city directory only."
+    ],
+    [
+      "Spieleburg Kassel",
+      "https://quartier-wilhelmsstrasse.de/einkaufen-und-erleben/",
+      "Address matched, district directory only."
+    ],
+    [
+      "Next Turn Cards&Games",
+      "https://palworldtcg.gg/stores/next-turn-cards-games-2606",
+      "Address matched, event directory only."
+    ],
+    [
+      "Heldenwelt",
+      "https://www.heldenwelt.de/",
+      "Candidate HTTP 503; domain ownership and catalogue unverified."
+    ],
+    [
+      "AT Cards",
+      "https://www.mainphase.de/stores/at-cards-ludinghausen/",
+      "Community event directory; no catalogue verified."
+    ]
+  ],
+  "product_and_catalogue_probe": [
+    {
+      "id": 7,
+      "winkel": "Keepseven",
+      "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+      "status": "binnenkort",
+      "eigen_site": true,
+      "actieve_bestelknop": false,
+      "wachtlijst": true,
+      "onafhankelijk_bevestigd": false
+    },
+    {
+      "id": 8,
+      "winkel": "TBHstore",
+      "url": "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/",
+      "status": "binnenkort",
+      "eigen_site": true,
+      "onafhankelijk_bevestigd": false
+    },
+    {
+      "id": 9,
+      "winkel": "CardCosmos",
+      "url": "https://cardcosmos.de/en-eu/products/disney-lorcana-into-the-inklands-collector-booster-box-english",
+      "status": "binnenkort",
+      "eigen_site": true,
+      "actieve_bestelknop": false,
+      "wachtlijst": true,
+      "onafhankelijk_bevestigd": false
+    },
+    {
+      "id": 42,
+      "winkel": "Labyrinth",
+      "url": "https://labyrinth.shop/releases/set-15-into-the-inkdark-retail-release/",
+      "status": "onbekend",
+      "eigen_site": true,
+      "onafhankelijk_bevestigd": false
+    },
+    {
+      "id": 55,
+      "winkel": "Feenturm",
+      "url": "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1",
+      "status": "uitverkocht",
+      "eigen_site": true,
+      "actieve_bestelknop": false,
+      "onafhankelijk_bevestigd": false
+    },
+    {
+      "id": 154,
+      "winkel": "Side7",
+      "url": "https://side7.nl/",
+      "status": "onbekend",
+      "eigen_site": true,
+      "onafhankelijk_bevestigd": false
+    },
+    {
+      "id": 173,
+      "winkel": "TCG GEEK",
+      "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+      "status": "binnenkort",
+      "eigen_site": true,
+      "actieve_bestelknop": false,
+      "onafhankelijk_bevestigd": false
+    },
+    {
+      "id": 243,
+      "winkel": "Dragon Comics",
+      "url": "https://www.toysplanets.be/disney-lorcana-tcg-chapitre-15-entrez-en-encresombre-booster-display-25.html",
+      "status": "uitverkocht",
+      "eigen_site": true,
+      "actieve_bestelknop": false,
+      "onafhankelijk_bevestigd": false
+    },
+    {
+      "id": 311,
+      "winkel": "Le Réservoir",
+      "url": "https://www.reservoir.lu/",
+      "status": "technische_fout",
+      "eigen_site": false,
+      "onafhankelijk_bevestigd": false
+    },
+    {
+      "id": 312,
+      "winkel": "Meeple Monastery",
+      "url": "https://www.meeplemonastery.lu/en_GB/shop/category/trading-card-games-7",
+      "status": "onbekend",
+      "eigen_site": true,
+      "onafhankelijk_bevestigd": false
+    }
+  ],
+  "reservoir": {
+    "old_route": "https://www.reservoir.lu/",
+    "new_route": "https://www.lereservoir.lu/catalogue-gamme-disney_lorcana-parent-3429.html",
+    "scanner_reached": true,
+    "scanner_product_status": "onbekend"
+  },
+  "dedicated_shipping_sources": {
+    "Side7": "https://side7.nl/policies/shipping-policy",
+    "Toysplanets": "https://www.toysplanets.be/delivery-and-returns",
+    "Le Réservoir": "https://www.lereservoir.lu/texte-page-livraison.html",
+    "Flash Cards": "https://flash-cards.be/algemene-voorwaarden/"
+  },
+  "vercel": {
+    "before": {
+      "http": 200,
+      "source": "vercel-discovery",
+      "checked_at": "2026-12-03T22:12:00.014Z",
+      "results": [
+        {
+          "url": "https://www.tcgsniper.nl/product/357543-disney-lorcana-into-the-inkdark-collector-booster-display",
+          "checked_at": "2026-12-03T22:11:53.990Z",
+          "candidates": [
+            "https://www.tcgsniper.nl/product/357543-disney-lorcana-into-the-inkdark-collector-booster-display",
+            "https://www.tcgsniper.nl/en/product/357543-disney-lorcana-into-the-inkdark-collector-booster-display",
+            "https://www.tcgsniper.nl/de/product/357543-disney-lorcana-into-the-inkdark-collector-booster-display",
+            "https://www.tcgsniper.nl/fr/product/357543-disney-lorcana-into-the-inkdark-collector-booster-display",
+            "https://www.tcgsniper.nl/product/357544-disney-lorcana-into-the-inkdark-collector-booster-pack"
+          ],
+          "status": "reached"
+        },
+        {
+          "url": "https://restockhero.eu/en/price-comparison/disney-lorcana/into-the-inkdark-collector-booster-box-922981",
+          "checked_at": "2026-12-03T22:11:54.006Z",
+          "candidates": [
+            "https://restockhero.eu/en/price-comparison/disney-lorcana/into-the-inkdark-collector-booster-box-922981",
+            "https://restockhero.eu/preisvergleich/disney-lorcana/into-the-inkdark-collector-display-922981",
+            "https://restockhero.eu/en/price-comparison/disney-lorcana/into-the-inkdark-collector-booster-922979"
+          ],
+          "status": "reached"
+        },
+        {
+          "url": "https://cardcosmos.de/en-eu/collections/disney-lorcana-set-15-into-the-inklands",
+          "checked_at": "2026-12-03T22:11:54.008Z",
+          "candidates": [],
+          "status": "reached"
+        },
+        {
+          "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+          "checked_at": "2026-12-03T22:11:54.009Z",
+          "candidates": [
+            "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+            "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/#main",
+            "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/#",
+            "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/#produktdetails",
+            "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/?add-to-cart=16609",
+            "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/?add-to-cart=5319",
+            "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/#tab-description",
+            "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/#tab-manufacturer_info",
+            "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/#tab-reviews",
+            "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/#tab-additional_information"
+          ],
+          "status": "reached"
+        },
+        {
+          "url": "https://card-pulse.org/en/blog/into-the-inkdark-preorder-prices-collector-booster/",
+          "checked_at": "2026-12-03T22:11:54.009Z",
+          "status": "error",
+          "error": "TimeoutError"
+        },
+        {
+          "url": "https://restockhero.eu/preisvergleich/disney-lorcana/into-the-inkdark-collector-display-922981",
+          "checked_at": "2026-12-03T22:11:54.010Z",
+          "candidates": [
+            "https://restockhero.eu/preisvergleich/disney-lorcana/into-the-inkdark-collector-display-922981",
+            "https://restockhero.eu/en/price-comparison/disney-lorcana/into-the-inkdark-collector-booster-box-922981",
+            "https://restockhero.eu/preisvergleich/disney-lorcana/into-the-inkdark-collector-booster-922979"
+          ],
+          "status": "reached"
+        },
+        {
+          "url": "https://keepseven.de/product-category/pre-order/",
+          "checked_at": "2026-12-03T22:11:54.011Z",
+          "status": 403
+        },
+        {
+          "url": "https://cardcosmos.nl/collections/disney-lorcana-set-15-in-de-donkere-inkt",
+          "checked_at": "2026-12-03T22:11:54.011Z",
+          "candidates": [],
+          "status": "reached"
+        },
+        {
+          "url": "https://lorcanaplayer.com/product/into-the-inkdark-collector-booster-box/",
+          "checked_at": "2026-12-03T22:11:54.011Z",
+          "candidates": [
+            "https://lorcanaplayer.com/product/into-the-inkdark-collector-booster-box/",
+            "https://lorcanaplayer.com/product/into-the-inkdark-collector-booster-box/feed/",
+            "https://lorcanaplayer.com/product/into-the-inkdark-collector-booster-box/#content",
+            "https://lorcanaplayer.com/product/into-the-inkdark-collector-booster-pack/",
+            "https://lorcanaplayer.com/wp-content/uploads/2026/10/Disney-Lorcana-Into-the-Inkdark-Collector-Booster-Box-Angled-Lorcana-Player.jpg",
+            "https://lorcanaplayer.com/product/into-the-inkdark-collector-booster-box/#comment-856",
+            "https://lorcanaplayer.com/product/into-the-inkdark-collector-booster-box/#respond"
+          ],
+          "status": "reached"
+        },
+        {
+          "url": "https://mtcg.app/en/blog/into-the-inkdark-illustrious-cards",
+          "checked_at": "2026-12-03T22:11:54.012Z",
+          "candidates": [],
+          "status": "reached"
+        },
+        {
+          "url": "https://cardcosmos.nl/products/disney-lorcana-into-the-inklands-collector-booster-box-engels",
+          "checked_at": "2026-12-03T22:11:54.012Z",
+          "candidates": [],
+          "status": "reached"
+        },
+        {
+          "url": "https://keepseven.de/product-category/expansions-disney-lorcana/in-die-dunkeltinte-into-the-inkdark/",
+          "checked_at": "2026-12-03T22:11:54.013Z",
+          "status": 403
+        },
+        {
+          "url": "https://business.cardsandtoys.de/Ravensburger__Display",
+          "checked_at": "2026-12-03T22:11:54.013Z",
+          "status": "error",
+          "error": "TimeoutError"
+        }
+      ]
+    },
+    "after": {
+      "http": 200,
+      "source": "vercel-discovery",
+      "checked_at": "2026-12-03T22:15:30.611Z",
+      "results": [
+        {
+          "url": "https://www.tcgsniper.nl/product/357543-disney-lorcana-into-the-inkdark-collector-booster-display",
+          "checked_at": "2026-12-03T22:15:24.586Z",
+          "candidates": [
+            "https://www.tcgsniper.nl/product/357543-disney-lorcana-into-the-inkdark-collector-booster-display",
+            "https://www.tcgsniper.nl/en/product/357543-disney-lorcana-into-the-inkdark-collector-booster-display",
+            "https://www.tcgsniper.nl/de/product/357543-disney-lorcana-into-the-inkdark-collector-booster-display",
+            "https://www.tcgsniper.nl/fr/product/357543-disney-lorcana-into-the-inkdark-collector-booster-display"
+          ],
+          "status": "reached"
+        },
+        {
+          "url": "https://restockhero.eu/en/price-comparison/disney-lorcana/into-the-inkdark-collector-booster-box-922981",
+          "checked_at": "2026-12-03T22:15:24.604Z",
+          "candidates": [],
+          "status": "reached"
+        },
+        {
+          "url": "https://cardcosmos.de/en-eu/collections/disney-lorcana-set-15-into-the-inklands",
+          "checked_at": "2026-12-03T22:15:24.605Z",
+          "candidates": [],
+          "status": "reached"
+        },
+        {
+          "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+          "checked_at": "2026-12-03T22:15:24.606Z",
+          "candidates": [
+            "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/"
+          ],
+          "status": "reached"
+        },
+        {
+          "url": "https://card-pulse.org/en/blog/into-the-inkdark-preorder-prices-collector-booster/",
+          "checked_at": "2026-12-03T22:15:24.606Z",
+          "candidates": [],
+          "status": "reached"
+        },
+        {
+          "url": "https://restockhero.eu/preisvergleich/disney-lorcana/into-the-inkdark-collector-display-922981",
+          "checked_at": "2026-12-03T22:15:24.607Z",
+          "candidates": [],
+          "status": "reached"
+        },
+        {
+          "url": "https://keepseven.de/product-category/pre-order/",
+          "checked_at": "2026-12-03T22:15:24.607Z",
+          "status": 403
+        },
+        {
+          "url": "https://cardcosmos.nl/collections/disney-lorcana-set-15-in-de-donkere-inkt",
+          "checked_at": "2026-12-03T22:15:24.608Z",
+          "candidates": [],
+          "status": "reached"
+        },
+        {
+          "url": "https://lorcanaplayer.com/product/into-the-inkdark-collector-booster-box/",
+          "checked_at": "2026-12-03T22:15:24.608Z",
+          "candidates": [
+            "https://lorcanaplayer.com/product/into-the-inkdark-collector-booster-box/"
+          ],
+          "status": "reached"
+        },
+        {
+          "url": "https://mtcg.app/en/blog/into-the-inkdark-illustrious-cards",
+          "checked_at": "2026-12-03T22:15:24.609Z",
+          "candidates": [],
+          "status": "reached"
+        },
+        {
+          "url": "https://cardcosmos.nl/products/disney-lorcana-into-the-inklands-collector-booster-box-engels",
+          "checked_at": "2026-12-03T22:15:24.609Z",
+          "candidates": [],
+          "status": "reached"
+        },
+        {
+          "url": "https://keepseven.de/product-category/expansions-disney-lorcana/in-die-dunkeltinte-into-the-inkdark/",
+          "checked_at": "2026-12-03T22:15:24.609Z",
+          "status": 403
+        },
+        {
+          "url": "https://business.cardsandtoys.de/Ravensburger__Display",
+          "checked_at": "2026-12-03T22:15:24.609Z",
+          "status": "error",
+          "error": "TimeoutError"
+        }
+      ]
+    },
+    "deployed_payload": {
+      "status": "ok",
+      "data": {
+        "source": "vercel",
+        "checked_at": "2026-12-03T21:41:16.850Z",
+        "results": [
+          {
+            "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+            "http": 200,
+            "title": "Disney Lorcana Into the Inkdark Collector Booster Box kopen | TCG",
+            "identity": true,
+            "signals": [],
+            "status": "nader_verifieren"
+          },
+          {
+            "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+            "http": 200,
+            "title": "Into the Inkdark Collector Booster Display Englisch | Lorcana",
+            "identity": true,
+            "signals": [],
+            "status": "nader_verifieren"
+          }
+        ]
+      }
+    }
+  },
+  "providers": {
+    "tinyfish_calls": 0,
+    "firecrawl_calls": 0,
+    "zero_budget_guards_mocked": true
+  },
+  "production": {
+    "latest_published_report": "2026-12-03T21:41:54.731658+00:00",
+    "latest_published_run": "47208840843",
+    "latest_listed_schedule": {
+      "id": 47205001296,
+      "created_at": "2026-12-03T21:17:15Z",
+      "head_sha": "8661ca4c54f7eb29db3c4592b2a92dc82a52262f",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  },
+  "closed_action_ids": [
+    "SCAN-01"
+  ],
+  "next_batch": [
+    "ST-05",
+    "MSG-01",
+    "MSG-02",
+    "MSG-03",
+    "MSG-04",
+    "MSG-05",
+    "QA-06",
+    "KPI-02",
+    "QA-07",
+    "QA-16"
+  ]
+}

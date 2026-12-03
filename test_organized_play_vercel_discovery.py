@@ -24,7 +24,10 @@ global.fetch = async (url, options) => {
   }
   return {ok: true, text: async () => [
     '<a href="/products/into-the-inkdark-collector-booster-box-en">lead</a>',
-    '<a href="/products/into-the-inkdark-collector-booster-box-en">duplicate</a>',
+    '<a href="/products/into-the-inkdark-collector-booster-box-en#top">duplicate</a>',
+    '<a href="/products/into-the-inkdark-collector-booster-box-en?add-to-cart=123">cart</a>',
+    '<a href="/products/into-the-inkdark-collector-booster-box-en/feed/">feed</a>',
+    '<a href="/products/into-the-inkdark-collector-booster-pack-en">single pack</a>',
     '<a href="/products/into-the-inkdark-collector-accessory">not a box</a>',
     '<a href="/products/into-the-inklands-collector-booster-box">different set</a>',
     '<a href="https://elsewhere.example/into-the-inkdark-collector-booster-box">external</a>',
