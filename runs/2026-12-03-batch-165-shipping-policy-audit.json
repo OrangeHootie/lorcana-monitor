@@ -1,0 +1,68 @@
+{
+  "batch": "165",
+  "date": "2026-12-03",
+  "implementation_commit": "2dcdf76787e86617d5be0f1517712292162117dc",
+  "source_production_run_id": 47129173880,
+  "ci": {
+    "run_id": 47130938848,
+    "conclusion": "success",
+    "jobs_passed": 7
+  },
+  "rows": [
+    {
+      "shop_id": 7,
+      "shop": "Keepseven",
+      "policy_url": "https://keepseven.de/versand-lieferung/",
+      "merchant_policy": "ships_to_nl",
+      "evidence": "Explicitly lists the Netherlands. Direct product HTTP 403, so no product-level confirmation.",
+      "product_shipping_confirmed": false
+    },
+    {
+      "shop_id": 8,
+      "shop": "TBHstore",
+      "policy_url": "https://www.tbhstore.nl/c-6982265/verzendopties/",
+      "merchant_policy": "ships_to_nl",
+      "evidence": "Published merchant shipping options explicitly include domestic NL. Merchant TCG terms also confirm domestic shipment.",
+      "product_shipping_confirmed": false
+    },
+    {
+      "shop_id": 9,
+      "shop": "CardCosmos",
+      "policy_url": "https://cardcosmos.de/en-eu/policies/shipping-policy",
+      "merchant_policy": "ships_to_nl",
+      "evidence": "Explicit destination list includes the Netherlands.",
+      "product_shipping_confirmed": false
+    },
+    {
+      "shop_id": 55,
+      "shop": "Feenturm",
+      "policy_url": "https://feenturm.de/policies/shipping-policy",
+      "merchant_policy": "ships_to_nl",
+      "evidence": "Entire EU covered. General EU tariff 16.99 EUR. Source was already present in CSV.",
+      "product_shipping_confirmed": false
+    },
+    {
+      "shop_id": 168,
+      "shop": "Cardknights",
+      "policy_url": "https://www.card-knights.de/pages/zahlung-und-versand",
+      "merchant_policy": "germany_only",
+      "evidence": "Merchant policy explicitly restricts delivery to Germany.",
+      "product_shipping_confirmed": false
+    },
+    {
+      "shop_id": 173,
+      "shop": "TCG GEEK",
+      "policy_url": "https://tcggeek.nl/verzending/",
+      "merchant_policy": "ships_to_nl",
+      "evidence": "Domestic delivery and sealed DHL parcel generally 6.95 EUR.",
+      "product_shipping_confirmed": false
+    }
+  ],
+  "source_links_added": 5,
+  "product_shipping_confirmations": 0,
+  "production_classification_all_six": "NL_te_verifieren",
+  "production_classification_sync_pending": true,
+  "checkout_attempted": false,
+  "closed_action_ids": [],
+  "added_action_ids": []
+}
