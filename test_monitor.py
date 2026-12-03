@@ -309,6 +309,44 @@ class MonitorTests(unittest.TestCase):
             self.assertEqual(result["status"],"binnenkort")
             self.assertTrue(result["wachtlijst"])
             self.assertFalse(result["actieve_bestelknop"])
+
+    def test_non_orderable_shortlist_pages_do_not_create_notifications(self):
+        from combine_report import merge
+        from fast_monitor import scan
+
+        stores = {store["id"]: store for store in m.make_stores()}
+        cases = {
+            7: ("<button>Benachrichtige mich</button>", "binnenkort", True),
+            8: ("<p>Coming soon</p>", "binnenkort", False),
+            9: ("<p>Pre-order now!</p><button disabled>Sold Out</button>"
+                "<button>Benachrichtige mich</button>", "binnenkort", True),
+            55: ("<button disabled>Ausverkauft</button>", "uitverkocht", False),
+            173: ("<p>UITVERKOCHT. Prijs en voorraad volgen.</p>"
+                  '<form action="/contact"><button type="submit">Verzenden</button></form>',
+                  "binnenkort", False),
+        }
+        for store_id, (markup, expected, waitlist) in cases.items():
+            with self.subTest(shop=stores[store_id]["winkel"]):
+                store = stores[store_id] | {"fallback": [], "platform_checked": True}
+                if store_id == 9:
+                    store["url"] = m.CARDCOSMOS_COLLECTOR_ROUTES[0]
+                url = store["url"]
+                page = m.ShopPage()
+                page.feed("<h1>Pre-order: Into the Inkdark Collector Booster Box - English</h1>"
+                          "<p>12 Collector Booster packs</p>" + markup)
+                with patch.object(m, "read_page", return_value=(url, page)):
+                    backup = scan([store])
+                observed, = backup["winkels"]
+                self.assertEqual(observed["status"], expected)
+                self.assertEqual(bool(observed.get("wachtlijst")), waitlist)
+                self.assertFalse(observed.get("actieve_bestelknop", False))
+
+                direct_shop = {key: observed[key] for key in ("id", "winkel", "land", "url")}
+                direct_shop.update(status="onbekend", eigen_site=False)
+                direct = {"totaal": 1, "direct_geprobeerd": 1, "winkels": [direct_shop]}
+                report = merge(direct, {}, "fixture", backup | {"status": "ok"})
+                self.assertEqual(report["winkels"][0]["status"], expected)
+                self.assertEqual(report["notification_candidates"], [])
     def test_german_related_purchase_not_evidence(self):
         hit={"url":"https://example.com/product","title":"Into the Inkdark Collector Booster Box","text":"12 Collector Boosters Englisch. Vorbestellbar.\n## KUNDEN KAUFTEN AUCH\nIn den Warenkorb"}
         self.assertEqual(m.apply_fetch({"domein":"example.com"},{"status":"onbekend"},[hit])["status"],"onbekend")
