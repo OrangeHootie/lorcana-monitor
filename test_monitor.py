@@ -1,8 +1,42 @@
-from unittest.mock import patch
+from unittest.mock import Mock, patch
+from urllib.parse import parse_qs
+import json
 import unittest
 import monitor as m
 
 class MonitorTests(unittest.TestCase):
+    def test_comicasa_catalog_discovers_only_safe_matching_product_routes(self):
+        matching = {"id": 123, "code": "lorcana-collector-display", "product":
+                    "Into the Inkdark Collector Booster Box Engels", "availability": 1}
+        items = [matching, matching | {"id": 456, "product": "Into the Inkdark Collector Booster Pack"},
+                 matching | {"id": True}, matching | {"code": "../cart"}, matching]
+
+        def catalog_response(request, timeout):
+            self.assertEqual(request.full_url, m.COMICASA_CATALOG)
+            self.assertEqual(request.get_method(), "POST")
+            query = parse_qs(request.data.decode())["pageContext[filter][searchText]"][0]
+            response = Mock()
+            response.geturl.return_value = m.COMICASA_CATALOG
+            response.read.return_value = json.dumps({
+                "page": {"items": [] if query == "donkere inkt" else items}
+            }).encode()
+            context = Mock()
+            context.__enter__ = Mock(return_value=response)
+            context.__exit__ = Mock(return_value=False)
+            return context
+
+        with patch.object(m, "build_opener") as opener:
+            opener.return_value.open.side_effect = catalog_response
+            routes, signals = m.platform_routes({"domein": "comicasa.nl"})
+            self.assertEqual(opener.return_value.open.call_count, 3)
+        self.assertEqual(routes, ["https://www.comicasa.nl/lorcana-collector-display/p/123"])
+        self.assertEqual(signals, [])
+
+    def test_comicasa_catalog_failure_preserves_fallback(self):
+        with patch.object(m, "build_opener") as opener:
+            opener.return_value.open.side_effect = OSError
+            self.assertEqual(m.platform_routes({"domein": "comicasa.nl"}), ([], []))
+
     def test_names(self):
         for name in ["Into the Inkdark Collector Booster Box","In die Dunkeltinte Collector Display","Encre sombre présentoir de boosters collector"]:
             self.assertTrue(m.EXACT.search(name),name)
