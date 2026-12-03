@@ -1,0 +1,31 @@
+{
+  "batch": "154",
+  "date": "2026-12-03",
+  "implementation_commit": "b416854bd83ae044185af30ae7f7756c72d31a3e",
+  "ci": {
+    "run_id": 47088670743,
+    "conclusion": "success",
+    "jobs_passed": 7,
+    "jobs_skipped": 2,
+    "local_regressions_passed": 166
+  },
+  "comicasa": {
+    "shops_checked": 1,
+    "exact_routes": 0,
+    "inventory_signals": 0,
+    "search_terms": [
+      "Into the Inkdark",
+      "donkere inkt",
+      "4005555051169"
+    ],
+    "route_usage": "Public catalog results provide candidate URLs only. Existing product page checks determine availability."
+  },
+  "production": {
+    "latest_observed_scheduled_run_id": 47069821557,
+    "latest_observed_scheduled_run_utc": "2026-12-03T08:48:00Z",
+    "scheduled_recovery_without_report_observed": false,
+    "release_approved": false
+  },
+  "closed_action_ids": [],
+  "added_action_ids": []
+}

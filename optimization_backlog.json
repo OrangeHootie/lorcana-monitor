@@ -195,8 +195,8 @@
       "priority": "P0",
       "title": "Dynamic P0+",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-153-comicasa-catalog.json",
-      "progress": "Confirmed Comicasa public product results endpoint against positive controls. No exact product returned by title, Dutch name, EAN or SKU; 14 Lorcana rows inspected."
+      "evidence_path": "runs/2026-12-03-batch-154-comicasa-catalog-integration.json",
+      "progress": "Comicasa public candidate discovery implemented and tested on the development branch. Live search produced zero exact candidate URLs. Production approval and broader P0 scope remain open."
     },
     {
       "id": "SCAN-02",
@@ -299,7 +299,7 @@
       "priority": "P1",
       "title": "Avoid overlaps",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-153-comicasa-catalog.json",
+      "evidence_path": "runs/2026-12-03-batch-154-comicasa-catalog-integration.json",
       "progress": "No new scheduled run after the confirmed skip. Scheduled publication with no same-hour report remains unverified."
     },
     {
@@ -11386,12 +11386,37 @@
     },
     {
       "batch": "154",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "JOB-02",
         "SCAN-01"
       ],
       "planned": "Check newly available scheduled runs for actual recovery publication. Build and verify a development-only Comicasa catalog search route with tests for empty and known-positive results.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-03",
+      "coverage": {
+        "evidence_path": "runs/2026-12-03-batch-154-comicasa-catalog-integration.json",
+        "shops_checked": 1
+      },
+      "verification": {
+        "validation": "verified",
+        "ci": "success",
+        "code_commit": "b416854bd83ae044185af30ae7f7756c72d31a3e",
+        "github_run_id": 47088670743
+      },
+      "implemented_action_ids": [
+        "SCAN-01"
+      ],
+      "closed_action_ids": []
+    },
+    {
+      "batch": "155",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "JOB-02",
+        "SCAN-01"
+      ],
+      "planned": "Recheck production recovery evidence and use the validated catalog discovery approach to audit a separate P0 shop with unknown exact product status.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ],
