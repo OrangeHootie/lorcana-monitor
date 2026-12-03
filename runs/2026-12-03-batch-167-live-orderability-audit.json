@@ -1,0 +1,69 @@
+{
+  "batch": "167",
+  "date": "2026-12-03",
+  "source_production_run_id": 47135655263,
+  "shops_checked": 5,
+  "direct_product_pages_reached": 4,
+  "verified_open": 0,
+  "rows": [
+    {
+      "shop_id": 7,
+      "shop": "Keepseven",
+      "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+      "live_http": 403,
+      "status": "unverified_live",
+      "evidence": "Direct HTTP 403. The last production Render observation was a waitlist with no active order button.",
+      "orderability_confirmed": false,
+      "product_shipping_method": null,
+      "product_shipping_destination_verified_at_checkout": false
+    },
+    {
+      "shop_id": 8,
+      "shop": "TBHstore",
+      "url": "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/",
+      "live_http": 200,
+      "status": "coming_soon",
+      "evidence": "Product page shows Coming soon and no order control.",
+      "orderability_confirmed": false,
+      "product_shipping_method": null,
+      "product_shipping_destination_verified_at_checkout": false
+    },
+    {
+      "shop_id": 9,
+      "shop": "CardCosmos",
+      "url": "https://cardcosmos.de/en-eu/products/disney-lorcana-into-the-inklands-collector-booster-box-english",
+      "live_http": 200,
+      "status": "waitlist",
+      "evidence": "Product page reports price and availability pending, has a notification button and disabled Sold Out controls.",
+      "orderability_confirmed": false,
+      "product_shipping_method": null,
+      "product_shipping_destination_verified_at_checkout": false
+    },
+    {
+      "shop_id": 55,
+      "shop": "Feenturm",
+      "url": "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1",
+      "live_http": 200,
+      "status": "out_of_stock",
+      "evidence": "Exact English 12-pack heading, disabled Sold Out control and OutOfStock offer.",
+      "orderability_confirmed": false,
+      "product_shipping_method": null,
+      "product_shipping_destination_verified_at_checkout": false
+    },
+    {
+      "shop_id": 173,
+      "shop": "TCG GEEK",
+      "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+      "live_http": 200,
+      "status": "catalog_placeholder",
+      "evidence": "Catalog page states price and inventory pending, displays sold out, and lists DHL Parcel for this product.",
+      "orderability_confirmed": false,
+      "product_shipping_method": "DHL Pakket",
+      "product_shipping_destination_verified_at_checkout": false
+    }
+  ],
+  "checkout_attempted": false,
+  "validation_limit": "Live HTTP and public product page evidence. Local Chromium could not start because its executable was missing. No independently rendered live state for Keepseven.",
+  "closed_action_ids": [],
+  "added_action_ids": []
+}
