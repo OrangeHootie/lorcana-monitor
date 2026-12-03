@@ -1004,6 +1004,8 @@ def make_stores(snapshot=None, online_only=False):
         observed = cached.get(index, {})
         observed_url = observed.get("url", "") if observed.get("winkel") == row["winkel"] and observed.get("land") == row["land"] else ""
         aliases = list(CARDCOSMOS_COLLECTOR_ROUTES) if known == "cardcosmos.de" else []
+        # Hiveworld's bare-domain homepage redirects to HTTP.
+        homepage_host = "www.hiveworld.de" if known == "hiveworld.de" else known
         options = [
             row["zoekroute_product"],
             *aliases,
@@ -1012,7 +1014,7 @@ def make_stores(snapshot=None, online_only=False):
             row["zoekroute_webshop"],
             row["zoekroute_sitemap"],
             evidence,
-            "https://" + known + "/" if known else "",
+            "https://" + homepage_host + "/" if homepage_host else "",
         ]
         routes = [
             route for route in dict.fromkeys(options)
