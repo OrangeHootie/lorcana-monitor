@@ -1,5 +1,5 @@
 {
-  "version": 210,
+  "version": 211,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -317,7 +317,7 @@
       "title": "Verify remaining webshop and shipping evidence",
       "priority": "P0",
       "status": "in_progress",
-      "progress": "Batch 179 brought twelve verified NL merchant shipping classifications and four standard delivery exclusions onto main, retaining the already matching Hasard Ludique exclusion. Production P0 unresolved shipping fell from 49 to 33; development stands at 25 across a different database scope. Remaining differences will be reconciled by stable store identity.",
+      "progress": "Batch 179 brought twelve verified NL merchant shipping classifications and four standard delivery exclusions onto main, retaining the already matching Hasard Ludique exclusion. Production P0 unresolved shipping fell from 49 to 33; development stands at 25 across a different database scope. Remaining differences will be reconciled by stable store identity. Reconciliation by stable ID found 22 unresolved in both branches, 11 confirmed only on development, and three unresolved development-only stores.",
       "evidence_path": "runs/2026-12-03-batch-179-priority-shop-production.json"
     },
     {
@@ -12158,7 +12158,12 @@
         "positive_shipping_changes": 12,
         "negative_shipping_changes": 4,
         "production_P0_shipping_pending": 33,
-        "development_P0_shipping_pending": 25
+        "development_P0_shipping_pending": 25,
+        "production_shops_attempted": 212,
+        "production_shops_reached": 145,
+        "shipping_pending_shared": 22,
+        "shipping_pending_main_only": 11,
+        "shipping_pending_dev_only": 3
       },
       "verification": {
         "validation": "verified",
@@ -12167,7 +12172,10 @@
         "github_run_id": 47197077649,
         "ci_head_commit": "332129a6d5a29b4168ae793f01ad736f7f5c089e",
         "production_run_id": 47197077652,
-        "production_commit": "332129a6d5a29b4168ae793f01ad736f7f5c089e"
+        "production_commit": "332129a6d5a29b4168ae793f01ad736f7f5c089e",
+        "production_observed": true,
+        "production_database_sha256": "97634d1ab42391fbca5e48139919d37fc619e68773e7e222d5f3b2e8c2b9e1dd",
+        "production_report_metadata_commit": "6941c0307864705b0df0b27d5fe8b8e8e310383c"
       },
       "implemented_action_ids": [
         "DB-03",
@@ -12184,7 +12192,7 @@
         "DB-03",
         "QA-16"
       ],
-      "planned": "Reconcile the 33 unresolved production P0 delivery records against the 25 unresolved development P0 records by immutable store ID and merchant group. Identify which production gaps are caused by stale domains, different priority memberships or missing primary evidence. Resolve the differences with already-verified data where applicable, and prioritize actionable exact-product routes and any acceptance criteria that can be closed. Preserve a clear list of records that need merchant evidence. Release additional changes only with explicit authorization.",
+      "planned": "Use the batch 179 priority reconciliation to validate the 11 Dutch-shipping confirmations already recorded on development but absent from main and assess the three development-only priority records for usable production routes. Reuse original merchant evidence, rerun only ambiguous checks and keep the 22 shared unresolved stores in their source-specific blocked queue. Prepare one minimal release candidate and close any master actions whose full criteria are met. Release additional changes only with explicit authorization.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases or real test notifications. Production release only with explicit authorization."
     }
   ],
