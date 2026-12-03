@@ -1486,6 +1486,10 @@ def scan_online_only():
 def main():
     started = datetime.now(timezone.utc)
     stores = list(make_stores(snapshot=Path("runs/organized-play-unresolved.json")))
+    event_discovery = None
+    if os.getenv("ENABLE_PUBLIC_EVENT_DISCOVERY") == "1":
+        from organized_play_discovery import discover_events
+        event_discovery = discover_events(stores, started.date())
     discovery = scan_discovery_sources()
     discovery.extend(follow_comparator_leads(stores, discovery))
     snapshot = os.getenv("VERCEL_DISCOVERY_SNAPSHOT")
@@ -1558,6 +1562,8 @@ def main():
         "kansen_nader_verifieren": [row for row in results if row["status"].startswith("kans_")],
         "winkels": results,
     }
+    if event_discovery is not None:
+        summary["organized_play_discovery"] = event_discovery
     if vercel_discovery is not None:
         summary["vercel_discovery_dekking"] = {
             key: value for key, value in vercel_discovery.items() if key != "sources"
