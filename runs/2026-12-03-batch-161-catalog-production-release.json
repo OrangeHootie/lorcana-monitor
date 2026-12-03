@@ -1,0 +1,48 @@
+{
+  "batch": "161",
+  "date": "2026-12-03",
+  "implementation_commit": "7ceadafcdb8a46c5c9ceecefef1f05febfe2a6a6",
+  "release_commit": "59b3b3e2c166f498fb38faf5ada45ebefc44240f",
+  "publication_commit": "83000b2d5b5c466eb2829fd43ba37ad0cb4c8df2",
+  "validation": {
+    "local_tests_passed": 72,
+    "source_development_ci_run_id": 47123091617
+  },
+  "production": {
+    "run_id": 47126031703,
+    "conclusion": "success",
+    "report_utc": "2026-12-03T14:26:35.152873+00:00",
+    "scanner_commit": "59b3b3e2c166f498fb38faf5ada45ebefc44240f",
+    "observed_approved_release": {
+      "batch": "161",
+      "implementation_commit": "7ceadafcdb8a46c5c9ceecefef1f05febfe2a6a6",
+      "observed_in_production_report": true
+    },
+    "shops_attempted": 212,
+    "shop_sites_reached": 146,
+    "product_statuses_known": 6,
+    "scan_complete": true,
+    "shops": [
+      {
+        "id": 93,
+        "shop": "Hiveworld + Spieldurst",
+        "url": "https://www.hiveworld.de/shop/sammelspiele/disney-lorcana/",
+        "site_reached": true,
+        "status": "onbekend",
+        "errors": [
+          "Webshop hiveworld.de: Unsafe redirect blocked before request"
+        ]
+      },
+      {
+        "id": 158,
+        "shop": "Spelkwartier",
+        "url": "https://spelkwartier.nl/shop",
+        "site_reached": true,
+        "status": "onbekend",
+        "errors": []
+      }
+    ]
+  },
+  "closed_action_ids": [],
+  "added_action_ids": []
+}

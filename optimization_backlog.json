@@ -187,16 +187,16 @@
       "priority": "P0",
       "title": "Alternative routes",
       "status": "in_progress",
-      "progress": "Three priority shops audited; one verified Hiveworld category route added on development. Hiveworld and Spelkwartier validated together in a candidate against main. Broader coverage remains open.",
-      "evidence_path": "runs/2026-12-03-batch-160-priority-routes-candidate.json"
+      "progress": "Hiveworld and Spelkwartier catalog routes released on main; the production report reached both catalog URLs. Exact product status remains unknown and broader route coverage remains open.",
+      "evidence_path": "runs/2026-12-03-batch-161-catalog-production-release.json"
     },
     {
       "id": "SCAN-01",
       "priority": "P0",
       "title": "Dynamic P0+",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-160-priority-routes-candidate.json",
-      "progress": "Three priority shops audited; one verified Hiveworld category route added on development. Hiveworld and Spelkwartier validated together in a candidate against main. Broader coverage remains open."
+      "evidence_path": "runs/2026-12-03-batch-161-catalog-production-release.json",
+      "progress": "Hiveworld and Spelkwartier catalog routes released on main; the production report reached both catalog URLs. Exact product status remains unknown and broader route coverage remains open."
     },
     {
       "id": "SCAN-02",
@@ -11576,12 +11576,39 @@
     },
     {
       "batch": "161",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "SCAN-01",
         "DB-03"
       ],
       "planned": "Revalidate the two-row candidate against current main. With explicit production approval, release the Hiveworld and Spelkwartier routes and verify the resulting report.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-03",
+      "coverage": {
+        "evidence_path": "runs/2026-12-03-batch-161-catalog-production-release.json",
+        "shops_attempted": 212
+      },
+      "verification": {
+        "validation": "verified",
+        "ci": null,
+        "code_commit": "7ceadafcdb8a46c5c9ceecefef1f05febfe2a6a6",
+        "production_run_id": 47126031703,
+        "production_commit": "59b3b3e2c166f498fb38faf5ada45ebefc44240f"
+      },
+      "implemented_action_ids": [
+        "DB-03",
+        "SCAN-01"
+      ],
+      "closed_action_ids": []
+    },
+    {
+      "batch": "162",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DB-03",
+        "SCAN-01"
+      ],
+      "planned": "Identify the source of the blocked Hiveworld redirect using public responses, preserve the current route checks, and audit two additional P0 shops for exact product routes.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ],
