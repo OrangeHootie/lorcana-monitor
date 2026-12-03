@@ -187,16 +187,16 @@
       "priority": "P0",
       "title": "Alternative routes",
       "status": "in_progress",
-      "progress": "Hiveworld and Spelkwartier catalog routes released on main; the production report reached both catalog URLs. Exact product status remains unknown and broader route coverage remains open.",
-      "evidence_path": "runs/2026-12-03-batch-161-catalog-production-release.json"
+      "progress": "Reproduced Hiveworld bare-domain HTTPS to HTTP redirect without following it. The explicit HTTPS homepage and Lorcana category work. Two additional P0 shops audited with no exact product confirmed. A targeted Hiveworld fallback correction remains open.",
+      "evidence_path": "runs/2026-12-03-batch-162-hiveworld-redirect-p0.json"
     },
     {
       "id": "SCAN-01",
       "priority": "P0",
       "title": "Dynamic P0+",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-161-catalog-production-release.json",
-      "progress": "Hiveworld and Spelkwartier catalog routes released on main; the production report reached both catalog URLs. Exact product status remains unknown and broader route coverage remains open."
+      "evidence_path": "runs/2026-12-03-batch-162-hiveworld-redirect-p0.json",
+      "progress": "Reproduced Hiveworld bare-domain HTTPS to HTTP redirect without following it. The explicit HTTPS homepage and Lorcana category work. Two additional P0 shops audited with no exact product confirmed. A targeted Hiveworld fallback correction remains open."
     },
     {
       "id": "SCAN-02",
@@ -11603,12 +11603,35 @@
     },
     {
       "batch": "162",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "DB-03",
         "SCAN-01"
       ],
       "planned": "Identify the source of the blocked Hiveworld redirect using public responses, preserve the current route checks, and audit two additional P0 shops for exact product routes.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-03",
+      "coverage": {
+        "evidence_path": "runs/2026-12-03-batch-162-hiveworld-redirect-p0.json",
+        "shops_checked": 3,
+        "additional_p0_shops_checked": 2,
+        "exact_product_urls_confirmed": 0
+      },
+      "verification": {
+        "validation": "verified",
+        "ci": null,
+        "production_run_id": 47126031703
+      },
+      "closed_action_ids": []
+    },
+    {
+      "batch": "163",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DB-03",
+        "SCAN-01"
+      ],
+      "planned": "Use the verified canonical HTTPS homepage as the Hiveworld fallback on development, with a regression verifying the HTTP downgrade guard and catalog priority.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ],

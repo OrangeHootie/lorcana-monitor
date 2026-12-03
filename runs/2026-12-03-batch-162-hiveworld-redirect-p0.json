@@ -1,0 +1,45 @@
+{
+  "batch": "162",
+  "date": "2026-12-03",
+  "production_run_id": 47126031703,
+  "hiveworld": {
+    "shop_id": 93,
+    "configured_catalog": "https://www.hiveworld.de/shop/sammelspiele/disney-lorcana/",
+    "catalog_http": 200,
+    "generated_fallback": "https://hiveworld.de/",
+    "redirect_http": 301,
+    "redirect_location": "http://www.hiveworld.de/",
+    "redirect_followed": false,
+    "safe_https_home": "https://www.hiveworld.de/",
+    "safe_https_home_http": 200,
+    "source": "monitor.make_stores generates the bare-domain fallback; SafeRedirect rejects non-HTTPS locations.",
+    "exact_product_confirmed": false
+  },
+  "p0": [
+    {
+      "shop_id": 27,
+      "shop": "De Dwalende Dwerg",
+      "source": "https://dedwalendedwerg.nl/search/suggest.json",
+      "search_http": 200,
+      "lorcana_control_results": 10,
+      "set_name_results": 2,
+      "set_name_exact_matches": 0,
+      "ean_results": 0,
+      "collection_guesses_http": [
+        404,
+        404
+      ],
+      "status": "unknown"
+    },
+    {
+      "shop_id": 73,
+      "shop": "Stacks Brugge",
+      "source": "https://games.stacks.be/",
+      "public_sites_http": 200,
+      "observed": "Public store pages; no public Lorcana product catalog found on the inspected sites.",
+      "status": "unknown"
+    }
+  ],
+  "closed_action_ids": [],
+  "added_action_ids": []
+}
