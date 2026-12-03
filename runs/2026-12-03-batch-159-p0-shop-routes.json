@@ -1,0 +1,44 @@
+{
+  "batch": "159",
+  "date": "2026-12-03",
+  "implementation_commit": "8acf1175c19d4c8fbba5521f7c599ef2bed030ac",
+  "ci": {
+    "run_id": 47118213470,
+    "conclusion": "success",
+    "jobs_passed": 7,
+    "jobs_skipped": 2
+  },
+  "shops": [
+    {
+      "id": 5,
+      "shop": "Tabletop Kingdom",
+      "source": "https://tabletopkingdom.nl/",
+      "http": 200,
+      "sitemap_http": 404,
+      "observed": "Shop and venue information, no verified product catalog route.",
+      "exact_product_url": null,
+      "availability": "unknown"
+    },
+    {
+      "id": 158,
+      "shop": "Spelkwartier",
+      "source": "https://spelkwartier.nl/shop",
+      "http": 200,
+      "observed": "12 distinct Lorcana product links, no exact target. Added as webshop fallback.",
+      "category_http": 500,
+      "exact_product_url": null,
+      "availability": "unknown"
+    },
+    {
+      "id": 77,
+      "shop": "TCGStore",
+      "source": "https://tradingcardgamestore.com/disney-lorcana-tcg-into-the-inkdark-booster-box-eng/",
+      "http": 403,
+      "observed": "Indexed product page confirms a regular box of 24 booster packs. The direct category and product requests returned 403.",
+      "exact_product_url": null,
+      "availability": "unknown"
+    }
+  ],
+  "closed_action_ids": [],
+  "added_action_ids": []
+}

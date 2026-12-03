@@ -187,16 +187,16 @@
       "priority": "P0",
       "title": "Alternative routes",
       "status": "in_progress",
-      "progress": "Comicasa and GameForce discovery routes released on main and confirmed in production report 47115974223. Both shops reached and exact product status remains unknown. Broader P0 and alternative-route coverage remains open.",
-      "evidence_path": "runs/2026-12-03-batch-158-discovery-production-release.json"
+      "progress": "Three priority shops audited; one verified Spelkwartier storefront fallback added on development. No exact product page found. Production approval and broader route coverage remain open.",
+      "evidence_path": "runs/2026-12-03-batch-159-p0-shop-routes.json"
     },
     {
       "id": "SCAN-01",
       "priority": "P0",
       "title": "Dynamic P0+",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-158-discovery-production-release.json",
-      "progress": "Comicasa and GameForce discovery routes released on main and confirmed in production report 47115974223. Both shops reached and exact product status remains unknown. Broader P0 and alternative-route coverage remains open."
+      "evidence_path": "runs/2026-12-03-batch-159-p0-shop-routes.json",
+      "progress": "Three priority shops audited; one verified Spelkwartier storefront fallback added on development. No exact product page found. Production approval and broader route coverage remain open."
     },
     {
       "id": "SCAN-02",
@@ -11519,12 +11519,40 @@
     },
     {
       "batch": "159",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "SCAN-01",
         "DB-03"
       ],
       "planned": "Audit three priority shops with unresolved exact product status and commit any independently verified high-value route corrections together on development.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-03",
+      "coverage": {
+        "evidence_path": "runs/2026-12-03-batch-159-p0-shop-routes.json",
+        "shops_checked": 3,
+        "exact_product_urls_confirmed": 0,
+        "verified_routes_added": 1
+      },
+      "verification": {
+        "validation": "verified",
+        "ci": "success",
+        "code_commit": "8acf1175c19d4c8fbba5521f7c599ef2bed030ac",
+        "github_run_id": 47118213470
+      },
+      "implemented_action_ids": [
+        "DB-03",
+        "SCAN-01"
+      ],
+      "closed_action_ids": []
+    },
+    {
+      "batch": "160",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "SCAN-01",
+        "DB-03"
+      ],
+      "planned": "Audit three different priority shops and batch confirmed route corrections, including the Spelkwartier route, into a focused candidate when warranted.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ],
