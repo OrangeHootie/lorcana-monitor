@@ -128,16 +128,146 @@
   "ci": {
     "run_id": 47205418463,
     "conclusion": "success",
-    "checked_head": "5b08bf3542698fdc53b56831d336b82f9468d55f"
+    "checked_head": "5b08bf3542698fdc53b56831d336b82f9468d55f",
+    "proof": {
+      "job_id": 144608110544,
+      "test_count": 72,
+      "multilingual_cases_checked": true,
+      "test_ok": true
+    }
   },
   "production": {
     "run_id": 47205418309,
-    "conclusion": "pending"
+    "conclusion": "success",
+    "checked_head": "2e598da2728c912b1bc58c9b8d394d0603a6476e",
+    "publication_commit": "8877314f58efccfe1704fee1808094dda807608d",
+    "metadata_sync_commit": "094dff0d42c08a670ff2c6c3d2f3bb49b96ab4f8",
+    "report_utc": "2026-12-03T21:22:57.202727+00:00",
+    "stores_attempted": 213,
+    "stores_total": 213,
+    "shop_sites_reached": 111,
+    "known_product_statuses": 7,
+    "notification_candidates": 0,
+    "early_warnings": 0,
+    "merchant_announcement_sources": [
+      {
+        "url": "https://cardcosmos.de/blogs/news.atom",
+        "status": "bereikt",
+        "qualifying_announcements": 0,
+        "stock_signal_present": false
+      },
+      {
+        "url": "https://cardcosmos.de/blogs/news",
+        "status": "bereikt",
+        "qualifying_announcements": 0,
+        "stock_signal_present": false
+      }
+    ],
+    "dragon_comics": {
+      "id": 243,
+      "status": "uitverkocht",
+      "product_identity_text": "12 Collector Boosters English",
+      "verzendclassificatie": "NL_te_verifieren"
+    },
+    "expected_and_observed_database_sha256": "7e383ecd08307d035b28acd971942be12276272ad20a0f9d628e9e0e77a4c8d3",
+    "render_status": "ok",
+    "vercel_status": "ok",
+    "manifest": {
+      "schema_version": 1,
+      "production_report_scanner_commit": "2e598da2728c912b1bc58c9b8d394d0603a6476e",
+      "release_ledger_status": "available",
+      "latest_approved_release": {
+        "batch": "183",
+        "implementation_commit": "b714f1b81302ddcaf0e58b080dd36e7e308b04b9",
+        "observed_in_production_report": true
+      },
+      "latest_completed_batch": "183",
+      "latest_validated_batch": "183",
+      "latest_released_batch": "183",
+      "scanner_commit": "2e598da2728c912b1bc58c9b8d394d0603a6476e",
+      "database_sha256": "7e383ecd08307d035b28acd971942be12276272ad20a0f9d628e9e0e77a4c8d3",
+      "configuration_version": "a30a5330b7ffeaaec57844451122e8495cc9849ed341eb862409ac8d023fdf52",
+      "ci": {
+        "latest_batch_status": "success",
+        "last_successful_batch": "183",
+        "last_successful_run_id": 47205418463,
+        "last_successful_commit": "b714f1b81302ddcaf0e58b080dd36e7e308b04b9"
+      },
+      "operational_optimizations": [
+        "DB-03",
+        "DB-09",
+        "MSG-04",
+        "QA-16",
+        "SM-12",
+        "ST-05"
+      ],
+      "not_operational_optimizations": [
+        "AL-07",
+        "API-04",
+        "API-05",
+        "API-08",
+        "API-09",
+        "API-11",
+        "DB-07",
+        "DB-BAZAAR-OF-MAGIC",
+        "DB-BE-SET13-STORE-LINKS",
+        "DB-BE-SET14-STORE-LINKS",
+        "DB-DE-NRW-SET13-STORE-LINKS",
+        "DISC-02",
+        "DISC-03",
+        "DISC-07",
+        "DISC-09",
+        "INF-05",
+        "INF-07",
+        "JOB-02",
+        "MSG-01",
+        "MSG-02",
+        "OP-04",
+        "OP-07",
+        "OP-09",
+        "OP-18",
+        "OP-21",
+        "QA-07",
+        "QA-12",
+        "QA-SHARED-WEBSHOP-VERCEL",
+        "SCAN-01",
+        "SCAN-03",
+        "SCAN-05",
+        "SCAN-06",
+        "ST-03",
+        "ST-04",
+        "VERSION-01"
+      ],
+      "sync_status": "current"
+    }
   },
   "master_actions": {
     "completed": 118,
     "open": 49,
     "closed": [],
     "added": []
+  },
+  "reach_comparison": {
+    "preceding_run": "47205001296",
+    "preceding_reached": 146,
+    "release_run": "47205418309",
+    "release_reached": 111,
+    "newly_unreached": 37,
+    "newly_reached": 2,
+    "newly_unreached_primary_error": {
+      "403": 3,
+      "429": 33,
+      "other": 1
+    },
+    "csv_p0_reached_before": 42,
+    "csv_p0_reached_after": 38,
+    "csv_p0_lost_ids": [
+      27,
+      43,
+      52,
+      121
+    ],
+    "unchanged_collector_status_total": true,
+    "interpretation": "The production reports show reduced direct reach, predominantly HTTP 429 on previously reachable stores. This single comparison does not establish a code regression. No additional immediate production scan was launched."
   }
 }

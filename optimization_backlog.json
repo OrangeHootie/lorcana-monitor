@@ -1,5 +1,5 @@
 {
-  "version": 216,
+  "version": 217,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -116,7 +116,7 @@
       "title": "Other public channels",
       "status": "in_progress",
       "evidence_path": "runs/2026-12-03-batch-183-multilingual-preorder-production.json",
-      "progress": "The production scanner now reads the known CardCosmos news and Atom routes as announcement sources. They are isolated from direct stock verification. Additional verified public channels and actual dated-opening evidence are pending."
+      "progress": "The production scanner now reads the known CardCosmos news and Atom routes as announcement sources. They are isolated from direct stock verification. Additional verified public channels and actual dated-opening evidence are pending. Both configured announcement URLs were reached in production and yielded zero qualifying entries; no stock proof was derived from them."
     },
     {
       "id": "SM-11",
@@ -179,8 +179,8 @@
       "priority": "P0",
       "title": "Alternative routes",
       "status": "in_progress",
-      "progress": "Batch 181 released the Dragon Comics / Toysplanets exact English 12-pack route and French identity/stock recognition. Live candidate check returned sold out. Station 11 and X-Comics remain outside the release because a usable retailer route has not been verified. Production run 47200444664 reproduced exact identity and sold-out status without a confirmed order signal.",
-      "evidence_path": "runs/2026-12-03-batch-181-priority-shipping-dragon-comics-production.json"
+      "progress": "Batch 181 released the Dragon Comics / Toysplanets exact English 12-pack route and French identity/stock recognition. Live candidate check returned sold out. Station 11 and X-Comics remain outside the release because a usable retailer route has not been verified. Production run 47200444664 reproduced exact identity and sold-out status without a confirmed order signal. Batch 183 production reach declined from 146 to 111 sites, with HTTP 429 at 33 of the 37 newly unreached stores. Root cause and recovery are queued for batch 184.",
+      "evidence_path": "runs/2026-12-03-batch-183-multilingual-preorder-production.json"
     },
     {
       "id": "SCAN-01",
@@ -12340,7 +12340,13 @@
         "public_pages_read": 7,
         "public_checkout_confirmed": 0,
         "public_followup_candidates": 0,
-        "main_P0_shipping_pending": 23
+        "main_P0_shipping_pending": 23,
+        "production_shops_attempted": 213,
+        "production_shops_reached": 111,
+        "production_announcement_sources_reached": 2,
+        "production_early_warnings": 0,
+        "production_notification_candidates": 0,
+        "preceding_production_shops_reached": 146
       },
       "verification": {
         "validation": "verified",
@@ -12349,7 +12355,10 @@
         "github_run_id": 47205418463,
         "ci_head_commit": "5b08bf3542698fdc53b56831d336b82f9468d55f",
         "production_run_id": 47205418309,
-        "production_commit": "5b08bf3542698fdc53b56831d336b82f9468d55f"
+        "production_commit": "5b08bf3542698fdc53b56831d336b82f9468d55f",
+        "production_observed": true,
+        "production_database_sha256": "7e383ecd08307d035b28acd971942be12276272ad20a0f9d628e9e0e77a4c8d3",
+        "production_report_metadata_commit": "094dff0d42c08a670ff2c6c3d2f3bb49b96ab4f8"
       },
       "implemented_action_ids": [
         "SM-12"
@@ -12360,11 +12369,12 @@
       "batch": "184",
       "status": "ready_for_manual_start",
       "scope": [
+        "DB-03",
+        "QA-16",
         "SM-10",
-        "MSG-02",
-        "SCAN-03"
+        "MSG-02"
       ],
-      "planned": "Check publicly accessible official publisher and priority retailer channels for exact English 12-pack preorder announcements and dated openings. Validate source identity, timestamp and timezone through the newly released early-warning path. Keep announcements, retailer availability and checkout proof distinct. Group validated public evidence across NL, BE and DE. Close any master actions whose acceptance criteria are met.",
+      "planned": "Use the next existing scheduled production scan and the adjacent reports to diagnose the reduction from 146 to 111 directly reached shops, including four P0 stores. Split HTTP 429/403 access errors from route or classifier behavior, check the most relevant affected merchant routes with bounded read-only requests and validate any recoverable gaps. In the same round use reachable official and priority-shop announcement sources to verify exact-product opening timestamps through the production report when supported. Release changes only with explicit authorization.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases or real test notifications. Production release only with explicit authorization."
     }
   ],
