@@ -6361,24 +6361,24 @@
   "bereikdekking": 0.4953,
   "version_sync": {
     "schema_version": 1,
-    "production_report_scanner_commit": "ff72879e6b737a4cd9761a899a482c1173760849",
+    "production_report_scanner_commit": "b43c13e27c68e3636340f5b64bacf46fba0f6e5e",
     "release_ledger_status": "available",
     "latest_approved_release": {
       "batch": "133",
       "implementation_commit": "fc4fdecbac3a980e00df2e002d2e4656b36d97fc",
       "observed_in_production_report": true
     },
-    "latest_completed_batch": "146",
-    "latest_validated_batch": "146",
+    "latest_completed_batch": "147",
+    "latest_validated_batch": "147",
     "latest_released_batch": null,
     "scanner_commit": "5d923982d46409eaa262e2b2519e9f31fb8e84d5",
     "database_sha256": "4fb078325ced004414374c468c25bb5da8a54bead5a9a850ff9d937b0df05853",
     "configuration_version": "8ac0ee3fd91f21a5fdee3a60b099b05c30b58c517c0441a3038cd8462d40cd78",
     "ci": {
-      "latest_batch_status": "unknown",
-      "last_successful_batch": "144",
-      "last_successful_run_id": 46963060137,
-      "last_successful_commit": "c28340ef6a6014663edbb846427b017eee1a069e"
+      "latest_batch_status": "success",
+      "last_successful_batch": "147",
+      "last_successful_run_id": 47054868980,
+      "last_successful_commit": "47bc41ac7045b81284e195bcf9d5cbd1660c3182"
     },
     "operational_optimizations": [],
     "not_operational_optimizations": [
