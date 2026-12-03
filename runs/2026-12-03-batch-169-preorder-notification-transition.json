@@ -1,0 +1,30 @@
+{
+  "batch": "169",
+  "date": "2026-12-03",
+  "implementation_commit": "4ead84e03e23a5d1785aeb3681ee71c2eb4c9f31",
+  "ci": {
+    "run_id": 47140624048,
+    "conclusion": "success",
+    "jobs_passed": 7,
+    "local_tests_passed": 171
+  },
+  "regression": {
+    "test": "test_waitlist_to_preorder_deduplicates_acknowledged_candidate",
+    "exact_english_12_pack": true,
+    "availability": "PreOrder",
+    "order_button_observation": "simulated",
+    "product_nl_offer_shipping": true,
+    "independent_stock_confirmation": false,
+    "waitlist_candidates": 0,
+    "opened_candidates": 1,
+    "retry_before_ack_candidates": 1,
+    "retry_uses_same_id": true,
+    "acknowledgement": "simulated in saved notification state",
+    "immediate_repeat_candidates_after_ack": 0,
+    "second_repeat_candidates_after_ack": 0,
+    "opening_candidate_status": "kans_onvolledig",
+    "actual_notifications_sent": 0
+  },
+  "closed_action_ids": [],
+  "added_action_ids": []
+}

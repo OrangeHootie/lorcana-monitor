@@ -275,8 +275,8 @@
       "priority": "P0",
       "title": "Dedup restocks",
       "status": "in_progress",
-      "progress": "Existing hourly task and recorded chat result inspected. No notification-ID acknowledgement, write-back or receiver-side deduplication interface was exposed. Real delivery status is unknown.",
-      "evidence_path": "runs/2026-11-30-batch-038-coverage.json"
+      "progress": "Scanner-to-report regression verifies one candidate on opening, stable ID on retry, and zero repeats after simulated acknowledgement. Actual delivery and persistent receiver acknowledgement remain unverified.",
+      "evidence_path": "runs/2026-12-03-batch-169-preorder-notification-transition.json"
     },
     {
       "id": "MSG-05",
@@ -305,8 +305,8 @@
       "priority": "P1",
       "title": "Audit existing functionality against backlog",
       "status": "in_progress",
-      "progress": "Live Render recheck confirmed Keepseven is waitlist-only and none of the five shortlist shops is verified open. Five development fixtures exercised direct parsing, backup scan, and notification eligibility through merge.",
-      "evidence_path": "runs/2026-12-03-batch-168-keepseven-orderability-regression.json"
+      "progress": "Development regression passes for waitlist, structured preorder offer, simulated browser order button, product offer NL shipping and notification state through merge.",
+      "evidence_path": "runs/2026-12-03-batch-169-preorder-notification-transition.json"
     },
     {
       "id": "DB-07",
@@ -11785,12 +11785,38 @@
     },
     {
       "batch": "169",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "QA-07",
         "MSG-04"
       ],
       "planned": "Exercise the transition from waitlist to a genuine open preorder in the development pipeline. Verify one actionable notification candidate with confirmed evidence and no duplicate in successive scans, without sending a real notification.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-03",
+      "coverage": {
+        "evidence_path": "runs/2026-12-03-batch-169-preorder-notification-transition.json",
+        "automatic_notification_candidates_simulated": 1
+      },
+      "verification": {
+        "validation": "verified",
+        "ci": "success",
+        "code_commit": "4ead84e03e23a5d1785aeb3681ee71c2eb4c9f31",
+        "github_run_id": 47140624048
+      },
+      "implemented_action_ids": [
+        "QA-07",
+        "MSG-04"
+      ],
+      "closed_action_ids": []
+    },
+    {
+      "batch": "170",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "MSG-04",
+        "QA-07"
+      ],
+      "planned": "Trace the hourly task and available interfaces for acknowledgement persistence. Verify whether report notification IDs can be durably acknowledged and distinguish actual delivery deduplication from scanner-side retry behavior. Do not send a real test notification.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ],
