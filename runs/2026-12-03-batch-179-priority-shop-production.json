@@ -1,0 +1,506 @@
+{
+  "batch": "179",
+  "date": "2026-12-03",
+  "scope": [
+    "DB-09",
+    "DB-03",
+    "QA-16"
+  ],
+  "base_main": "edc993bb206b923637f7159a2ed45ef7deebe012",
+  "implementation_commit": "0e87278db0c7cfa9744aa924db72e0f6844aca77",
+  "release_commit": "332129a6d5a29b4168ae793f01ad736f7f5c089e",
+  "delta": {
+    "data_revisions": {
+      "176": "57420a5ed9698fae96f717c6c274c0a124587d70",
+      "177": "451b7713313d43a7d606f9216042e797c16d6ae8",
+      "178": "c36ae5554b909385f5e81af27520665cb7cce842"
+    },
+    "database_sha256": "97634d1ab42391fbca5e48139919d37fc619e68773e7e222d5f3b2e8c2b9e1dd",
+    "database_rows": 213,
+    "validated_store_rows": 20,
+    "cells_changed": 47,
+    "already_matching_cells": [
+      {
+        "batch": "177",
+        "winkel_id": 212,
+        "field": "verzendclassificatie",
+        "prior": "NL_geen_verzending",
+        "value": "NL_geen_verzending"
+      },
+      {
+        "batch": "177",
+        "winkel_id": 212,
+        "field": "verzending_nederland",
+        "prior": "nee",
+        "value": "nee"
+      }
+    ],
+    "equivalent_unknown_values": [
+      {
+        "batch": "177",
+        "winkel_id": 226,
+        "field": "verzending_nederland",
+        "prior": "",
+        "value": "nee"
+      },
+      {
+        "batch": "177",
+        "winkel_id": 228,
+        "field": "verzending_nederland",
+        "prior": "",
+        "value": "nee"
+      },
+      {
+        "batch": "177",
+        "winkel_id": 229,
+        "field": "verzending_nederland",
+        "prior": "",
+        "value": "nee"
+      }
+    ],
+    "changes": {
+      "14": [
+        {
+          "batch": "178",
+          "winkel_id": 14,
+          "field": "zoekroute_webshop",
+          "prior": "",
+          "value": "https://4yourgames.nl/product-category/lorcana/"
+        }
+      ],
+      "19": [
+        {
+          "batch": "178",
+          "winkel_id": 19,
+          "field": "zoekroute_webshop",
+          "prior": "",
+          "value": "https://www.bonfirecollectibles.com/lorcana-boosterbox/"
+        }
+      ],
+      "20": [
+        {
+          "batch": "178",
+          "winkel_id": 20,
+          "field": "verzendclassificatie",
+          "prior": "NL_te_verifieren",
+          "value": "NL_bevestigd"
+        },
+        {
+          "batch": "178",
+          "winkel_id": 20,
+          "field": "verzending_nederland",
+          "prior": "onbekend",
+          "value": "ja"
+        }
+      ],
+      "21": [
+        {
+          "batch": "176",
+          "winkel_id": 21,
+          "field": "verzendclassificatie",
+          "prior": "NL_te_verifieren",
+          "value": "NL_bevestigd"
+        },
+        {
+          "batch": "176",
+          "winkel_id": 21,
+          "field": "verzending_nederland",
+          "prior": "onbekend",
+          "value": "ja"
+        }
+      ],
+      "23": [
+        {
+          "batch": "176",
+          "winkel_id": 23,
+          "field": "verzendclassificatie",
+          "prior": "NL_te_verifieren",
+          "value": "NL_bevestigd"
+        },
+        {
+          "batch": "176",
+          "winkel_id": 23,
+          "field": "verzending_nederland",
+          "prior": "onbekend",
+          "value": "ja"
+        },
+        {
+          "batch": "176",
+          "winkel_id": 23,
+          "field": "zoekroute_webshop",
+          "prior": "",
+          "value": "https://www.collectorstore.nl/product-categorie/trading-cards/meer-tcg/lorcana1/"
+        }
+      ],
+      "25": [
+        {
+          "batch": "179",
+          "winkel_id": 25,
+          "field": "domein",
+          "prior": "dacardworld.eu",
+          "value": "cardculture.com"
+        },
+        {
+          "batch": "179",
+          "winkel_id": 25,
+          "field": "webshop_id",
+          "prior": "WEB-dacardworld.eu",
+          "value": "WEB-cardculture.com"
+        },
+        {
+          "batch": "179",
+          "winkel_id": 25,
+          "field": "domein_bron",
+          "prior": "https://stagemarkt.nl/leerbedrijven/dave-adams-card-world-europe_5f1a2f9f-bc6d-4102-9c8c-3deb7bd06654",
+          "value": "https://cardculture.com/pages/contact"
+        },
+        {
+          "batch": "179",
+          "winkel_id": 25,
+          "field": "zoekroute_webshop",
+          "prior": "",
+          "value": "https://cardculture.com/en-gb/collections/gaming"
+        },
+        {
+          "batch": "178",
+          "winkel_id": 25,
+          "field": "verzendclassificatie",
+          "prior": "NL_te_verifieren",
+          "value": "NL_bevestigd"
+        },
+        {
+          "batch": "178",
+          "winkel_id": 25,
+          "field": "verzending_nederland",
+          "prior": "onbekend",
+          "value": "ja"
+        }
+      ],
+      "26": [
+        {
+          "batch": "178",
+          "winkel_id": 26,
+          "field": "verzendclassificatie",
+          "prior": "NL_te_verifieren",
+          "value": "NL_bevestigd"
+        },
+        {
+          "batch": "178",
+          "winkel_id": 26,
+          "field": "verzending_nederland",
+          "prior": "onbekend",
+          "value": "ja"
+        }
+      ],
+      "27": [
+        {
+          "batch": "178",
+          "winkel_id": 27,
+          "field": "verzendclassificatie",
+          "prior": "NL_te_verifieren",
+          "value": "NL_bevestigd"
+        },
+        {
+          "batch": "178",
+          "winkel_id": 27,
+          "field": "verzending_nederland",
+          "prior": "onbekend",
+          "value": "ja"
+        }
+      ],
+      "36": [
+        {
+          "batch": "178",
+          "winkel_id": 36,
+          "field": "verzendclassificatie",
+          "prior": "NL_te_verifieren",
+          "value": "NL_geen_verzending"
+        },
+        {
+          "batch": "178",
+          "winkel_id": 36,
+          "field": "verzending_nederland",
+          "prior": "onbekend",
+          "value": "nee"
+        }
+      ],
+      "40": [
+        {
+          "batch": "178",
+          "winkel_id": 40,
+          "field": "verzendclassificatie",
+          "prior": "NL_te_verifieren",
+          "value": "NL_bevestigd"
+        },
+        {
+          "batch": "178",
+          "winkel_id": 40,
+          "field": "verzending_nederland",
+          "prior": "onbekend",
+          "value": "ja"
+        }
+      ],
+      "43": [
+        {
+          "batch": "178",
+          "winkel_id": 43,
+          "field": "verzendclassificatie",
+          "prior": "NL_te_verifieren",
+          "value": "NL_bevestigd"
+        },
+        {
+          "batch": "178",
+          "winkel_id": 43,
+          "field": "verzending_nederland",
+          "prior": "onbekend",
+          "value": "ja"
+        },
+        {
+          "batch": "178",
+          "winkel_id": 43,
+          "field": "zoekroute_webshop",
+          "prior": "",
+          "value": "https://www.spellcast.nl/collections/disney-lorcana"
+        }
+      ],
+      "93": [
+        {
+          "batch": "176",
+          "winkel_id": 93,
+          "field": "verzendclassificatie",
+          "prior": "NL_te_verifieren",
+          "value": "NL_bevestigd"
+        },
+        {
+          "batch": "176",
+          "winkel_id": 93,
+          "field": "verzending_nederland",
+          "prior": "onbekend",
+          "value": "ja"
+        }
+      ],
+      "121": [
+        {
+          "batch": "176",
+          "winkel_id": 121,
+          "field": "verzendclassificatie",
+          "prior": "NL_te_verifieren",
+          "value": "NL_bevestigd"
+        },
+        {
+          "batch": "176",
+          "winkel_id": 121,
+          "field": "verzending_nederland",
+          "prior": "onbekend",
+          "value": "ja"
+        }
+      ],
+      "141": [
+        {
+          "batch": "178",
+          "winkel_id": 141,
+          "field": "verzendclassificatie",
+          "prior": "NL_te_verifieren",
+          "value": "NL_bevestigd"
+        },
+        {
+          "batch": "178",
+          "winkel_id": 141,
+          "field": "verzending_nederland",
+          "prior": "onbekend",
+          "value": "ja"
+        },
+        {
+          "batch": "178",
+          "winkel_id": 141,
+          "field": "zoekroute_webshop",
+          "prior": "",
+          "value": "https://www.magusgames.nl/winkel/nl/57-lorcana"
+        }
+      ],
+      "148": [
+        {
+          "batch": "178",
+          "winkel_id": 148,
+          "field": "verzendclassificatie",
+          "prior": "NL_te_verifieren",
+          "value": "NL_bevestigd"
+        },
+        {
+          "batch": "178",
+          "winkel_id": 148,
+          "field": "verzending_nederland",
+          "prior": "onbekend",
+          "value": "ja"
+        }
+      ],
+      "212": [
+        {
+          "batch": "177",
+          "winkel_id": 212,
+          "field": "zoekroute_webshop",
+          "prior": "https://hasardludique.com/",
+          "value": "https://www.hasardludique.com/fr/cataloguegrille/?famille=lorcana&id=nt679qz5gj"
+        }
+      ],
+      "226": [
+        {
+          "batch": "177",
+          "winkel_id": 226,
+          "field": "verzendclassificatie",
+          "prior": "NL_te_verifieren",
+          "value": "NL_geen_verzending"
+        },
+        {
+          "batch": "177",
+          "winkel_id": 226,
+          "field": "verzending_nederland",
+          "prior": "",
+          "value": "nee"
+        },
+        {
+          "batch": "177",
+          "winkel_id": 226,
+          "field": "zoekroute_webshop",
+          "prior": "https://bruxelles.ludotrotter.be/",
+          "value": "https://bruxelles.ludotrotter.be/categorie-produit/magasin/cartes/lorcana/"
+        }
+      ],
+      "228": [
+        {
+          "batch": "179",
+          "winkel_id": 228,
+          "field": "domein",
+          "prior": "jeux-de-societe.be",
+          "value": "bruxelles.ludotrotter.be"
+        },
+        {
+          "batch": "179",
+          "winkel_id": 228,
+          "field": "webshop_id",
+          "prior": "WEB-jeux-de-societe.be",
+          "value": "WEB-bruxelles.ludotrotter.be"
+        },
+        {
+          "batch": "179",
+          "winkel_id": 228,
+          "field": "zoekroute_webshop",
+          "prior": "https://jeux-de-societe.be/",
+          "value": "https://bruxelles.ludotrotter.be/categorie-produit/magasin/cartes/lorcana/"
+        },
+        {
+          "batch": "177",
+          "winkel_id": 228,
+          "field": "verzendclassificatie",
+          "prior": "NL_te_verifieren",
+          "value": "NL_geen_verzending"
+        },
+        {
+          "batch": "177",
+          "winkel_id": 228,
+          "field": "verzending_nederland",
+          "prior": "",
+          "value": "nee"
+        }
+      ],
+      "229": [
+        {
+          "batch": "177",
+          "winkel_id": 229,
+          "field": "verzendclassificatie",
+          "prior": "NL_te_verifieren",
+          "value": "NL_geen_verzending"
+        },
+        {
+          "batch": "177",
+          "winkel_id": 229,
+          "field": "verzending_nederland",
+          "prior": "",
+          "value": "nee"
+        }
+      ],
+      "234": [
+        {
+          "batch": "177",
+          "winkel_id": 234,
+          "field": "zoekroute_webshop",
+          "prior": "https://nexusgames.be/collections/all",
+          "value": ""
+        }
+      ]
+    }
+  },
+  "coverage": {
+    "evidence_path": "runs/2026-12-03-batch-179-priority-shop-production.json",
+    "store_records_released": 20,
+    "csv_cells_changed": 47,
+    "domain_migrations": 2,
+    "positive_shipping_changes": 12,
+    "negative_shipping_changes": 4,
+    "production_P0_shipping_pending": 33,
+    "development_P0_shipping_pending": 25
+  },
+  "route_verification": {
+    "new_or_replaced_catalog_routes": 9,
+    "stale_removed": 1,
+    "domain_migrations": [
+      {
+        "store_id": 25,
+        "merchant": "Dave & Adam’s Europe",
+        "from": "dacardworld.eu",
+        "to": "cardculture.com",
+        "sources": [
+          "https://dacardworld.eu/en-gb/collections/gaming",
+          "https://cardculture.com/pages/contact",
+          "https://cardculture.com/pages/shipping"
+        ],
+        "finding": "Direct HTTP redirect to the same merchant and Dutch company/address in new site footer."
+      },
+      {
+        "store_id": 228,
+        "merchant": "Ludotrotter Ixelles",
+        "from": "jeux-de-societe.be",
+        "to": "bruxelles.ludotrotter.be",
+        "sources": [
+          "https://bruxelles.ludotrotter.be/magasins/",
+          "https://bruxelles.ludotrotter.be/contact/",
+          "https://bruxelles.ludotrotter.be/politique-frais-de-livraison/"
+        ],
+        "finding": "The exact webshop names its own Ixelles branch at Rue du Bailli 61. The former configured domain returned a maintenance page."
+      }
+    ]
+  },
+  "local": {
+    "tests_passed": 79,
+    "stores_loaded": 212,
+    "records_in_main": 213,
+    "shipping_before": {
+      "confirmed": 28,
+      "excluded": 4,
+      "pending": 181,
+      "P0_pending": 49
+    },
+    "shipping_after": {
+      "confirmed": 40,
+      "excluded": 8,
+      "pending": 165,
+      "P0_pending": 33
+    },
+    "test_only_change": "Use fast-forward cherry-pick on the original fixture parent, preserving exact SHA regardless of committer second, as already verified in batch 178. Scanner runtime code is identical to base main."
+  },
+  "ci": {
+    "run_id": 47197077649,
+    "conclusion": "success",
+    "checked_head": "332129a6d5a29b4168ae793f01ad736f7f5c089e"
+  },
+  "production": {
+    "run_id": 47197077652,
+    "conclusion": "pending"
+  },
+  "master_actions": {
+    "completed": 117,
+    "open": 50,
+    "closed": [],
+    "added": []
+  }
+}

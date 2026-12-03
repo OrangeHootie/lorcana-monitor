@@ -1,5 +1,5 @@
 {
-  "version": 209,
+  "version": 210,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -183,8 +183,8 @@
       "priority": "P0",
       "title": "Alternative routes",
       "status": "in_progress",
-      "progress": "Batch 178 added verified Lorcana catalog routes for 4 Your Games, Bonfire Collectibles, Spellcast and Magus Games, validated through the scanner loader. No exact English 12-pack route found in this cohort. Broader alternatives and production release remain open.",
-      "evidence_path": "runs/2026-12-03-batch-178-p0-nl-shipping-audit.json"
+      "progress": "Batch 179 released the validated catalog changes from 176–178, removed the stale Nexus Games route and reconciled the Dave & Adam’s Europe and Ludotrotter Ixelles domains. Broader fallback and exact-product-route coverage remain open.",
+      "evidence_path": "runs/2026-12-03-batch-179-priority-shop-production.json"
     },
     {
       "id": "SCAN-01",
@@ -317,16 +317,16 @@
       "title": "Verify remaining webshop and shipping evidence",
       "priority": "P0",
       "status": "in_progress",
-      "progress": "All 23 outstanding Dutch P0 records with known domains were reviewed. Eight have corroborated merchant-level domestic shipping and one has published pickup-only terms. 230 records overall and 25 P0 remain pending (14 NL with known domains, 10 BE/DE with known domains, one BE P0 without a domain). The batch 176–178 data remains on development.",
-      "evidence_path": "runs/2026-12-03-batch-178-p0-nl-shipping-audit.json"
+      "progress": "Batch 179 brought twelve verified NL merchant shipping classifications and four standard delivery exclusions onto main, retaining the already matching Hasard Ludique exclusion. Production P0 unresolved shipping fell from 49 to 33; development stands at 25 across a different database scope. Remaining differences will be reconciled by stable store identity.",
+      "evidence_path": "runs/2026-12-03-batch-179-priority-shop-production.json"
     },
     {
       "id": "QA-16",
       "priority": "P0",
       "title": "Audit unsupported event and shipping claims in original evidence and CSV; require source verification",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-178-p0-nl-shipping-audit.json",
-      "progress": "Batch 178 reviewed the full outstanding NL P0 known-domain cohort. Eight domestic delivery classifications and one pickup-only classification have merchant provenance. The three Tabletop Kingdom branch records share a merchant check. Missing or generic destination evidence was preserved as unresolved. Broader event/CSV audit remains open."
+      "evidence_path": "runs/2026-12-03-batch-179-priority-shop-production.json",
+      "progress": "Batch 179 independently checked the production delta against all source data commits, both shop identity migrations, and the normal scanner loader on main. The development scope and production denominators are recorded separately. Broader unsupported event and delivery claims remain open."
     },
     {
       "id": "AL-08",
@@ -12141,13 +12141,50 @@
     },
     {
       "batch": "179",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "DB-09",
         "DB-03",
         "QA-16"
       ],
       "planned": "Reconcile the validated store-record changes from batches 176–178 with current main and test the minimal data-only release. Verify that catalog routes are ranked and that the scanner retains pickup/excluded destinations without generating a confirmed opportunity. If explicitly approved, apply only the validated store delta and release metadata on main, then verify the production report and reconcile P0 coverage. Keep the 25 unresolved P0 destination records in their source-specific blocked queue.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases or real test notifications. Production release only with explicit authorization.",
+      "date": "2026-12-03",
+      "coverage": {
+        "evidence_path": "runs/2026-12-03-batch-179-priority-shop-production.json",
+        "store_records_released": 20,
+        "csv_cells_changed": 47,
+        "domain_migrations": 2,
+        "positive_shipping_changes": 12,
+        "negative_shipping_changes": 4,
+        "production_P0_shipping_pending": 33,
+        "development_P0_shipping_pending": 25
+      },
+      "verification": {
+        "validation": "verified",
+        "ci": "success",
+        "code_commit": "0e87278db0c7cfa9744aa924db72e0f6844aca77",
+        "github_run_id": 47197077649,
+        "ci_head_commit": "332129a6d5a29b4168ae793f01ad736f7f5c089e",
+        "production_run_id": 47197077652,
+        "production_commit": "332129a6d5a29b4168ae793f01ad736f7f5c089e"
+      },
+      "implemented_action_ids": [
+        "DB-03",
+        "DB-09",
+        "QA-16"
+      ],
+      "closed_action_ids": []
+    },
+    {
+      "batch": "180",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DB-09",
+        "DB-03",
+        "QA-16"
+      ],
+      "planned": "Reconcile the 33 unresolved production P0 delivery records against the 25 unresolved development P0 records by immutable store ID and merchant group. Identify which production gaps are caused by stale domains, different priority memberships or missing primary evidence. Resolve the differences with already-verified data where applicable, and prioritize actionable exact-product routes and any acceptance criteria that can be closed. Preserve a clear list of records that need merchant evidence. Release additional changes only with explicit authorization.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases or real test notifications. Production release only with explicit authorization."
     }
   ],
@@ -12276,12 +12313,12 @@
       "decision_rule": "Treat the master list as the work queue. For each batch select compatible action IDs with shared evidence and a realistic path to closure. Group implementation, validation and production verification in one batch when already authorized. If an external blocker emerges, record it with the dependency and evidence, then move to another closable action in the same scope. Do not mark overlaps closed without verified coverage or turn blocked actions into new batch loops.",
       "progress_target": "Aim to settle two to four related actions per batch where evidence supports it. Count verified closures separately from externally blocked actions. Report both counts, exact IDs, next dependency, and remaining estimate. The target does not override the evidence required to close an action.",
       "progress_review": {
-        "as_of_batch": "178",
-        "batches": 7,
+        "as_of_batch": "179",
+        "batches": 8,
         "closed": 3,
         "open": 50,
-        "pace_per_batch": 0.42857142857142855,
-        "batches_if_observed_pace_holds": 117,
+        "pace_per_batch": 0.375,
+        "batches_if_observed_pace_holds": 134,
         "initial_18_to_28_requires": "roughly two closures per batch on average; not demonstrated yet"
       }
     }
