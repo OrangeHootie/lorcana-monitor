@@ -360,6 +360,38 @@ class CardCosmosAliasTests(unittest.TestCase):
             with patch.object(m,"read_page",return_value=(url,page)), patch.object(m,"offers_for",return_value=[{"availability":"https://schema.org/InStock"}]), patch.object(m,"search_fallback",side_effect=lambda s,r:r):
                 self.assertEqual(m.inspect_store(store)["status"],expected)
 
+class ToysplanetsRouteTests(unittest.TestCase):
+    def test_exact_display_requires_english_twelve_packs(self):
+        url = m.TOYSPLANETS_COLLECTOR_ROUTE
+        store = dict(id=243, winkel="Dragon Comics", land="BE", domein="toysplanets.be",
+                     url=url, fallback=[], platform_checked=True)
+        title = "Disney Lorcana TCG Chapitre 15 Entrez en Encresombre Collector Booster Display (12)"
+        self.assertTrue(m.candidate_route(url))
+        for description, expected in (
+            ("Épuisé. En version anglaise contient 12 Boosters.", "uitverkocht"),
+            ("Épuisé. En version française contient 12 Boosters.", "onbekend"),
+            ("Épuisé. En version anglaise contient 24 Boosters.", "onbekend"),
+        ):
+            with self.subTest(description=description):
+                page = m.ShopPage()
+                page.feed(f"<h1>{title}</h1><p>{description}</p>")
+                with patch.object(m, "read_page", return_value=(url, page)), \
+                        patch.object(m, "search_fallback", side_effect=lambda shop, row: row), \
+                        patch.dict("os.environ", {"ENABLE_PRIORITY_TINYFISH": "0"}):
+                    result = m.inspect_store(store)
+                self.assertEqual(result["status"], expected)
+                self.assertFalse(result.get("actieve_bestelknop"))
+
+    def test_open_label_without_checkout_proof_is_only_a_lead(self):
+        url = m.TOYSPLANETS_COLLECTOR_ROUTE
+        title = "Disney Lorcana Entrez en Encresombre Collector Booster Display (12)"
+        text = "Version anglaise, contient 12 Boosters. Précommander"
+        store = {"domein": "toysplanets.be"}
+        result = m.apply_fetch(store, {}, [{"url": url, "title": title, "text": text}])
+        self.assertEqual(result["status"], "kans_onvolledig")
+        self.assertFalse(result.get("verzending_nederland_bevestigd"))
+
+
 class ShippingTests(unittest.TestCase):
     def test_negative_retains_lead(self):
         result=m.apply_shipping({"status":"kans_open","verzending_nederland_bevestigd":True},"NL_geen_verzending")

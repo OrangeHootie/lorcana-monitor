@@ -20,16 +20,21 @@ CARDCOSMOS_COLLECTOR_ROUTES = (
     "https://cardcosmos.de/en-eu/products/disney-lorcana-into-the-inklands-collector-booster-box-english",
     "https://cardcosmos.de/en/products/disney-lorcana-into-the-inklands-collector-booster-box-english",
 )
-EXACT = re.compile(r"inkdark|donkere[\s_-]+inkt|dunkeltinte|encre[\s_-]+sombre", re.I)
+TOYSPLANETS_COLLECTOR_ROUTE = (
+    "https://www.toysplanets.be/disney-lorcana-tcg-chapitre-15-entrez-en-encresombre-booster-display-25.html"
+)
+STRICT_COLLECTOR_ROUTES = (FEENTURM_COLLECTOR_ROUTE, *CARDCOSMOS_COLLECTOR_ROUTES, TOYSPLANETS_COLLECTOR_ROUTE)
+EXACT = re.compile(r"inkdark|donkere[\s_-]+inkt|dunkeltinte|encre[\s_-]*sombre", re.I)
 COLLECTOR = re.compile(r"collector[\s_-]+(?:boosters?[\s_-]+)?(?:box|display)|(?:display|présentoir|bo[iî]te)[\s_-]+(?:de[\s_-]+)?(?:boosters?[\s_-]+)?collector", re.I)
 PACKS = re.compile(r"\b12\s*(?:x\s*)?(?:collector[\s-]+boosters?|boosters?[\s-]+collector|sammler[\s-]*boosters?)\b", re.I)
-ENGLISH = re.compile(r"\b(?:engels(?:talig)?|english|englisch|anglais|EN)\b", re.I)
+ENGLISH = re.compile(r"\b(?:engels(?:talig)?|english|englisch|anglaise?|EN)\b", re.I)
+TOYSPLANETS_ENGLISH = re.compile(r"\b(?:english|anglaise?|(?-i:EN))\b", re.I)
 OPEN = {"instock", "preorder", "limitedavailability", "onlineonly"}
 CLOSED = {"outofstock", "soldout", "discontinued"}
 
 
 OTHER_LANGUAGE = re.compile(
-    r"\b(?:(?i:german|deutsch|duits|allemand|french|fran[çc]ais|frans|"
+    r"\b(?:(?i:german|deutsch|duits|allemand|french|fran[çc]aise?|frans|"
     r"japanese|japanisch|japonais|chinees|chinese|chinesisch|italian|italienisch|"
     r"spanish|spanisch|espagnol)|DE|FR|JP|CN|ZH|IT|ES)\b"
 )
@@ -62,9 +67,10 @@ def collector_title(title):
     )
 
 
-def target_identity(title, description):
+def target_identity(title, description, *, url=""):
     if not collector_title(title):
         return False
+    english = TOYSPLANETS_ENGLISH if url == TOYSPLANETS_COLLECTOR_ROUTE else ENGLISH
     primary = RELATED_PRODUCTS.split(description, maxsplit=1)[0]
     packs = list(PACKS.finditer(primary))
     if not packs and re.search(r"\b(?:display|box)\s*\(12\)", title, re.I):
@@ -76,15 +82,15 @@ def target_identity(title, description):
         return False
     if any(OTHER_PACKAGING.search(snippet) for snippet in snippets):
         return False
-    if ENGLISH.search(title):
+    if english.search(title):
         # Some storefronts put the pack count in a short badge immediately after the product title.
         badge = re.search(re.escape(title.strip()) + r"\s+12\s+boosters?\s*·\s*(?:English|Englisch|Engels|EN)\b",
                           primary, re.I)
         return bool(packs or BOOSTER_QUANTITY.search(title) or badge)
-    if any(ENGLISH.fullmatch(label) for label in language_labels):
+    if any(english.fullmatch(label) for label in language_labels):
         return bool(packs or BOOSTER_QUANTITY.search(title))
     return any(
-        ENGLISH.search(primary[max(0, pack.start() - 30):pack.end() + 50])
+        english.search(primary[max(0, pack.start() - 30):pack.end() + 50])
         and not OTHER_LANGUAGE.search(primary[max(0, pack.start() - 30):pack.end() + 50])
         for pack in packs
     )
@@ -372,17 +378,17 @@ def inspect_store(store):
             errors.append("Browsercontrole")
             continue
         result |= {"eigen_site": True, "status": "onbekend", "url": final_url}
-        exact_route = final_url in (FEENTURM_COLLECTOR_ROUTE, *CARDCOSMOS_COLLECTOR_ROUTES)
+        exact_route = final_url in STRICT_COLLECTOR_ROUTES
         title = preferred_product_title(page.title, page.heading) if exact_route else page.title
         primary = RELATED_PRODUCTS.split(visible, maxsplit=1)[0] if exact_route else visible
         explicit_sold_out = False
         if exact_route:
-            identity = target_identity(title, primary)
+            identity = target_identity(title, primary, url=final_url)
             if identity:
                 result.update(product_title=title, product_identity_text="12 Collector Boosters English")
                 if WAITLIST.search(primary):
                     return result | {"status": "binnenkort", "wachtlijst": True, "actieve_bestelknop": False}
-                explicit_sold_out = bool(re.search(r"\b(?:sold out|ausverkauft|uitverkocht)\b", primary, re.I))
+                explicit_sold_out = bool(re.search(r"\b(?:sold out|ausverkauft|uitverkocht|épuisé)\b", primary, re.I))
             offers = list(offers_for(page)) if identity else []
         else:
             if EXACT.search(page.title) and COLLECTOR.search(page.title) and PACKS.search(visible) and ENGLISH.search(visible) and re.search(r"join (?:the )?waiting list|join waitlist|warteliste|wachtlijst",visible,re.I):
@@ -497,11 +503,13 @@ def apply_fetch(store, result, hits):
         primary = re.split(r"(?im)^#{1,3} .*?(?:gerelateerde|related|ähnliche|kunden kauften auch|produits associés)",visible)[0]
         if not product_url_allowed(url):
             continue
-        if EXACT.search(title) and COLLECTOR.search(title) and PACKS.search(primary) and ENGLISH.search(primary):
+        identity = (target_identity(title, primary, url=url) if url == TOYSPLANETS_COLLECTOR_ROUTE
+                    else EXACT.search(title) and COLLECTOR.search(title) and PACKS.search(primary) and ENGLISH.search(primary))
+        if identity:
             result["url"] = url
             result["product_title"] = title
-            result["product_identity_text"] = "12 Collector Boosters English" if PACKS.search(primary) and ENGLISH.search(primary) else ""
-            positive = re.search(r"add to cart|in winkelwagen|in den warenkorb|ajouter au panier|pre.?order now|jetzt vorbestellen|nu bestellen",primary,re.I)
+            result["product_identity_text"] = "12 Collector Boosters English"
+            positive = re.search(r"add to cart|in winkelwagen|in den warenkorb|ajouter au panier|précommander|pre.?order now|jetzt vorbestellen|nu bestellen",primary,re.I)
             negative = re.search(r"uitverkocht|sold out|ausverkauft|épuisé|out of stock|nicht verfügbar",primary,re.I)
             soon = re.search(r"prijs en voorraad volgen|coming soon|binnenkort beschikbaar|notify me|benachrichtigen|join (?:the )?waiting list|join waitlist|warteliste|wachtlijst",primary,re.I)
             result["status"] = "kans_onvolledig" if positive else "onbekend"
@@ -694,7 +702,7 @@ def search_fallback(store, result):
 
 
 def candidate_route(url):
-    if url in (FEENTURM_COLLECTOR_ROUTE, *CARDCOSMOS_COLLECTOR_ROUTES):
+    if url in STRICT_COLLECTOR_ROUTES:
         return product_url_allowed(url)
     return bool(url and product_url_allowed(url) and COLLECTOR.search(url) and EXACT.search(url) and "inklands" not in url.lower())
 
@@ -727,13 +735,19 @@ def browser_candidate(store, result):
             if not product_url_allowed(page.url) or not same_site(store["domein"],host(page.url)):
                 return result
             title=page.title()
+            if page.url == TOYSPLANETS_COLLECTOR_ROUTE:
+                title = (page.locator("h1").first.text_content(timeout=3000) or title).strip()
             body=page.locator("body").inner_text(timeout=5000)
             result=apply_fetch(store,result,[{"url":page.url,"title":title,"text":body}])
             result.pop("tinyfish_fetch",None)
             result["browser_poging"]=True
             forms=page.locator("form[action*='/cart/add'], form.cart, form[action*='add-to-cart']")
-            buttons=forms.get_by_role("button",name=re.compile(r"add to cart|in winkelwagen|in den warenkorb|ajouter au panier|pre.?order|vorbestellen|bestellen",re.I))
-            result["actieve_bestelknop"]=bool(EXACT.search(title) and COLLECTOR.search(title) and PACKS.search(body) and ENGLISH.search(body)) and any(buttons.nth(i).is_visible() and buttons.nth(i).is_enabled() for i in range(min(buttons.count(),30)))
+            buttons=forms.get_by_role("button",name=re.compile(r"add to cart|in winkelwagen|in den warenkorb|ajouter au panier|précommander|pre.?order|vorbestellen|bestellen",re.I))
+            identity = (target_identity(title, body, url=page.url) if page.url == TOYSPLANETS_COLLECTOR_ROUTE
+                        else EXACT.search(title) and COLLECTOR.search(title) and PACKS.search(body) and ENGLISH.search(body))
+            result["actieve_bestelknop"] = bool(identity) and any(
+                buttons.nth(i).is_visible() and buttons.nth(i).is_enabled() for i in range(min(buttons.count(), 30))
+            )
             if result.get("wachtlijst"):
                 result["actieve_bestelknop"]=False
             if result["actieve_bestelknop"] and result["status"]=="kans_onvolledig":
