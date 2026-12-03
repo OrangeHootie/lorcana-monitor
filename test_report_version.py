@@ -1,10 +1,13 @@
+import io
 import json
 import os
 import subprocess
 import tempfile
 import unittest
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
+from urllib.error import HTTPError
 
 import report_version as version
 
@@ -213,3 +216,81 @@ class ReportVersionTests(unittest.TestCase):
         self.assertIsNone(meta["latest_released_batch"])
         self.assertEqual(meta["latest_validated_batch"], "025")
         self.assertEqual(restored["winkels"], self.report["winkels"])
+
+
+class ProductionRenderRetryTests(unittest.TestCase):
+    def fetch(self, handler, oversleep=0):
+        import combine_report as report
+
+        self.elapsed = 0
+        opener = Mock()
+        opener.open.side_effect = handler
+
+        def pause(seconds):
+            self.elapsed += seconds + oversleep
+
+        with patch.object(report, "build_opener", return_value=opener), patch.object(
+            report, "monotonic", side_effect=lambda: self.elapsed
+        ), patch.object(report, "sleep", side_effect=pause):
+            result = report.fetch_render()
+        return result, opener.open.call_count
+
+    def test_measured_startup_windows(self):
+        for ready_at in (7.2, 9.3, 9.5, 10.5):
+            with self.subTest(ready_at=ready_at):
+                def handler(*args, timeout):
+                    self.assertLessEqual(self.elapsed + timeout, 45)
+                    data = {"status": "starting"} if self.elapsed < ready_at else {
+                        "status": "ok", "winkels": [],
+                    }
+                    return io.BytesIO(json.dumps(data).encode())
+
+                result, calls = self.fetch(handler)
+                self.assertEqual((result["status"], calls, self.elapsed), ("ok", 2, 15))
+
+    def test_503_retries_once_but_other_http_errors_do_not(self):
+        for status, expected in ((503, 2), (403, 1)):
+            with self.subTest(status=status):
+                def handler(*args, **kwargs):
+                    raise HTTPError("https://example.com/health", status, "fixture", {}, None)
+
+                result, calls = self.fetch(handler)
+                self.assertEqual((result["status"], calls), ("error", expected))
+
+    def test_slow_initial_response_leaves_no_retry_budget(self):
+        def handler(*args, **kwargs):
+            self.elapsed = 31
+            return io.BytesIO(b'{"status":"starting"}')
+
+        result, calls = self.fetch(handler)
+        self.assertEqual((result["status"], calls), ("starting", 1))
+
+    def test_retry_oversleep_does_not_issue_late_request(self):
+        result, calls = self.fetch(
+            lambda *a, **k: io.BytesIO(b'{"status":"starting"}'), oversleep=31,
+        )
+        self.assertEqual((result["status"], calls), ("starting", 1))
+
+    def test_retry_result_still_requires_fresh_evidence_in_merge(self):
+        import combine_report as report
+
+        for age in (2, 901):
+            with self.subTest(age=age):
+                payload = {
+                    "status": "ok",
+                    "einde_utc": (datetime.now(timezone.utc) - timedelta(seconds=age)).isoformat(),
+                    "winkels": [],
+                }
+
+                def handler(*args, **kwargs):
+                    return io.BytesIO(json.dumps(payload if self.elapsed else {"status": "starting"}).encode())
+
+                result, calls = self.fetch(handler)
+                merged = report.merge({"totaal": 0, "direct_geprobeerd": 0, "winkels": []},
+                                      {}, "fixture", result)
+                self.assertEqual(calls, 2)
+                self.assertEqual(merged["render_status"], "ok" if age == 2 else "stale_or_invalid")
+
+    def test_malformed_payload_cannot_break_merge(self):
+        result, calls = self.fetch(lambda *a, **k: io.BytesIO(b'[]'))
+        self.assertEqual((result["error"], calls), ("InvalidPayload", 1))
