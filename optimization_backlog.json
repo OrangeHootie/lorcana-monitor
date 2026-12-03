@@ -1,5 +1,5 @@
 {
-  "version": 201,
+  "version": 202,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -299,8 +299,8 @@
       "priority": "P1",
       "title": "Avoid overlaps",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-147-render-retry-release.json",
-      "progress": "Push-run publication verified after Render retry release. Regular scheduled publication cadence remains open."
+      "evidence_path": "runs/2026-12-03-batch-148-scheduled-render-verification.json",
+      "progress": "07:17 UTC nominal slot showed no GitHub run by 07:30 UTC. Last scheduled run recorded at 05:26:46 UTC."
     },
     {
       "id": "KPI-02",
@@ -415,8 +415,8 @@
       "priority": "P1",
       "title": "Render recovery",
       "status": "in_progress",
-      "progress": "Retry live. Two production reports accepted six Render matches from a warm cycle. Cold-start retry remains a production verification item.",
-      "evidence_path": "runs/2026-12-03-batch-147-render-retry-release.json"
+      "progress": "No scheduled run with the released retry appeared through 07:30 UTC. Latest push report used a warm instance; no cold-start proof.",
+      "evidence_path": "runs/2026-12-03-batch-148-scheduled-render-verification.json"
     }
   ],
   "completed": [
@@ -11258,13 +11258,21 @@
     },
     {
       "batch": "148",
-      "status": "ready_for_manual_start",
+      "status": "in_progress",
       "scope": [
         "INF-06",
         "JOB-02"
       ],
       "planned": "Observe a scheduled production scan from an idle Render instance and verify the retry using health and cycle logs. Measure scheduling cadence separately.",
-      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "coverage": {
+        "evidence_path": "runs/2026-12-03-batch-148-scheduled-render-verification.json"
+      },
+      "verification": {
+        "validation": "pending",
+        "checked_utc": "2026-12-03T07:30:01Z",
+        "last_scheduled_run_id": 47042628743
+      }
     }
   ],
   "execution_policy": {

@@ -1,0 +1,77 @@
+{
+  "batch": "148",
+  "date": "2026-12-03",
+  "observation_window_utc": [
+    "2026-12-03T07:10:43Z",
+    "2026-12-03T07:30:01Z"
+  ],
+  "nominal_cron_slot_utc": "2026-12-03T07:17:00Z",
+  "latest_scheduled_runs": [
+    {
+      "id": 47042628743,
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T05:26:46Z",
+      "head_sha": "ff72879e6b737a4cd9761a899a482c1173760849"
+    },
+    {
+      "id": 47021512484,
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T02:39:50Z",
+      "head_sha": "c29da4f981a417a4fb1df8a650aebcbf9bf5554f"
+    },
+    {
+      "id": 47000804668,
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T00:08:45Z",
+      "head_sha": "11b4980596f24bbaa9b7ab9bc0d90c441bd990ef"
+    },
+    {
+      "id": 46981792779,
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-02T22:08:08Z",
+      "head_sha": "1bd4de30494e10850c2582ac140e5c239a136fa3"
+    },
+    {
+      "id": 46959983504,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "created_at": "2026-12-02T20:08:39Z",
+      "head_sha": "389ba590479a843363b18c31bc1a8ab99311fada"
+    }
+  ],
+  "latest_report": {
+    "id": "47054868980",
+    "utc": "2026-12-03T07:08:38.308565+00:00",
+    "code_commit": "b43c13e27c68e3636340f5b64bacf46fba0f6e5e",
+    "known": 6,
+    "total": 212,
+    "render_matches": 6
+  },
+  "render_logged": [
+    {
+      "utc": "2026-12-03T07:08:38.253625751Z",
+      "message": "127.0.0.1 - - [03/Dec/2026 07:08:38] \"GET /health HTTP/1.1\" 200 -",
+      "instance": "srv-dc4v7gnf3r2c73ctiar0-zjkr2"
+    },
+    {
+      "utc": "2026-12-03T07:09:24.444044605Z",
+      "message": "{\"cycle\": \"2026-12-03T07:09:24.443059+00:00\", \"status\": \"ok\", \"total\": 6, \"gap_since_success_seconds\": 287.385912, \"error\": null}",
+      "instance": "srv-dc4v7gnf3r2c73ctiar0-zjkr2"
+    },
+    {
+      "utc": "2026-12-03T07:14:24.942716323Z",
+      "message": "{\"cycle\": \"2026-12-03T07:14:24.942547+00:00\", \"status\": \"ok\", \"total\": 6, \"gap_since_success_seconds\": 288.006028, \"error\": null}",
+      "instance": "srv-dc4v7gnf3r2c73ctiar0-zjkr2"
+    },
+    {
+      "utc": "2026-12-03T07:19:24.330212154Z",
+      "message": "{\"cycle\": \"2026-12-03T07:19:24.330088+00:00\", \"status\": \"ok\", \"total\": 6, \"gap_since_success_seconds\": 287.50664, \"error\": null}",
+      "instance": "srv-dc4v7gnf3r2c73ctiar0-zjkr2"
+    }
+  ],
+  "validation": "pending a scheduled post-release run; no qualifying run observed and no wake-up requested"
+}
