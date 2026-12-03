@@ -1,0 +1,202 @@
+{
+  "batch": "145",
+  "date": "2026-12-03",
+  "configured_cron": "17 * * * * UTC",
+  "overnight": [
+    {
+      "publication_commit": "11b4980596f24bbaa9b7ab9bc0d90c441bd990ef",
+      "run_id": "46981792779",
+      "report_utc": "2026-12-02T22:11:02.981048+00:00",
+      "known": 5,
+      "total": 212,
+      "render_status": "starting",
+      "render_accepted": 0,
+      "next_render_cycle": "2026-12-02T22:11:12.319394+00:00",
+      "next_cycle_after_publication_seconds": 9.3
+    },
+    {
+      "publication_commit": "c29da4f981a417a4fb1df8a650aebcbf9bf5554f",
+      "run_id": "47000804668",
+      "report_utc": "2026-12-03T00:11:08.580059+00:00",
+      "known": 6,
+      "total": 212,
+      "render_status": "starting",
+      "render_accepted": 0,
+      "next_render_cycle": "2026-12-03T00:11:18.077193+00:00",
+      "next_cycle_after_publication_seconds": 9.5
+    },
+    {
+      "publication_commit": "ff72879e6b737a4cd9761a899a482c1173760849",
+      "run_id": "47021512484",
+      "report_utc": "2026-12-03T02:42:34.563932+00:00",
+      "known": 6,
+      "total": 212,
+      "render_status": "starting",
+      "render_accepted": 0,
+      "next_render_cycle": "2026-12-03T02:42:45.059818+00:00",
+      "next_cycle_after_publication_seconds": 10.5
+    },
+    {
+      "publication_commit": "f5aae986a14cfd59a6e3d4a248fe83f9d2cfa28b",
+      "run_id": "47042628743",
+      "report_utc": "2026-12-03T05:29:29.882614+00:00",
+      "known": 6,
+      "total": 212,
+      "render_status": "starting",
+      "render_accepted": 0,
+      "next_render_cycle": "2026-12-03T05:29:37.114828+00:00",
+      "next_cycle_after_publication_seconds": 7.2
+    }
+  ],
+  "publication_intervals_minutes": [
+    120.1,
+    151.4,
+    166.9
+  ],
+  "run_list": [
+    {
+      "id": 47042628743,
+      "event": "schedule",
+      "created_at": "2026-12-03T05:26:46Z",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "ff72879e6b737a4cd9761a899a482c1173760849"
+    },
+    {
+      "id": 47021512484,
+      "event": "schedule",
+      "created_at": "2026-12-03T02:39:50Z",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "c29da4f981a417a4fb1df8a650aebcbf9bf5554f"
+    },
+    {
+      "id": 47000804668,
+      "event": "schedule",
+      "created_at": "2026-12-03T00:08:45Z",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "11b4980596f24bbaa9b7ab9bc0d90c441bd990ef"
+    },
+    {
+      "id": 46981792779,
+      "event": "schedule",
+      "created_at": "2026-12-02T22:08:08Z",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "1bd4de30494e10850c2582ac140e5c239a136fa3"
+    },
+    {
+      "id": 46963415830,
+      "event": "push",
+      "created_at": "2026-12-02T20:26:55Z",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "c28340ef6a6014663edbb846427b017eee1a069e"
+    },
+    {
+      "id": 46961917166,
+      "event": "push",
+      "created_at": "2026-12-02T20:18:54Z",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "cf3c14ac73c4ea49c52f3523f49a8ffbc1e7cf00"
+    },
+    {
+      "id": 46959983504,
+      "event": "schedule",
+      "created_at": "2026-12-02T20:08:39Z",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "head_sha": "389ba590479a843363b18c31bc1a8ab99311fada"
+    },
+    {
+      "id": 46959906427,
+      "event": "push",
+      "created_at": "2026-12-02T20:08:13Z",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "389ba590479a843363b18c31bc1a8ab99311fada"
+    },
+    {
+      "id": 46935450383,
+      "event": "schedule",
+      "created_at": "2026-12-02T18:02:53Z",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "de0625f8a2c5b867634bd99987d70bd18aa929ed"
+    },
+    {
+      "id": 46934573616,
+      "event": "push",
+      "created_at": "2026-12-02T17:47:05Z",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "1ffd4395f29fe7efd08e61abc2ac1ae18005117a"
+    },
+    {
+      "id": 46914559947,
+      "event": "schedule",
+      "created_at": "2026-12-02T15:26:16Z",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "0810c40566d15979d900394be39dd67958c6d3bc"
+    },
+    {
+      "id": 46880285336,
+      "event": "schedule",
+      "created_at": "2026-12-02T12:21:32Z",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "3cd0dc8d020d75fbfab6b2a5898d92bffd31a1b7"
+    },
+    {
+      "id": 46854101815,
+      "event": "schedule",
+      "created_at": "2026-12-02T09:44:51Z",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "a9f4aae9d7e89a497f019405c5783ceff67f976a"
+    },
+    {
+      "id": 46823483533,
+      "event": "schedule",
+      "created_at": "2026-12-02T06:17:25Z",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "11b200022a8124d4401ed22d0ce8568fa786d4f8"
+    }
+  ],
+  "p0_sample": [
+    {
+      "shop": "De Dondersteen",
+      "http": 200,
+      "url": "https://de-dondersteen.nl/collections/lorcana",
+      "observation": "No exact English 12-pack verified on sampled merchant route and targeted index."
+    },
+    {
+      "shop": "Comicasa",
+      "http": 200,
+      "url": "https://www.comicasa.nl/",
+      "observation": "No exact English 12-pack verified on sampled merchant route and targeted index."
+    },
+    {
+      "shop": "GameForce",
+      "http": 200,
+      "url": "https://www.gameforce.nl/",
+      "observation": "No exact English 12-pack verified on sampled merchant route and targeted index."
+    },
+    {
+      "shop": "CardCosmos",
+      "http": 200,
+      "url": "https://cardcosmos.de/en-eu/products/disney-lorcana-into-the-inklands-collector-booster-box-english",
+      "observation": "English 12-pack confirmed; Sold Out; no order confirmed."
+    }
+  ],
+  "render_live_deploy_commit": "c28340ef6a6014663edbb846427b017eee1a069e",
+  "render_assessment": "Each report captured starting before a complete six-route cycle; no new deploy preceded these four rounds. Pattern is consistent with free-instance wake-up. Exact platform cause unverified.",
+  "render_docs": "https://render.com/docs/free",
+  "master_action_reopened": [
+    "INF-06"
+  ]
+}
