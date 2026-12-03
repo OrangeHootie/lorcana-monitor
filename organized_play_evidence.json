@@ -4682,6 +4682,46 @@
       "official_name": "Pawntheon",
       "official_event_title": "Into the Inkdark Prerelease",
       "official_event_address": "8 Diksmuidestraat, Ieper, Vlaams Gewest, 8900, BE"
+    },
+    {
+      "country": "DE",
+      "name": "TAPPZEIT Verden",
+      "event_type": "prerelease",
+      "event_date": "2027-02-05",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/1229661",
+      "discovery_source_url": "https://lorcanamap.org/de/nds",
+      "allocation": "unknown",
+      "shipping_nl": "unknown",
+      "official_event_verified": true,
+      "event_verification_status": "official_event_verified",
+      "event_id": "1229661",
+      "event_held_status": "unknown",
+      "audit_date": "2026-12-03",
+      "held_result_verified": false,
+      "database_id": 308,
+      "official_name": "TAPPZEIT - Tauschen, Sammeln, Spielen",
+      "official_event_title": "In die Dunkeltinte Prerelease (Sealed)",
+      "official_event_address": "81, Große Str., Verden (Aller), NDS, 27283, DE"
+    },
+    {
+      "country": "DE",
+      "name": "Comic Planet Osnabrück",
+      "event_type": "prerelease",
+      "event_date": "2027-02-06",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/1000019",
+      "discovery_source_url": "https://lorcanamap.org/de/nds",
+      "allocation": "unknown",
+      "shipping_nl": "unknown",
+      "official_event_verified": true,
+      "event_verification_status": "official_event_verified",
+      "event_id": "1000019",
+      "event_held_status": "unknown",
+      "audit_date": "2026-12-03",
+      "held_result_verified": false,
+      "database_id": 310,
+      "official_name": "Comic Planet Osnabrück",
+      "official_event_title": "CPOS Saturday Afternoon Into the Inkdark Prerelease (Sealed)",
+      "official_event_address": "20 Hakenstraße, Hakenstrasse 20 49074 Osnabrück, Osnabrück, NDS, 49074, DE"
     }
   ]
 }

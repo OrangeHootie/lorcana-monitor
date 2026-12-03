@@ -9,9 +9,12 @@ class SourcesTests(unittest.TestCase):
         from organized_play import championship_score
 
         stores = {store["id"]: store for store in make_stores()}
-        for shop_id, event_id in ((90, "1008144"), (266, "1007178")):
+        samples = ((90, "1008144", "NL"), (266, "1007178", "BE"),
+                   (308, "1229661", "DE"), (310, "1000019", "DE"))
+        for shop_id, event_id, country in samples:
             with self.subTest(shop_id=shop_id):
                 store = stores[shop_id]
+                self.assertEqual(store["land"], country)
                 events = store["organized_play_evidence"]
                 prerelease, = [event for event in events if event["event_id"] == event_id]
                 self.assertEqual(championship_score({"organized_play_evidence": [prerelease]}), 0)
