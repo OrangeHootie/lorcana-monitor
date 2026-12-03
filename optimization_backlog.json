@@ -1,5 +1,5 @@
 {
-  "version": 217,
+  "version": 218,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -115,8 +115,8 @@
       "priority": "P0",
       "title": "Other public channels",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-183-multilingual-preorder-production.json",
-      "progress": "The production scanner now reads the known CardCosmos news and Atom routes as announcement sources. They are isolated from direct stock verification. Additional verified public channels and actual dated-opening evidence are pending. Both configured announcement URLs were reached in production and yielded zero qualifying entries; no stock proof was derived from them."
+      "evidence_path": "runs/2026-12-03-batch-184-reach-and-opening-evidence.json",
+      "progress": "Ten first-party and publisher URLs reached, including Feenturm public news (historical set-wide launch at noon) and CardCosmos news/Atom. None verified a future opening time specific to the exact English collector box. Broader public channel coverage remains open."
     },
     {
       "id": "SM-11",
@@ -179,8 +179,8 @@
       "priority": "P0",
       "title": "Alternative routes",
       "status": "in_progress",
-      "progress": "Batch 181 released the Dragon Comics / Toysplanets exact English 12-pack route and French identity/stock recognition. Live candidate check returned sold out. Station 11 and X-Comics remain outside the release because a usable retailer route has not been verified. Production run 47200444664 reproduced exact identity and sold-out status without a confirmed order signal. Batch 183 production reach declined from 146 to 111 sites, with HTTP 429 at 33 of the 37 newly unreached stores. Root cause and recovery are queued for batch 184.",
-      "evidence_path": "runs/2026-12-03-batch-183-multilingual-preorder-production.json"
+      "progress": "Batch 184 compared consecutive reports and reached all eight sampled merchant sites outside CI. Production decline of 35 sites was predominantly direct HTTP 429. Development now stops repeat requests for the affected storefront pass after the first 429; current production recovery is unverified.",
+      "evidence_path": "runs/2026-12-03-batch-184-reach-and-opening-evidence.json"
     },
     {
       "id": "SCAN-01",
@@ -251,8 +251,8 @@
       "priority": "P0",
       "title": "Scheduled openings",
       "status": "in_progress",
-      "evidence_path": "runs/2026-11-30-batch-045-coverage.json",
-      "progress": "Development report exposes explicit timezone-qualified opening times, flags disagreements and leaves vague or undated announcements unscheduled. Live merchant examples and operational delivery remain unverified."
+      "evidence_path": "runs/2026-12-03-batch-184-reach-and-opening-evidence.json",
+      "progress": "Replayed the retrieved public pages through the exact-identity announcement classifier and report. General set time and publisher release dates were kept out of dated exact-product warnings. No live merchant source verified a future exact-product opening or operational delivery."
     },
     {
       "id": "MSG-03",
@@ -321,8 +321,8 @@
       "priority": "P0",
       "title": "Audit unsupported event and shipping claims in original evidence and CSV; require source verification",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-183-multilingual-preorder-production.json",
-      "progress": "Batch 183 validated the localized preorder, waitlist, explicit unavailable and exact 12-pack paths on main, without changing production store records. Broader event and delivery audit remains open."
+      "evidence_path": "runs/2026-12-03-batch-184-reach-and-opening-evidence.json",
+      "progress": "Delineated the earlier production reach from primary HTTP response failures, keeping 429, 403 and network failures separate. Regression checked that no additional same-scan merchant fallback is triggered after a 429."
     },
     {
       "id": "AL-08",
@@ -12367,7 +12367,7 @@
     },
     {
       "batch": "184",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "DB-03",
         "QA-16",
@@ -12375,6 +12375,46 @@
         "MSG-02"
       ],
       "planned": "Use the next existing scheduled production scan and the adjacent reports to diagnose the reduction from 146 to 111 directly reached shops, including four P0 stores. Split HTTP 429/403 access errors from route or classifier behavior, check the most relevant affected merchant routes with bounded read-only requests and validate any recoverable gaps. In the same round use reachable official and priority-shop announcement sources to verify exact-product opening timestamps through the production report when supported. Release changes only with explicit authorization.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases or real test notifications. Production release only with explicit authorization.",
+      "date": "2026-12-03",
+      "coverage": {
+        "evidence_path": "runs/2026-12-03-batch-184-reach-and-opening-evidence.json",
+        "production_stores_attempted": 213,
+        "prior_sites_reached": 146,
+        "release_sites_reached": 111,
+        "newly_unreached": 37,
+        "newly_reached": 2,
+        "newly_unreached_with_429": 33,
+        "CSV_P0_sites_lost": 4,
+        "read_only_store_probes": 8,
+        "successful_store_probes": 8,
+        "public_source_urls": 10,
+        "reached_public_source_urls": 10,
+        "verified_upcoming_exact_preorder_openings": 0
+      },
+      "candidate_action_ids": [
+        "DB-03",
+        "QA-16"
+      ],
+      "implemented_action_ids": [],
+      "closed_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "success",
+        "code_commit": "cc1dcac6eb42e14c731d6743e144a83d881f35c7",
+        "github_run_id": 47207473155
+      }
+    },
+    {
+      "batch": "185",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DB-03",
+        "QA-16",
+        "SM-10",
+        "MSG-02"
+      ],
+      "planned": "Check the first eligible routine production report after the 429-heavy release scan and compare the prior 146-site reach, the 111-site result and the four lost P0 sites. Validate the first-429 stop against current main. If explicitly approved, release only the verified request deferral behavior and verify the resulting production report. Revisit exact-product opening claims only with new public evidence, and close acceptance criteria that are demonstrated.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases or real test notifications. Production release only with explicit authorization."
     }
   ],
@@ -12503,12 +12543,12 @@
       "decision_rule": "Treat the master list as the work queue. For each batch select compatible action IDs with shared evidence and a realistic path to closure. Group implementation, validation and production verification in one batch when already authorized. If an external blocker emerges, record it with the dependency and evidence, then move to another closable action in the same scope. Do not mark overlaps closed without verified coverage or turn blocked actions into new batch loops.",
       "progress_target": "Aim to settle two to four related actions per batch where evidence supports it. Count verified closures separately from externally blocked actions. Report both counts, exact IDs, next dependency, and remaining estimate. The target does not override the evidence required to close an action.",
       "progress_review": {
-        "as_of_batch": "183",
-        "batches": 12,
+        "as_of_batch": "184",
+        "batches": 13,
         "closed": 4,
         "open": 49,
-        "pace_per_batch": 0.3333333333333333,
-        "batches_if_observed_pace_holds": 147,
+        "pace_per_batch": 0.3076923076923077,
+        "batches_if_observed_pace_holds": 160,
         "initial_18_to_28_requires": "roughly two closures per batch on average; not demonstrated yet"
       }
     }

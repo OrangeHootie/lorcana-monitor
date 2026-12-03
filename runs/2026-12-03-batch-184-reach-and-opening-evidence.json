@@ -1,0 +1,306 @@
+{
+  "batch": "184",
+  "date": "2026-12-03",
+  "scope": [
+    "DB-03",
+    "QA-16",
+    "SM-10",
+    "MSG-02"
+  ],
+  "base_development": "7b8aaea7b16f6c5c84c205bc45523003529e14c8",
+  "development_implementation": "cc1dcac6eb42e14c731d6743e144a83d881f35c7",
+  "production_release": "183",
+  "coverage": {
+    "evidence_path": "runs/2026-12-03-batch-184-reach-and-opening-evidence.json",
+    "production_stores_attempted": 213,
+    "prior_sites_reached": 146,
+    "release_sites_reached": 111,
+    "newly_unreached": 37,
+    "newly_reached": 2,
+    "newly_unreached_with_429": 33,
+    "CSV_P0_sites_lost": 4,
+    "read_only_store_probes": 8,
+    "successful_store_probes": 8,
+    "public_source_urls": 10,
+    "reached_public_source_urls": 10,
+    "verified_upcoming_exact_preorder_openings": 0
+  },
+  "production_comparison": {
+    "preceding_run": "47205001296",
+    "preceding_reached": 146,
+    "release_run": "47205418309",
+    "release_reached": 111,
+    "newly_unreached": 37,
+    "newly_reached": 2,
+    "newly_unreached_primary_error": {
+      "403": 3,
+      "429": 33,
+      "other": 1
+    },
+    "csv_p0_reached_before": 42,
+    "csv_p0_reached_after": 38,
+    "csv_p0_lost_ids": [
+      27,
+      43,
+      52,
+      121
+    ],
+    "unchanged_collector_status_total": true,
+    "interpretation": "The production reports show reduced direct reach, predominantly HTTP 429 on previously reachable stores. This single comparison does not establish a code regression. No additional immediate production scan was launched.",
+    "preceding_report_utc": "2026-12-03T21:19:59.448073+00:00",
+    "release_report_utc": "2026-12-03T21:22:57.202727+00:00",
+    "all_report_stores_with_429": 35,
+    "http_429_entries_among_newly_unreached": 50,
+    "conclusions": [
+      "The immediate preceding and release-triggered runs reported all 213 attempts less than three minutes apart. Direct domain failures occurred before scraping or product classification. This rules out classification as the immediate cause of those HTTP 429 responses, but does not establish why the HTTP layer rate-limited the runner.",
+      "The 33 newly unreachable rate-limited stores produced 50 HTTP 429 log entries, so multiple immediate route requests occurred in the same scan.",
+      "The one-shot external probes all received HTTP 200, including the four lost priority merchants; these do not prove GitHub production recovery."
+    ]
+  },
+  "bounded_probes": {
+    "observed_utc": "2026-12-03T21:30:30.881830+00:00",
+    "context": "Single HTTPS GET per store outside GitHub Actions, same scanner user agent. No retry or browser fallback.",
+    "requests": [
+      {
+        "id": 27,
+        "url": "https://dedwalendedwerg.nl/",
+        "status": 200,
+        "final_url": "https://dedwalendedwerg.nl/",
+        "server": "envoy"
+      },
+      {
+        "id": 43,
+        "url": "https://www.spellcast.nl/",
+        "status": 200,
+        "final_url": "https://www.spellcast.nl/",
+        "server": "envoy"
+      },
+      {
+        "id": 52,
+        "url": "https://thehappyhalfling.com/",
+        "status": 200,
+        "final_url": "https://thehappyhalfling.com/",
+        "server": "envoy"
+      },
+      {
+        "id": 121,
+        "url": "https://mojocards.nl/",
+        "status": 200,
+        "final_url": "https://mojocards.nl/",
+        "server": "envoy"
+      },
+      {
+        "id": 12,
+        "url": "https://www.thegreatilluminary.nl/",
+        "status": 200,
+        "final_url": "https://www.thegreatilluminary.nl/",
+        "server": "envoy"
+      },
+      {
+        "id": 56,
+        "url": "https://www.battle-bear.de/",
+        "status": 200,
+        "final_url": "https://www.battle-bear.de/",
+        "server": "envoy"
+      },
+      {
+        "id": 58,
+        "url": "https://tspeelkot.be/",
+        "status": 200,
+        "final_url": "https://tspeelkot.be/",
+        "server": "envoy"
+      },
+      {
+        "id": 136,
+        "url": "https://www.mediamarkt.nl/nl/",
+        "status": 200,
+        "final_url": "https://www.mediamarkt.nl/nl/",
+        "server": "envoy"
+      }
+    ]
+  },
+  "opening_evidence": {
+    "observed_utc": "2026-12-03T21:33:04.084383+00:00",
+    "sources": [
+      {
+        "kind": "publisher",
+        "source_url": "https://www.ravensburger.us/en-US/discover/into-the-inkdark",
+        "status": "reached",
+        "title": "Disney Villainy Heats Up",
+        "exact_identity": false,
+        "relevant_phrases": [
+          "Prerelease February 5, 2027",
+          "Everywhere February 12, 2027"
+        ],
+        "explicit_openings_in_text": [],
+        "url": "https://www.ravensburger.us/en-US/discover/into-the-inkdark",
+        "qualifying_exact_announcements": 0,
+        "accepted_dated_openings": []
+      },
+      {
+        "kind": "historic_news",
+        "source_url": "https://feenturm.de/blogs/news/%E2%9C%A8-ab-in-die-dunkeltinte-der-vorverkauf-startet-heute-um-12-uhr-%F0%9F%92%9C",
+        "status": "reached",
+        "title": "✨ Ab in die Dunkeltinte! Der Vorverkauf startet heute um 12 Uhr! 🪄💜",
+        "exact_identity": false,
+        "relevant_phrases": [
+          "15. Oktober 2026",
+          "Heute um 12:00 Uhr"
+        ],
+        "explicit_openings_in_text": [],
+        "url": "https://feenturm.de/blogs/news/%E2%9C%A8-ab-in-die-dunkeltinte-der-vorverkauf-startet-heute-um-12-uhr-%F0%9F%92%9C",
+        "qualifying_exact_announcements": 0,
+        "accepted_dated_openings": []
+      },
+      {
+        "kind": "merchant_product",
+        "source_url": "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1",
+        "status": "reached",
+        "title": "Disney Lorcana TCG - Into the Inkdark - Collector Booster Display (12 Booster) - EN",
+        "exact_identity": true,
+        "relevant_phrases": [],
+        "explicit_openings_in_text": [],
+        "url": "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1",
+        "qualifying_exact_announcements": 1,
+        "accepted_dated_openings": []
+      },
+      {
+        "kind": "merchant_release",
+        "source_url": "https://labyrinth.shop/releases/set-15-into-the-inkdark-retail-release/",
+        "status": "reached",
+        "title": "Lorcana Set 15 “Into the Inkdark”",
+        "exact_identity": false,
+        "relevant_phrases": [
+          "12 februari 2027",
+          "Vraag het in de winkel"
+        ],
+        "explicit_openings_in_text": [],
+        "url": "https://labyrinth.shop/releases/set-15-into-the-inkdark-retail-release/",
+        "qualifying_exact_announcements": 0,
+        "accepted_dated_openings": []
+      },
+      {
+        "kind": "merchant_product",
+        "source_url": "https://www.toysplanets.be/disney-lorcana-tcg-chapitre-15-entrez-en-encresombre-booster-display-25.html",
+        "status": "reached",
+        "title": "Disney Lorcana TCG Chapitre 15 Entrez en Encresombre Collector Booster Display (12)",
+        "exact_identity": true,
+        "relevant_phrases": [
+          "Épuisé"
+        ],
+        "explicit_openings_in_text": [],
+        "url": "https://www.toysplanets.be/disney-lorcana-tcg-chapitre-15-entrez-en-encresombre-booster-display-25.html",
+        "qualifying_exact_announcements": 1,
+        "accepted_dated_openings": []
+      },
+      {
+        "kind": "merchant_product",
+        "source_url": "https://cardcosmos.de/en-eu/products/disney-lorcana-into-the-inklands-collector-booster-box-english",
+        "status": "reached",
+        "title": "Disney Lorcana - Into the Inkdark Collector Booster Box - English",
+        "exact_identity": true,
+        "relevant_phrases": [
+          "Sold Out"
+        ],
+        "explicit_openings_in_text": [],
+        "url": "https://cardcosmos.de/en-eu/products/disney-lorcana-into-the-inklands-collector-booster-box-english",
+        "qualifying_exact_announcements": 1,
+        "accepted_dated_openings": []
+      },
+      {
+        "kind": "merchant_product",
+        "source_url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+        "status": "reached",
+        "title": "Disney Lorcana Into the Inkdark Collector Display (12 Boosters) Englisch",
+        "exact_identity": true,
+        "relevant_phrases": [],
+        "explicit_openings_in_text": [],
+        "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+        "qualifying_exact_announcements": 1,
+        "accepted_dated_openings": []
+      },
+      {
+        "kind": "news",
+        "source_url": "https://cardcosmos.de/blogs/news",
+        "status": "reached",
+        "title": "TCG News & Ratgeber",
+        "exact_identity": false,
+        "relevant_phrases": [],
+        "explicit_openings_in_text": [],
+        "url": "https://cardcosmos.de/blogs/news",
+        "qualifying_exact_announcements": 0,
+        "accepted_dated_openings": []
+      },
+      {
+        "kind": "feed",
+        "source_url": "https://cardcosmos.de/blogs/news.atom",
+        "status": "reached",
+        "feed_entries": 30,
+        "exact_identity": false,
+        "url": "https://cardcosmos.de/blogs/news.atom",
+        "qualifying_exact_announcements": 0,
+        "accepted_dated_openings": []
+      },
+      {
+        "kind": "merchant_home",
+        "source_url": "https://goldencollector.com/",
+        "status": "reached",
+        "title": "Your EuropeanTCG Store",
+        "exact_identity": false,
+        "relevant_phrases": [
+          "SOLD OUT"
+        ],
+        "explicit_openings_in_text": [],
+        "url": "https://goldencollector.com/",
+        "qualifying_exact_announcements": 0,
+        "accepted_dated_openings": []
+      }
+    ],
+    "report_early_warnings": [],
+    "report_notification_candidates": 0,
+    "historical_merchant_announcement": {
+      "merchant": "Feenturm",
+      "local_date": "2026-10-15",
+      "clock_time": "12:00",
+      "scope": "set launch at merchant",
+      "reason_no_exact_signal": "Headline and body describe the set, not an opening for the exact English 12-pack SKU. No future reopening time."
+    },
+    "publisher_dates": {
+      "prerelease": "2027-02-05",
+      "general_release": "2027-02-12",
+      "scope": "release dates rather than merchant preorder opening times"
+    },
+    "uncorroborated_index_lead": {
+      "merchant": "GoldenCollector",
+      "source": "https://goldencollector.com/",
+      "finding": "Indexed store home references an English 12-pack and product price, but a separate dated public opening and qualifying direct order page were not verified."
+    }
+  },
+  "development_control": {
+    "behavior": "On a direct merchant HTTP 429, record the error and Retry-After when supplied. Stop the remaining attempts for this store scan, including commerce, search and browser fallbacks. Keep an earlier successful site reach and current route. No bypass or cross-scan retry loop.",
+    "local_unit_tests_passed": 178
+  },
+  "next_regular_measurement": {
+    "checkpoint": "scheduled_production_reach",
+    "hourly_watchdog_at_local": "2026-12-03T22:47:00+01:00",
+    "eligible_for_full_scan": false,
+    "reason": "The normal scan-slot predicate considers the existing 213-attempt report complete for this UTC hour, so a watchdog run would skip. No additional immediate production scan was triggered.",
+    "next_eligible_scheduled_slot_local": "2026-12-03T23:17:00+01:00",
+    "production_recovery_observed": false
+  },
+  "master_actions": {
+    "completed": 118,
+    "open": 49,
+    "closed": [],
+    "added": []
+  },
+  "verification": {
+    "validation": "verified",
+    "ci": "success",
+    "code_commit": "cc1dcac6eb42e14c731d6743e144a83d881f35c7",
+    "github_run_id": 47207473155,
+    "jobs_passed": 7,
+    "jobs_skipped": 2,
+    "rerun": "Only comparator-live-readonly was rerun after an external TCGping URLError. The existing CI run ultimately succeeded."
+  }
+}
