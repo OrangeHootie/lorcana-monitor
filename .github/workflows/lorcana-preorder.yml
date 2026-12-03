@@ -3,12 +3,15 @@ name: Lorcana preordercontrole
 on:
   schedule:
     - cron: '17 * * * *'
+    - cron: '47 * * * *'
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - '.github/workflows/lorcana-preorder.yml'
       - 'combine_report.py'
       - 'report_version.py'
+      - 'scan_slot.py'
       - 'runs/operational-release.json'
 
 permissions:
@@ -48,13 +51,20 @@ jobs:
           done
           echo "::error::Triggered release commit is not visible on main"
           exit 1
+      - name: Controleer of dit uur al is gescand
+        id: cadence
+        if: github.event_name == 'schedule'
+        run: python3 scan_slot.py >> "$GITHUB_OUTPUT"
       - name: Install browser fallback
+        if: steps.cadence.outputs.skip_scan != 'true'
         run: |
           python3 -m pip install playwright 'posthog>=8,<9'
           python3 -m playwright install --with-deps chromium
       - name: Test de versierapportage
-        run: python3 -m unittest -q test_report_version
+        if: steps.cadence.outputs.skip_scan != 'true'
+        run: python3 -m unittest -q test_report_version test_scan_slot
       - name: Controleer winkels
+        if: steps.cadence.outputs.skip_scan != 'true'
         env:
           TINYFISH_API_KEY: ${{ secrets.TINYFISH_API_KEY }}
           FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
@@ -72,21 +82,23 @@ jobs:
           python3 -m unittest -v test_monitor
           python3 monitor.py | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Vercel onafhankelijke controle
-        if: always() && (github.event_name != 'push' || steps.verify_release.outcome == 'success')
+        if: always() && steps.cadence.outputs.skip_scan != 'true' && (github.event_name != 'push' || steps.verify_release.outcome == 'success')
         env:
           VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
           VERCEL_FALLBACK_URL: ${{ vars.VERCEL_FALLBACK_URL }}
         run: python3 vercel_fallback.py
       - name: Combineer rapportage
+        if: steps.cadence.outputs.skip_scan != 'true'
         run: python3 combine_report.py
       - name: Publiceer gecombineerde kwaliteitsmeting
+        if: steps.cadence.outputs.skip_scan != 'true'
         env:
           ENABLE_POSTHOG: ${{ vars.ENABLE_POSTHOG }}
           POSTHOG_PROJECT_API_KEY: ${{ secrets.POSTHOG_PROJECT_API_KEY }}
           POSTHOG_HOST: ${{ vars.POSTHOG_HOST }}
         run: python3 -c 'import json, monitoring_integrations as i; print(i.publish(json.load(open("runs/latest-report.json"))))'
       - name: Bewaar laatste meting
-        if: success()
+        if: success() && steps.cadence.outputs.skip_scan != 'true'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -119,7 +131,7 @@ jobs:
           done
           exit 1
       - name: Preserve audit artifact
-        if: always()
+        if: always() && steps.cadence.outputs.skip_scan != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: shop-audit-${{ github.run_id }}-${{ github.run_attempt }}
