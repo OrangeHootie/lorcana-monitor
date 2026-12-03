@@ -1,0 +1,42 @@
+{
+  "batch": "157",
+  "date": "2026-12-03",
+  "candidate": {
+    "branch": "batch-157-comicasa-gameforce-candidate",
+    "sha": "1e1b9b3292873ad7564bceb043d9fab325bfe4d7",
+    "main_base": "bf7b097101d6d9f18f749251f3addaf07dc31e13",
+    "changed_paths": [
+      "lorcana_winkeldatabase.csv",
+      "monitor.py",
+      "test_monitor.py"
+    ],
+    "local_tests_passed": 72,
+    "github_ci_run_id": null,
+    "source_development_ci_run_ids": [
+      47088670743,
+      47092340068
+    ],
+    "live_shops_checked": 2,
+    "gameforce_catalog_reached": true,
+    "comicasa_catalog_queries_http_status": 200,
+    "exact_product_urls_confirmed": 0,
+    "release_approved": false
+  },
+  "production": {
+    "scheduled_skip_run_id": 47069821557,
+    "scheduled_recovery_run_id": 47093460739,
+    "published_at_utc": "2026-12-03T11:14:23.896061+00:00",
+    "publication_commit": "07f6655857825c710b1217d01a28779b077bbbfe",
+    "report_scanner_commit": "bf7b097101d6d9f18f749251f3addaf07dc31e13",
+    "shops_attempted": 212,
+    "shop_sites_reached": 141,
+    "product_statuses_known": 6,
+    "scan_complete": true,
+    "cron_expression_of_recovery_run": "unconfirmed",
+    "regular_hourly_cadence": "unverified"
+  },
+  "closed_action_ids": [
+    "JOB-02"
+  ],
+  "added_action_ids": []
+}

@@ -187,16 +187,16 @@
       "priority": "P0",
       "title": "Alternative routes",
       "status": "in_progress",
-      "progress": "Verified GameForce catalog added as a development fallback without changing canonical shop identity. No exact product page is available from the audited category; broader production route coverage remains open.",
-      "evidence_path": "runs/2026-12-03-batch-156-gameforce-fallback.json"
+      "progress": "Comicasa and GameForce discovery routes tested together against main on the batch 157 candidate. Both public sources reached and no exact product found. Production approval and broader coverage remain open.",
+      "evidence_path": "runs/2026-12-03-batch-157-route-candidate-scheduled-recovery.json"
     },
     {
       "id": "SCAN-01",
       "priority": "P0",
       "title": "Dynamic P0+",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-156-gameforce-fallback.json",
-      "progress": "GameForce catalog integrated as an alternate P0 route on development. Live check kept exact-product stock unknown. Production approval and broader P0 scope remain open."
+      "evidence_path": "runs/2026-12-03-batch-157-route-candidate-scheduled-recovery.json",
+      "progress": "Comicasa and GameForce discovery routes tested together against main on the batch 157 candidate. Both public sources reached and no exact product found. Production approval and broader coverage remain open."
     },
     {
       "id": "SCAN-02",
@@ -293,14 +293,6 @@
       "status": "in_progress",
       "evidence_path": "runs/2026-12-01-batch-107-coverage.json",
       "progress": "Batch 106 restored local baseline routes; hosted deployment and scheduler rollback remain unverified."
-    },
-    {
-      "id": "JOB-02",
-      "priority": "P1",
-      "title": "Avoid overlaps",
-      "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-156-gameforce-fallback.json",
-      "progress": "No newer scheduled run after the confirmed 08:48 UTC skip. Scheduled publication with no same-hour report remains unverified."
     },
     {
       "id": "KPI-02",
@@ -1558,6 +1550,15 @@
       "status": "completed",
       "progress": "Controlled cold start verified against production Render using the released retry function. The second request retrieved six fresh routes; scheduled publication and cadence remain JOB-02.",
       "evidence_path": "runs/2026-12-03-batch-148-scheduled-render-verification.json"
+    },
+    {
+      "id": "JOB-02",
+      "priority": "P1",
+      "title": "Avoid overlaps",
+      "status": "completed",
+      "evidence_path": "runs/2026-12-03-batch-157-route-candidate-scheduled-recovery.json",
+      "progress": "Production scheduled run 47069821557 skipped a duplicate scan, and scheduled run 47093460739 scanned and published a complete report when the hour had no existing report. Exact recovery cron expression and regular hourly cadence remain unverified.",
+      "batch": "157"
     }
   ],
   "next_batch": [
@@ -11461,13 +11462,41 @@
     },
     {
       "batch": "157",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "JOB-02",
         "SCAN-01",
         "DB-03"
       ],
       "planned": "Prepare and validate a focused candidate against main for the verified Comicasa and GameForce discovery routes. Check for new scheduled recovery evidence. Keep deployment approval separate.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-03",
+      "coverage": {
+        "evidence_path": "runs/2026-12-03-batch-157-route-candidate-scheduled-recovery.json",
+        "shops_checked": 2
+      },
+      "verification": {
+        "validation": "verified",
+        "ci": null,
+        "code_commit": "1e1b9b3292873ad7564bceb043d9fab325bfe4d7",
+        "production_scheduled_run_id": 47093460739
+      },
+      "implemented_action_ids": [
+        "DB-03",
+        "SCAN-01"
+      ],
+      "closed_action_ids": [
+        "JOB-02"
+      ]
+    },
+    {
+      "batch": "158",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "SCAN-01",
+        "DB-03"
+      ],
+      "planned": "Recheck latest main and refresh the focused candidate while preserving new report commits. Only with explicit production approval, release the routes and verify production evidence.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ],
