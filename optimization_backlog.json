@@ -195,8 +195,8 @@
       "priority": "P0",
       "title": "Dynamic P0+",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-154-comicasa-catalog-integration.json",
-      "progress": "Comicasa public candidate discovery implemented and tested on the development branch. Live search produced zero exact candidate URLs. Production approval and broader P0 scope remain open."
+      "evidence_path": "runs/2026-12-03-batch-155-gameforce-storefront.json",
+      "progress": "GameForce storefront verified separately from the scanner entry. General category filter returned a known-positive control but no target. Product coverage remains unknown."
     },
     {
       "id": "SCAN-02",
@@ -299,8 +299,8 @@
       "priority": "P1",
       "title": "Avoid overlaps",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-154-comicasa-catalog-integration.json",
-      "progress": "No new scheduled run after the confirmed skip. Scheduled publication with no same-hour report remains unverified."
+      "evidence_path": "runs/2026-12-03-batch-155-gameforce-storefront.json",
+      "progress": "No newer scheduled run after the confirmed 08:48 UTC skip. Scheduled publication with no same-hour report remains unverified."
     },
     {
       "id": "KPI-02",
@@ -11411,12 +11411,36 @@
     },
     {
       "batch": "155",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "JOB-02",
         "SCAN-01"
       ],
       "planned": "Recheck production recovery evidence and use the validated catalog discovery approach to audit a separate P0 shop with unknown exact product status.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-03",
+      "coverage": {
+        "evidence_path": "runs/2026-12-03-batch-155-gameforce-storefront.json",
+        "shops_checked": 1,
+        "exact_product_urls_confirmed": 0,
+        "storefronts_verified": 1
+      },
+      "verification": {
+        "validation": "verified",
+        "ci": null,
+        "latest_observed_scheduled_run_id": 47069821557
+      },
+      "closed_action_ids": []
+    },
+    {
+      "batch": "156",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "JOB-02",
+        "SCAN-01",
+        "DB-03"
+      ],
+      "planned": "Recheck scheduled recovery. Validate GameForce storefront as an alternate development route, preserve the current canonical store identity, and test that its general-category filter does not become an out-of-stock claim.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ],

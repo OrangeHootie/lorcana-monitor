@@ -1,0 +1,36 @@
+{
+  "batch": "155",
+  "date": "2026-12-03",
+  "production": {
+    "latest_observed_scheduled_run_id": 47069821557,
+    "latest_observed_scheduled_run_utc": "2026-12-03T08:48:00Z",
+    "scheduled_recovery_without_report_observed": false,
+    "latest_report_run_id": 47065214219
+  },
+  "p0": {
+    "shop": "GameForce",
+    "shop_id": 2,
+    "scanner_entry": "https://www.gameforce.nl/",
+    "verified_storefront": "https://store.gameforce.nl/",
+    "catalog_url": "https://store.gameforce.nl/products.php",
+    "catalog_method": "POST public result filter, search_details",
+    "catalog_scope": "General product line only",
+    "unfiltered_product_count": 8,
+    "positive_control": {
+      "query": "Ikoria",
+      "count": 1,
+      "title": "Booster - Ikoria, Lair of behemoths"
+    },
+    "results": {
+      "Lorcana": 0,
+      "Into the Inkdark": 0,
+      "donkere inkt": 0,
+      "4005555051169": 0
+    },
+    "main_site_woocommerce_lorcana_count": 0,
+    "exact_matches": 0,
+    "availability": "unknown"
+  },
+  "closed_action_ids": [],
+  "added_action_ids": []
+}
