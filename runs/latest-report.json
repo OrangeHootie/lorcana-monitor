@@ -6364,21 +6364,21 @@
     "production_report_scanner_commit": "a16d04c58624f4c5b1219231d52df70c0c843e10",
     "release_ledger_status": "available",
     "latest_approved_release": {
-      "batch": "172",
-      "implementation_commit": "171f9d88a0618aaae68ba97a24cb303c2acc5770",
-      "observed_in_production_report": true
+      "batch": "179",
+      "implementation_commit": "0e87278db0c7cfa9744aa924db72e0f6844aca77",
+      "observed_in_production_report": false
     },
-    "latest_completed_batch": "178",
-    "latest_validated_batch": "178",
+    "latest_completed_batch": "179",
+    "latest_validated_batch": "179",
     "latest_released_batch": "172",
     "scanner_commit": "5d923982d46409eaa262e2b2519e9f31fb8e84d5",
     "database_sha256": "4fb078325ced004414374c468c25bb5da8a54bead5a9a850ff9d937b0df05853",
     "configuration_version": "8ac0ee3fd91f21a5fdee3a60b099b05c30b58c517c0441a3038cd8462d40cd78",
     "ci": {
       "latest_batch_status": "success",
-      "last_successful_batch": "178",
-      "last_successful_run_id": 47195887174,
-      "last_successful_commit": "b8174475f1ba4ab848e1b58b4363d14b0f25c14e"
+      "last_successful_batch": "179",
+      "last_successful_run_id": 47197077649,
+      "last_successful_commit": "0e87278db0c7cfa9744aa924db72e0f6844aca77"
     },
     "operational_optimizations": [
       "MSG-04",
