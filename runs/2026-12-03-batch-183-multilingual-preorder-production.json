@@ -1,0 +1,143 @@
+{
+  "batch": "183",
+  "date": "2026-12-03",
+  "scope": [
+    "SM-12",
+    "SM-10",
+    "QA-16"
+  ],
+  "base_main": "8661ca4c54f7eb29db3c4592b2a92dc82a52262f",
+  "implementation_commit": "b714f1b81302ddcaf0e58b080dd36e7e308b04b9",
+  "release_commit": "5b08bf3542698fdc53b56831d336b82f9468d55f",
+  "batch_182_evidence": "runs/2026-12-03-batch-182-multilingual-preorder-evidence.json",
+  "coverage": {
+    "evidence_path": "runs/2026-12-03-batch-183-multilingual-preorder-production.json",
+    "languages": [
+      "nl",
+      "en",
+      "de",
+      "fr"
+    ],
+    "product_fixtures": 24,
+    "announcement_fixtures": 20,
+    "public_pages_read": 7,
+    "public_checkout_confirmed": 0,
+    "public_followup_candidates": 0,
+    "main_P0_shipping_pending": 23
+  },
+  "pre_release": {
+    "tests_passed": 94,
+    "release_ci_test_count": 72,
+    "expected_database_sha256": "7e383ecd08307d035b28acd971942be12276272ad20a0f9d628e9e0e77a4c8d3",
+    "changed_paths": [
+      "monitor.py",
+      "combine_report.py",
+      "public_signals.py",
+      "test_monitor.py",
+      "test_public_signals.py",
+      ".github/workflows/regression.yml",
+      "runs/2026-11-28-product-discovery-sources.json"
+    ],
+    "public_observations": {
+      "observed_utc": "2026-12-03T21:18:24.880966+00:00",
+      "checks": [
+        {
+          "language": "nl",
+          "kind": "shop",
+          "requested_url": "https://cardcosmos.nl/products/disney-lorcana-into-the-inklands-collector-booster-box-engels",
+          "payload_retrieved": true,
+          "url": "https://cardcosmos.nl/products/disney-lorcana-into-the-inklands-collector-booster-box-engels",
+          "title": "Disney Lorcana - Into the Inkdark Collector booster box - Engels",
+          "merchant_product_identity": true,
+          "status": "binnenkort",
+          "wachtlijst": true,
+          "actieve_bestelknop": false
+        },
+        {
+          "language": "en",
+          "kind": "shop",
+          "requested_url": "https://cardcosmos.de/en-eu/products/disney-lorcana-into-the-inklands-collector-booster-box-english",
+          "payload_retrieved": true,
+          "url": "https://cardcosmos.de/en-eu/products/disney-lorcana-into-the-inklands-collector-booster-box-english",
+          "title": "Disney Lorcana - Into the Inkdark Collector Booster Box - English",
+          "merchant_product_identity": true,
+          "status": "binnenkort",
+          "wachtlijst": true,
+          "actieve_bestelknop": false
+        },
+        {
+          "language": "de",
+          "kind": "shop",
+          "requested_url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+          "payload_retrieved": true,
+          "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+          "title": "Disney Lorcana Into the Inkdark Collector Display (12 Boosters) Englisch Disney Lorcana Into the Inkdark Collector Display (12 Boosters) Englisch",
+          "merchant_product_identity": true,
+          "status": "binnenkort",
+          "wachtlijst": true,
+          "actieve_bestelknop": false
+        },
+        {
+          "language": "fr",
+          "kind": "shop",
+          "requested_url": "https://www.toysplanets.be/disney-lorcana-tcg-chapitre-15-entrez-en-encresombre-booster-display-25.html",
+          "payload_retrieved": true,
+          "url": "https://www.toysplanets.be/disney-lorcana-tcg-chapitre-15-entrez-en-encresombre-booster-display-25.html",
+          "title": "Disney Lorcana TCG Chapitre 15 Entrez en Encresombre Collector Booster Display (12)",
+          "merchant_product_identity": true,
+          "status": "uitverkocht",
+          "actieve_bestelknop": false
+        },
+        {
+          "language": "nl",
+          "kind": "standard",
+          "requested_url": "https://tradingcardgamestore.com/disney-lorcana-tcg-into-the-inkdark-booster-box-eng/",
+          "payload_retrieved": true,
+          "url": "https://tradingcardgamestore.com/disney-lorcana-tcg-into-the-inkdark-booster-box-eng/",
+          "title": "Disney Lorcana TCG: Into The Inkdark – Booster Box (ENG)",
+          "merchant_product_identity": false,
+          "status": "onbekend"
+        },
+        {
+          "language": "de",
+          "kind": "news",
+          "requested_url": "https://cardcosmos.de/blogs/news",
+          "payload_retrieved": true,
+          "url": "https://cardcosmos.de/blogs/news",
+          "title": "TCG News & Guides – Pokémon, One Piece & Magic | cardcosmos American ExpressApple PayGoogle PayiDEAL WeroKlarnaMaestroMastercardMobilePayPayPalShop PayUnion PayVisa",
+          "merchant_product_identity": false,
+          "exact_announcements": 0
+        },
+        {
+          "language": "nl",
+          "kind": "publisher",
+          "requested_url": "https://www.ravensburger.nl/nl-NL/ravensburger/products/disney-lorcana",
+          "payload_retrieved": true,
+          "url": "https://www.ravensburger.nl/nl-NL/ravensburger/products/disney-lorcana",
+          "title": "Disney Lorcana Trading Card Game | RavensburgerAdd to basketsvg.icon.star-filledsvg.icon.star-halfSearchFavouritesClosesvg.icon.ravensburgersvg.icon.brioSearchsvg.icon.chatVlag NederlandFavouritesMy a",
+          "merchant_product_identity": false,
+          "exact_announcements": 0
+        }
+      ],
+      "public_confirmed_openings": 0,
+      "followup_candidates": 0,
+      "early_warnings": 0
+    },
+    "production_adaptation": "Main did not contain public announcement ingestion. Ported only the classifier, typed feed/news handling for the two existing development sources, and the early-warning field. Prevented article URLs from entering the stock scan. Added the announcement test module to the existing main regression job. Preserved the store CSV and production scheduling workflow."
+  },
+  "ci": {
+    "run_id": 47205418463,
+    "conclusion": "success",
+    "checked_head": "5b08bf3542698fdc53b56831d336b82f9468d55f"
+  },
+  "production": {
+    "run_id": 47205418309,
+    "conclusion": "pending"
+  },
+  "master_actions": {
+    "completed": 118,
+    "open": 49,
+    "closed": [],
+    "added": []
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "version": 215,
+  "version": 216,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -115,8 +115,8 @@
       "priority": "P0",
       "title": "Other public channels",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-182-multilingual-preorder-evidence.json",
-      "progress": "Rechecked the existing CardCosmos news and Ravensburger public routes. Neither provided a qualifying dated opening in the sample; additional public channel coverage remains open."
+      "evidence_path": "runs/2026-12-03-batch-183-multilingual-preorder-production.json",
+      "progress": "The production scanner now reads the known CardCosmos news and Atom routes as announcement sources. They are isolated from direct stock verification. Additional verified public channels and actual dated-opening evidence are pending."
     },
     {
       "id": "SM-11",
@@ -321,8 +321,8 @@
       "priority": "P0",
       "title": "Audit unsupported event and shipping claims in original evidence and CSV; require source verification",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-182-multilingual-preorder-evidence.json",
-      "progress": "Tested language, pack-size, waitlist and blocked-preorder evidence through the scanner and report. Three retailer language views gave waitlists, one exact box was sold out and a regular booster was excluded from collector evidence. Broader event and delivery audit remains open."
+      "evidence_path": "runs/2026-12-03-batch-183-multilingual-preorder-production.json",
+      "progress": "Batch 183 validated the localized preorder, waitlist, explicit unavailable and exact 12-pack paths on main, without changing production store records. Broader event and delivery audit remains open."
     },
     {
       "id": "AL-08",
@@ -1574,7 +1574,7 @@
       "status": "completed",
       "batch": "182",
       "evidence_path": "runs/2026-12-03-batch-182-multilingual-preorder-evidence.json",
-      "progress": "Integrated the development announcement and product scanner in Dutch, English, German and French. Validated the separate early warning, waitlist, blocked preorder and order-verification paths in the report. Source snapshots did not show a genuine open preorder."
+      "progress": "Integrated the development announcement and product scanner in Dutch, English, German and French. Validated the separate early warning, waitlist, blocked preorder and order-verification paths in the report. Source snapshots did not show a genuine open preorder. Batch 183 released the corresponding classifier and announcement/report path on main."
     }
   ],
   "next_batch": [
@@ -12318,14 +12318,54 @@
     },
     {
       "batch": "183",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "SM-12",
         "SM-10",
         "QA-16"
       ],
       "planned": "Reconcile the validated multilingual scanner and report changes against current main. Preserve production's existing merchant, checkout, combination and notification handling. Test localized positive preorder leads, waitlists, blocked preorders and exact 12-pack identity against main before any authorized promotion. If explicitly approved, verify how the live production report reflects the updated code and classification.",
-      "constraints": "Keep hourly optimization paused. No extra costs, purchases or test notifications. Production release only with explicit authorization."
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases or test notifications. Production release only with explicit authorization.",
+      "date": "2026-12-03",
+      "coverage": {
+        "evidence_path": "runs/2026-12-03-batch-183-multilingual-preorder-production.json",
+        "languages": [
+          "nl",
+          "en",
+          "de",
+          "fr"
+        ],
+        "product_fixtures": 24,
+        "announcement_fixtures": 20,
+        "public_pages_read": 7,
+        "public_checkout_confirmed": 0,
+        "public_followup_candidates": 0,
+        "main_P0_shipping_pending": 23
+      },
+      "verification": {
+        "validation": "verified",
+        "ci": "success",
+        "code_commit": "b714f1b81302ddcaf0e58b080dd36e7e308b04b9",
+        "github_run_id": 47205418463,
+        "ci_head_commit": "5b08bf3542698fdc53b56831d336b82f9468d55f",
+        "production_run_id": 47205418309,
+        "production_commit": "5b08bf3542698fdc53b56831d336b82f9468d55f"
+      },
+      "implemented_action_ids": [
+        "SM-12"
+      ],
+      "closed_action_ids": []
+    },
+    {
+      "batch": "184",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "SM-10",
+        "MSG-02",
+        "SCAN-03"
+      ],
+      "planned": "Check publicly accessible official publisher and priority retailer channels for exact English 12-pack preorder announcements and dated openings. Validate source identity, timestamp and timezone through the newly released early-warning path. Keep announcements, retailer availability and checkout proof distinct. Group validated public evidence across NL, BE and DE. Close any master actions whose acceptance criteria are met.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases or real test notifications. Production release only with explicit authorization."
     }
   ],
   "execution_policy": {
@@ -12453,12 +12493,12 @@
       "decision_rule": "Treat the master list as the work queue. For each batch select compatible action IDs with shared evidence and a realistic path to closure. Group implementation, validation and production verification in one batch when already authorized. If an external blocker emerges, record it with the dependency and evidence, then move to another closable action in the same scope. Do not mark overlaps closed without verified coverage or turn blocked actions into new batch loops.",
       "progress_target": "Aim to settle two to four related actions per batch where evidence supports it. Count verified closures separately from externally blocked actions. Report both counts, exact IDs, next dependency, and remaining estimate. The target does not override the evidence required to close an action.",
       "progress_review": {
-        "as_of_batch": "182",
-        "batches": 11,
+        "as_of_batch": "183",
+        "batches": 12,
         "closed": 4,
         "open": 49,
-        "pace_per_batch": 0.36363636363636365,
-        "batches_if_observed_pace_holds": 135,
+        "pace_per_batch": 0.3333333333333333,
+        "batches_if_observed_pace_holds": 147,
         "initial_18_to_28_requires": "roughly two closures per batch on average; not demonstrated yet"
       }
     }
