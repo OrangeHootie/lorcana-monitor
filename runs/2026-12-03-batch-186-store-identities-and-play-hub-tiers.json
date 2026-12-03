@@ -22,7 +22,8 @@
     "explicit_store_tier_records": 0,
     "csv_records_changed": 2,
     "verified_new_webshop_domains": 0,
-    "verified_new_exact_preorder_offers": 0
+    "verified_new_exact_preorder_offers": 0,
+    "missing_domain_records_reviewed": 20
   },
   "stores": [
     {
@@ -184,7 +185,11 @@
     "local_result": "pass",
     "csv_git_blob": "50ea675b10708113dbdff4135a40eff8f5f8bcde",
     "csv_sha256": "f9887bfaa566b081e1e8a9e41063227ac4d60dc57203ce3958bad364331071a6",
-    "scanner_loader_keeps_unverified_merchant_routes_and_tiers_out": true
+    "scanner_loader_keeps_unverified_merchant_routes_and_tiers_out": true,
+    "github_run_id": 47211362885,
+    "ci": "success",
+    "development_commit": "fe924ec8a411362ad4e3612bd44e69408c3cd7ac",
+    "operational_release": false
   },
   "master_backlog": {
     "actions_closed": [],

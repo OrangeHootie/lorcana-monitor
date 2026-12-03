@@ -1,5 +1,5 @@
 {
-  "version": 220,
+  "version": 221,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -38,7 +38,9 @@
       "id": "OP-08",
       "priority": "P0",
       "title": "Legendary Standard",
-      "status": "open"
+      "status": "in_progress",
+      "progress": "Batch 186 audited the 286-row CSV and three public Play Hub merchant pages. Zero explicit tiers found. Ravensburger states that the actual tier is shown in retailer software and promotions require representative approval. Public event and store links are retained as activity evidence. Store-level tier verification needs explicit self-disclosure or authorized access.",
+      "evidence_path": "runs/2026-12-03-batch-186-store-identities-and-play-hub-tiers.json"
     },
     {
       "id": "OP-09",
@@ -305,8 +307,8 @@
       "priority": "P0",
       "title": "Resolve missing webshop domains",
       "status": "in_progress",
-      "progress": "Batch 176 reviewed six missing-domain records, including the remaining P0 record Station 11. Two address-matched seller profiles are marketplace evidence only. No first-party webshop verified. 23 domain fields remain empty (5 NL, 10 BE, 7 DE, 1 LU), including one P0.",
-      "evidence_path": "runs/2026-12-03-batch-176-priority-webshop-shipping-audit.json"
+      "progress": "Batch 186 reviewed 20 missing-domain records. L’Autre Monde now has an official, address-matched Play Hub profile. MiniHobby is flagged as a historical lead using the insolvency record. No new working merchant domain admitted. Remaining 23 blank domains include P0 Station 11. Confirmation needs a reachable first-party catalogue or an attributable seller route.",
+      "evidence_path": "runs/2026-12-03-batch-186-store-identities-and-play-hub-tiers.json"
     },
     {
       "id": "DB-09",
@@ -378,8 +380,8 @@
       "priority": "P1",
       "title": "Verify Luxembourg Organized Play, Collector Booster availability and shipping for sets 15–16",
       "status": "in_progress",
-      "progress": "Three user leads registered. Verify official OP and exact collector routes, shipping and unidentified merchant; reuse stores for Set 16 in existing hourly check.",
-      "evidence_path": "runs/2026-12-02-luxembourg-watchlist.json"
+      "progress": "Batch 186 reviewed all three Luxembourg leads. Meeple Monastery has a general Lorcana product listing. Letzshop lists Le Réservoir. LuxCards EU shipping pertains to LuxCards orders only. No exact Set 15 listing, Dutch shipping for the two shops, or identity for Bei den Manstrapp verified.",
+      "evidence_path": "runs/2026-12-03-batch-186-store-identities-and-play-hub-tiers.json"
     }
   ],
   "completed": [
@@ -1578,7 +1580,10 @@
     }
   ],
   "next_batch": [
-    "INF-06"
+    "SM-01",
+    "SM-03",
+    "SM-10",
+    "HI-03"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -12443,6 +12448,57 @@
         "release_direct_429_flags": 0,
         "prior_lost_csv_p0_reached": 4
       }
+    },
+    {
+      "batch": "186",
+      "status": "completed",
+      "date": "2026-12-03",
+      "scope": [
+        "DB-07",
+        "OP-08",
+        "DB-LU-SET15-16"
+      ],
+      "evidence_path": "runs/2026-12-03-batch-186-store-identities-and-play-hub-tiers.json",
+      "coverage": {
+        "evidence_path": "runs/2026-12-03-batch-186-store-identities-and-play-hub-tiers.json",
+        "store_records_reviewed": 22,
+        "csv_records": 286,
+        "p0_rows": 59,
+        "missing_webshop_domains": 23,
+        "missing_domains_by_country": {
+          "NL": 5,
+          "BE": 10,
+          "DE": 7,
+          "LU": 1
+        },
+        "p0_missing_webshop_domains": 1,
+        "explicit_store_tier_records": 0,
+        "csv_records_changed": 2,
+        "verified_new_webshop_domains": 0,
+        "verified_new_exact_preorder_offers": 0,
+        "missing_domain_records_reviewed": 20
+      },
+      "implemented_action_ids": [],
+      "closed_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "success",
+        "code_commit": "fe924ec8a411362ad4e3612bd44e69408c3cd7ac",
+        "github_run_id": 47211362885
+      },
+      "constraints": "Public data only. Keep hourly optimization paused. No purchase, notifications or production release."
+    },
+    {
+      "batch": "187",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "SM-01",
+        "SM-03",
+        "SM-10",
+        "HI-03"
+      ],
+      "planned": "Review the existing P0 CSV and source registry in one pass. Find retailer-confirmed Facebook and Instagram links on the first-party sites for all P0 domains, deduplicate across branches, record inaccessible or absent routes explicitly, and cross-check dated public posts for first-channel evidence on the exact English Collector Booster Box. Reuse earlier records when still verified and validate additions on development only. Close any action whose stated coverage is demonstrably met.",
+      "constraints": "Use public pages only. Keep hourly optimization paused. No login, new schedules, costs, purchases or test notifications. Production release only with explicit authorization."
     }
   ],
   "execution_policy": {
