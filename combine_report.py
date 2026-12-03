@@ -1,4 +1,5 @@
 import json, os
+from hashlib import sha256
 from datetime import datetime, timezone
 from pathlib import Path
 import subprocess
@@ -61,7 +62,58 @@ def classify_conflict(candidate, shop, now, direct_time, external_time):
                          conflict_classificatie="nieuw_extern_signaal" if external_age is not None and (direct_age is None or external_age < direct_age) else "direct_bewijs_nieuwer_of_onbeslist")
     return candidate
 
-def merge(direct, vercel, run_id, render=None):
+def update_notification_state(previous, shops, candidates):
+    """Track one notification per offer episode and evidence level."""
+    state = {url: dict(entry) for url, entry in previous.items()}
+    current = {}
+    for row in candidates:
+        url = row.get("url", "").rstrip("/")
+        status = row.get("status")
+        if (not product_url_allowed(url) or status not in {"kans_open", "kans_onvolledig"}
+                or row.get("wachtlijst") or row.get("verzendbeperking")
+                or row.get("verzendclassificatie") == "NL_geen_verzending"):
+            continue
+        if url not in current or status == "kans_open":
+            current[url] = row
+
+    for shop in shops:
+        url = shop.get("url", "").rstrip("/")
+        if (url in state and url not in current and shop.get("status") == "uitverkocht"
+                and shop.get("eigen_site") and shop.get("status_bron") != "render"
+                and not shop.get("bewijs_conflict")):
+            state[url]["closed"] = True
+
+    pending = []
+    for url, row in current.items():
+        entry = state.get(url)
+        if entry is None or entry["closed"]:
+            entry = {"episode": 1 if entry is None else entry["episode"] + 1,
+                     "status": row["status"], "closed": False, "accepted": False}
+            state[url] = entry
+        elif entry["status"] != "kans_open" and row["status"] == "kans_open":
+            entry.update(status="kans_open", accepted=False)
+        if not entry["accepted"] and entry["status"] == row["status"]:
+            pending.append(dict(row, notification_id=notification_id(url, entry)))
+    return state, pending
+
+
+def notification_id(url, entry):
+    payload = json.dumps([url, entry["episode"], entry["status"]], ensure_ascii=False)
+    return sha256(payload.encode()).hexdigest()
+
+
+def accept_notification(report, accepted_id):
+    """Record an explicitly accepted delivery for the current pending event."""
+    for candidate in report["notification_candidates"]:
+        if candidate["notification_id"] == accepted_id:
+            url = candidate["url"].rstrip("/")
+            report["notification_state"][url]["accepted"] = True
+            report["notification_candidates"].remove(candidate)
+            return True
+    return False
+
+
+def merge(direct, vercel, run_id, render=None, previous_notification_state=None):
     shops=direct["winkels"]
     assert len(shops)==direct["totaal"]
     partial = direct["direct_geprobeerd"] != direct["totaal"]
@@ -120,14 +172,22 @@ def merge(direct, vercel, run_id, render=None):
         if candidate.get("bron") in {"render","vercel"}:
             classify_conflict(candidate, shop, now, shop.get("checked_at") or direct.get("einde_utc"), external_time)
         apply_shipping(candidate, shop.get("verzendclassificatie"))
+    notification_state, notification_candidates = update_notification_state(
+        previous_notification_state or {}, shops, candidates
+    )
     known=sum(s.get("status") in {"uitverkocht","binnenkort","kans_open"} for s in shops)
     for profile,shop in zip(profiles,shops):
         profile["status"]=shop.get("status")
-    return dict(direct,scan_onvolledig=partial,productstatus_bekend=known,onbeslist=len(shops)-known,render_status=render.get("status"),render_error=render.get("error"),render_bewijzen=render_count,winkelprofielen=profiles,github_run_id=run_id,github_run_attempt=os.getenv("GITHUB_RUN_ATTEMPT",""),vercel_status=vercel.get("status"),kansen_nader_verifieren=candidates,rapport_utc=datetime.now(timezone.utc).isoformat(), code_commit=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip() if os.getenv("GITHUB_ACTIONS") == "true" else None, productstatusdekking=round(known/max(1,len(shops)),4), bereikdekking=round(sum(bool(s.get("eigen_site")) for s in shops)/max(1,len(shops)),4))
+    return dict(direct,notification_state=notification_state,notification_candidates=notification_candidates,scan_onvolledig=partial,productstatus_bekend=known,onbeslist=len(shops)-known,render_status=render.get("status"),render_error=render.get("error"),render_bewijzen=render_count,winkelprofielen=profiles,github_run_id=run_id,github_run_attempt=os.getenv("GITHUB_RUN_ATTEMPT",""),vercel_status=vercel.get("status"),kansen_nader_verifieren=candidates,rapport_utc=datetime.now(timezone.utc).isoformat(), code_commit=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip() if os.getenv("GITHUB_ACTIONS") == "true" else None, productstatusdekking=round(known/max(1,len(shops)),4), bereikdekking=round(sum(bool(s.get("eigen_site")) for s in shops)/max(1,len(shops)),4))
 
 if __name__=="__main__":
     p=Path("runs")
-    result=merge(json.loads((p/"latest-direct.json").read_text()),json.loads((p/"latest-vercel.json").read_text()),os.environ["GITHUB_RUN_ID"],fetch_render())
+    latest = p / "latest-report.json"
+    previous = json.loads(latest.read_text()) if latest.exists() else {}
+    result = merge(json.loads((p / "latest-direct.json").read_text()),
+                   json.loads((p / "latest-vercel.json").read_text()),
+                   os.environ["GITHUB_RUN_ID"], fetch_render(),
+                   previous.get("notification_state"))
     add_version_overview(result, hourly=True)
     write_report(p / "latest-report.json", result)
     print("Combined report:",result["github_run_id"],result["totaal"],"candidates",len(result["kansen_nader_verifieren"]))

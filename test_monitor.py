@@ -481,3 +481,131 @@ class EvidenceAgeTests(unittest.TestCase):
             self.assertEqual(row["conflict_classificatie"],expected)
             self.assertEqual(row["status"],"kans_onvolledig")
         self.assertIsNone(evidence_age("2026-11-28T11:00:00Z",now))
+
+
+class NotificationStateTests(unittest.TestCase):
+    url = "https://example.org/into-the-inkdark-collector-booster-box"
+
+    def scan(self, status, previous=None, **overrides):
+        import json
+        from combine_report import merge
+
+        shop = dict(id=1, winkel="Example", land="NL", url=self.url,
+                    status=status, eigen_site=True) | overrides
+        candidates = [shop.copy()] if status.startswith("kans_") else []
+        direct = dict(totaal=1, direct_geprobeerd=1, winkels=[shop],
+                      kansen_nader_verifieren=candidates)
+        state = json.loads(json.dumps(previous["notification_state"])) if previous else None
+        return merge(direct, {}, "test", previous_notification_state=state)
+
+    def test_waitlist_to_preorder_deduplicates_acknowledged_candidate(self):
+        from combine_report import accept_notification, merge
+
+        title = "Into the Inkdark Collector Booster Box - English"
+        store = dict(id=1, winkel="Example", land="NL", domein="example.org",
+                     url=self.url, fallback=[], platform_checked=True,
+                     fysieke_lgs_status="ja", verzendclassificatie="NL_bevestigd")
+        offer = {
+            "@type": "Product", "name": title,
+            "offers": {
+                "@type": "Offer", "availability": "https://schema.org/PreOrder",
+                "price": "349.99", "priceCurrency": "EUR",
+                "shippingDetails": {
+                    "shippingDestination": {"addressCountry": "NL"},
+                    "shippingRate": {"value": "6.95", "currency": "EUR"},
+                },
+            },
+        }
+
+        def observe(waitlist, previous=None):
+            page = m.ShopPage()
+            page.feed(f"<title>{title}</title><h1>{title}</h1><p>12 Collector Boosters</p>")
+            if waitlist:
+                page.feed("<button>Join waiting list</button>")
+            else:
+                page.feed('<button>Pre-order now</button><script type="application/ld+json">'
+                          + json.dumps(offer) + "</script>")
+            with patch.object(m, "read_page", return_value=(self.url, page)):
+                row = m.inspect_store(store)
+            if not waitlist:
+                row["actieve_bestelknop"] = True
+            m.apply_shipping(row, store["verzendclassificatie"])
+            direct = dict(totaal=1, direct_geprobeerd=1, winkels=[row],
+                          kansen_nader_verifieren=[row.copy()] if row["status"].startswith("kans_") else [])
+            state = json.loads(json.dumps(previous["notification_state"])) if previous else None
+            return merge(direct, {}, "fixture", previous_notification_state=state)
+
+        waiting = observe(waitlist=True)
+        self.assertTrue(waiting["winkels"][0]["wachtlijst"])
+        self.assertEqual(waiting["notification_candidates"], [])
+
+        opened = observe(waitlist=False, previous=waiting)
+        candidate, = opened["notification_candidates"]
+        event_id = candidate["notification_id"]
+        self.assertEqual(candidate["status"], "kans_onvolledig")
+        self.assertEqual(candidate["prijs"], "349.99")
+        self.assertTrue(candidate["actieve_bestelknop"])
+        self.assertIsNot(candidate.get("onafhankelijk_bevestigd"), True)
+
+        retry = observe(waitlist=False, previous=opened)
+        self.assertEqual([row["notification_id"] for row in retry["notification_candidates"]], [event_id])
+        self.assertTrue(accept_notification(retry, event_id))
+        for _ in range(2):
+            retry = observe(waitlist=False, previous=retry)
+            self.assertEqual(retry["notification_candidates"], [])
+            self.assertEqual(len(retry["kansen_nader_verifieren"]), 1)
+
+    def test_retry_keeps_id_and_acceptance_suppresses_repeats(self):
+        from combine_report import accept_notification
+
+        first = self.scan("kans_onvolledig")
+        event, = first["notification_candidates"]
+        event_id = event["notification_id"]
+        retry = self.scan("kans_onvolledig", first)
+        self.assertEqual(retry["notification_candidates"][0]["notification_id"], event_id)
+        self.assertFalse(accept_notification(retry, "incorrect"))
+        self.assertTrue(accept_notification(retry, event_id))
+        self.assertFalse(accept_notification(retry, event_id))
+        repeated = self.scan("kans_onvolledig", retry)
+        self.assertEqual(repeated["notification_candidates"], [])
+        self.assertEqual(len(repeated["kansen_nader_verifieren"]), 1)
+
+    def test_verified_restock_reopens_after_unknown_observations(self):
+        from combine_report import accept_notification
+
+        first = self.scan("kans_open")
+        event_id = first["notification_candidates"][0]["notification_id"]
+        accept_notification(first, event_id)
+        for status, overrides in (
+            ("technische_fout", {"eigen_site": False}),
+            ("uitverkocht", {"status_bron": "render"}),
+            ("uitverkocht", {"url": self.url + "-alternate"}),
+            ("uitverkocht", {"bewijs_conflict": True}),
+        ):
+            observed = self.scan(status, first, **overrides)
+            self.assertEqual(self.scan("kans_open", observed)["notification_candidates"], [])
+        sold_out = self.scan("uitverkocht", first)
+        unknown = self.scan("onbekend", sold_out)
+        restock = self.scan("kans_open", unknown)
+        new_event, = restock["notification_candidates"]
+        self.assertNotEqual(new_event["notification_id"], event_id)
+
+    def test_confirmation_can_upgrade_preliminary_signal(self):
+        from combine_report import accept_notification
+
+        first = self.scan("kans_onvolledig")
+        preliminary = first["notification_candidates"][0]["notification_id"]
+        accept_notification(first, preliminary)
+        confirmed = self.scan("kans_open", first)
+        event, = confirmed["notification_candidates"]
+        self.assertNotEqual(event["notification_id"], preliminary)
+        self.assertFalse(accept_notification(confirmed, preliminary))
+        self.assertTrue(accept_notification(confirmed, event["notification_id"]))
+        self.assertEqual(self.scan("kans_onvolledig", confirmed)["notification_candidates"], [])
+
+    def test_notification_list_excludes_waitlists_and_shipping_restrictions(self):
+        for overrides in ({"wachtlijst": True}, {"verzendclassificatie": "NL_geen_verzending"}):
+            with self.subTest(overrides=overrides):
+                report = self.scan("kans_onvolledig", **overrides)
+                self.assertEqual(report["notification_candidates"], [])
+                self.assertEqual(report["notification_state"], {})
