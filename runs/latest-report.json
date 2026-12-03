@@ -6368,17 +6368,17 @@
       "implementation_commit": "50f6da53d2edc322f9ec3777848d803ec3c497eb",
       "observed_in_production_report": true
     },
-    "latest_completed_batch": "167",
-    "latest_validated_batch": "167",
+    "latest_completed_batch": "168",
+    "latest_validated_batch": "168",
     "latest_released_batch": "164",
     "scanner_commit": "5d923982d46409eaa262e2b2519e9f31fb8e84d5",
     "database_sha256": "4fb078325ced004414374c468c25bb5da8a54bead5a9a850ff9d937b0df05853",
     "configuration_version": "8ac0ee3fd91f21a5fdee3a60b099b05c30b58c517c0441a3038cd8462d40cd78",
     "ci": {
-      "latest_batch_status": null,
-      "last_successful_batch": "165",
-      "last_successful_run_id": 47130938848,
-      "last_successful_commit": "2dcdf76787e86617d5be0f1517712292162117dc"
+      "latest_batch_status": "success",
+      "last_successful_batch": "168",
+      "last_successful_run_id": 47139382492,
+      "last_successful_commit": "18bbd2aaaee2cd9056931bdf505cda9b6ffe5eeb"
     },
     "operational_optimizations": [
       "DB-03"
