@@ -6361,16 +6361,16 @@
   "bereikdekking": 0.4953,
   "version_sync": {
     "schema_version": 1,
-    "production_report_scanner_commit": "332129a6d5a29b4168ae793f01ad736f7f5c089e",
+    "production_report_scanner_commit": "e7126e8a4b837ba5d07647615d23d4d6fe105d2d",
     "release_ledger_status": "available",
     "latest_approved_release": {
       "batch": "181",
       "implementation_commit": "6aa70f7497382c0f54c51ab39685e353547d441e",
-      "observed_in_production_report": false
+      "observed_in_production_report": true
     },
     "latest_completed_batch": "181",
     "latest_validated_batch": "181",
-    "latest_released_batch": "172",
+    "latest_released_batch": "181",
     "scanner_commit": "5d923982d46409eaa262e2b2519e9f31fb8e84d5",
     "database_sha256": "4fb078325ced004414374c468c25bb5da8a54bead5a9a850ff9d937b0df05853",
     "configuration_version": "8ac0ee3fd91f21a5fdee3a60b099b05c30b58c517c0441a3038cd8462d40cd78",
@@ -6381,7 +6381,10 @@
       "last_successful_commit": "6aa70f7497382c0f54c51ab39685e353547d441e"
     },
     "operational_optimizations": [
+      "DB-03",
+      "DB-09",
       "MSG-04",
+      "QA-16",
       "ST-05"
     ],
     "not_operational_optimizations": [
@@ -6391,9 +6394,7 @@
       "API-08",
       "API-09",
       "API-11",
-      "DB-03",
       "DB-07",
-      "DB-09",
       "DB-BAZAAR-OF-MAGIC",
       "DB-BE-SET13-STORE-LINKS",
       "DB-BE-SET14-STORE-LINKS",
@@ -6414,7 +6415,6 @@
       "OP-21",
       "QA-07",
       "QA-12",
-      "QA-16",
       "QA-SHARED-WEBSHOP-VERCEL",
       "SCAN-01",
       "SCAN-03",
