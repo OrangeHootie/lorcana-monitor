@@ -370,6 +370,14 @@ def inspect_store(store):
             final_url, page = read_page(url)
         except (OSError, ValueError, LookupError) as error:
             errors.append("Webshop "+host(url)+": "+str(error))
+            if isinstance(error, HTTPError) and error.code == 429:
+                result.update(http_rate_limited=True, fouten=errors)
+                if not result["eigen_site"]:
+                    result["status"] = "technische_fout"
+                retry_after = error.headers.get("Retry-After") if error.headers is not None else None
+                if retry_after:
+                    result["retry_after"] = retry_after
+                return result
             continue
 
         visible = " ".join(page.visible)
@@ -700,7 +708,7 @@ def candidate_route(url):
     return bool(url and product_url_allowed(url) and COLLECTOR.search(url) and EXACT.search(url) and "inklands" not in url.lower())
 
 def browser_candidate(store, result):
-    if os.environ.get("ENABLE_BROWSER") != "1":
+    if result.get("http_rate_limited") or os.environ.get("ENABLE_BROWSER") != "1":
         return result
     candidate = next((u for u in (result.get("kandidaat_url"),result.get("url"),store["url"]) if u and candidate_route(u)), "")
     if not candidate or not candidate_route(candidate):
