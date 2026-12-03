@@ -11,6 +11,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, urlencode, parse_qsl, urlunsplit
 from urllib.request import Request, urlopen, HTTPRedirectHandler, build_opener
+from public_signals import PREORDER_BLOCKED, WAITLIST
 
 DATABASE = Path("lorcana_winkeldatabase.csv")
 TRIAL = Path("runs/2026-11-27-eenmalige-preorderproef.csv")
@@ -27,7 +28,7 @@ STRICT_COLLECTOR_ROUTES = (FEENTURM_COLLECTOR_ROUTE, *CARDCOSMOS_COLLECTOR_ROUTE
 EXACT = re.compile(r"inkdark|donkere[\s_-]+inkt|dunkeltinte|encre[\s_-]*sombre", re.I)
 COLLECTOR = re.compile(r"collector[\s_-]+(?:boosters?[\s_-]+)?(?:box|display)|(?:display|présentoir|bo[iî]te)[\s_-]+(?:de[\s_-]+)?(?:boosters?[\s_-]+)?collector", re.I)
 PACKS = re.compile(r"\b12\s*(?:x\s*)?(?:collector[\s-]+boosters?|boosters?[\s-]+collector|sammler[\s-]*boosters?)\b", re.I)
-ENGLISH = re.compile(r"\b(?:engels(?:talig)?|english|englisch|anglaise?|EN)\b", re.I)
+ENGLISH = re.compile(r"\b(?:(?i:engels(?:talig)?|english|englisch(?:e[nsrm]?)?|anglaise?)|EN|ENG)\b")
 TOYSPLANETS_ENGLISH = re.compile(r"\b(?:english|anglaise?|(?-i:EN))\b", re.I)
 OPEN = {"instock", "preorder", "limitedavailability", "onlineonly"}
 CLOSED = {"outofstock", "soldout", "discontinued"}
@@ -52,12 +53,6 @@ RELATED_PRODUCTS = re.compile(
     r"\b(?:gerelateerde (?:producten|artikelen)|related (?:products|items)|ähnliche produkte|"
     r"kunden kauften auch|produits associés|sofort lieferbare alternativen|ook interessant)\b", re.I,
 )
-
-WAITLIST = re.compile(
-    r"\b(?:waiting list|waitlist|warteliste|wachtlijst|"
-    r"notify me|benachrichtige mich|houd mij op de hoogte)\b", re.I,
-)
-
 
 def collector_title(title):
     return (
@@ -87,7 +82,7 @@ def target_identity(title, description, *, url=""):
         badge = re.search(re.escape(title.strip()) + r"\s+12\s+boosters?\s*·\s*(?:English|Englisch|Engels|EN)\b",
                           primary, re.I)
         return bool(packs or BOOSTER_QUANTITY.search(title) or badge)
-    if any(english.fullmatch(label) for label in language_labels):
+    if any(english.fullmatch(label) or label.casefold() in {"en", "eng"} for label in language_labels):
         return bool(packs or BOOSTER_QUANTITY.search(title))
     return any(
         english.search(primary[max(0, pack.start() - 30):pack.end() + 50])
@@ -98,6 +93,10 @@ def target_identity(title, description, *, url=""):
 
 def preferred_product_title(title, heading):
     return heading if EXACT.search(heading) or COLLECTOR.search(heading) else title
+
+
+def ordering_blocked(row):
+    return bool(row.get("wachtlijst") or row.get("preorder_geblokkeerd"))
 
 
 class ShopPage(HTMLParser):
@@ -379,27 +378,22 @@ def inspect_store(store):
             continue
         result |= {"eigen_site": True, "status": "onbekend", "url": final_url}
         exact_route = final_url in STRICT_COLLECTOR_ROUTES
-        title = preferred_product_title(page.title, page.heading) if exact_route else page.title
-        primary = RELATED_PRODUCTS.split(visible, maxsplit=1)[0] if exact_route else visible
-        explicit_sold_out = False
-        if exact_route:
-            identity = target_identity(title, primary, url=final_url)
-            if identity:
-                result.update(product_title=title, product_identity_text="12 Collector Boosters English")
-                if WAITLIST.search(primary):
-                    return result | {"status": "binnenkort", "wachtlijst": True, "actieve_bestelknop": False}
-                explicit_sold_out = bool(re.search(r"\b(?:sold out|ausverkauft|uitverkocht|épuisé)\b", primary, re.I))
-            offers = list(offers_for(page)) if identity else []
-        else:
-            if EXACT.search(page.title) and COLLECTOR.search(page.title) and PACKS.search(visible) and ENGLISH.search(visible) and re.search(r"join (?:the )?waiting list|join waitlist|warteliste|wachtlijst",visible,re.I):
+        title = preferred_product_title(page.title, page.heading)
+        primary = RELATED_PRODUCTS.split(visible, maxsplit=1)[0]
+        identity = target_identity(title, primary, url=final_url)
+        explicit_sold_out = identity and exact_route and re.search(r"\b(?:sold out|ausverkauft|uitverkocht|épuisé)\b", primary, re.I)
+        if identity:
+            result.update(product_title=title, product_identity_text="12 Collector Boosters English")
+            if WAITLIST.search(primary):
                 return result | {"status":"binnenkort","wachtlijst":True,"actieve_bestelknop":False}
-            if EXACT.search(page.title) and COLLECTOR.search(page.title) and PACKS.search(visible) and ENGLISH.search(visible):
-                if re.search(r"prijs en voorraad volgen|prijs en voorraad worden toegevoegd|preis und verfügbarkeit stehen noch nicht fest|bald verfügbar",visible,re.I):
-                    return result | {"status":"binnenkort","actieve_bestelknop":False}
-            identity = bool(EXACT.search(page.title) and COLLECTOR.search(page.title) and PACKS.search(visible) and ENGLISH.search(visible))
-            offers = list(offers_for(page)) if identity else []
-            if identity:
-                result.update(product_title=page.title, product_identity_text="12 Collector Boosters English")
+            if PREORDER_BLOCKED.search(primary):
+                return result | {"status":"binnenkort","preorder_geblokkeerd":True,"actieve_bestelknop":False}
+            if not exact_route and re.search(r"prijs en voorraad volgen|prijs en voorraad worden toegevoegd|preis und verfügbarkeit stehen noch nicht fest|bald verfügbar", primary, re.I):
+                return result | {"status":"binnenkort","actieve_bestelknop":False}
+        else:
+            result.pop("product_title", None)
+            result.pop("product_identity_text", None)
+        offers = list(offers_for(page)) if identity else []
         for offer in offers:
             availability = str(offer["availability"]).split("/")[-1].lower()
             price = offer.get("price")
@@ -411,13 +405,10 @@ def inspect_store(store):
                 return result | {"status": status, "prijs": price, "valuta": currency}
         if explicit_sold_out:
             return result | {"status": "uitverkocht", "actieve_bestelknop": False}
-        if identity and exact_route and re.search(r"coming soon|bald verfügbar|binnenkort beschikbaar", primary, re.I):
-            return result | {"status": "binnenkort"}
-        if offers and PACKS.search(visible) and ENGLISH.search(visible) and all(str(item["availability"]).split("/")[-1].lower() in CLOSED for item in offers):
+        if offers and all(str(item["availability"]).split("/")[-1].lower() in CLOSED for item in offers):
             return result | {"status": "uitverkocht"}
-        if not exact_route and EXACT.search(visible) and COLLECTOR.search(visible) and PACKS.search(visible):
-            if EXACT.search(page.title) and COLLECTOR.search(page.title) and ENGLISH.search(visible) and re.search(r"coming soon|binnenkort beschikbaar|preis und verfügbarkeit stehen noch nicht fest|bald verfügbar", visible, re.I):
-                return result | {"status": "binnenkort"}
+        if identity and re.search(r"coming soon|bald verfügbar|binnenkort beschikbaar|pas encore en stock", primary, re.I):
+            return result | {"status": "binnenkort"}
         candidates = [
             urljoin(final_url, href)
             for href in page.links
@@ -501,15 +492,14 @@ def apply_fetch(store, result, hits):
             continue
         result.update(eigen_site=True, poging=True, tinyfish_fetch=True)
         primary = re.split(r"(?im)^#{1,3} .*?(?:gerelateerde|related|ähnliche|kunden kauften auch|produits associés)",visible)[0]
+        primary = RELATED_PRODUCTS.split(primary, maxsplit=1)[0]
         if not product_url_allowed(url):
             continue
-        identity = (target_identity(title, primary, url=url) if url == TOYSPLANETS_COLLECTOR_ROUTE
-                    else EXACT.search(title) and COLLECTOR.search(title) and PACKS.search(primary) and ENGLISH.search(primary))
-        if identity:
+        if target_identity(title, primary, url=url):
             result["url"] = url
             result["product_title"] = title
             result["product_identity_text"] = "12 Collector Boosters English"
-            positive = re.search(r"add to cart|in winkelwagen|in den warenkorb|ajouter au panier|précommander|pre.?order now|jetzt vorbestellen|nu bestellen",primary,re.I)
+            positive = re.search(r"add to cart|in winkelwagen|in den warenkorb|ajouter au panier|précommander|pre[- ]?order now|jetzt vorbestellen|nu (?:voor)?bestellen",primary,re.I)
             negative = re.search(r"uitverkocht|sold out|ausverkauft|épuisé|out of stock|nicht verfügbar",primary,re.I)
             soon = re.search(r"prijs en voorraad volgen|coming soon|binnenkort beschikbaar|notify me|benachrichtigen|join (?:the )?waiting list|join waitlist|warteliste|wachtlijst",primary,re.I)
             result["status"] = "kans_onvolledig" if positive else "onbekend"
@@ -517,8 +507,11 @@ def apply_fetch(store, result, hits):
                 result["status"] = "uitverkocht"
             if soon and not positive:
                 result["status"] = "binnenkort"
-            if re.search(r"join (?:the )?waiting list|join waitlist|warteliste|wachtlijst|preis und verfügbarkeit stehen noch nicht fest|bald verfügbar\s*[–-]\s*preis folgt",primary,re.I):
+            if WAITLIST.search(primary) or re.search(r"preis und verfügbarkeit stehen noch nicht fest|bald verfügbar\s*[–-]\s*preis folgt",primary,re.I):
                 result.update(status="binnenkort", wachtlijst=True, actieve_bestelknop=False)
+                return result
+            if PREORDER_BLOCKED.search(primary):
+                result.update(status="binnenkort", preorder_geblokkeerd=True, actieve_bestelknop=False)
                 return result
             if positive and (negative or soon):
                 result["bewijs_conflict"] = True
@@ -743,12 +736,11 @@ def browser_candidate(store, result):
             result["browser_poging"]=True
             forms=page.locator("form[action*='/cart/add'], form.cart, form[action*='add-to-cart']")
             buttons=forms.get_by_role("button",name=re.compile(r"add to cart|in winkelwagen|in den warenkorb|ajouter au panier|précommander|pre.?order|vorbestellen|bestellen",re.I))
-            identity = (target_identity(title, body, url=page.url) if page.url == TOYSPLANETS_COLLECTOR_ROUTE
-                        else EXACT.search(title) and COLLECTOR.search(title) and PACKS.search(body) and ENGLISH.search(body))
+            identity = target_identity(title, body, url=page.url)
             result["actieve_bestelknop"] = bool(identity) and any(
                 buttons.nth(i).is_visible() and buttons.nth(i).is_enabled() for i in range(min(buttons.count(), 30))
             )
-            if result.get("wachtlijst"):
+            if ordering_blocked(result):
                 result["actieve_bestelknop"]=False
             if result["actieve_bestelknop"] and result["status"]=="kans_onvolledig":
                 result["browser_positief"]=True
@@ -858,6 +850,37 @@ def group_webshops(stores):
     return groups
 
 
+def announcement_product_route(url):
+    path = urlsplit(url).path.lower().split("/")
+    return candidate_route(url) and not {"blog", "blogs", "news", "nieuws"}.intersection(path)
+
+
+def announcement_signals(final, entries, result):
+    from public_signals import announced_opening_times, classify
+
+    announcements = []
+    routes = []
+    for entry in entries:
+        title = entry.get("title", "")
+        text = " ".join(entry.get(field, "") for field in ("title", "description", "summary", "content", "encoded"))
+        signal = classify(text)
+        if signal == "irrelevant" or not target_identity(title, text):
+            continue
+        target = urljoin(final, entry.get("link", "").strip())
+        if not product_url_allowed(target) or not same_site(host(final), host(target)):
+            continue
+        announcement = {"title": title, "url": target, "signal": signal}
+        if signal == "verify_announcement":
+            times = announced_opening_times(text)
+            if times:
+                announcement["opening_times_utc"] = times
+        announcements.append(announcement)
+        if announcement_product_route(target):
+            routes.append(target)
+    return result | {"url": final, "status": "bereikt", "aankondigingen": announcements,
+                     "kandidaat_urls": list(dict.fromkeys(routes))}
+
+
 def scan_discovery_sources():
     """Read-only supplementary leads; never treat comparator text as confirmed stock."""
     source = Path("runs/2026-11-28-product-discovery-sources.json")
@@ -869,9 +892,29 @@ def scan_discovery_sources():
         return []
     def check(entry):
         url = entry["url"]
-        result = {"url": url, "checked_at": datetime.now(timezone.utc).isoformat(), "status": "onbekend"}
+        result = {"url": url, "source_url": url, "checked_at": datetime.now(timezone.utc).isoformat(), "status": "onbekend"}
         try:
+            source_type = entry.get("type")
+            if source_type == "announcement_feed":
+                from public_signals import feed_entries
+
+                with build_opener(SafeRedirect()).open(Request(safe_read_url(url)), timeout=5) as response:
+                    final = response.geturl()
+                    if not product_url_allowed(final) or not same_site(host(url), host(final)):
+                        raise ValueError("Feed redirected off site")
+                    entries = feed_entries(response.read(500_000))
+                return announcement_signals(final, entries, result)
             final, page = read_page(url)
+            if source_type == "shop_news":
+                announcement = announcement_signals(final, [{
+                    "title": page.heading or page.title, "description": " ".join(page.visible),
+                }], result)
+                links = (urljoin(final, link) for link in page.links)
+                announcement["kandidaat_urls"] = list(dict.fromkeys([
+                    *announcement["kandidaat_urls"],
+                    *(link for link in links if same_site(host(final), host(link)) and announcement_product_route(link)),
+                ]))[:30]
+                return announcement
             result.update(url=final, title=page.title, status="bereikt")
             result["kandidaat_urls"] = list(dict.fromkeys(
                 u for link in page.links
@@ -923,7 +966,14 @@ def store_priority(store):
 
 def attach_discovered_routes(stores, discovery):
     """Only attach same-domain product leads; never treat discovery as stock proof."""
-    urls = list(dict.fromkeys(u for r in discovery for u in [r.get("url",""), *r.get("kandidaat_urls", [])] if candidate_route(u)))
+    urls = {}
+    for result in discovery:
+        leads = result.get("kandidaat_urls", [])
+        if "aankondigingen" not in result:
+            leads = [result.get("url", ""), *leads]
+        for url in leads:
+            if candidate_route(url):
+                urls[url] = None
     count = 0
     for store in stores:
         known = store.get("domein")
@@ -950,7 +1000,7 @@ def main():
             if result["status"] in {"onbekend","technische_fout","kans_onvolledig","kans_open"}:
                 original=result.copy()
                 result=browser_candidate(store,result)
-                if original["status"].startswith("kans_") and not result["status"].startswith("kans_") and not result.get("wachtlijst"):
+                if original["status"].startswith("kans_") and not result["status"].startswith("kans_") and not ordering_blocked(result):
                     result.update(status="kans_onvolledig",bewijs_conflict=True,api_status=original["status"])
             result["fysieke_lgs_status"] = store.get("fysieke_lgs_status", "ongeverifieerd")
             if result["fysieke_lgs_status"] != "ja" and result["status"] == "kans_open":

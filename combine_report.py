@@ -1,3 +1,4 @@
+from collections import defaultdict
 import json, os
 from hashlib import sha256
 from datetime import datetime, timezone
@@ -8,7 +9,7 @@ from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import build_opener, Request, HTTPRedirectHandler
 from report_version import add_version_overview, write_report
-from monitor import STRICT_COLLECTOR_ROUTES, product_url_allowed, candidate_route, same_site, host, EXACT, COLLECTOR, PACKS, ENGLISH, apply_shipping
+from monitor import STRICT_COLLECTOR_ROUTES, product_url_allowed, candidate_route, same_site, host, EXACT, COLLECTOR, PACKS, ENGLISH, apply_shipping, ordering_blocked
 
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs): return None
@@ -70,7 +71,7 @@ def update_notification_state(previous, shops, candidates):
         url = row.get("url", "").rstrip("/")
         status = row.get("status")
         if (not product_url_allowed(url) or status not in {"kans_open", "kans_onvolledig"}
-                or row.get("wachtlijst") or row.get("verzendbeperking")
+                or ordering_blocked(row) or row.get("verzendbeperking")
                 or row.get("verzendclassificatie") == "NL_geen_verzending"):
             continue
         if url not in current or status == "kans_open":
@@ -113,6 +114,29 @@ def accept_notification(report, accepted_id):
     return False
 
 
+def early_warnings(discovery):
+    """Expose exact-product announcements for follow-up, without stock claims."""
+    by_url = {}
+    opening_times = defaultdict(set)
+    for source in discovery:
+        for announcement in source.get("aankondigingen", []):
+            url = announcement["url"]
+            if announcement["signal"] != "verify_announcement" or not product_url_allowed(url):
+                continue
+            warning = by_url.setdefault(url, {"url": url, "title": announcement["title"],
+                                              "evidence_class": "announcement_only", "sources": []})
+            original = source["source_url"]
+            if original not in warning["sources"]:
+                warning["sources"].append(original)
+            opening_times[url].update(announcement.get("opening_times_utc", []))
+    for url, times in opening_times.items():
+        if len(times) == 1:
+            by_url[url]["opening_at_utc"] = next(iter(times))
+        elif times:
+            by_url[url]["opening_time_conflict"] = True
+    return list(by_url.values())
+
+
 def merge(direct, vercel, run_id, render=None, previous_notification_state=None):
     shops=direct["winkels"]
     assert len(shops)==direct["totaal"]
@@ -135,7 +159,7 @@ def merge(direct, vercel, run_id, render=None, previous_notification_state=None)
     candidates=list(direct.get("kansen_nader_verifieren",[]))
     for evidence in vercel.get("data",{}).get("results",[]):
         shop=by_url.get(evidence.get("url","").rstrip("/"))
-        if shop is None or evidence.get("identity") is not True or shop.get("wachtlijst"): continue
+        if shop is None or evidence.get("identity") is not True or ordering_blocked(shop): continue
         shop["vercel_bewijs"]=evidence
         if any(s.rsplit("/",1)[-1].lower() in {"instock","preorder"} for s in evidence.get("signals",[])):
             candidates.append({"id":shop["id"],"winkel":shop["winkel"],"land":shop["land"],"url":evidence["url"],"status":"kans_onvolledig","bron":"vercel","bewijs_conflict":shop.get("status")=="uitverkocht"})
@@ -157,8 +181,11 @@ def merge(direct, vercel, run_id, render=None, previous_notification_state=None)
             render_count+=1
             if shop.get("status") in {"onbekend","technische_fout","geen_route"} and evidence.get("eigen_site") and evidence.get("status") in {"uitverkocht","binnenkort"}:
                 shop.update(status=evidence["status"], url=url, status_bron="render", betrouwbaarheid=2)
-                if evidence.get("wachtlijst"): shop.update(wachtlijst=True,actieve_bestelknop=False)
-            if evidence.get("status","").startswith("kans_") and not evidence.get("wachtlijst") and not shop.get("wachtlijst"):
+                if ordering_blocked(evidence):
+                    shop.update(wachtlijst=bool(evidence.get("wachtlijst")),
+                                preorder_geblokkeerd=bool(evidence.get("preorder_geblokkeerd")),
+                                actieve_bestelknop=False)
+            if evidence.get("status", "").startswith("kans_") and not (ordering_blocked(evidence) or ordering_blocked(shop)):
                 candidates.append({"id":shop["id"],"winkel":shop["winkel"],"land":shop["land"],"url":url,"status":"kans_onvolledig","bron":"render","bewijs_conflict":shop.get("status") in {"uitverkocht","binnenkort"}})
     elif render.get("status")=="ok":
         render={"status":"stale_or_invalid"}
@@ -178,7 +205,7 @@ def merge(direct, vercel, run_id, render=None, previous_notification_state=None)
     known=sum(s.get("status") in {"uitverkocht","binnenkort","kans_open"} for s in shops)
     for profile,shop in zip(profiles,shops):
         profile["status"]=shop.get("status")
-    return dict(direct,notification_state=notification_state,notification_candidates=notification_candidates,scan_onvolledig=partial,productstatus_bekend=known,onbeslist=len(shops)-known,render_status=render.get("status"),render_error=render.get("error"),render_bewijzen=render_count,winkelprofielen=profiles,github_run_id=run_id,github_run_attempt=os.getenv("GITHUB_RUN_ATTEMPT",""),vercel_status=vercel.get("status"),kansen_nader_verifieren=candidates,rapport_utc=datetime.now(timezone.utc).isoformat(), code_commit=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip() if os.getenv("GITHUB_ACTIONS") == "true" else None, productstatusdekking=round(known/max(1,len(shops)),4), bereikdekking=round(sum(bool(s.get("eigen_site")) for s in shops)/max(1,len(shops)),4))
+    return dict(direct,vroege_signalen=early_warnings(direct.get("onafhankelijke_productbronnen", [])),notification_state=notification_state,notification_candidates=notification_candidates,scan_onvolledig=partial,productstatus_bekend=known,onbeslist=len(shops)-known,render_status=render.get("status"),render_error=render.get("error"),render_bewijzen=render_count,winkelprofielen=profiles,github_run_id=run_id,github_run_attempt=os.getenv("GITHUB_RUN_ATTEMPT",""),vercel_status=vercel.get("status"),kansen_nader_verifieren=candidates,rapport_utc=datetime.now(timezone.utc).isoformat(), code_commit=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip() if os.getenv("GITHUB_ACTIONS") == "true" else None, productstatusdekking=round(known/max(1,len(shops)),4), bereikdekking=round(sum(bool(s.get("eigen_site")) for s in shops)/max(1,len(shops)),4))
 
 if __name__=="__main__":
     p=Path("runs")

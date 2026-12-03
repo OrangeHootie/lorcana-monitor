@@ -18,4 +18,4 @@ jobs:
         run: |
           git rev-parse HEAD
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          python3 -m unittest -v test_monitor
+          python3 -m unittest -v test_monitor test_public_signals

@@ -295,13 +295,18 @@ class WebshopGroupingTests(unittest.TestCase):
         self.assertEqual([[s["id"] for s in g] for g in groups.values()],[[1,2],[3],[4],[5],[6]])
 
 class DiscoveryTests(unittest.TestCase):
+    def setUp(self):
+        fixture = patch.object(m.Path, "read_text", return_value='{"sources":[{"url":"https://example.com/","type":"category"}]}')
+        fixture.start()
+        self.addCleanup(fixture.stop)
+
     def test_comparator_is_not_confirmed_stock(self):
         from unittest.mock import patch
         page=m.ShopPage()
         page.feed('<title>Into the Inkdark Collector Booster Box</title><a href="https://example.com/into-the-inkdark-collector-booster-box">Offer</a>')
         with patch.object(m,"read_page",return_value=("https://example.com/",page)):
             rows=m.scan_discovery_sources()
-        self.assertEqual(len(rows), len(__import__("json").loads(m.Path("runs/2026-11-28-product-discovery-sources.json").read_text())["sources"]))
+        self.assertEqual(len(rows), 1)
         self.assertTrue(all(r["status"]=="bereikt" for r in rows))
         self.assertTrue(all(r["kandidaat_urls"] for r in rows))
 
@@ -319,7 +324,7 @@ class DiscoveryTests(unittest.TestCase):
         from unittest.mock import patch
         with patch.object(m,"read_page",side_effect=TimeoutError):
             rows=m.scan_discovery_sources()
-        self.assertEqual(len(rows), len(__import__("json").loads(m.Path("runs/2026-11-28-product-discovery-sources.json").read_text())["sources"]))
+        self.assertEqual(len(rows), 1)
         self.assertTrue(all(r["status"]=="technische_fout" for r in rows))
 
 class RouteCacheTests(unittest.TestCase):
@@ -390,6 +395,55 @@ class ToysplanetsRouteTests(unittest.TestCase):
         result = m.apply_fetch(store, {}, [{"url": url, "title": title, "text": text}])
         self.assertEqual(result["status"], "kans_onvolledig")
         self.assertFalse(result.get("verzending_nederland_bevestigd"))
+
+
+class MultilingualPreorderTests(unittest.TestCase):
+    def test_localized_preorder_states_reach_the_combined_report(self):
+        from combine_report import merge
+        from datetime import datetime, timezone
+
+        url = "https://example.org/into-the-inkdark-collector-booster-box"
+        store = dict(id=1, winkel="Fixture", land="NL", domein="example.org", url=url, fallback=[],
+                     fysieke_lgs_status="ja", verzendclassificatie="NL_bevestigd", platform_checked=True)
+        for title, preorder, waitlist, blocked, other_language in (
+            ("In de donkere inkt Collector Booster Box", "Nu voorbestellen", "Houd mij op de hoogte", "Pre-order niet beschikbaar", "Taal: Duits"),
+            ("Into the Inkdark Collector Booster Box", "Preorder now", "Join the waiting list", "Preorder not available", "Language: German"),
+            ("In die Dunkeltinte Collector Booster Display", "Jetzt vorbestellen", "Auf die Warteliste setzen", "Noch nicht vorbestellbar", "Sprache: Deutsch"),
+            ("Entrez en Encresombre Collector Booster Display", "Précommander", "Liste d’attente", "Précommande indisponible", "Langue: française"),
+        ):
+            cases = (
+                (title, f"12 Collector Boosters English. {preorder}", "kans_onvolledig", None),
+                (title, f"12 Collector Boosters English. {waitlist}. {preorder}", "binnenkort", "wachtlijst"),
+                (title, f"12 Collector Boosters English. {blocked}.", "binnenkort", "preorder_geblokkeerd"),
+                (title.replace("Collector ", ""), f"24 Boosters English. {preorder}", "onbekend", None),
+                (title, f"24 Collector Boosters English. {preorder}", "onbekend", None),
+                (title, f"12 Collector Boosters. {other_language}. {preorder}", "onbekend", None),
+            )
+            for heading, body, expected, blocked_flag in cases:
+                with self.subTest(heading=heading, body=body):
+                    page = m.ShopPage()
+                    page.feed(f"<h1>{heading}</h1><p>{body}</p>")
+                    page.structured = [{"@type": "Product", "name": heading, "offers": {
+                        "availability": "https://schema.org/PreOrder", "price": "420", "priceCurrency": "EUR",
+                    }}]
+                    with patch.object(m, "read_page", return_value=(url, page)), patch.object(m, "search_fallback", side_effect=lambda shop, row: row):
+                        row = m.apply_shipping(m.inspect_store(store), store.get("verzendclassificatie"))
+                    fetched = m.apply_fetch(store, {"status": "onbekend"}, [{"url": url, "title": heading, "text": body}])
+                    self.assertEqual(fetched["status"], expected)
+                    self.assertEqual(row["status"], expected)
+                    self.assertFalse(row.get("onafhankelijk_bevestigd"))
+                    self.assertFalse(row.get("verzending_nederland_bevestigd"))
+                    candidates = [row.copy()] if expected.startswith("kans_") else []
+                    vercel = {}
+                    if blocked_flag:
+                        self.assertTrue(row[blocked_flag])
+                        self.assertTrue(fetched[blocked_flag])
+                        self.assertFalse(row["actieve_bestelknop"])
+                        vercel = {"status": "ok", "data": {"checked_at": datetime.now(timezone.utc).isoformat(), "results": [
+                            {"url": url, "identity": True, "signals": ["https://schema.org/PreOrder"]},
+                        ]}}
+                    report = merge(dict(winkels=[row], totaal=1, direct_geprobeerd=1, kansen_nader_verifieren=candidates), vercel, "offline")
+                    self.assertEqual([x["status"] for x in report["notification_candidates"]], ["kans_onvolledig"] if candidates else [])
 
 
 class ShippingTests(unittest.TestCase):
