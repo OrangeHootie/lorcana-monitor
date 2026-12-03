@@ -275,8 +275,8 @@
       "priority": "P0",
       "title": "Dedup restocks",
       "status": "in_progress",
-      "progress": "Production merge and report do not carry notification IDs or acknowledgement state. The hourly task exposes unknown delivery status and no receipt writeback. Development CLI retains a simulated acknowledgement across separate processes reading the same report file. Receiver deduplication remains open.",
-      "evidence_path": "runs/2026-12-03-batch-170-notification-acknowledgement-audit.json"
+      "progress": "Focused main-based candidate tested. Existing report fields preserved, stable ID retained on unacknowledged retry, and acknowledgement suppresses repeated candidates across separate processes. Production approval and receiver-side acknowledgement remain open.",
+      "evidence_path": "runs/2026-12-03-batch-171-notification-state-candidate.json"
     },
     {
       "id": "MSG-05",
@@ -305,8 +305,8 @@
       "priority": "P1",
       "title": "Audit existing functionality against backlog",
       "status": "in_progress",
-      "progress": "Batch 170 verified the difference between production and development report persistence by offline disk replay against exact fetched source.",
-      "evidence_path": "runs/2026-12-03-batch-170-notification-acknowledgement-audit.json"
+      "progress": "Focused main-based candidate tested. Existing report fields preserved, stable ID retained on unacknowledged retry, and acknowledgement suppresses repeated candidates across separate processes. Production approval and receiver-side acknowledgement remain open.",
+      "evidence_path": "runs/2026-12-03-batch-171-notification-state-candidate.json"
     },
     {
       "id": "DB-07",
@@ -11831,12 +11831,37 @@
     },
     {
       "batch": "171",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "MSG-04",
         "QA-07"
       ],
       "planned": "Prepare a focused candidate against main for deterministic notification IDs and persisted scanner-side state. Compare all existing report fields and test both acknowledgement and no-acknowledgement retries. Keep receiver-side acknowledgement and any production release separate.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-03",
+      "coverage": {
+        "evidence_path": "runs/2026-12-03-batch-171-notification-state-candidate.json",
+        "compatibility_fixture_shops": 212
+      },
+      "verification": {
+        "validation": "verified",
+        "ci": null,
+        "code_commit": "171f9d88a0618aaae68ba97a24cb303c2acc5770"
+      },
+      "implemented_action_ids": [
+        "MSG-04",
+        "QA-07"
+      ],
+      "closed_action_ids": []
+    },
+    {
+      "batch": "172",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "MSG-04",
+        "QA-07"
+      ],
+      "planned": "Revalidate the focused scanner-state candidate against latest main. With explicit production approval, release scanner-side notification state and verify schema and report coverage in production. Leave delivery acknowledgement integration for separate verification.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ],

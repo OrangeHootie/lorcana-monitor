@@ -1,0 +1,34 @@
+{
+  "batch": "171",
+  "date": "2026-12-03",
+  "candidate": {
+    "branch": "batch-171-notification-state-candidate",
+    "commit": "171f9d88a0618aaae68ba97a24cb303c2acc5770",
+    "base_main": "9ab91e91ac358fca0bd9a2c741b4a69b0a43e8b1",
+    "changed_paths": [
+      "combine_report.py",
+      "test_monitor.py"
+    ],
+    "local_tests_passed": 79,
+    "github_ci_run_id": null
+  },
+  "compatibility": {
+    "production_fixture_shops": 212,
+    "existing_non_timestamp_fields_equal": 23,
+    "added_fields": [
+      "notification_state",
+      "notification_candidates"
+    ],
+    "legacy_report_loaded": true
+  },
+  "isolated_replay": {
+    "same_id_after_restart_without_ack": true,
+    "ack_saved_and_read_by_new_process": true,
+    "candidates_after_ack": 0,
+    "underlying_monitor_candidates_after_ack": 1
+  },
+  "actual_notifications_sent": 0,
+  "receiver_acknowledgement_integrated": false,
+  "closed_action_ids": [],
+  "added_action_ids": []
+}
