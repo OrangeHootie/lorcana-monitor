@@ -1,0 +1,46 @@
+{
+  "batch": "158",
+  "date": "2026-12-03",
+  "implementation_commit": "bec32b9363f594b671a1697a02b25830524a60c0",
+  "release_commit": "f72430b72d1cc0b979ce5155d89d94d06315e0bb",
+  "publication_commit": "3b47d24d9671e344851ef7ed1b38d630ac7c2726",
+  "ci": {
+    "run_id": 47115974235,
+    "conclusion": "success",
+    "local_tests": 72
+  },
+  "production": {
+    "run_id": 47115974223,
+    "conclusion": "success",
+    "report_utc": "2026-12-03T13:30:58.935234+00:00",
+    "scanner_commit": "f72430b72d1cc0b979ce5155d89d94d06315e0bb",
+    "observed_approved_release": {
+      "batch": "158",
+      "implementation_commit": "bec32b9363f594b671a1697a02b25830524a60c0",
+      "observed_in_production_report": true
+    },
+    "shops_attempted": 212,
+    "shop_sites_reached": 145,
+    "product_statuses_known": 6,
+    "scan_complete": true,
+    "shops": [
+      {
+        "id": 2,
+        "shop": "GameForce",
+        "result_url": "https://www.gameforce.nl/",
+        "site_reached": true,
+        "status": "onbekend"
+      },
+      {
+        "id": 4,
+        "shop": "Comicasa",
+        "result_url": "https://www.comicasa.nl/",
+        "site_reached": true,
+        "status": "onbekend"
+      }
+    ],
+    "limitation": "The production report confirms the release and the two shop outcomes. It does not expose a per-request trace for the catalog fallback routes."
+  },
+  "closed_action_ids": [],
+  "added_action_ids": []
+}

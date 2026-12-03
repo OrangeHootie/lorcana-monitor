@@ -187,16 +187,16 @@
       "priority": "P0",
       "title": "Alternative routes",
       "status": "in_progress",
-      "progress": "Comicasa and GameForce discovery routes tested together against main on the batch 157 candidate. Both public sources reached and no exact product found. Production approval and broader coverage remain open.",
-      "evidence_path": "runs/2026-12-03-batch-157-route-candidate-scheduled-recovery.json"
+      "progress": "Comicasa and GameForce discovery routes released on main and confirmed in production report 47115974223. Both shops reached and exact product status remains unknown. Broader P0 and alternative-route coverage remains open.",
+      "evidence_path": "runs/2026-12-03-batch-158-discovery-production-release.json"
     },
     {
       "id": "SCAN-01",
       "priority": "P0",
       "title": "Dynamic P0+",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-157-route-candidate-scheduled-recovery.json",
-      "progress": "Comicasa and GameForce discovery routes tested together against main on the batch 157 candidate. Both public sources reached and no exact product found. Production approval and broader coverage remain open."
+      "evidence_path": "runs/2026-12-03-batch-158-discovery-production-release.json",
+      "progress": "Comicasa and GameForce discovery routes released on main and confirmed in production report 47115974223. Both shops reached and exact product status remains unknown. Broader P0 and alternative-route coverage remains open."
     },
     {
       "id": "SCAN-02",
@@ -11491,12 +11491,40 @@
     },
     {
       "batch": "158",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "SCAN-01",
         "DB-03"
       ],
       "planned": "Recheck latest main and refresh the focused candidate while preserving new report commits. Only with explicit production approval, release the routes and verify production evidence.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-03",
+      "coverage": {
+        "evidence_path": "runs/2026-12-03-batch-158-discovery-production-release.json",
+        "shops_attempted": 212
+      },
+      "verification": {
+        "validation": "verified",
+        "ci": "success",
+        "code_commit": "bec32b9363f594b671a1697a02b25830524a60c0",
+        "github_run_id": 47115974235,
+        "production_run_id": 47115974223,
+        "production_commit": "f72430b72d1cc0b979ce5155d89d94d06315e0bb"
+      },
+      "implemented_action_ids": [
+        "DB-03",
+        "SCAN-01"
+      ],
+      "closed_action_ids": []
+    },
+    {
+      "batch": "159",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "SCAN-01",
+        "DB-03"
+      ],
+      "planned": "Audit three priority shops with unresolved exact product status and commit any independently verified high-value route corrections together on development.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ],
