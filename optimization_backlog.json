@@ -1,5 +1,5 @@
 {
-  "version": 204,
+  "version": 205,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -299,8 +299,8 @@
       "priority": "P1",
       "title": "Avoid overlaps",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-148-scheduled-render-verification.json",
-      "progress": "Manual cold-start recovery established; no post-release scheduled publication was available at the time of the probe. Verify dispatch cadence separately."
+      "evidence_path": "runs/2026-12-03-batch-149-hourly-recovery.json",
+      "progress": "Release candidate supplies a second in-workflow schedule opportunity guarded by same-hour complete scan check. Production behavior and regular cadence remain open."
     },
     {
       "id": "KPI-02",
@@ -11280,11 +11280,30 @@
     },
     {
       "batch": "149",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "JOB-02"
       ],
       "planned": "Move hourly scheduler reliability forward using direct run and queue evidence. Diagnose dispatch vs pending cancellation and validate a bounded cadence improvement. Group related actions by acceptance criteria and avoid repeating cold-start probes.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-03",
+      "coverage": {
+        "evidence_path": "runs/2026-12-03-batch-149-hourly-recovery.json"
+      },
+      "verification": {
+        "validation": "verified candidate",
+        "local_tests_passed": 3,
+        "production_candidate_commit": "eb19b6540e6048537d9db933180ee18673d51551"
+      },
+      "closed_action_ids": []
+    },
+    {
+      "batch": "150",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "JOB-02"
+      ],
+      "planned": "With explicit approval, release the guarded :47 recovery trigger and verify that the workflow skips after a complete same-hour report and otherwise publishes a scan. Observe regular cadence separately.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ],
