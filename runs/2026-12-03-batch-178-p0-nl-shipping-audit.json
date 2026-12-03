@@ -1,0 +1,302 @@
+{
+  "batch": "178",
+  "date": "2026-12-03",
+  "branch": "intelligence-3-public-signals",
+  "scope": [
+    "DB-09",
+    "DB-03",
+    "QA-16"
+  ],
+  "method": "Review every starting P0 NL store with a known domain and unresolved NL shipping. Group the three Tabletop Kingdom branch records under their shared merchant identifier. Require a Dutch destination on a merchant's public policy, or a Netherlands-based merchant's published consumer delivery tariff and address-fulfillment terms. A storefront locale, generic terms, general availability statement, unrelated catalog or marketplace is insufficient on its own. Validate catalog routes using public read-only HTTP. No checkout mutations or orders.",
+  "coverage": {
+    "stores_checked": 23,
+    "distinct_domain_groups": 21,
+    "NL_shipping_confirmed": 8,
+    "pickup_only": 1,
+    "NL_shipping_unresolved": 14,
+    "verified_catalog_routes_added": 4,
+    "verified_open_preorders": 0,
+    "exact_set15_english_12_pack_product_pages_verified": 0,
+    "remaining_shipping": {
+      "total": 230,
+      "P0": 25,
+      "P0_NL_with_known_domain": 14,
+      "P0_BE_DE_with_known_domain": 10,
+      "P0_without_domain": 1
+    },
+    "master_actions": {
+      "completed": 117,
+      "open": 50,
+      "closed": [],
+      "added": []
+    }
+  },
+  "stores": [
+    {
+      "id": 5,
+      "store": "Tabletop Kingdom",
+      "sources": [
+        "https://tabletopkingdom.nl/"
+      ],
+      "finding": "Shared storefront identifies physical stores and contact channels. No shared public retail delivery terms or target product checkout verified.",
+      "classification": "NL_te_verifieren",
+      "next_dependency": "Obtain shared merchant delivery policy or distinct venue routes."
+    },
+    {
+      "id": 14,
+      "store": "4 Your Games",
+      "sources": [
+        "https://4yourgames.nl/algemene-voorwaarden/",
+        "https://4yourgames.nl/product-category/lorcana/"
+      ],
+      "finding": "Merchant terms describe delivery in general without naming a Dutch shipping destination or tariff. Direct HTTP reached a populated Lorcana catalog and that route was added.",
+      "classification": "NL_te_verifieren",
+      "next_dependency": "Obtain merchant shipping table or qualifying product destination evidence."
+    },
+    {
+      "id": 19,
+      "store": "Bonfire Collectibles",
+      "sources": [
+        "https://www.bonfirecollectibles.com/",
+        "https://www.bonfirecollectibles.com/algemene-voorwaarden/",
+        "https://www.bonfirecollectibles.com/lorcana-boosterbox/"
+      ],
+      "finding": "Merchant advertises free shipping from EUR 150 without specifying destination. Direct HTTP reached the merchant's boosterbox category, added as a route. No exact SKU verified.",
+      "classification": "NL_te_verifieren",
+      "next_dependency": "Obtain destination for the advertised tariff."
+    },
+    {
+      "id": 20,
+      "store": "Bordspelers / Magicers",
+      "sources": [
+        "https://www.magicers.nl/info/faq",
+        "https://www.magicers.nl/info/bedrijfsgegevens"
+      ],
+      "finding": "FAQ table explicitly lists rates for Nederland and Belgium. Classification is for retail orders on the configured Magicers shop, not for unverified Lorcana availability.",
+      "classification": "NL_bevestigd"
+    },
+    {
+      "id": 25,
+      "store": "Dave & Adam’s Europe / Card Culture",
+      "sources": [
+        "https://cardculture.com/pages/shipping",
+        "https://cardculture.com/en-gb/collections/gaming"
+      ],
+      "finding": "The shipping table names the Netherlands at EUR 6.99 and free over EUR 250. Merchant footer identifies Dave & Adam’s Card World Europe B.V. in Roermond. Direct catalog displayed Lorcana set 14 merchandise.",
+      "classification": "NL_bevestigd"
+    },
+    {
+      "id": 26,
+      "store": "De Dobbelsteen",
+      "sources": [
+        "https://dedobbelsteen.com/verzenden-retourneren/",
+        "https://dedobbelsteen.com/"
+      ],
+      "finding": "Published Dutch tiered rates and free Dutch shipping from EUR 49.",
+      "classification": "NL_bevestigd"
+    },
+    {
+      "id": 27,
+      "store": "De Dwalende Dwerg",
+      "sources": [
+        "https://dedwalendedwerg.nl/policies/shipping-policy"
+      ],
+      "finding": "Published Dutch parcel tariff of EUR 5.50 and free Dutch shipping from EUR 50.",
+      "classification": "NL_bevestigd"
+    },
+    {
+      "id": 29,
+      "store": "De Schildknaap",
+      "sources": [
+        "https://deschildknaap.nl/winkel/"
+      ],
+      "finding": "Public webshop says it now offers shipping as well as pickup. Country coverage or an applicable domestic tariff was not published in the retrieved page.",
+      "classification": "NL_te_verifieren",
+      "next_dependency": "Merchant tariff or explicit Dutch destination."
+    },
+    {
+      "id": 32,
+      "store": "De Zilveren Vos",
+      "sources": [
+        "https://www.dezilverenvos.nl/",
+        "https://www.dezilverenvos.nl/product-page/test-item"
+      ],
+      "finding": "General site and test item did not establish a genuine Lorcana checkout with Dutch shipping.",
+      "classification": "NL_te_verifieren",
+      "next_dependency": "Public real-item order route and applicable delivery terms."
+    },
+    {
+      "id": 33,
+      "store": "Dobbel & Dwars",
+      "sources": [
+        "https://dobbelendwars.nl/",
+        "https://dobbelendwars.nl/events/"
+      ],
+      "finding": "Own site presents a physical store and events. Public retail delivery terms or qualifying order route not verified.",
+      "classification": "NL_te_verifieren",
+      "next_dependency": "Merchant confirmation or current ordering and shipping pages."
+    },
+    {
+      "id": 36,
+      "store": "Games & Greetings",
+      "sources": [
+        "https://games-greetings.nl/algemene-voorwaarden/",
+        "https://games-greetings.nl/product-categorie/disney-lorcana/into-the-inkdark/"
+      ],
+      "finding": "Merchant delivery section lists store pickup as its sole published option. Set category and accessory browsing are not evidence of an orderable collector display.",
+      "classification": "NL_geen_verzending"
+    },
+    {
+      "id": 37,
+      "store": "Halte 13",
+      "sources": [
+        "https://halte13.nl/",
+        "https://halte13.nl/winkel-locatie/",
+        "https://halte13.nl/algemene-voorwaarden-2/"
+      ],
+      "finding": "Merchant location page reachable. Its linked terms page returned 404 on direct HTTP. No NL delivery evidence found.",
+      "classification": "NL_te_verifieren",
+      "next_dependency": "Working ecommerce terms or merchant confirmation."
+    },
+    {
+      "id": 39,
+      "store": "Hoge Ogen",
+      "sources": [
+        "https://hogeogen-alphen.nl/returnpolicy",
+        "https://hogeogen-alphen.nl/"
+      ],
+      "finding": "Terms mention delivery in 3–5 business days and a Dutch merchant address, with no destination list or applicable tariff.",
+      "classification": "NL_te_verifieren",
+      "next_dependency": "Dutch destination or applicable domestic tariff."
+    },
+    {
+      "id": 40,
+      "store": "It’s all Fun and Games",
+      "sources": [
+        "https://itsallfunandgames.nl/over-ons/",
+        "https://itsallfunandgames.nl/winkel/",
+        "https://itsallfunandgames.nl/wp-content/uploads/2024/12/Algemene-Voorwaarden-Its-all-Fun-and-Games.pdf"
+      ],
+      "finding": "Hoogeveen consumer webshop publishes domestic-facing flat delivery pricing (EUR 4.99, free from EUR 50), and its own terms Article 12.3 says online orders are delivered to customer addresses. Confirms general domestic delivery; geographic exceptions and target product not verified.",
+      "classification": "NL_bevestigd"
+    },
+    {
+      "id": 42,
+      "store": "Labyrinth",
+      "sources": [
+        "https://labyrinth.shop/releases/set-15-into-the-inkdark-retail-release/",
+        "https://labyrinth.shop/algemene-voorwaarden/"
+      ],
+      "finding": "Merchant confirms the set release on 12 February 2027 and says to ask in-store about preorders. The page names Collector Booster without an English 12-pack SKU or online order page. The separate LEGO webshop terms do not apply to Lorcana sales.",
+      "classification": "NL_te_verifieren",
+      "next_dependency": "Physical store information only for the target; require merchant online ordering/fulfillment evidence before declaring no shipping generally or confirmed shipping."
+    },
+    {
+      "id": 43,
+      "store": "Spellcast",
+      "sources": [
+        "https://www.spellcast.nl/en/policies/shipping-policy",
+        "https://www.spellcast.nl/collections/disney-lorcana"
+      ],
+      "finding": "Merchant states delivery in the Netherlands in 1–5 business days after shipping. Direct HTTP reached the first-party Lorcana catalog, added to scanner.",
+      "classification": "NL_bevestigd"
+    },
+    {
+      "id": 52,
+      "store": "The Happy Halfling",
+      "sources": [
+        "https://thehappyhalfling.com/blogs/nieuws/over-ons",
+        "https://thehappyhalfling.com/pages/verzenden-retourneren"
+      ],
+      "finding": "Merchant offers delivery or pickup but the retrieved shipping page gives no country or tariff.",
+      "classification": "NL_te_verifieren",
+      "next_dependency": "Public domestic rate or explicit destination."
+    },
+    {
+      "id": 141,
+      "store": "Magus Games",
+      "sources": [
+        "https://www.magusgames.nl/winkel/nl/content/2-verzendkosten",
+        "https://www.magusgames.nl/winkel/nl/57-lorcana"
+      ],
+      "finding": "Explicit Dutch parcel shipping is EUR 5.95, free above EUR 50. Direct HTTP reached the first-party Lorcana catalog, added to scanner. Product text about the reserved set 14 allocation does not establish a set 15 listing.",
+      "classification": "NL_bevestigd"
+    },
+    {
+      "id": 148,
+      "store": "PlayOurGames",
+      "sources": [
+        "https://www.playourgames.nl/442-pre-orders",
+        "https://www.playourgames.nl/content/1-levering",
+        "https://www.playourgames.nl/436-lorcana-tcg"
+      ],
+      "finding": "Trader explicitly ships to the Netherlands and Belgium. Delivery terms document home delivery or collection point. Existing Lorcana catalog retained; alternate preorder URL returned 403 during direct test.",
+      "classification": "NL_bevestigd"
+    },
+    {
+      "id": 154,
+      "store": "Side7",
+      "sources": [
+        "https://side7.nl/policies/shipping-policy",
+        "https://side7.nl/collections/disney-lorcana"
+      ],
+      "finding": "Merchant's Shopify region selector includes Netherlands and lists shipping calculations generally. Retrieved policy body had no actual country terms or tariff. Existing Lorcana catalog returned 200.",
+      "classification": "NL_te_verifieren",
+      "next_dependency": "Public shipping rates or explicit Dutch fulfillment."
+    },
+    {
+      "id": 158,
+      "store": "Spelkwartier",
+      "sources": [
+        "https://spelkwartier.nl/algemene-voorwaarden",
+        "https://spelkwartier.nl/shop"
+      ],
+      "finding": "Configured shop reached by direct HTTP. Merchant terms describe delivery and Dutch trade address without a scope or tariff linked to the Netherlands.",
+      "classification": "NL_te_verifieren",
+      "next_dependency": "Dutch country terms or applicable tariff."
+    },
+    {
+      "id": 180,
+      "store": "Tabletop Kingdom Haarlem",
+      "sources": [
+        "https://tabletopkingdom.nl/"
+      ],
+      "finding": "Same merchant and website as ID 5. No distinct webshop or branch policy verified.",
+      "classification": "NL_te_verifieren",
+      "next_dependency": "Obtain central delivery evidence or a branch-specific route."
+    },
+    {
+      "id": 181,
+      "store": "Tabletop Kingdom Rotterdam",
+      "sources": [
+        "https://tabletopkingdom.nl/"
+      ],
+      "finding": "Same merchant and website as ID 5. No distinct webshop or branch policy verified.",
+      "classification": "NL_te_verifieren",
+      "next_dependency": "Obtain central delivery evidence or a branch-specific route."
+    }
+  ],
+  "local_verification": {
+    "unit_tests_passed": 174,
+    "records_changed": 11,
+    "database_rows": 286,
+    "checks": [
+      "CSV scope and identities unchanged",
+      "Expected shipping classifications loaded",
+      "Pickup-only policy suppresses eligibility for a confirmed opportunity",
+      "All four same-site catalogs retained by scanner loader",
+      "Git diff whitespace"
+    ]
+  },
+  "verification": {
+    "validation": "verified",
+    "ci": "success",
+    "code_commit": "b8174475f1ba4ab848e1b58b4363d14b0f25c14e",
+    "github_run_id": 47195887174,
+    "data_commit": "c36ae5554b909385f5e81af27520665cb7cce842",
+    "jobs_passed": 7,
+    "jobs_skipped": 2,
+    "initial_run_id": 47195547258,
+    "initial_ci_issue": "Rollback test used a cherry-pick on the original parent and assumed the picked SHA remained identical. Git can recreate the commit with a new committer timestamp. Deterministic fixture replay reproduced the failure; cherry-pick --ff preserves the fixture ancestry. All 174 tests passed locally after the correction."
+  }
+}
