@@ -1,0 +1,49 @@
+{
+  "batch": "185",
+  "date": "2026-12-03",
+  "status": "in_progress",
+  "scope": [
+    "DB-03",
+    "QA-16",
+    "SM-10",
+    "MSG-02"
+  ],
+  "baseline": {
+    "regular_run_id": 47205001296,
+    "regular_sites_reached": 146,
+    "release_183_run_id": 47205418309,
+    "release_183_sites_reached": 111,
+    "stores_attempted_each": 213,
+    "newly_unreached_with_429": 33,
+    "lost_csv_p0_ids": [
+      27,
+      43,
+      52,
+      121
+    ]
+  },
+  "validation": {
+    "local_test_count": 96,
+    "local_status": "success",
+    "main_ci_status": "success",
+    "main_ci_run_id": 47208840869
+  },
+  "release": {
+    "implementation_commit": "8c5432fd945d4ccc267238784ea15f6f44a6b6f8",
+    "release_commit": "cfe2a5cdcfa47855353fedb16651661253b5baac",
+    "trigger": "push",
+    "github_run_id": 47208840843,
+    "production_report_status": "pending"
+  },
+  "regular_production_verification": {
+    "status": "pending",
+    "required_event": "schedule",
+    "exclude_watchdog_skip": true
+  },
+  "master_backlog": {
+    "actions_closed": [],
+    "actions_added": [],
+    "actions_open": 49,
+    "actions_completed": 118
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "version": 218,
+  "version": 219,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -12407,7 +12407,7 @@
     },
     {
       "batch": "185",
-      "status": "ready_for_manual_start",
+      "status": "in_progress",
       "scope": [
         "DB-03",
         "QA-16",
@@ -12415,7 +12415,18 @@
         "MSG-02"
       ],
       "planned": "Check the first eligible routine production report after the 429-heavy release scan and compare the prior 146-site reach, the 111-site result and the four lost P0 sites. Validate the first-429 stop against current main. If explicitly approved, release only the verified request deferral behavior and verify the resulting production report. Revisit exact-product opening claims only with new public evidence, and close acceptance criteria that are demonstrated.",
-      "constraints": "Keep hourly optimization paused. No extra costs, purchases or real test notifications. Production release only with explicit authorization."
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases or real test notifications. Production release only with explicit authorization.",
+      "date": "2026-12-03",
+      "evidence_path": "runs/2026-12-03-batch-185-http-429-production.json",
+      "regular_production_verification": "pending",
+      "verification": {
+        "validation": "verified",
+        "ci": "success",
+        "code_commit": "8c5432fd945d4ccc267238784ea15f6f44a6b6f8",
+        "github_run_id": 47208840869,
+        "production_push_run_id": 47208840843
+      },
+      "closed_action_ids": []
     }
   ],
   "execution_policy": {
