@@ -1,8 +1,60 @@
-from unittest.mock import patch
+from unittest.mock import Mock, patch
+from urllib.parse import parse_qs
+import json
 import unittest
 import monitor as m
 
 class MonitorTests(unittest.TestCase):
+    def test_comicasa_catalog_discovers_only_safe_matching_product_routes(self):
+        matching = {"id": 123, "code": "lorcana-collector-display", "product":
+                    "Into the Inkdark Collector Booster Box Engels", "availability": 1}
+        items = [matching, matching | {"id": 456, "product": "Into the Inkdark Collector Booster Pack"},
+                 matching | {"id": True}, matching | {"code": "../cart"}, matching]
+
+        def catalog_response(request, timeout):
+            self.assertEqual(request.full_url, m.COMICASA_CATALOG)
+            self.assertEqual(request.get_method(), "POST")
+            query = parse_qs(request.data.decode())["pageContext[filter][searchText]"][0]
+            response = Mock()
+            response.geturl.return_value = m.COMICASA_CATALOG
+            response.read.return_value = json.dumps({
+                "page": {"items": [] if query == "donkere inkt" else items}
+            }).encode()
+            context = Mock()
+            context.__enter__ = Mock(return_value=response)
+            context.__exit__ = Mock(return_value=False)
+            return context
+
+        with patch.object(m, "build_opener") as opener:
+            opener.return_value.open.side_effect = catalog_response
+            routes, signals = m.platform_routes({"domein": "comicasa.nl"})
+            self.assertEqual(opener.return_value.open.call_count, 3)
+        self.assertEqual(routes, ["https://www.comicasa.nl/lorcana-collector-display/p/123"])
+        self.assertEqual(signals, [])
+
+    def test_comicasa_catalog_failure_preserves_fallback(self):
+        with patch.object(m, "build_opener") as opener:
+            opener.return_value.open.side_effect = OSError
+            self.assertEqual(m.platform_routes({"domein": "comicasa.nl"}), ([], []))
+
+    def test_comicasa_catalog_candidate_is_checked_on_the_product_page(self):
+        store = next(row for row in m.make_stores() if row["id"] == 4)
+        candidate = "https://www.comicasa.nl/inkdark-collector-booster-box/p/123"
+        detail = m.ShopPage()
+        detail.feed("<title>Into the Inkdark Collector Booster Box Engels</title>"
+                    "<p>12 Collector Boosters. Coming soon.</p>")
+
+        def read(url):
+            return url, detail if url == candidate else m.ShopPage()
+
+        with patch.object(m, "comicasa_routes", return_value=[candidate]), \
+                patch.object(m, "read_page", side_effect=read) as pages:
+            result = m.inspect_store(store)
+
+        pages.assert_any_call(candidate)
+        self.assertEqual(result["url"], candidate)
+        self.assertEqual(result["status"], "binnenkort")
+
     def test_names(self):
         for name in ["Into the Inkdark Collector Booster Box","In die Dunkeltinte Collector Display","Encre sombre présentoir de boosters collector"]:
             self.assertTrue(m.EXACT.search(name),name)
@@ -185,6 +237,28 @@ class MonitorTests(unittest.TestCase):
         self.assertFalse(m.same_site("example.com","example.com.evil.org"))
 
 class LGSScopeTests(unittest.TestCase):
+    def test_gameforce_catalog_fallback_keeps_unknown_stock(self):
+        catalog = "https://store.gameforce.nl/products.php"
+        store = next(row for row in m.make_stores() if row["id"] == 2)
+        self.assertEqual(store["domein"], "gameforce.nl")
+        self.assertEqual(store["webshop_id"], "WEB-gameforce.nl")
+        self.assertEqual(store["prioriteit"], "P0")
+        self.assertEqual(store["url"], "https://www.gameforce.nl/")
+        self.assertIn(catalog, store["fallback"])
+
+        page = m.ShopPage()
+        page.feed("<h1>General</h1><p>Geen resultaten. Andere producten uitverkocht.</p>")
+        with patch.object(m, "read_page", side_effect=[(store["url"], m.ShopPage()), (catalog, page)]) as read, \
+                patch.object(m, "platform_routes", return_value=([], [])), \
+                patch.object(m, "sitemap_routes", return_value=[]), \
+                patch.object(m, "search_fallback", side_effect=lambda store, result: result):
+            result = m.inspect_store(store | {"fallback": [catalog]})
+
+        read.assert_any_call(catalog)
+        self.assertTrue(result["eigen_site"])
+        self.assertEqual(result["status"], "onbekend")
+        self.assertIsNone(result["prijs"])
+
     def test_candidate_route(self):
         self.assertFalse(m.candidate_route("https://example.com/into-the-inklands-collector-booster-box"))
         self.assertTrue(m.candidate_route("https://example.com/into-the-inkdark-collector-booster-box"))

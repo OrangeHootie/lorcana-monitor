@@ -248,11 +248,54 @@ def sitemap_routes(domain):
             continue
     return list(dict.fromkeys(found))[:8]
 
+COMICASA_CATALOG = "https://www.comicasa.nl/rest/page/ProductPageJson.php"
+
+
+def comicasa_routes():
+    queries = ("Into the Inkdark", "donkere inkt", "4005555051169")
+
+    def search(query):
+        body = urlencode({
+            "pageContext[filter][searchText]": query,
+            "pageContext[limit][pageNumber]": 1,
+            "pageContext[limit][numberOfRowsInView]": 20,
+        }).encode()
+        request = Request(COMICASA_CATALOG, data=body, headers={
+            "Accept": "application/json",
+            "Content-Type": "application/x-www-form-urlencoded",
+            "Referer": "https://www.comicasa.nl/products",
+        })
+        try:
+            with build_opener(SafeRedirect()).open(request, timeout=5) as response:
+                if response.geturl() != COMICASA_CATALOG:
+                    return []
+                items = json.loads(response.read(500_000))["page"]["items"]
+        except (OSError, ValueError, KeyError, TypeError):
+            return []
+        if not isinstance(items, list):
+            return []
+        routes = []
+        for item in items[:20]:
+            if not isinstance(item, dict):
+                continue
+            title, code, product_id = item.get("product"), item.get("code"), item.get("id")
+            if (isinstance(title, str) and collector_title(title)
+                    and isinstance(code, str) and re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", code)
+                    and type(product_id) is int and product_id > 0):
+                routes.append(f"https://www.comicasa.nl/{code}/p/{product_id}")
+        return routes
+
+    with ThreadPoolExecutor(max_workers=len(queries)) as executor:
+        return list(dict.fromkeys(url for routes in executor.map(search, queries) for url in routes))[:4]
+
+
 def platform_routes(store):
     """Read-only product discovery; API failures never imply no stock."""
     domain = store["domein"]
     if not domain:
         return [], []
+    if domain.removeprefix("www.") == "comicasa.nl":
+        return comicasa_routes(), []
     base = "https://" + domain
     routes = []
     evidence = []
