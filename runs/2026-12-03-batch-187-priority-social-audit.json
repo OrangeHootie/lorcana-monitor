@@ -1,0 +1,1798 @@
+{
+  "checked_at": "2026-12-03T22:02:12.060979+00:00",
+  "stores": [
+    {
+      "winkel_id": "0",
+      "winkel": "Friends & Foes",
+      "land": "NL",
+      "domein": "shopfriendsfoes.nl"
+    },
+    {
+      "winkel_id": "1",
+      "winkel": "De Dondersteen",
+      "land": "NL",
+      "domein": "de-dondersteen.nl"
+    },
+    {
+      "winkel_id": "2",
+      "winkel": "GameForce",
+      "land": "NL",
+      "domein": "gameforce.nl"
+    },
+    {
+      "winkel_id": "4",
+      "winkel": "Comicasa",
+      "land": "NL",
+      "domein": "comicasa.nl"
+    },
+    {
+      "winkel_id": "5",
+      "winkel": "Tabletop Kingdom",
+      "land": "NL",
+      "domein": "tabletopkingdom.nl"
+    },
+    {
+      "winkel_id": "9",
+      "winkel": "CardCosmos",
+      "land": "DE",
+      "domein": "cardcosmos.de"
+    },
+    {
+      "winkel_id": "14",
+      "winkel": "4 Your Games",
+      "land": "NL",
+      "domein": "4yourgames.nl"
+    },
+    {
+      "winkel_id": "16",
+      "winkel": "Animerch",
+      "land": "NL",
+      "domein": "animerch.nl"
+    },
+    {
+      "winkel_id": "17",
+      "winkel": "ArlyToys",
+      "land": "NL",
+      "domein": "arlytrading.nl"
+    },
+    {
+      "winkel_id": "19",
+      "winkel": "Bonfire Collectibles",
+      "land": "NL",
+      "domein": "bonfirecollectibles.com"
+    },
+    {
+      "winkel_id": "20",
+      "winkel": "Bordspelers",
+      "land": "NL",
+      "domein": "magicers.nl"
+    },
+    {
+      "winkel_id": "21",
+      "winkel": "Bumblebeez",
+      "land": "NL",
+      "domein": "bumblebeez.nl"
+    },
+    {
+      "winkel_id": "23",
+      "winkel": "CollectorStore",
+      "land": "NL",
+      "domein": "collectorstore.nl"
+    },
+    {
+      "winkel_id": "25",
+      "winkel": "Dave & Adam’s Europe",
+      "land": "NL",
+      "domein": "cardculture.com"
+    },
+    {
+      "winkel_id": "26",
+      "winkel": "De Dobbelsteen",
+      "land": "NL",
+      "domein": "dedobbelsteen.com"
+    },
+    {
+      "winkel_id": "27",
+      "winkel": "De Dwalende Dwerg",
+      "land": "NL",
+      "domein": "dedwalendedwerg.nl"
+    },
+    {
+      "winkel_id": "29",
+      "winkel": "De Schildknaap",
+      "land": "NL",
+      "domein": "deschildknaap.nl"
+    },
+    {
+      "winkel_id": "32",
+      "winkel": "De Zilveren Vos",
+      "land": "NL",
+      "domein": "dezilverenvos.nl"
+    },
+    {
+      "winkel_id": "33",
+      "winkel": "Dobbel & Dwars",
+      "land": "NL",
+      "domein": "dobbelendwars.nl"
+    },
+    {
+      "winkel_id": "36",
+      "winkel": "Games & Greetings",
+      "land": "NL",
+      "domein": "games-greetings.nl"
+    },
+    {
+      "winkel_id": "37",
+      "winkel": "Halte 13",
+      "land": "NL",
+      "domein": "halte13.nl"
+    },
+    {
+      "winkel_id": "39",
+      "winkel": "Hoge Ogen",
+      "land": "NL",
+      "domein": "hogeogen-alphen.nl"
+    },
+    {
+      "winkel_id": "40",
+      "winkel": "It’s all Fun and Games",
+      "land": "NL",
+      "domein": "itsallfunandgames.nl"
+    },
+    {
+      "winkel_id": "42",
+      "winkel": "Labyrinth",
+      "land": "NL",
+      "domein": "labyrinth.shop"
+    },
+    {
+      "winkel_id": "43",
+      "winkel": "Spellcast",
+      "land": "NL",
+      "domein": "spellcast.nl"
+    },
+    {
+      "winkel_id": "52",
+      "winkel": "The Happy Halfling",
+      "land": "NL",
+      "domein": "thehappyhalfling.com"
+    },
+    {
+      "winkel_id": "68",
+      "winkel": "flash-cards",
+      "land": "BE",
+      "domein": "flash-cards.be"
+    },
+    {
+      "winkel_id": "69",
+      "winkel": "Game Vault",
+      "land": "BE",
+      "domein": "webshop.gamevault.be"
+    },
+    {
+      "winkel_id": "72",
+      "winkel": "Spelshop.be",
+      "land": "BE",
+      "domein": "spelshop.be"
+    },
+    {
+      "winkel_id": "73",
+      "winkel": "Stacks Brugge",
+      "land": "BE",
+      "domein": "games.stacks.be"
+    },
+    {
+      "winkel_id": "74",
+      "winkel": "StartSpeler",
+      "land": "BE",
+      "domein": "startspeler.com"
+    },
+    {
+      "winkel_id": "77",
+      "winkel": "TCGStore",
+      "land": "BE",
+      "domein": "tradingcardgamestore.com"
+    },
+    {
+      "winkel_id": "93",
+      "winkel": "Hiveworld + Spieldurst",
+      "land": "DE",
+      "domein": "hiveworld.de"
+    },
+    {
+      "winkel_id": "121",
+      "winkel": "Mojocards",
+      "land": "NL",
+      "domein": "mojocards.nl"
+    },
+    {
+      "winkel_id": "141",
+      "winkel": "Magus Games",
+      "land": "NL",
+      "domein": "magusgames.nl"
+    },
+    {
+      "winkel_id": "148",
+      "winkel": "PlayOurGames",
+      "land": "NL",
+      "domein": "playourgames.nl"
+    },
+    {
+      "winkel_id": "153",
+      "winkel": "ShibeTCG",
+      "land": "NL",
+      "domein": "shibetcg.com"
+    },
+    {
+      "winkel_id": "154",
+      "winkel": "Side7",
+      "land": "NL",
+      "domein": "side7.nl"
+    },
+    {
+      "winkel_id": "158",
+      "winkel": "Spelkwartier",
+      "land": "NL",
+      "domein": "spelkwartier.nl"
+    },
+    {
+      "winkel_id": "180",
+      "winkel": "Tabletop Kingdom Haarlem",
+      "land": "NL",
+      "domein": "tabletopkingdom.nl"
+    },
+    {
+      "winkel_id": "181",
+      "winkel": "Tabletop Kingdom Rotterdam",
+      "land": "NL",
+      "domein": "tabletopkingdom.nl"
+    },
+    {
+      "winkel_id": "212",
+      "winkel": "Hasard Ludique Namur",
+      "land": "BE",
+      "domein": "hasardludique.com"
+    },
+    {
+      "winkel_id": "216",
+      "winkel": "Koffie & Spel",
+      "land": "BE",
+      "domein": "koffie-spel.be"
+    },
+    {
+      "winkel_id": "226",
+      "winkel": "Ludotrotter Bruxelles",
+      "land": "BE",
+      "domein": "bruxelles.ludotrotter.be"
+    },
+    {
+      "winkel_id": "227",
+      "winkel": "Ludotrotter Charleroi",
+      "land": "BE",
+      "domein": "jeux-de-societe.be"
+    },
+    {
+      "winkel_id": "228",
+      "winkel": "Ludotrotter Ixelles",
+      "land": "BE",
+      "domein": "bruxelles.ludotrotter.be"
+    },
+    {
+      "winkel_id": "229",
+      "winkel": "Ludotrotter Namur",
+      "land": "BE",
+      "domein": "namur.ludotrotter.be"
+    },
+    {
+      "winkel_id": "230",
+      "winkel": "Ludotrotter Nivelles",
+      "land": "BE",
+      "domein": "jeux-de-societe.be"
+    },
+    {
+      "winkel_id": "234",
+      "winkel": "Nexus Games",
+      "land": "BE",
+      "domein": "nexusgames.be"
+    },
+    {
+      "winkel_id": "236",
+      "winkel": "Oberonn",
+      "land": "BE",
+      "domein": "oberonn.be"
+    },
+    {
+      "winkel_id": "238",
+      "winkel": "Outpost Ghent",
+      "land": "BE",
+      "domein": "web.outpost.be"
+    },
+    {
+      "winkel_id": "239",
+      "winkel": "WildCards",
+      "land": "BE",
+      "domein": "wildcards.be"
+    },
+    {
+      "winkel_id": "241",
+      "winkel": "Outpost Antwerp",
+      "land": "BE",
+      "domein": "web.outpost.be"
+    },
+    {
+      "winkel_id": "242",
+      "winkel": "Station 11",
+      "land": "BE",
+      "domein": ""
+    },
+    {
+      "winkel_id": "243",
+      "winkel": "Dragon Comics",
+      "land": "BE",
+      "domein": "toysplanets.be"
+    },
+    {
+      "winkel_id": "244",
+      "winkel": "FUNtainment Berlin",
+      "land": "DE",
+      "domein": "shop-funtainment.de"
+    },
+    {
+      "winkel_id": "245",
+      "winkel": "Cardinvestor Düsseldorf",
+      "land": "DE",
+      "domein": "cardinvestor.de"
+    },
+    {
+      "winkel_id": "246",
+      "winkel": "Spieletastisch",
+      "land": "DE",
+      "domein": "spieletastisch.de"
+    },
+    {
+      "winkel_id": "247",
+      "winkel": "X-Comics Saarbrücken",
+      "land": "DE",
+      "domein": "x-comics.de"
+    }
+  ],
+  "domains": {
+    "": {
+      "pages": [],
+      "profiles": [],
+      "status": "no_first_party_domain"
+    },
+    "4yourgames.nl": {
+      "pages": [
+        {
+          "url": "https://4yourgames.nl/",
+          "final": "https://4yourgames.nl/",
+          "http": 200
+        }
+      ],
+      "profiles": [],
+      "status": "no_link_found_on_reached_pages"
+    },
+    "animerch.nl": {
+      "pages": [
+        {
+          "url": "https://animerch.nl/",
+          "final": "https://animerch.nl/",
+          "http": 200
+        },
+        {
+          "url": "https://animerch.nl/pages/contact",
+          "final": "https://animerch.nl/pages/contact",
+          "http": 200
+        },
+        {
+          "url": "https://animerch.nl/policies/contact-information",
+          "final": "https://animerch.nl/policies/contact-information",
+          "http": 200
+        }
+      ],
+      "profiles": [
+        "https://www.instagram.com/animerch_NL"
+      ],
+      "status": "links_found"
+    },
+    "arlytrading.nl": {
+      "pages": [
+        {
+          "url": "https://arlytrading.nl/",
+          "final": "https://arlytrading.nl/",
+          "http": 200
+        },
+        {
+          "url": "https://arlytrading.nl/contact/",
+          "final": "https://arlytrading.nl/contact/",
+          "http": 200
+        }
+      ],
+      "profiles": [
+        "https://www.facebook.com/ArlyTrading",
+        "https://www.instagram.com/arlytoys"
+      ],
+      "status": "links_found"
+    },
+    "bonfirecollectibles.com": {
+      "pages": [
+        {
+          "url": "https://bonfirecollectibles.com/",
+          "final": "https://www.bonfirecollectibles.com/",
+          "http": 200
+        },
+        {
+          "url": "https://www.bonfirecollectibles.com/contact/",
+          "final": "https://www.bonfirecollectibles.com/contact/",
+          "http": 200
+        }
+      ],
+      "profiles": [
+        "https://www.facebook.com/profile.php?id=61569654881758",
+        "https://www.instagram.com/bonfirecollectibles"
+      ],
+      "status": "links_found"
+    },
+    "bruxelles.ludotrotter.be": {
+      "pages": [
+        {
+          "url": "https://bruxelles.ludotrotter.be/",
+          "final": "https://bruxelles.ludotrotter.be/",
+          "http": 200
+        },
+        {
+          "url": "https://bruxelles.ludotrotter.be/contact/",
+          "final": "https://bruxelles.ludotrotter.be/contact/",
+          "http": 200
+        }
+      ],
+      "profiles": [
+        "https://www.facebook.com/ludotrotterbruxelles",
+        "https://www.instagram.com/ludotrotterbruxelles"
+      ],
+      "status": "links_found"
+    },
+    "bumblebeez.nl": {
+      "pages": [
+        {
+          "url": "https://bumblebeez.nl/",
+          "final": "https://bumblebeez.nl/",
+          "http": 200
+        },
+        {
+          "url": "https://bumblebeez.nl/contact-us-dark/",
+          "final": "https://bumblebeez.nl/contact-us-dark/",
+          "http": 200
+        }
+      ],
+      "profiles": [
+        "https://www.facebook.com/bumblebeeznl",
+        "https://www.instagram.com/bumblebeez2016"
+      ],
+      "status": "links_found"
+    },
+    "cardcosmos.de": {
+      "pages": [
+        {
+          "url": "https://cardcosmos.de/",
+          "final": "https://cardcosmos.de/",
+          "http": 200
+        },
+        {
+          "url": "https://cardcosmos.de/pages/contact",
+          "final": "https://cardcosmos.de/pages/contact",
+          "http": 200
+        }
+      ],
+      "profiles": [
+        "https://www.facebook.com/cardcosmos.de",
+        "https://www.instagram.com/cardcosmos.de"
+      ],
+      "status": "links_found"
+    },
+    "cardculture.com": {
+      "pages": [
+        {
+          "url": "https://cardculture.com/",
+          "final": "https://cardculture.com/",
+          "http": 200
+        },
+        {
+          "url": "https://cardculture.com/pages/contact",
+          "final": "https://cardculture.com/pages/contact",
+          "http": 200
+        }
+      ],
+      "profiles": [
+        "https://www.facebook.com/cardculturebylh",
+        "https://www.instagram.com/cardculturebylh"
+      ],
+      "status": "links_found"
+    },
+    "cardinvestor.de": {
+      "pages": [
+        {
+          "url": "https://cardinvestor.de/",
+          "final": "https://www.cardinvestor.de/",
+          "http": 200
+        },
+        {
+          "url": "https://www.cardinvestor.de/kontakt",
+          "final": "https://www.cardinvestor.de/kontakt",
+          "http": 200
+        },
+        {
+          "url": "https://www.cardinvestor.de/impressum",
+          "final": "https://www.cardinvestor.de/impressum",
+          "http": 200
+        }
+      ],
+      "profiles": [
+        "https://www.instagram.com/cardinvestor.de"
+      ],
+      "status": "links_found"
+    },
+    "collectorstore.nl": {
+      "pages": [
+        {
+          "url": "https://collectorstore.nl/",
+          "final": "https://collectorstore.nl/",
+          "http": 403
+        }
+      ],
+      "profiles": [],
+      "status": "site_unavailable"
+    },
+    "comicasa.nl": {
+      "pages": [
+        {
+          "url": "https://comicasa.nl/",
+          "final": "https://www.comicasa.nl/",
+          "http": 200
+        }
+      ],
+      "profiles": [
+        "https://www.facebook.com/comicasa.enschede"
+      ],
+      "status": "links_found"
+    },
+    "de-dondersteen.nl": {
+      "pages": [
+        {
+          "url": "https://de-dondersteen.nl/",
+          "final": "https://de-dondersteen.nl/",
+          "http": 200
+        },
+        {
+          "url": "https://de-dondersteen.nl/pages/contact",
+          "final": "https://de-dondersteen.nl/pages/contact",
+          "http": 200
+        }
+      ],
+      "profiles": [
+        "https://www.facebook.com/DeDondersteen",
+        "https://www.instagram.com/de_dondersteen"
+      ],
+      "status": "links_found"
+    },
+    "dedobbelsteen.com": {
+      "pages": [
+        {
+          "url": "https://dedobbelsteen.com/",
+          "final": "https://dedobbelsteen.com/",
+          "http": 200
+        },
+        {
+          "url": "https://dedobbelsteen.com/contact/",
+          "final": "https://dedobbelsteen.com/contact/",
+          "http": 200
+        }
+      ],
+      "profiles": [],
+      "status": "no_link_found_on_reached_pages"
+    },
+    "dedwalendedwerg.nl": {
+      "pages": [
+        {
+          "url": "https://dedwalendedwerg.nl/",
+          "final": "https://dedwalendedwerg.nl/",
+          "http": 200
+        }
+      ],
+      "profiles": [
+        "https://www.facebook.com/DeDwalendeDwerg",
+        "https://www.instagram.com/dedwalendedwerg"
+      ],
+      "status": "links_found"
+    },
+    "deschildknaap.nl": {
+      "pages": [
+        {
+          "url": "https://deschildknaap.nl/",
+          "final": "https://deschildknaap.nl/",
+          "http": 200
+        }
+      ],
+      "profiles": [
+        "https://www.facebook.com/profile.php?id=61552012721271&name=xhp_nt__fb__action__open_user",
+        "https://www.instagram.com/deschildknaap"
+      ],
+      "status": "links_found"
+    },
+    "dezilverenvos.nl": {
+      "pages": [
+        {
+          "url": "https://dezilverenvos.nl/",
+          "final": "https://www.dezilverenvos.nl/",
+          "http": 200
+        }
+      ],
+      "profiles": [
+        "https://www.instagram.com/dezilverenvos"
+      ],
+      "status": "links_found"
+    },
+    "dobbelendwars.nl": {
+      "pages": [
+        {
+          "url": "https://dobbelendwars.nl/",
+          "final": "https://dobbelendwars.nl/",
+          "http": 200
+        },
+        {
+          "url": "https://dobbelendwars.nl/contact/",
+          "final": "https://dobbelendwars.nl/contact/",
+          "http": 200
+        }
+      ],
+      "profiles": [
+        "https://www.instagram.com/dobbeldwars"
+      ],
+      "status": "links_found"
+    },
+    "flash-cards.be": {
+      "pages": [
+        {
+          "url": "https://flash-cards.be/",
+          "final": "https://flash-cards.be/",
+          "http": 403
+        }
+      ],
+      "profiles": [],
+      "status": "site_unavailable"
+    },
+    "gameforce.nl": {
+      "pages": [
+        {
+          "url": "https://gameforce.nl/",
+          "final": "https://www.gameforce.nl/",
+          "http": 200
+        },
+        {
+          "url": "https://www.gameforce.nl/contact-forms/",
+          "final": "https://www.gameforce.nl/contact-forms/",
+          "http": 200
+        }
+      ],
+      "profiles": [
+        "https://www.facebook.com/spellenwinkelGameForce",
+        "https://www.instagram.com/gameforce.nl"
+      ],
+      "status": "links_found"
+    },
+    "games-greetings.nl": {
+      "pages": [
+        {
+          "url": "https://games-greetings.nl/",
+          "final": "https://games-greetings.nl/",
+          "http": 200
+        },
+        {
+          "url": "https://games-greetings.nl/contact/",
+          "final": "https://games-greetings.nl/contact/",
+          "http": 200
+        }
+      ],
+      "profiles": [
+        "https://facebook.com/games-greetings",
+        "https://instagram.com/games_en_greetings_bladel"
+      ],
+      "status": "links_found"
+    },
+    "games.stacks.be": {
+      "pages": [
+        {
+          "url": "https://games.stacks.be/",
+          "final": "https://games.stacks.be/",
+          "http": 200
+        }
+      ],
+      "profiles": [
+        "https://facebook.com/GamesbyStacks"
+      ],
+      "status": "links_found"
+    },
+    "halte13.nl": {
+      "pages": [
+        {
+          "url": "https://halte13.nl/",
+          "final": "https://halte13.nl/",
+          "http": 200
+        },
+        {
+          "url": "https://halte13.nl/contact/",
+          "final": "https://halte13.nl/contact/",
+          "http": 200
+        }
+      ],
+      "profiles": [
+        "https://www.facebook.com/Halte13",
+        "https://www.instagram.com/halte_13"
+      ],
+      "status": "links_found"
+    },
+    "hasardludique.com": {
+      "pages": [
+        {
+          "url": "https://hasardludique.com/",
+          "final": "https://www.hasardludique.com/",
+          "http": 200
+        },
+        {
+          "url": "https://www.hasardludique.com/fr/contact/contact-mons",
+          "final": "https://www.hasardludique.com/fr/contact/contact-mons",
+          "http": 200
+        },
+        {
+          "url": "https://www.hasardludique.com/fr/contact/contact-namur",
+          "final": "https://www.hasardludique.com/fr/contact/contact-namur",
+          "http": 200
+        }
+      ],
+      "profiles": [
+        "https://www.facebook.com/HasardLudique/reviews",
+        "https://www.facebook.com/hasardludique",
+        "https://www.facebook.com/hasardludiquenamur",
+        "https://www.facebook.com/hasardludiquenamur/reviews",
+        "https://www.instagram.com/hasard_ludique",
+        "https://www.instagram.com/hasard_ludique_namur"
+      ],
+      "status": "links_found"
+    },
+    "hiveworld.de": {
+      "pages": [
+        {
+          "url": "https://hiveworld.de/",
+          "final": "https://www.hiveworld.de/",
+          "http": 200
+        },
+        {
+          "url": "https://www.hiveworld.de/shop-service/kontakt/",
+          "final": "https://www.hiveworld.de/shop-service/kontakt/",
+          "http": 200
+        },
+        {
+          "url": "https://www.hiveworld.de/informationen/impressum/",
+          "final": "https://www.hiveworld.de/informationen/impressum/",
+          "http": 200
+        }
+      ],
+      "profiles": [],
+      "status": "no_link_found_on_reached_pages"
+    },
+    "hogeogen-alphen.nl": {
+      "pages": [
+        {
+          "url": "https://hogeogen-alphen.nl/",
+          "final": "https://hogeogen-alphen.nl/",
+          "http": 200
+        },
+        {
+          "url": "https://hogeogen-alphen.nl/contact",
+          "final": "https://hogeogen-alphen.nl/contact",
+          "http": 200
+        }
+      ],
+      "profiles": [
+        "https://www.facebook.com/profile.php?id=100063165341898"
+      ],
+      "status": "links_found"
+    },
+    "itsallfunandgames.nl": {
+      "pages": [
+        {
+          "url": "https://itsallfunandgames.nl/",
+          "final": "https://itsallfunandgames.nl/",
+          "http": 200
+        },
+        {
+          "url": "https://itsallfunandgames.nl/contact/",
+          "final": "https://itsallfunandgames.nl/contact/",
+          "http": 200
+        }
+      ],
+      "profiles": [
+        "https://www.instagram.com/itsallfunandgames_hoogeveen"
+      ],
+      "status": "links_found"
+    },
+    "jeux-de-societe.be": {
+      "pages": [
+        {
+          "url": "https://jeux-de-societe.be/",
+          "final": "https://jeux-de-societe.be/",
+          "http": 200
+        }
+      ],
+      "profiles": [],
+      "status": "no_link_found_on_reached_pages"
+    },
+    "koffie-spel.be": {
+      "pages": [
+        {
+          "url": "https://koffie-spel.be/",
+          "final": "https://www.koffie-spel.be/",
+          "http": 200
+        }
+      ],
+      "profiles": [
+        "https://www.facebook.com/profile.php?id=61558563417716"
+      ],
+      "status": "links_found"
+    },
+    "labyrinth.shop": {
+      "pages": [
+        {
+          "url": "https://labyrinth.shop/",
+          "final": "https://labyrinth.shop/",
+          "http": 200
+        }
+      ],
+      "profiles": [
+        "https://www.facebook.com/JolieSpellen",
+        "https://www.facebook.com/LabyrinthDenBosch",
+        "https://www.facebook.com/LabyrinthTilburg",
+        "https://www.instagram.com/labyrinthdenbosch",
+        "https://www.instagram.com/labyrintheindhoven",
+        "https://www.instagram.com/labyrinthtilburg"
+      ],
+      "status": "links_found"
+    },
+    "magicers.nl": {
+      "pages": [
+        {
+          "url": "https://magicers.nl/",
+          "final": "https://www.magicers.nl/home",
+          "http": 200
+        }
+      ],
+      "profiles": [],
+      "status": "no_link_found_on_reached_pages"
+    },
+    "magusgames.nl": {
+      "pages": [
+        {
+          "url": "https://magusgames.nl/",
+          "final": "https://www.magusgames.nl/winkel/nl/",
+          "http": 200
+        },
+        {
+          "url": "https://www.magusgames.nl/winkel/nl/contact-opnemen",
+          "final": "https://www.magusgames.nl/winkel/nl/contact-opnemen",
+          "http": 200
+        }
+      ],
+      "profiles": [
+        "https://www.facebook.com/magusgames",
+        "https://www.instagram.com/magus_games"
+      ],
+      "status": "links_found"
+    },
+    "mojocards.nl": {
+      "pages": [
+        {
+          "url": "https://mojocards.nl/",
+          "final": "https://mojocards.nl/",
+          "http": 200
+        }
+      ],
+      "profiles": [
+        "https://www.instagram.com/mojocardcapital"
+      ],
+      "status": "links_found"
+    },
+    "namur.ludotrotter.be": {
+      "pages": [
+        {
+          "url": "https://namur.ludotrotter.be/",
+          "final": "https://namur.ludotrotter.be/",
+          "http": 200
+        },
+        {
+          "url": "https://namur.ludotrotter.be/contact/",
+          "final": "https://namur.ludotrotter.be/contact/",
+          "http": 200
+        },
+        {
+          "url": "https://namur.ludotrotter.be/contact",
+          "final": "https://namur.ludotrotter.be/contact/",
+          "http": 200
+        }
+      ],
+      "profiles": [
+        "https://www.facebook.com/LudotrotterNamur",
+        "https://www.instagram.com/ludotrotternamur"
+      ],
+      "status": "links_found"
+    },
+    "nexusgames.be": {
+      "pages": [
+        {
+          "url": "https://nexusgames.be/",
+          "final": "https://nexusgames.be/",
+          "http": 200
+        },
+        {
+          "url": "https://nexusgames.be/contact/",
+          "final": "https://nexusgames.be/contact/",
+          "http": 200
+        }
+      ],
+      "profiles": [
+        "https://www.facebook.com/NexusGamesBE",
+        "https://www.instagram.com/nexusgamesbe"
+      ],
+      "status": "links_found"
+    },
+    "oberonn.be": {
+      "pages": [
+        {
+          "url": "https://oberonn.be/",
+          "final": "https://www.oberonn.be/",
+          "http": 200
+        },
+        {
+          "url": "https://www.oberonn.be/contact/",
+          "final": "https://www.oberonn.be/contact/",
+          "http": 200
+        }
+      ],
+      "profiles": [
+        "https://www.facebook.com/OberonnHasselt",
+        "https://www.instagram.com/oberonn_hasselt"
+      ],
+      "status": "links_found"
+    },
+    "playourgames.nl": {
+      "pages": [
+        {
+          "url": "https://playourgames.nl/",
+          "final": "https://www.playourgames.nl/",
+          "http": 200
+        }
+      ],
+      "profiles": [
+        "https://www.facebook.com/playourgamesnl",
+        "https://www.instagram.com/playourgames.nl"
+      ],
+      "status": "links_found"
+    },
+    "shibetcg.com": {
+      "pages": [
+        {
+          "url": "https://shibetcg.com/",
+          "final": "https://shibetcg.com/",
+          "http": 200
+        }
+      ],
+      "profiles": [
+        "https://www.facebook.com/photo.php",
+        "https://www.facebook.com/shibetcg",
+        "https://www.instagram.com/shibetcg"
+      ],
+      "status": "links_found"
+    },
+    "shop-funtainment.de": {
+      "pages": [
+        {
+          "url": "https://shop-funtainment.de/",
+          "final": "https://shop-funtainment.de/",
+          "http": 200
+        },
+        {
+          "url": "https://shop-funtainment.de/Shopservice/Impressum/",
+          "final": "https://shop-funtainment.de/Shopservice/Impressum/",
+          "http": 200
+        }
+      ],
+      "profiles": [
+        "https://www.facebook.com/FUNtainmentBerlin",
+        "https://www.instagram.com/funtainment_berlin"
+      ],
+      "status": "links_found"
+    },
+    "shopfriendsfoes.nl": {
+      "pages": [
+        {
+          "url": "https://shopfriendsfoes.nl/",
+          "final": "https://www.shopfriendsfoes.nl/",
+          "http": 200
+        },
+        {
+          "url": "https://www.shopfriendsfoes.nl/contact",
+          "final": "https://www.shopfriendsfoes.nl/contact",
+          "http": 200
+        }
+      ],
+      "profiles": [
+        "https://facebook.com/friendsfoes",
+        "https://instagram.com/friendsfoes"
+      ],
+      "status": "links_found"
+    },
+    "side7.nl": {
+      "pages": [
+        {
+          "url": "https://side7.nl/",
+          "final": "https://side7.nl/",
+          "http": 200
+        }
+      ],
+      "profiles": [
+        "https://www.facebook.com/shop.side7",
+        "https://www.instagram.com/shopside7"
+      ],
+      "status": "links_found"
+    },
+    "spelkwartier.nl": {
+      "pages": [
+        {
+          "url": "https://spelkwartier.nl/",
+          "final": "https://spelkwartier.nl/",
+          "http": 200
+        }
+      ],
+      "profiles": [
+        "https://www.facebook.com/Spelkwartier",
+        "https://www.instagram.com/spelkwartier_arnhem"
+      ],
+      "status": "links_found"
+    },
+    "spellcast.nl": {
+      "pages": [
+        {
+          "url": "https://spellcast.nl/",
+          "final": "https://www.spellcast.nl/",
+          "http": 200
+        },
+        {
+          "url": "https://www.spellcast.nl/pages/contact",
+          "final": "https://www.spellcast.nl/pages/contact",
+          "http": 200
+        },
+        {
+          "url": "https://www.spellcast.nl/policies/contact-information",
+          "final": "https://www.spellcast.nl/policies/contact-information",
+          "http": 200
+        }
+      ],
+      "profiles": [
+        "http://facebook.com/spellcastnl",
+        "http://instagram.com/spellcastnl",
+        "https://www.instagram.com/spellcastnl"
+      ],
+      "status": "links_found"
+    },
+    "spelshop.be": {
+      "pages": [
+        {
+          "url": "https://spelshop.be/",
+          "final": "https://spelshop.be/",
+          "http": 502
+        }
+      ],
+      "profiles": [],
+      "status": "site_unavailable"
+    },
+    "spieletastisch.de": {
+      "pages": [
+        {
+          "url": "https://spieletastisch.de/",
+          "final": "https://www.spieletastisch.de/",
+          "http": 200
+        },
+        {
+          "url": "https://www.spieletastisch.de/contact",
+          "final": "https://www.spieletastisch.de/contact",
+          "http": 200
+        },
+        {
+          "url": "https://www.spieletastisch.de/webeditcontent/impressum",
+          "final": "https://www.spieletastisch.de/webeditcontent/impressum",
+          "http": 200
+        }
+      ],
+      "profiles": [
+        "https://www.facebook.com/spieletastisch.de",
+        "https://www.instagram.com/spieletastisch.de"
+      ],
+      "status": "links_found"
+    },
+    "startspeler.com": {
+      "pages": [
+        {
+          "url": "https://startspeler.com/",
+          "final": "https://startspeler.com/",
+          "http": 200
+        }
+      ],
+      "profiles": [],
+      "status": "no_link_found_on_reached_pages"
+    },
+    "tabletopkingdom.nl": {
+      "pages": [
+        {
+          "url": "https://tabletopkingdom.nl/",
+          "final": "https://tabletopkingdom.nl/",
+          "http": 200
+        }
+      ],
+      "profiles": [],
+      "status": "no_link_found_on_reached_pages"
+    },
+    "thehappyhalfling.com": {
+      "pages": [
+        {
+          "url": "https://thehappyhalfling.com/",
+          "final": "https://thehappyhalfling.com/",
+          "http": 200
+        },
+        {
+          "url": "https://thehappyhalfling.com/pages/contact",
+          "final": "https://thehappyhalfling.com/pages/contact",
+          "http": 200
+        }
+      ],
+      "profiles": [
+        "https://www.facebook.com/profile.php?id=100092951299768",
+        "https://www.instagram.com/thehappyhalfling"
+      ],
+      "status": "links_found"
+    },
+    "toysplanets.be": {
+      "pages": [
+        {
+          "url": "https://toysplanets.be/",
+          "final": "https://www.toysplanets.be/",
+          "http": 200
+        },
+        {
+          "url": "https://www.toysplanets.be/contact/",
+          "final": "https://www.toysplanets.be/contact/",
+          "http": 200
+        },
+        {
+          "url": "https://www.toysplanets.be/contact",
+          "final": "https://www.toysplanets.be/contact",
+          "http": 200
+        }
+      ],
+      "profiles": [
+        "https://www.facebook.com/toysplanets.liege",
+        "https://www.instagram.com/toysplanetsliege"
+      ],
+      "status": "links_found"
+    },
+    "tradingcardgamestore.com": {
+      "pages": [
+        {
+          "url": "https://tradingcardgamestore.com/",
+          "final": "https://tradingcardgamestore.com/",
+          "http": 200
+        }
+      ],
+      "profiles": [
+        "https://www.facebook.com/TradingCardGameStore"
+      ],
+      "status": "links_found"
+    },
+    "web.outpost.be": {
+      "pages": [
+        {
+          "url": "https://web.outpost.be/",
+          "final": "https://web.outpost.be/",
+          "http": 403
+        }
+      ],
+      "profiles": [],
+      "status": "site_unavailable"
+    },
+    "webshop.gamevault.be": {
+      "pages": [
+        {
+          "url": "https://webshop.gamevault.be/",
+          "final": "https://webshop.gamevault.be/",
+          "http": 200
+        }
+      ],
+      "profiles": [
+        "https://www.facebook.com/GameVault.be"
+      ],
+      "status": "links_found"
+    },
+    "wildcards.be": {
+      "pages": [
+        {
+          "url": "https://wildcards.be/",
+          "final": "https://www.wildcards.be/",
+          "http": 200
+        }
+      ],
+      "profiles": [
+        "https://www.facebook.com/WildCards.be",
+        "https://www.instagram.com/wildcards.be"
+      ],
+      "status": "links_found"
+    },
+    "x-comics.de": {
+      "pages": [
+        {
+          "url": "https://x-comics.de/",
+          "final": "https://x-comics.de/",
+          "http": 403
+        }
+      ],
+      "profiles": [],
+      "status": "site_unavailable"
+    }
+  },
+  "social": {
+    "http://facebook.com/spellcastnl": {
+      "url": "http://facebook.com/spellcastnl",
+      "final": "https://www.facebook.com/SpellcastNL/",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "http://instagram.com/spellcastnl": {
+      "url": "http://instagram.com/spellcastnl",
+      "final": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fspellcastnl&is_from_rle",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://facebook.com/GamesbyStacks": {
+      "url": "https://facebook.com/GamesbyStacks",
+      "final": "https://www.facebook.com/GamesbyStacks",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://facebook.com/friendsfoes": {
+      "url": "https://facebook.com/friendsfoes",
+      "final": "https://www.facebook.com/friendsfoes",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://facebook.com/games-greetings": {
+      "url": "https://facebook.com/games-greetings",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fgames-greetings",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://instagram.com/friendsfoes": {
+      "url": "https://instagram.com/friendsfoes",
+      "final": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Ffriendsfoes&is_from_rle",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://instagram.com/games_en_greetings_bladel": {
+      "url": "https://instagram.com/games_en_greetings_bladel",
+      "final": "https://www.instagram.com/games_en_greetings_bladel",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.facebook.com/ArlyTrading": {
+      "url": "https://www.facebook.com/ArlyTrading",
+      "final": "https://www.facebook.com/ArlyTrading",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.facebook.com/DeDondersteen": {
+      "url": "https://www.facebook.com/DeDondersteen",
+      "final": "https://www.facebook.com/DeDondersteen",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.facebook.com/DeDwalendeDwerg": {
+      "url": "https://www.facebook.com/DeDwalendeDwerg",
+      "final": "https://www.facebook.com/DeDwalendeDwerg",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.facebook.com/FUNtainmentBerlin": {
+      "url": "https://www.facebook.com/FUNtainmentBerlin",
+      "final": "https://www.facebook.com/FUNtainmentBerlin",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.facebook.com/GameVault.be": {
+      "url": "https://www.facebook.com/GameVault.be",
+      "final": "https://www.facebook.com/GameVault.be",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.facebook.com/Halte13": {
+      "url": "https://www.facebook.com/Halte13",
+      "final": "https://www.facebook.com/Halte13",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.facebook.com/HasardLudique/reviews": {
+      "url": "https://www.facebook.com/HasardLudique/reviews",
+      "final": "https://www.facebook.com/HasardLudique/reviews",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.facebook.com/JolieSpellen": {
+      "url": "https://www.facebook.com/JolieSpellen",
+      "final": "https://www.facebook.com/JolieSpellen",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.facebook.com/LabyrinthDenBosch": {
+      "url": "https://www.facebook.com/LabyrinthDenBosch",
+      "final": "https://www.facebook.com/LabyrinthDenBosch",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.facebook.com/LabyrinthTilburg": {
+      "url": "https://www.facebook.com/LabyrinthTilburg",
+      "final": "https://www.facebook.com/LabyrinthTilburg",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.facebook.com/LudotrotterNamur": {
+      "url": "https://www.facebook.com/LudotrotterNamur",
+      "final": "https://www.facebook.com/LudotrotterNamur",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.facebook.com/NexusGamesBE": {
+      "url": "https://www.facebook.com/NexusGamesBE",
+      "final": "https://www.facebook.com/NexusGamesBE",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.facebook.com/OberonnHasselt": {
+      "url": "https://www.facebook.com/OberonnHasselt",
+      "final": "https://www.facebook.com/OberonnHasselt",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.facebook.com/Spelkwartier": {
+      "url": "https://www.facebook.com/Spelkwartier",
+      "final": "https://www.facebook.com/Spelkwartier",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.facebook.com/TradingCardGameStore": {
+      "url": "https://www.facebook.com/TradingCardGameStore",
+      "final": "https://www.facebook.com/TradingCardGameStore",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.facebook.com/WildCards.be": {
+      "url": "https://www.facebook.com/WildCards.be",
+      "final": "https://www.facebook.com/WildCards.be",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.facebook.com/WixStudio": {
+      "url": "https://www.facebook.com/WixStudio",
+      "final": "https://www.facebook.com/WixStudio",
+      "http": 200,
+      "exact_phrase_in_returned_text": false,
+      "excluded": "site vendor or template profile"
+    },
+    "https://www.facebook.com/bumblebeeznl": {
+      "url": "https://www.facebook.com/bumblebeeznl",
+      "final": "https://www.facebook.com/bumblebeeznl",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.facebook.com/cardcosmos.de": {
+      "url": "https://www.facebook.com/cardcosmos.de",
+      "final": "https://www.facebook.com/cardcosmos.de",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.facebook.com/cardculturebylh": {
+      "url": "https://www.facebook.com/cardculturebylh",
+      "final": "https://www.facebook.com/Cardculturebylh/",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.facebook.com/comicasa.enschede": {
+      "url": "https://www.facebook.com/comicasa.enschede",
+      "final": "https://www.facebook.com/comicasa.enschede",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.facebook.com/hasardludique": {
+      "url": "https://www.facebook.com/hasardludique",
+      "final": "https://www.facebook.com/HasardLudique/",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.facebook.com/hasardludiquenamur": {
+      "url": "https://www.facebook.com/hasardludiquenamur",
+      "final": "https://www.facebook.com/hasardludiquenamur",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.facebook.com/hasardludiquenamur/reviews": {
+      "url": "https://www.facebook.com/hasardludiquenamur/reviews",
+      "final": "https://www.facebook.com/hasardludiquenamur/reviews",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.facebook.com/ludotrotterbruxelles": {
+      "url": "https://www.facebook.com/ludotrotterbruxelles",
+      "final": "https://www.facebook.com/ludotrotterbruxelles",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.facebook.com/magusgames": {
+      "url": "https://www.facebook.com/magusgames",
+      "final": "https://www.facebook.com/magusgames",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.facebook.com/photo.php": {
+      "url": "https://www.facebook.com/photo.php",
+      "final": "https://www.facebook.com/photo.php",
+      "http": 404
+    },
+    "https://www.facebook.com/playourgamesnl": {
+      "url": "https://www.facebook.com/playourgamesnl",
+      "final": "https://www.facebook.com/playourgamesnl",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.facebook.com/profile.php?id=100063165341898": {
+      "url": "https://www.facebook.com/profile.php?id=100063165341898",
+      "final": "https://www.facebook.com/people/Spellenspeciaalzaak-Hoge-Ogen/100063165341898/",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.facebook.com/profile.php?id=100092951299768": {
+      "url": "https://www.facebook.com/profile.php?id=100092951299768",
+      "final": "https://www.facebook.com/people/The-Happy-Halfling/100092951299768/",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.facebook.com/profile.php?id=61552012721271&name=xhp_nt__fb__action__open_user": {
+      "url": "https://www.facebook.com/profile.php?id=61552012721271&name=xhp_nt__fb__action__open_user",
+      "final": "https://www.facebook.com/people/De-Schildknaap/61552012721271/?name=xhp_nt__fb__action__open_user",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.facebook.com/profile.php?id=61558563417716": {
+      "url": "https://www.facebook.com/profile.php?id=61558563417716",
+      "final": "https://www.facebook.com/KoffieEnSpel/",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.facebook.com/profile.php?id=61569654881758": {
+      "url": "https://www.facebook.com/profile.php?id=61569654881758",
+      "final": "https://www.facebook.com/people/Bonfire-Collectibles/61569654881758/",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.facebook.com/shibetcg": {
+      "url": "https://www.facebook.com/shibetcg",
+      "final": "https://www.facebook.com/shibetcg",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.facebook.com/shop.side7": {
+      "url": "https://www.facebook.com/shop.side7",
+      "final": "https://www.facebook.com/shop.side7",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.facebook.com/spellenwinkelGameForce": {
+      "url": "https://www.facebook.com/spellenwinkelGameForce",
+      "final": "https://www.facebook.com/spellenwinkelGameForce",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.facebook.com/spieletastisch.de": {
+      "url": "https://www.facebook.com/spieletastisch.de",
+      "final": "https://www.facebook.com/spieletastisch.de",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.facebook.com/toysplanets.liege": {
+      "url": "https://www.facebook.com/toysplanets.liege",
+      "final": "https://www.facebook.com/toysplanets.liege",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.instagram.com/animerch_NL": {
+      "url": "https://www.instagram.com/animerch_NL",
+      "final": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fanimerch_NL&is_from_rle",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.instagram.com/arlytoys": {
+      "url": "https://www.instagram.com/arlytoys",
+      "final": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Farlytoys&is_from_rle",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.instagram.com/bonfirecollectibles": {
+      "url": "https://www.instagram.com/bonfirecollectibles",
+      "final": "https://www.instagram.com/bonfirecollectibles",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.instagram.com/bumblebeez2016": {
+      "url": "https://www.instagram.com/bumblebeez2016",
+      "final": "https://www.instagram.com/bumblebeez2016",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.instagram.com/cardcosmos.de": {
+      "url": "https://www.instagram.com/cardcosmos.de",
+      "final": "https://www.instagram.com/cardcosmos.de",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.instagram.com/cardculturebylh": {
+      "url": "https://www.instagram.com/cardculturebylh",
+      "final": "https://www.instagram.com/cardculturebylh",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.instagram.com/cardinvestor.de": {
+      "url": "https://www.instagram.com/cardinvestor.de",
+      "final": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fcardinvestor.de&is_from_rle",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.instagram.com/de_dondersteen": {
+      "url": "https://www.instagram.com/de_dondersteen",
+      "final": "https://www.instagram.com/de_dondersteen",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.instagram.com/dedwalendedwerg": {
+      "url": "https://www.instagram.com/dedwalendedwerg",
+      "final": "https://www.instagram.com/dedwalendedwerg",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.instagram.com/deschildknaap": {
+      "url": "https://www.instagram.com/deschildknaap",
+      "final": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fdeschildknaap&is_from_rle",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.instagram.com/dezilverenvos": {
+      "url": "https://www.instagram.com/dezilverenvos",
+      "final": "https://www.instagram.com/dezilverenvos",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.instagram.com/dobbeldwars": {
+      "url": "https://www.instagram.com/dobbeldwars",
+      "final": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fdobbeldwars&is_from_rle",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.instagram.com/funtainment_berlin": {
+      "url": "https://www.instagram.com/funtainment_berlin",
+      "final": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Ffuntainment_berlin&is_from_rle",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.instagram.com/gameforce.nl": {
+      "url": "https://www.instagram.com/gameforce.nl",
+      "final": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fgameforce.nl&is_from_rle",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.instagram.com/halte_13": {
+      "url": "https://www.instagram.com/halte_13",
+      "final": "https://www.instagram.com/halte_13",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.instagram.com/hasard_ludique": {
+      "url": "https://www.instagram.com/hasard_ludique",
+      "final": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fhasard_ludique&is_from_rle",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.instagram.com/hasard_ludique_namur": {
+      "url": "https://www.instagram.com/hasard_ludique_namur",
+      "final": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fhasard_ludique_namur&is_from_rle",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.instagram.com/itsallfunandgames_hoogeveen": {
+      "url": "https://www.instagram.com/itsallfunandgames_hoogeveen",
+      "final": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fitsallfunandgames_hoogeveen&is_from_rle",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.instagram.com/journal.framework": {
+      "url": "https://www.instagram.com/journal.framework",
+      "final": "https://www.instagram.com/journal.framework",
+      "http": 200,
+      "exact_phrase_in_returned_text": false,
+      "excluded": "site vendor or template profile"
+    },
+    "https://www.instagram.com/labyrinthdenbosch": {
+      "url": "https://www.instagram.com/labyrinthdenbosch",
+      "final": "https://www.instagram.com/labyrinthdenbosch",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.instagram.com/labyrintheindhoven": {
+      "url": "https://www.instagram.com/labyrintheindhoven",
+      "final": "https://www.instagram.com/labyrintheindhoven",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.instagram.com/labyrinthtilburg": {
+      "url": "https://www.instagram.com/labyrinthtilburg",
+      "final": "https://www.instagram.com/labyrinthtilburg",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.instagram.com/ludotrotterbruxelles": {
+      "url": "https://www.instagram.com/ludotrotterbruxelles",
+      "final": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fludotrotterbruxelles&is_from_rle",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.instagram.com/ludotrotternamur": {
+      "url": "https://www.instagram.com/ludotrotternamur",
+      "final": "https://www.instagram.com/ludotrotternamur",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.instagram.com/magus_games": {
+      "url": "https://www.instagram.com/magus_games",
+      "final": "https://www.instagram.com/magus_games",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.instagram.com/mojocardcapital": {
+      "url": "https://www.instagram.com/mojocardcapital",
+      "final": "https://www.instagram.com/mojocardcapital",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.instagram.com/nexusgamesbe": {
+      "url": "https://www.instagram.com/nexusgamesbe",
+      "final": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fnexusgamesbe&is_from_rle",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.instagram.com/oberonn_hasselt": {
+      "url": "https://www.instagram.com/oberonn_hasselt",
+      "final": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Foberonn_hasselt&is_from_rle",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.instagram.com/playourgames.nl": {
+      "url": "https://www.instagram.com/playourgames.nl",
+      "final": "https://www.instagram.com/playourgames.nl",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.instagram.com/shibetcg": {
+      "url": "https://www.instagram.com/shibetcg",
+      "final": "https://www.instagram.com/shibetcg",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.instagram.com/shopside7": {
+      "url": "https://www.instagram.com/shopside7",
+      "final": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fshopside7&is_from_rle",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.instagram.com/spelkwartier_arnhem": {
+      "url": "https://www.instagram.com/spelkwartier_arnhem",
+      "final": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fspelkwartier_arnhem&is_from_rle",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.instagram.com/spellcastnl": {
+      "url": "https://www.instagram.com/spellcastnl",
+      "final": "https://www.instagram.com/spellcastnl",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.instagram.com/spieletastisch.de": {
+      "url": "https://www.instagram.com/spieletastisch.de",
+      "final": "https://www.instagram.com/spieletastisch.de",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.instagram.com/thehappyhalfling": {
+      "url": "https://www.instagram.com/thehappyhalfling",
+      "final": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fthehappyhalfling&is_from_rle",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.instagram.com/toysplanetsliege": {
+      "url": "https://www.instagram.com/toysplanetsliege",
+      "final": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Ftoysplanetsliege&is_from_rle",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.instagram.com/wildcards.be": {
+      "url": "https://www.instagram.com/wildcards.be",
+      "final": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fwildcards.be&is_from_rle",
+      "http": 200,
+      "exact_phrase_in_returned_text": false
+    },
+    "https://www.instagram.com/wix": {
+      "url": "https://www.instagram.com/wix",
+      "final": "https://www.instagram.com/wix",
+      "http": 200,
+      "exact_phrase_in_returned_text": false,
+      "excluded": "site vendor or template profile"
+    }
+  },
+  "method": "P0 CSV, one home page and up to two linked contact/imprint pages per distinct domain; Facebook and Instagram links in HTML; direct unauthenticated profile requests; indexed public search in English, Dutch and German. Shared domain is not branch-specific confirmation. No exhaustive access to social timelines.",
+  "independent_findings": [
+    {
+      "url": "https://cardcosmos.nl/collections/disney-lorcana-set-15-in-de-donkere-inkt",
+      "finding": "English Collector Booster Box listed as sold out; no dated preorder opening or first-channel evidence."
+    },
+    {
+      "url": "https://cardcusmos.com/en-eu/products/disney-lorcana-into-the-inklands-collector-booster-box-english",
+      "finding": "Exact English box shows Sold Out alongside generic Pre-order now copy."
+    }
+  ],
+  "coverage": {
+    "p0_records": 59,
+    "unique_domains": 53,
+    "first_party_domains_reached": 48,
+    "stores_with_link": 42,
+    "unique_profiles": 77,
+    "facebook_profiles": 39,
+    "instagram_profiles": 38,
+    "profile_urls_tested": 83,
+    "profile_http_200": 82,
+    "verified_dated_exact_posts": 0,
+    "verified_exact_opening_times": 0,
+    "verified_new_exact_preorders": 0
+  },
+  "indexed_post_search": {
+    "languages": [
+      "en",
+      "nl",
+      "de",
+      "fr"
+    ],
+    "targeted_profiles": [
+      "CardCosmos",
+      "GameForce",
+      "Comicasa",
+      "De Dondersteen",
+      "Spelkwartier",
+      "Cardinvestor",
+      "Ludotrotter",
+      "Hasard Ludique",
+      "Nexus Games",
+      "Outpost"
+    ],
+    "verified_exact_posts": 0
+  }
+}

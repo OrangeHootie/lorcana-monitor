@@ -1,5 +1,5 @@
 {
-  "version": 221,
+  "version": 222,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -62,7 +62,9 @@
       "id": "SM-01",
       "priority": "P0",
       "title": "Facebook accounts",
-      "status": "open"
+      "status": "in_progress",
+      "evidence_path": "runs/2026-12-03-batch-187-priority-social-audit.json",
+      "progress": "39 distinct Facebook profiles discovered through P0 first-party sites; store-to-domain mappings and HTTP results recorded. Missing and restricted profiles remain open."
     },
     {
       "id": "SM-02",
@@ -74,7 +76,9 @@
       "id": "SM-03",
       "priority": "P0",
       "title": "Instagram accounts",
-      "status": "open"
+      "status": "in_progress",
+      "evidence_path": "runs/2026-12-03-batch-187-priority-social-audit.json",
+      "progress": "38 distinct Instagram profiles discovered through P0 first-party sites; store-to-domain mappings and HTTP results recorded. Missing and restricted profiles remain open."
     },
     {
       "id": "SM-04",
@@ -117,8 +121,8 @@
       "priority": "P0",
       "title": "Other public channels",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-184-reach-and-opening-evidence.json",
-      "progress": "Ten first-party and publisher URLs reached, including Feenturm public news (historical set-wide launch at noon) and CardCosmos news/Atom. None verified a future opening time specific to the exact English collector box. Broader public channel coverage remains open."
+      "evidence_path": "runs/2026-12-03-batch-187-priority-social-audit.json",
+      "progress": "48/53 distinct P0 home domains returned HTTP 200 on the audited first-party pages. The CardCosmos category and exact English box page show sold out. Other public channel coverage remains open."
     },
     {
       "id": "SM-11",
@@ -142,7 +146,9 @@
       "id": "HI-03",
       "priority": "P0",
       "title": "First announcement channel",
-      "status": "open"
+      "status": "in_progress",
+      "evidence_path": "runs/2026-12-03-batch-187-priority-social-audit.json",
+      "progress": "No dated public post verified for the exact English Collector Booster Box. Earliest announcement channel and opening time remain unverified."
     },
     {
       "id": "HI-04",
@@ -12490,7 +12496,7 @@
     },
     {
       "batch": "187",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "SM-01",
         "SM-03",
@@ -12498,7 +12504,29 @@
         "HI-03"
       ],
       "planned": "Review the existing P0 CSV and source registry in one pass. Find retailer-confirmed Facebook and Instagram links on the first-party sites for all P0 domains, deduplicate across branches, record inaccessible or absent routes explicitly, and cross-check dated public posts for first-channel evidence on the exact English Collector Booster Box. Reuse earlier records when still verified and validate additions on development only. Close any action whose stated coverage is demonstrably met.",
-      "constraints": "Use public pages only. Keep hourly optimization paused. No login, new schedules, costs, purchases or test notifications. Production release only with explicit authorization."
+      "constraints": "Use public pages only. Keep hourly optimization paused. No login, new schedules, costs, purchases or test notifications. Production release only with explicit authorization.",
+      "date": "2026-12-03",
+      "evidence_path": "runs/2026-12-03-batch-187-priority-social-audit.json",
+      "coverage": {
+        "p0_records": 59,
+        "unique_domains": 53,
+        "first_party_domains_reached": 48,
+        "stores_with_link": 42,
+        "unique_profiles": 77,
+        "facebook_profiles": 39,
+        "instagram_profiles": 38,
+        "profile_urls_tested": 83,
+        "profile_http_200": 82,
+        "verified_dated_exact_posts": 0,
+        "verified_exact_opening_times": 0,
+        "verified_new_exact_preorders": 0
+      },
+      "implemented_action_ids": [],
+      "closed_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "local_tests_passed": 178
+      }
     }
   ],
   "execution_policy": {
