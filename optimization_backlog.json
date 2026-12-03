@@ -12219,12 +12219,13 @@
         "github_run_id": 47199281049,
         "main_based_candidate_commit": "6aa70f7497382c0f54c51ab39685e353547d441e"
       },
-      "implemented_action_ids": [
+      "implemented_action_ids": [],
+      "closed_action_ids": [],
+      "candidate_action_ids": [
         "DB-03",
         "DB-09",
         "QA-16"
-      ],
-      "closed_action_ids": []
+      ]
     },
     {
       "batch": "181",
