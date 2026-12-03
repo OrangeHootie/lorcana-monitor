@@ -275,8 +275,8 @@
       "priority": "P0",
       "title": "Dedup restocks",
       "status": "in_progress",
-      "progress": "Scanner-to-report regression verifies one candidate on opening, stable ID on retry, and zero repeats after simulated acknowledgement. Actual delivery and persistent receiver acknowledgement remain unverified.",
-      "evidence_path": "runs/2026-12-03-batch-169-preorder-notification-transition.json"
+      "progress": "Production merge and report do not carry notification IDs or acknowledgement state. The hourly task exposes unknown delivery status and no receipt writeback. Development CLI retains a simulated acknowledgement across separate processes reading the same report file. Receiver deduplication remains open.",
+      "evidence_path": "runs/2026-12-03-batch-170-notification-acknowledgement-audit.json"
     },
     {
       "id": "MSG-05",
@@ -305,8 +305,8 @@
       "priority": "P1",
       "title": "Audit existing functionality against backlog",
       "status": "in_progress",
-      "progress": "Development regression passes for waitlist, structured preorder offer, simulated browser order button, product offer NL shipping and notification state through merge.",
-      "evidence_path": "runs/2026-12-03-batch-169-preorder-notification-transition.json"
+      "progress": "Batch 170 verified the difference between production and development report persistence by offline disk replay against exact fetched source.",
+      "evidence_path": "runs/2026-12-03-batch-170-notification-acknowledgement-audit.json"
     },
     {
       "id": "DB-07",
@@ -11811,12 +11811,32 @@
     },
     {
       "batch": "170",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "MSG-04",
         "QA-07"
       ],
       "planned": "Trace the hourly task and available interfaces for acknowledgement persistence. Verify whether report notification IDs can be durably acknowledged and distinguish actual delivery deduplication from scanner-side retry behavior. Do not send a real test notification.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-03",
+      "coverage": {
+        "evidence_path": "runs/2026-12-03-batch-170-notification-acknowledgement-audit.json"
+      },
+      "verification": {
+        "validation": "verified",
+        "ci": null,
+        "source_production_run_id": 47135655263
+      },
+      "closed_action_ids": []
+    },
+    {
+      "batch": "171",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "MSG-04",
+        "QA-07"
+      ],
+      "planned": "Prepare a focused candidate against main for deterministic notification IDs and persisted scanner-side state. Compare all existing report fields and test both acknowledgement and no-acknowledgement retries. Keep receiver-side acknowledgement and any production release separate.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ],

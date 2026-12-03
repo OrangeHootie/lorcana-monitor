@@ -1,0 +1,30 @@
+{
+  "batch": "170",
+  "date": "2026-12-03",
+  "production": {
+    "run_id": 47135655263,
+    "scanner_commit": "c68cd07f152db116aa05c1f689f557084bc19d24",
+    "notification_state_present": false,
+    "notification_candidates_present": false,
+    "merge_loads_previous_notification_state": false
+  },
+  "hourly_task": {
+    "enabled": true,
+    "recorded_run_status": "completed",
+    "recorded_delivery_status": "unknown",
+    "acknowledgement_contract_in_prompt": false,
+    "task_actions_expose_delivery_acknowledgement": false
+  },
+  "isolated_disk_replay": {
+    "development_retry_uses_same_id": true,
+    "development_ack_read_by_fresh_process": true,
+    "development_candidates_after_ack": 0,
+    "production_preserves_ack_fields": false,
+    "production_generic_candidates": 1,
+    "source_files_match_checked_git_branches": true
+  },
+  "actual_notifications_sent": 0,
+  "automation_mutations": 0,
+  "closed_action_ids": [],
+  "added_action_ids": []
+}
