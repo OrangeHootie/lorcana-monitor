@@ -1,0 +1,55 @@
+{
+  "batch": "151",
+  "date": "2026-12-03",
+  "production": {
+    "scanner_commit": "eb19b6540e6048537d9db933180ee18673d51551",
+    "run_id": 47065214219,
+    "event": "push",
+    "conclusion": "success",
+    "same_hour_guard": "skipped",
+    "report_utc": "2026-12-03T08:20:06.576991+00:00",
+    "shops_attempted": 212,
+    "shop_sites_reached": 142,
+    "known_product_statuses": 6,
+    "latest_listed_scheduled_run_id": 47042628743,
+    "latest_listed_scheduled_run_created_utc": "2026-12-03T05:26:46Z",
+    "scheduled_runs_on_release_observed": 0
+  },
+  "product": {
+    "name": "Into the Inkdark Collector Booster Box (EN)",
+    "ean": "4005555051169",
+    "sku": "RAV12005116"
+  },
+  "p0": [
+    {
+      "shop_id": 1,
+      "shop": "De Dondersteen",
+      "source": "https://de-dondersteen.nl/collections/disney-lorcana",
+      "observation": "Lorcana collection indexed. Exact product page not identified in collection text or domain searches.",
+      "exact_product_url": null,
+      "availability": "unknown"
+    },
+    {
+      "shop_id": 4,
+      "shop": "Comicasa",
+      "source": "https://www.comicasa.nl/products",
+      "observation": "Public catalog shell requires JavaScript. Exact product page not identified in domain searches. Catalog result not conclusive.",
+      "exact_product_url": null,
+      "availability": "unknown"
+    },
+    {
+      "shop_id": 0,
+      "shop": "Friends & Foes",
+      "source": "https://www.shopfriendsfoes.nl/shop-online/tcg/disney-lorcana",
+      "observation": "Lorcana collection indexed. Exact product page not identified in collection text or domain searches.",
+      "exact_product_url": null,
+      "availability": "unknown"
+    }
+  ],
+  "actions_closed": [],
+  "actions_added": [],
+  "open_actions": {
+    "JOB-02": "Requires observed scheduled run evidence that a missing same-hour report triggers a scan and a complete same-hour report skips the scan.",
+    "SCAN-01": "Three P0 shops remain without an independently verified exact product URL."
+  }
+}
