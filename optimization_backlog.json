@@ -187,16 +187,16 @@
       "priority": "P0",
       "title": "Alternative routes",
       "status": "in_progress",
-      "progress": "Hiveworld canonical HTTPS fallback implemented and verified on development. Live direct check reached both routes without redirect errors. Broader coverage and production approval remain open.",
-      "evidence_path": "runs/2026-12-03-batch-163-hiveworld-https-fallback.json"
+      "progress": "Hiveworld canonical HTTPS fallback released and reached in production with no reported errors. Product status remains unknown. Broader alternative route and P0 coverage remain open.",
+      "evidence_path": "runs/2026-12-03-batch-164-hiveworld-production-release.json"
     },
     {
       "id": "SCAN-01",
       "priority": "P0",
       "title": "Dynamic P0+",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-163-hiveworld-https-fallback.json",
-      "progress": "Hiveworld canonical HTTPS fallback implemented and verified on development. Live direct check reached both routes without redirect errors. Broader coverage and production approval remain open."
+      "evidence_path": "runs/2026-12-03-batch-164-hiveworld-production-release.json",
+      "progress": "Hiveworld canonical HTTPS fallback released and reached in production with no reported errors. Product status remains unknown. Broader alternative route and P0 coverage remain open."
     },
     {
       "id": "SCAN-02",
@@ -11652,12 +11652,40 @@
     },
     {
       "batch": "164",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "DB-03",
         "SCAN-01"
       ],
       "planned": "Backport only the Hiveworld HTTPS fallback and tests to current main, validate, and with explicit approval release and verify the production observation.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-03",
+      "coverage": {
+        "evidence_path": "runs/2026-12-03-batch-164-hiveworld-production-release.json",
+        "shops_attempted": 212
+      },
+      "verification": {
+        "validation": "verified",
+        "ci": "success",
+        "code_commit": "e27e8b0ebbd2ad13a764d355f69da87dd19e1946",
+        "github_run_id": 47129173797,
+        "production_run_id": 47129173880,
+        "production_commit": "d67a4994c016224e52486915e0c14a860268fd6a"
+      },
+      "implemented_action_ids": [
+        "DB-03",
+        "SCAN-01"
+      ],
+      "closed_action_ids": []
+    },
+    {
+      "batch": "165",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DB-09",
+        "SCAN-01"
+      ],
+      "planned": "Audit Netherlands shipping evidence for up to six shops where production already resolves the exact English Collector Booster Box. Record product-level and merchant-policy evidence and update defensible records together in development.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ],

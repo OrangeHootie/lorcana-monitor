@@ -1,0 +1,36 @@
+{
+  "batch": "164",
+  "date": "2026-12-03",
+  "implementation_commit": "e27e8b0ebbd2ad13a764d355f69da87dd19e1946",
+  "release_commit": "d67a4994c016224e52486915e0c14a860268fd6a",
+  "publication_commit": "caf78730ca8d20fddc31110eea9ded9ef59aab6a",
+  "ci": {
+    "run_id": 47129173797,
+    "conclusion": "success",
+    "local_tests": 74
+  },
+  "production": {
+    "run_id": 47129173880,
+    "conclusion": "success",
+    "report_utc": "2026-12-03T14:43:00.617230+00:00",
+    "scanner_commit": "d67a4994c016224e52486915e0c14a860268fd6a",
+    "observed_approved_release": {
+      "batch": "164",
+      "implementation_commit": "e27e8b0ebbd2ad13a764d355f69da87dd19e1946",
+      "observed_in_production_report": true
+    },
+    "shops_attempted": 212,
+    "shop_sites_reached": 143,
+    "product_statuses_known": 6,
+    "scan_complete": true,
+    "hiveworld": {
+      "id": 93,
+      "result_url": "https://www.hiveworld.de/",
+      "site_reached": true,
+      "status": "onbekend",
+      "errors": []
+    }
+  },
+  "closed_action_ids": [],
+  "added_action_ids": []
+}
