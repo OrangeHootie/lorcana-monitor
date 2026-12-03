@@ -1,5 +1,5 @@
 {
-  "version": 202,
+  "version": 203,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -300,7 +300,7 @@
       "title": "Avoid overlaps",
       "status": "in_progress",
       "evidence_path": "runs/2026-12-03-batch-148-scheduled-render-verification.json",
-      "progress": "07:17 UTC nominal slot showed no GitHub run by 07:30 UTC. Last scheduled run recorded at 05:26:46 UTC."
+      "progress": "No new scheduled dispatch; automatic cadence and coordination remain unverified."
     },
     {
       "id": "KPI-02",
@@ -415,7 +415,7 @@
       "priority": "P1",
       "title": "Render recovery",
       "status": "in_progress",
-      "progress": "No scheduled run with the released retry appeared through 07:30 UTC. Latest push report used a warm instance; no cold-start proof.",
+      "progress": "No scheduled post-release run after an idle Render period.",
       "evidence_path": "runs/2026-12-03-batch-148-scheduled-render-verification.json"
     }
   ],
@@ -11270,9 +11270,19 @@
       },
       "verification": {
         "validation": "pending",
-        "checked_utc": "2026-12-03T07:30:01Z",
-        "last_scheduled_run_id": 47042628743
+        "checked_utc": "2026-12-03T07:54:58Z",
+        "last_scheduled_run_id": 47042628743,
+        "closed_action_ids": []
       }
+    },
+    {
+      "batch": "149",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "JOB-02"
+      ],
+      "planned": "Investigate missing scheduled runs and distinguish GitHub schedule dispatch from pending queue replacement; test an in-scope cadence improvement and count any actions conclusively closed. Recheck batch 148 if new evidence exists.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ],
   "execution_policy": {
