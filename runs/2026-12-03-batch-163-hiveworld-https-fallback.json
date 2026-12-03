@@ -1,0 +1,22 @@
+{
+  "batch": "163",
+  "date": "2026-12-03",
+  "implementation_commit": "f27040464bfd77c7d4a270bc69e010ec6c6bb9d4",
+  "ci": {
+    "run_id": 47127784607,
+    "conclusion": "success",
+    "jobs_passed": 7,
+    "local_tests_passed": 169
+  },
+  "hiveworld": {
+    "shop_id": 93,
+    "domain": "hiveworld.de",
+    "catalog": "https://www.hiveworld.de/shop/sammelspiele/disney-lorcana/",
+    "fallback": "https://www.hiveworld.de/",
+    "both_reached_in_direct_live_check": true,
+    "http_downgrade_block_regression_passed": true,
+    "status": "onbekend"
+  },
+  "closed_action_ids": [],
+  "added_action_ids": []
+}

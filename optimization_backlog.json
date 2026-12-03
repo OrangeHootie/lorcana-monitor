@@ -187,16 +187,16 @@
       "priority": "P0",
       "title": "Alternative routes",
       "status": "in_progress",
-      "progress": "Reproduced Hiveworld bare-domain HTTPS to HTTP redirect without following it. The explicit HTTPS homepage and Lorcana category work. Two additional P0 shops audited with no exact product confirmed. A targeted Hiveworld fallback correction remains open.",
-      "evidence_path": "runs/2026-12-03-batch-162-hiveworld-redirect-p0.json"
+      "progress": "Hiveworld canonical HTTPS fallback implemented and verified on development. Live direct check reached both routes without redirect errors. Broader coverage and production approval remain open.",
+      "evidence_path": "runs/2026-12-03-batch-163-hiveworld-https-fallback.json"
     },
     {
       "id": "SCAN-01",
       "priority": "P0",
       "title": "Dynamic P0+",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-162-hiveworld-redirect-p0.json",
-      "progress": "Reproduced Hiveworld bare-domain HTTPS to HTTP redirect without following it. The explicit HTTPS homepage and Lorcana category work. Two additional P0 shops audited with no exact product confirmed. A targeted Hiveworld fallback correction remains open."
+      "evidence_path": "runs/2026-12-03-batch-163-hiveworld-https-fallback.json",
+      "progress": "Hiveworld canonical HTTPS fallback implemented and verified on development. Live direct check reached both routes without redirect errors. Broader coverage and production approval remain open."
     },
     {
       "id": "SCAN-02",
@@ -11626,12 +11626,38 @@
     },
     {
       "batch": "163",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "DB-03",
         "SCAN-01"
       ],
       "planned": "Use the verified canonical HTTPS homepage as the Hiveworld fallback on development, with a regression verifying the HTTP downgrade guard and catalog priority.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-03",
+      "coverage": {
+        "evidence_path": "runs/2026-12-03-batch-163-hiveworld-https-fallback.json",
+        "shops_checked": 1
+      },
+      "verification": {
+        "validation": "verified",
+        "ci": "success",
+        "code_commit": "f27040464bfd77c7d4a270bc69e010ec6c6bb9d4",
+        "github_run_id": 47127784607
+      },
+      "implemented_action_ids": [
+        "DB-03",
+        "SCAN-01"
+      ],
+      "closed_action_ids": []
+    },
+    {
+      "batch": "164",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DB-03",
+        "SCAN-01"
+      ],
+      "planned": "Backport only the Hiveworld HTTPS fallback and tests to current main, validate, and with explicit approval release and verify the production observation.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ],
