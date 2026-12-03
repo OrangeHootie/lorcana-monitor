@@ -237,6 +237,20 @@ class MonitorTests(unittest.TestCase):
         self.assertFalse(m.same_site("example.com","example.com.evil.org"))
 
 class LGSScopeTests(unittest.TestCase):
+    def test_hiveworld_catalog_precedes_canonical_https_homepage(self):
+        store = next(row for row in m.make_stores() if row["id"] == 93)
+        self.assertEqual(store["domein"], "hiveworld.de")
+        self.assertEqual(store["url"], "https://www.hiveworld.de/shop/sammelspiele/disney-lorcana/")
+        self.assertIn("https://www.hiveworld.de/", store["fallback"])
+        self.assertNotIn("https://hiveworld.de/", store["fallback"])
+
+    def test_hiveworld_http_redirect_is_blocked_before_following(self):
+        request = m.Request("https://hiveworld.de/")
+        with patch.object(m.HTTPRedirectHandler, "redirect_request") as follow:
+            with self.assertRaisesRegex(ValueError, "Unsafe redirect blocked"):
+                m.SafeRedirect().redirect_request(request, None, 301, "Moved", {}, "http://www.hiveworld.de/")
+        follow.assert_not_called()
+
     def test_gameforce_catalog_fallback_keeps_unknown_stock(self):
         catalog = "https://store.gameforce.nl/products.php"
         store = next(row for row in m.make_stores() if row["id"] == 2)
