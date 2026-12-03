@@ -6361,16 +6361,16 @@
   "bereikdekking": 0.4953,
   "version_sync": {
     "schema_version": 1,
-    "production_report_scanner_commit": "8661ca4c54f7eb29db3c4592b2a92dc82a52262f",
+    "production_report_scanner_commit": "2e598da2728c912b1bc58c9b8d394d0603a6476e",
     "release_ledger_status": "available",
     "latest_approved_release": {
       "batch": "183",
       "implementation_commit": "b714f1b81302ddcaf0e58b080dd36e7e308b04b9",
-      "observed_in_production_report": false
+      "observed_in_production_report": true
     },
     "latest_completed_batch": "183",
     "latest_validated_batch": "183",
-    "latest_released_batch": "181",
+    "latest_released_batch": "183",
     "scanner_commit": "5d923982d46409eaa262e2b2519e9f31fb8e84d5",
     "database_sha256": "4fb078325ced004414374c468c25bb5da8a54bead5a9a850ff9d937b0df05853",
     "configuration_version": "8ac0ee3fd91f21a5fdee3a60b099b05c30b58c517c0441a3038cd8462d40cd78",
@@ -6385,6 +6385,7 @@
       "DB-09",
       "MSG-04",
       "QA-16",
+      "SM-12",
       "ST-05"
     ],
     "not_operational_optimizations": [
@@ -6420,7 +6421,6 @@
       "SCAN-03",
       "SCAN-05",
       "SCAN-06",
-      "SM-12",
       "ST-03",
       "ST-04",
       "VERSION-01"
