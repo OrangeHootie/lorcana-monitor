@@ -1,0 +1,41 @@
+{
+  "batch": "147",
+  "date": "2026-12-03",
+  "production_commit": "47bc41ac7045b81284e195bcf9d5cbd1660c3182",
+  "render": {
+    "deploy": "dep-dc8h8k4s728c7385hji0",
+    "live_commit": "47bc41ac7045b81284e195bcf9d5cbd1660c3182"
+  },
+  "workflow": {
+    "id": 47054868980,
+    "version_tests": 13,
+    "scanner_tests": 46,
+    "conclusion": "success"
+  },
+  "rounds": [
+    {
+      "run_id": "47054654914",
+      "scanner_commit": "47bc41ac7045b81284e195bcf9d5cbd1660c3182",
+      "publication_commit": "b43c13e27c68e3636340f5b64bacf46fba0f6e5e",
+      "utc": "2026-12-03T07:06:22.996368+00:00",
+      "render_accepted": 6,
+      "known_primary": 6,
+      "known_combined": 6,
+      "render_cycle_utc": "2026-12-03T07:04:25.063079+00:00",
+      "cycle_age_at_publication_seconds": 118
+    },
+    {
+      "run_id": "47054868980",
+      "scanner_commit": "b43c13e27c68e3636340f5b64bacf46fba0f6e5e",
+      "publication_commit": "234249b6253e9963ffa299dfb7fc4ee08f529689",
+      "utc": "2026-12-03T07:08:38.308565+00:00",
+      "render_accepted": 6,
+      "known_primary": 6,
+      "known_combined": 6,
+      "render_cycle_utc": "2026-12-03T07:04:25.063079+00:00",
+      "cycle_age_at_publication_seconds": 253
+    }
+  ],
+  "observations": "Each round had one successful health GET after Render already finished its initial scan. New code and report integration verified; cold-start retry did not fire in these draws.",
+  "next_verification": "A scheduled round after instance idling: use HTTP timings and the Render application cycle to establish actual retry recovery."
+}

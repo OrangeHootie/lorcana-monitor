@@ -1,5 +1,5 @@
 {
-  "version": 200,
+  "version": 201,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -299,8 +299,8 @@
       "priority": "P1",
       "title": "Avoid overlaps",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-145-cadence-p0.json",
-      "progress": "Four successful scheduled publications, gaps from 120 to 167 minutes. Hourly cadence remains below target."
+      "evidence_path": "runs/2026-12-03-batch-147-render-retry-release.json",
+      "progress": "Push-run publication verified after Render retry release. Regular scheduled publication cadence remains open."
     },
     {
       "id": "KPI-02",
@@ -415,8 +415,8 @@
       "priority": "P1",
       "title": "Render recovery",
       "status": "in_progress",
-      "progress": "Main-derived 15-second retry candidate passes 61 local tests, including the four observed startup delays and stale evidence rejection. Production validation pending.",
-      "evidence_path": "runs/2026-12-03-batch-146-render-retry.json"
+      "progress": "Retry live. Two production reports accepted six Render matches from a warm cycle. Cold-start retry remains a production verification item.",
+      "evidence_path": "runs/2026-12-03-batch-147-render-retry-release.json"
     }
   ],
   "completed": [
@@ -11237,12 +11237,33 @@
     },
     {
       "batch": "147",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "INF-06",
         "JOB-02"
       ],
       "planned": "With explicit approval, release the bounded Render cold-start retry and verify the resulting production report. Preserve the existing schedule.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-03",
+      "coverage": {
+        "evidence_path": "runs/2026-12-03-batch-147-render-retry-release.json"
+      },
+      "verification": {
+        "validation": "verified",
+        "ci": "success",
+        "code_commit": "47bc41ac7045b81284e195bcf9d5cbd1660c3182",
+        "github_run_id": 47054868980
+      },
+      "closed_action_ids": []
+    },
+    {
+      "batch": "148",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "INF-06",
+        "JOB-02"
+      ],
+      "planned": "Observe a scheduled production scan from an idle Render instance and verify the retry using health and cycle logs. Measure scheduling cadence separately.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ],
