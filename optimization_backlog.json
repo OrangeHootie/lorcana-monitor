@@ -11859,9 +11859,11 @@
       "status": "ready_for_manual_start",
       "scope": [
         "MSG-04",
-        "QA-07"
+        "QA-07",
+        "VERSION-01",
+        "ST-05"
       ],
-      "planned": "Revalidate the focused scanner-state candidate against latest main. With explicit production approval, release scanner-side notification state and verify schema and report coverage in production. Leave delivery acknowledgement integration for separate verification.",
+      "planned": "Use one validation pass for the notification release candidate, version-report synchronization, and scanner-side restart/dedup recovery. Release on main only with explicit approval. Turn the resulting evidence into closures when full acceptance criteria are met. Record the missing receiver acknowledgement interface explicitly and advance another authorized shared-evidence acceptance check if it blocks broader closure.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ],
@@ -11875,6 +11877,120 @@
     "reporting": "Report actual denominators and an action balance after every batch: completed, added, and open action IDs with exact blockers. Show one clickable next-batch question on every completion; for an incomplete batch show a continuation button. Keep hourly optimization paused.",
     "version_sync": "Record completed batch and exact verification metadata in batch_history. Use implemented_action_ids for code changes; audit-only closures are separate. Archive pushes refresh the development report automatically. The existing hourly workflow reads only backlog data from development. Production releases require explicit authorization and a batch plus implementation_commit entry in runs/operational-release.json on main. Do not create additional schedules or count unapproved changes as operational.",
     "closure_focus": "Prioritize work by preorder impact and likelihood of evidence-backed closure. Start each batch with explicit action IDs, completion criteria, and a feasible validation method. Fix and retest within the same batch where feasible, and independently validate related actions that can be closed with the same evidence. Record the exact blocker for each unfinished action and advance another in-scope, closable action when a dependency blocks progress. Never close an action on a simulation alone when its acceptance requires live evidence. When a batch closes zero actions, state why and make the next batch target a bounded acceptance test for an existing open action; distinguish released functionality from verified operational outcome. Combine related checks, implementation, and validation in outcome-based batches. Use bounded direct verification where it measures the same behavior; carry periodic cadence separately rather than waiting to finish unrelated work. Treat permanent actions as ongoing maintenance once their initial acceptance is evidenced.",
-    "resume_checkpoint": "For an interrupted manual batch, read the current development branch and its in-progress backlog entry. Load the referenced checkpoint at its commit and check the batch ID, scope and base commit. Reuse completed evidence and run only pending checks before finalizing the same batch."
+    "resume_checkpoint": "For an interrupted manual batch, read the current development branch and its in-progress backlog entry. Load the referenced checkpoint at its commit and check the batch ID, scope and base commit. Reuse completed evidence and run only pending checks before finalizing the same batch.",
+    "master_backlog_completion": {
+      "date": "2026-12-03",
+      "baseline": {
+        "open": 53,
+        "completed": 114,
+        "recent_batches": {
+          "from": "157",
+          "to": "171",
+          "actions_closed": 1
+        }
+      },
+      "estimated_batches": [
+        18,
+        28
+      ],
+      "estimate_scope": "Execution batches to attempt each open action to a verified completion or a specific external blocker or owner decision. Not a forecast of unconditional closure. Refresh from achieved closures and blockers after three batches.",
+      "groups": [
+        {
+          "title": "Production, notification delivery and operational checks",
+          "action_ids": [
+            "ST-05",
+            "MSG-01",
+            "MSG-02",
+            "MSG-03",
+            "MSG-04",
+            "MSG-05",
+            "QA-06",
+            "KPI-02",
+            "QA-07",
+            "VERSION-01"
+          ],
+          "estimated_batches": [
+            4,
+            6
+          ],
+          "outcomes": "Validate release and report version sync together. Verify delivery acknowledgement and exclude duplicate deliveries when an actual receipt interface is available. Verify rollback and missed-sale review against real operational evidence."
+        },
+        {
+          "title": "Priority store routes, checkout coverage and fallback providers",
+          "action_ids": [
+            "DB-03",
+            "SCAN-01",
+            "INF-03",
+            "INF-04",
+            "INF-05",
+            "DB-07",
+            "DB-09",
+            "DB-LU-SET15-16"
+          ],
+          "estimated_batches": [
+            4,
+            6
+          ],
+          "outcomes": "Use a shared queue of unresolved priority shops; confirm domains, exact product routes and shipping scope in the same pass. Validate provider coverage and cost against existing logs and free capabilities."
+        },
+        {
+          "title": "Early discovery, allocations and upcoming organized play",
+          "action_ids": [
+            "OP-07",
+            "OP-08",
+            "OP-09",
+            "AL-02",
+            "SM-01",
+            "SM-02",
+            "SM-03",
+            "SM-04",
+            "SM-05",
+            "SM-06",
+            "SM-07",
+            "SM-08",
+            "SM-09",
+            "SM-10",
+            "SM-11",
+            "SM-12",
+            "API-06",
+            "SCAN-02",
+            "SCAN-03",
+            "OP-21",
+            "AL-08"
+          ],
+          "estimated_batches": [
+            5,
+            8
+          ],
+          "outcomes": "Group by accessible evidence sources and validate detections through to the report. Record blockers for inaccessible sources, missing public allocation outcomes or changes requiring approval."
+        },
+        {
+          "title": "Historical events and evidence verification",
+          "action_ids": [
+            "OP-01",
+            "OP-02",
+            "OP-03",
+            "OP-06",
+            "HI-01",
+            "HI-02",
+            "HI-03",
+            "HI-04",
+            "HI-05",
+            "HI-06",
+            "HI-07",
+            "QA-16",
+            "QA-16-event-pages",
+            "DB-BE-SET14-STORE-LINKS"
+          ],
+          "estimated_batches": [
+            5,
+            8
+          ],
+          "outcomes": "Reuse one event and announcement dataset for historical linkage and timing analyses. Report observed denominators and evidence gaps explicitly. Do not equate public-source coverage with national completeness."
+        }
+      ],
+      "decision_rule": "Treat the master list as the work queue. For each batch select compatible action IDs with shared evidence and a realistic path to closure. Group implementation, validation and production verification in one batch when already authorized. If an external blocker emerges, record it with the dependency and evidence, then move to another closable action in the same scope. Do not mark overlaps closed without verified coverage or turn blocked actions into new batch loops.",
+      "progress_target": "Aim to settle two to four related actions per batch where evidence supports it. Count verified closures separately from externally blocked actions. Report both counts, exact IDs, next dependency, and remaining estimate. The target does not override the evidence required to close an action."
+    }
   }
 }
