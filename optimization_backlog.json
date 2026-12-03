@@ -1,5 +1,5 @@
 {
-  "version": 211,
+  "version": 212,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -183,8 +183,8 @@
       "priority": "P0",
       "title": "Alternative routes",
       "status": "in_progress",
-      "progress": "Batch 179 released the validated catalog changes from 176–178, removed the stale Nexus Games route and reconciled the Dave & Adam’s Europe and Ludotrotter Ixelles domains. Broader fallback and exact-product-route coverage remain open.",
-      "evidence_path": "runs/2026-12-03-batch-179-priority-shop-production.json"
+      "progress": "Batch 180 validated the exact Toysplanets / Dragon Comics 12-pack English product URL through the normal direct scanner and added localized French evidence handling. Direct scanner confirmed sold out. Station 11 has no retailer order URL and X-Comics returns HTTP 403. Release candidate ready for manual authorization.",
+      "evidence_path": "runs/2026-12-03-batch-180-priority-shipping-route-candidate.json"
     },
     {
       "id": "SCAN-01",
@@ -317,16 +317,16 @@
       "title": "Verify remaining webshop and shipping evidence",
       "priority": "P0",
       "status": "in_progress",
-      "progress": "Batch 179 brought twelve verified NL merchant shipping classifications and four standard delivery exclusions onto main, retaining the already matching Hasard Ludique exclusion. Production P0 unresolved shipping fell from 49 to 33; development stands at 25 across a different database scope. Remaining differences will be reconciled by stable store identity. Reconciliation by stable ID found 22 unresolved in both branches, 11 confirmed only on development, and three unresolved development-only stores.",
-      "evidence_path": "runs/2026-12-03-batch-179-priority-shop-production.json"
+      "progress": "All eleven previously development-only NL merchant-shipping classifications verified against source evidence and the matching main merchant identities. Prepared for release; product-level NL shipping and preorder terms remain unverified. Applying candidate would change main's P0 shipping-pending count from 33 to 23, including the new Dragon Comics unknown-shipping record.",
+      "evidence_path": "runs/2026-12-03-batch-180-priority-shipping-route-candidate.json"
     },
     {
       "id": "QA-16",
       "priority": "P0",
       "title": "Audit unsupported event and shipping claims in original evidence and CSV; require source verification",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-179-priority-shop-production.json",
-      "progress": "Batch 179 independently checked the production delta against all source data commits, both shop identity migrations, and the normal scanner loader on main. The development scope and production denominators are recorded separately. Broader unsupported event and delivery claims remain open."
+      "evidence_path": "runs/2026-12-03-batch-180-priority-shipping-route-candidate.json",
+      "progress": "Batch 180 reconciled eleven branch-different shipping classifications and checked the three development-only P0 records. Tests require English 12-pack identity and keep possible order signals unconfirmed without appropriate proof. Broader delivery and event evidence audit remains open."
     },
     {
       "id": "AL-08",
@@ -12186,13 +12186,55 @@
     },
     {
       "batch": "180",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "DB-09",
         "DB-03",
         "QA-16"
       ],
       "planned": "Use the batch 179 priority reconciliation to validate the 11 Dutch-shipping confirmations already recorded on development but absent from main and assess the three development-only priority records for usable production routes. Reuse original merchant evidence, rerun only ambiguous checks and keep the 22 shared unresolved stores in their source-specific blocked queue. Prepare one minimal release candidate and close any master actions whose full criteria are met. Release additional changes only with explicit authorization.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases or real test notifications. Production release only with explicit authorization.",
+      "date": "2026-12-03",
+      "coverage": {
+        "evidence_path": "runs/2026-12-03-batch-180-priority-shipping-route-candidate.json",
+        "stores_reviewed": 14,
+        "shipping_confirmations_validated": 11,
+        "merchant_NL": 6,
+        "merchant_BE": 5,
+        "missing_stores_reviewed": 3,
+        "missing_stores_with_usable_route": 1,
+        "blocked_store_routes": 2,
+        "exact_product_routes_validated": 1,
+        "open_preorders_confirmed": 0,
+        "main_P0_shipping_pending": 33,
+        "candidate_P0_shipping_pending": 23,
+        "candidate_database_rows": 214,
+        "candidate_scanner_stores": 213,
+        "development_scanner_stores": 284
+      },
+      "verification": {
+        "validation": "verified",
+        "ci": "success",
+        "code_commit": "c2ed01c8e10250603bf420e47368789563250b34",
+        "github_run_id": 47199281049,
+        "main_based_candidate_commit": "6aa70f7497382c0f54c51ab39685e353547d441e"
+      },
+      "implemented_action_ids": [
+        "DB-03",
+        "DB-09",
+        "QA-16"
+      ],
+      "closed_action_ids": []
+    },
+    {
+      "batch": "181",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DB-09",
+        "DB-03",
+        "QA-16"
+      ],
+      "planned": "Reconcile the batch 180 release candidate with current main and validate the same minimal data and scanner delta. When explicitly authorized, release the eleven verified merchant-level Dutch shipping classifications and the Dragon Comics route together. Verify the production report and that the exact English box remains distinguished from regular boosters and from confirmed NL checkout. Keep Station 11 and X-Comics outside the release until usable routes are proven.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases or real test notifications. Production release only with explicit authorization."
     }
   ],
@@ -12321,12 +12363,12 @@
       "decision_rule": "Treat the master list as the work queue. For each batch select compatible action IDs with shared evidence and a realistic path to closure. Group implementation, validation and production verification in one batch when already authorized. If an external blocker emerges, record it with the dependency and evidence, then move to another closable action in the same scope. Do not mark overlaps closed without verified coverage or turn blocked actions into new batch loops.",
       "progress_target": "Aim to settle two to four related actions per batch where evidence supports it. Count verified closures separately from externally blocked actions. Report both counts, exact IDs, next dependency, and remaining estimate. The target does not override the evidence required to close an action.",
       "progress_review": {
-        "as_of_batch": "179",
-        "batches": 8,
+        "as_of_batch": "180",
+        "batches": 9,
         "closed": 3,
         "open": 50,
-        "pace_per_batch": 0.375,
-        "batches_if_observed_pace_holds": 134,
+        "pace_per_batch": 0.3333333333333333,
+        "batches_if_observed_pace_holds": 150,
         "initial_18_to_28_requires": "roughly two closures per batch on average; not demonstrated yet"
       }
     }

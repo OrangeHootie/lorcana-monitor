@@ -1,0 +1,197 @@
+{
+  "batch": "180",
+  "date": "2026-12-03",
+  "scope": [
+    "DB-09",
+    "DB-03",
+    "QA-16"
+  ],
+  "production_base": "6941c0307864705b0df0b27d5fe8b8e8e310383c",
+  "candidate": {
+    "branch": "batch-180-priority-shop-candidate",
+    "commit": "6aa70f7497382c0f54c51ab39685e353547d441e",
+    "released": false
+  },
+  "method": "Compared store IDs, legal merchant/store domains and webshop IDs between the current main CSV and development confirmations. Reused documented first-party checks where they still apply. Checked the three missing records for a retailer-specific route. No production scan, purchases, checkout changes or message delivery performed.",
+  "metrics": {
+    "stores_reviewed": 14,
+    "shipping_confirmations_validated": 11,
+    "merchant_NL": 6,
+    "merchant_BE": 5,
+    "missing_stores_reviewed": 3,
+    "missing_stores_with_usable_route": 1,
+    "blocked_store_routes": 2,
+    "exact_product_routes_validated": 1,
+    "open_preorders_confirmed": 0,
+    "main_P0_shipping_pending": 33,
+    "candidate_P0_shipping_pending": 23,
+    "candidate_database_rows": 214,
+    "candidate_scanner_stores": 213,
+    "development_scanner_stores": 284
+  },
+  "shipping": [
+    {
+      "id": 0,
+      "merchant": "Friends & Foes",
+      "source": "https://www.shopfriendsfoes.nl/levertijden-en-verzendkosten",
+      "finding": "Merchant identifies delivery in the Netherlands by national parcel carriers.",
+      "classification": "NL_bevestigd",
+      "scope": "merchant_policy",
+      "target_box_checkout": "unverified"
+    },
+    {
+      "id": 1,
+      "merchant": "De Dondersteen",
+      "source": "https://de-dondersteen.nl/products/019e6fda-96bf-72cb-b836-7bdb2fa3781f",
+      "finding": "The archived first-party guest quote for a different preorder names Hengelo, Netherlands. It corroborates store-level Dutch delivery only.",
+      "archive": "runs/2026-11-30-batch-066-coverage.json",
+      "classification": "NL_bevestigd",
+      "scope": "merchant_policy",
+      "target_box_checkout": "unverified"
+    },
+    {
+      "id": 2,
+      "merchant": "GameForce",
+      "source": "https://store.gameforce.nl/postage.php?show_text=390",
+      "finding": "Merchant tariff page reached; archived Netherlands selector quote validates domestic delivery.",
+      "archive": "runs/2026-11-30-batch-065-coverage.json",
+      "classification": "NL_bevestigd",
+      "scope": "merchant_policy",
+      "target_box_checkout": "unverified"
+    },
+    {
+      "id": 4,
+      "merchant": "Comicasa",
+      "source": "https://www.comicasa.nl/verzendkosten",
+      "finding": "Merchant lists domestic PostNL delivery. The presented tariffs explicitly exclude preorders, whose delivery terms remain unverified.",
+      "archive": "runs/2026-11-30-batch-065-coverage.json",
+      "classification": "NL_bevestigd",
+      "scope": "merchant_policy",
+      "target_box_checkout": "unverified"
+    },
+    {
+      "id": 16,
+      "merchant": "Animerch",
+      "source": "https://animerch.nl/policies/shipping-policy",
+      "finding": "Domestic parcel tariff and general preorder fulfillment are named.",
+      "archive": "runs/2026-11-30-batch-064-coverage.json",
+      "classification": "NL_bevestigd",
+      "scope": "merchant_policy",
+      "target_box_checkout": "unverified"
+    },
+    {
+      "id": 17,
+      "merchant": "ArlyToys",
+      "source": "https://arlytrading.nl/levertijd-en-verzendkosten/",
+      "finding": "Domestic PostNL and DPD tariffs are named.",
+      "archive": "runs/2026-11-30-batch-064-coverage.json",
+      "classification": "NL_bevestigd",
+      "scope": "merchant_policy",
+      "target_box_checkout": "unverified"
+    },
+    {
+      "id": 72,
+      "merchant": "Spelshop.be",
+      "source": "https://www.spelshop.be/nl/content/verzendkosten",
+      "finding": "Indexed first-party tariff groups Belgium and Netherlands. Direct request returned 502. Original verified evidence is also archived; checked the stable merchant domain.",
+      "archive": "runs/2026-11-30-batch-027-coverage.json",
+      "classification": "NL_bevestigd",
+      "scope": "merchant_policy",
+      "target_box_checkout": "unverified"
+    },
+    {
+      "id": 74,
+      "merchant": "StartSpeler",
+      "source": "https://startspeler.com/verzending",
+      "finding": "Indexed first-party tariff groups Belgium and the Netherlands. Direct response did not contain usable tariff text, so used the indexed policy and original sourced merchant confirmation.",
+      "classification": "NL_bevestigd",
+      "scope": "merchant_policy",
+      "target_box_checkout": "unverified"
+    },
+    {
+      "id": 77,
+      "merchant": "TCGStore",
+      "source": "https://tradingcardgamestore.com/retourneren-ruilen/",
+      "finding": "Merchant lists the Netherlands in shipping destinations and delivery times. Its set 15 products shown are the regular booster box and trove, each with preorder unavailable.",
+      "classification": "NL_bevestigd",
+      "scope": "merchant_policy",
+      "target_box_checkout": "unverified"
+    },
+    {
+      "id": 238,
+      "merchant": "Outpost Ghent",
+      "source": "https://web.outpost.be/nl/shipping",
+      "finding": "First-party indexed store shipping page explicitly states Dutch home delivery; direct request 403. Merchant identity and archived route consistent.",
+      "classification": "NL_bevestigd",
+      "scope": "merchant_policy",
+      "target_box_checkout": "unverified"
+    },
+    {
+      "id": 239,
+      "merchant": "WildCards",
+      "source": "https://www.wildcards.be/FAQ/",
+      "finding": "Merchant FAQ explicitly limits delivery to Belgium and Netherlands.",
+      "archive": "runs/2026-11-30-batch-064-coverage.json",
+      "classification": "NL_bevestigd",
+      "scope": "merchant_policy",
+      "target_box_checkout": "unverified"
+    }
+  ],
+  "missing_stores": [
+    {
+      "id": 242,
+      "merchant": "Station 11",
+      "sources": [
+        "https://www.wanna-play.be/fr/o/station-11/",
+        "https://tcg.ravensburgerplay.com/events/778419"
+      ],
+      "finding": "Venue address is corroborated. Retailer profile points to Facebook, and the general Wanna Play footer merchandise link is not a Station 11 Lorcana shop. No merchant ordering domain or attributable shipping policy.",
+      "candidate": false,
+      "blocker": "First-party retailer catalog, listing or order route."
+    },
+    {
+      "id": 243,
+      "merchant": "Dragon Comics / Toysplanets",
+      "sources": [
+        "https://www.toysplanets.be/disney-lorcana-tcg-chapitre-15-entrez-en-encresombre-booster-display-25.html",
+        "https://www.toysplanets.be/contact",
+        "https://tcg.ravensburgerplay.com/events/742328",
+        "https://www.toysplanets.be/delivery-and-returns"
+      ],
+      "finding": "Physical venue and retailer connection verified. Page title identifies the Collector Booster Display, description supplies 12 Boosters and version anglaise, and product page shows Épuisé at EUR 420. The main-based candidate and development scanner actually returned uitverkocht from public HTTP with the exact identity and no active order button. Merchant says Belgium and metropolitan France as standard shipments; NL remains unverified.",
+      "candidate": true,
+      "classified_status": "uitverkocht",
+      "shipping_classification": "NL_te_verifieren"
+    },
+    {
+      "id": 247,
+      "merchant": "X-Comics Saarbrücken",
+      "sources": [
+        "https://einkaufen.saarbruecken.de/shopping/unternehmen/business-52299c6dbc499",
+        "https://x-comics.de/",
+        "https://www.x-comics.de/"
+      ],
+      "finding": "Municipal directory corroborates the retail venue and merchant site. Direct retrieval returned HTTP 403 with and without www. No exact merchant route or applicable Dutch shipping policy verified.",
+      "candidate": false,
+      "blocker": "Reachable retailer-owned catalog or exact product page."
+    }
+  ],
+  "validation": {
+    "main_candidate_unit_tests": 81,
+    "development_unit_tests": 174,
+    "checked": "Candidate receives 11 shipping-only updates and one new Dragon Comics record. Targeted parser fixtures reject wrong language/pack size and keep possible openings unconfirmed without new checkout evidence. Live HTTP scanner validation on both branches. All other production CSV rows checked unchanged.",
+    "validation": "verified",
+    "ci": "success",
+    "code_commit": "c2ed01c8e10250603bf420e47368789563250b34",
+    "github_run_id": 47199281049,
+    "main_based_candidate_commit": "6aa70f7497382c0f54c51ab39685e353547d441e",
+    "jobs_passed": 7,
+    "jobs_skipped": 2
+  },
+  "master_backlog": {
+    "complete": 117,
+    "open": 50,
+    "closed": [],
+    "added": []
+  }
+}
