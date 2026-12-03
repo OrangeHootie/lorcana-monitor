@@ -1,0 +1,150 @@
+{
+  "batch": "182",
+  "date": "2026-12-03",
+  "scope": [
+    "SM-12",
+    "SM-10",
+    "QA-16"
+  ],
+  "base_development": "d9728af189705974257c7fbb002b99b706962165",
+  "development_implementation": "2a809a99f373283e0c4e12a0a624333c166953f3",
+  "production_release": "181",
+  "coverage": {
+    "evidence_path": "runs/2026-12-03-batch-182-multilingual-preorder-evidence.json",
+    "languages": [
+      "nl",
+      "en",
+      "de",
+      "fr"
+    ],
+    "product_fixtures": 24,
+    "announcement_fixtures": 20,
+    "public_pages_read": 7,
+    "public_product_pages": 5,
+    "public_announcement_source_pages": 2,
+    "public_checkout_confirmed": 0,
+    "public_followup_candidates": 0,
+    "public_dated_openings": 0
+  },
+  "observations_before": [
+    "French Encresombre was ignored by public announcement triage.",
+    "A correctly labelled French opening with CET was not parsed.",
+    "A waitlist or explicit preorder unavailability could be scored as an announcement."
+  ],
+  "verified_development_paths": [
+    "Public announcements with a valid explicit opening time become an early warning only, and the same instant is normalized to UTC.",
+    "Direct HTML/structured data and text fetch agree for 24 product fixtures across NL, EN, DE and FR.",
+    "Regular boosters, incorrect language and incorrect pack counts cannot become exact collector results.",
+    "Waitlist and blocked-preorder evidence cannot be promoted by contradictory structured preorder metadata or fresh external stock claims.",
+    "A simulated affirmative merchant preorder creates a verification candidate, with no confirmed order or shipping claim."
+  ],
+  "local_tests": {
+    "total": 176,
+    "store_scenarios": 24,
+    "public_announcement_scenarios": 20,
+    "signing": "offline fixtures generated report fields only; no real messages"
+  },
+  "public_observations": {
+    "observed_utc": "2026-12-03T21:03:36.677900+00:00",
+    "checks": [
+      {
+        "language": "nl",
+        "kind": "shop",
+        "requested_url": "https://cardcosmos.nl/products/disney-lorcana-into-the-inklands-collector-booster-box-engels",
+        "payload_retrieved": true,
+        "url": "https://cardcosmos.nl/products/disney-lorcana-into-the-inklands-collector-booster-box-engels",
+        "title": "Disney Lorcana - Into the Inkdark Collector booster box - Engels",
+        "merchant_product_identity": true,
+        "status": "binnenkort",
+        "wachtlijst": true,
+        "actieve_bestelknop": false
+      },
+      {
+        "language": "en",
+        "kind": "shop",
+        "requested_url": "https://cardcosmos.de/en-eu/products/disney-lorcana-into-the-inklands-collector-booster-box-english",
+        "payload_retrieved": true,
+        "url": "https://cardcosmos.de/en-eu/products/disney-lorcana-into-the-inklands-collector-booster-box-english",
+        "title": "Disney Lorcana - Into the Inkdark Collector Booster Box - English",
+        "merchant_product_identity": true,
+        "status": "binnenkort",
+        "wachtlijst": true,
+        "actieve_bestelknop": false
+      },
+      {
+        "language": "de",
+        "kind": "shop",
+        "requested_url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+        "payload_retrieved": true,
+        "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+        "title": "Disney Lorcana Into the Inkdark Collector Display (12 Boosters) Englisch",
+        "merchant_product_identity": true,
+        "status": "binnenkort",
+        "wachtlijst": true,
+        "actieve_bestelknop": false
+      },
+      {
+        "language": "fr",
+        "kind": "shop",
+        "requested_url": "https://www.toysplanets.be/disney-lorcana-tcg-chapitre-15-entrez-en-encresombre-booster-display-25.html",
+        "payload_retrieved": true,
+        "url": "https://www.toysplanets.be/disney-lorcana-tcg-chapitre-15-entrez-en-encresombre-booster-display-25.html",
+        "title": "Disney Lorcana TCG Chapitre 15 Entrez en Encresombre Collector Booster Display (12)",
+        "merchant_product_identity": true,
+        "status": "uitverkocht",
+        "actieve_bestelknop": false
+      },
+      {
+        "language": "nl",
+        "kind": "standard",
+        "requested_url": "https://tradingcardgamestore.com/disney-lorcana-tcg-into-the-inkdark-booster-box-eng/",
+        "payload_retrieved": true,
+        "url": "https://tradingcardgamestore.com/disney-lorcana-tcg-into-the-inkdark-booster-box-eng/",
+        "title": "Disney Lorcana TCG: Into The Inkdark – Booster Box (ENG)",
+        "merchant_product_identity": false,
+        "status": "onbekend"
+      },
+      {
+        "language": "de",
+        "kind": "news",
+        "requested_url": "https://cardcosmos.de/blogs/news",
+        "payload_retrieved": true,
+        "url": "https://cardcosmos.de/blogs/news",
+        "title": "TCG News & Guides – Pokémon, One Piece & Magic | cardcosmos",
+        "merchant_product_identity": false,
+        "exact_announcements": 0
+      },
+      {
+        "language": "nl",
+        "kind": "publisher",
+        "requested_url": "https://www.ravensburger.nl/nl-NL/ravensburger/products/disney-lorcana",
+        "payload_retrieved": true,
+        "url": "https://www.ravensburger.nl/nl-NL/ravensburger/products/disney-lorcana",
+        "title": "Disney Lorcana Trading Card Game | Ravensburger",
+        "merchant_product_identity": false,
+        "exact_announcements": 0
+      }
+    ],
+    "public_confirmed_openings": 0,
+    "followup_candidates": 0,
+    "early_warnings": 0
+  },
+  "remaining_scope": "No genuine public dated opening or verified order/checkout in the sampled sources. Other public-channel discovery and broader evidence audit are still open. Production deployment is a separate approval.",
+  "master_actions": {
+    "completed": 118,
+    "open": 49,
+    "closed": [
+      "SM-12"
+    ],
+    "added": []
+  },
+  "verification": {
+    "validation": "verified",
+    "ci": "success",
+    "code_commit": "2a809a99f373283e0c4e12a0a624333c166953f3",
+    "github_run_id": 47202626444,
+    "jobs_passed": 7,
+    "jobs_skipped": 2,
+    "rerun": "Only comparator-browser-readonly was rerun after its initial five-minute timeout during OS dependency installation. The existing run concluded success."
+  }
+}
