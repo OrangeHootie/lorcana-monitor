@@ -161,6 +161,7 @@ class MonitorTests(unittest.TestCase):
                      url=url, fallback=[], platform_checked=True)
         for heading, description, expected in [
             (title, body, "binnenkort"),
+            (title, "Épuisé. " + body, "uitverkocht"),
             (title.replace("(12)", "(24)"), body, "onbekend"),
             (title, body.replace("anglaise", "française"), "onbekend"),
             (title.replace("Collector Booster", "Booster"), body, "onbekend"),
@@ -172,6 +173,9 @@ class MonitorTests(unittest.TestCase):
                     m, "search_fallback", side_effect=lambda _store, row: row,
                 ):
                     self.assertEqual(m.inspect_store(store)["status"], expected)
+
+        hit = {"url": url, "title": title, "text": "Version anglaise, contient 12 Boosters. Précommander"}
+        self.assertEqual(m.apply_fetch(store, {}, [hit])["status"], "kans_onvolledig")
 
     def test_purchase_evidence(self):
         store={"domein":"example.com"}

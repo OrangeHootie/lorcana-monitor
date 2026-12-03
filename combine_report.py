@@ -9,7 +9,7 @@ from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import build_opener, Request, HTTPRedirectHandler
 from report_version import add_version_overview, write_report
-from monitor import CARDCOSMOS_COLLECTOR_ROUTES, product_url_allowed, candidate_route, same_site, host, EXACT, COLLECTOR, PACKS, ENGLISH, apply_shipping, merchant_status_scope
+from monitor import CARDCOSMOS_COLLECTOR_ROUTES, TOYSPLANETS_COLLECTOR_ROUTE, product_url_allowed, candidate_route, same_site, host, EXACT, COLLECTOR, PACKS, ENGLISH, apply_shipping, merchant_status_scope
 
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs): return None
@@ -260,7 +260,7 @@ def merge(direct, vercel, run_id, render=None, previous_notification_state=None)
             shop=by_id.get(evidence.get("id"))
             if not shop or shop["winkel"]!=evidence.get("winkel") or shop.get("land")!=evidence.get("land"): continue
             url=evidence.get("url","")
-            if url in CARDCOSMOS_COLLECTOR_ROUTES or not candidate_route(url):
+            if url in (*CARDCOSMOS_COLLECTOR_ROUTES, TOYSPLANETS_COLLECTOR_ROUTE) or not candidate_route(url):
                 title = evidence.get("product_title", "")
                 detail = evidence.get("product_identity_text", "")
                 if not (product_url_allowed(url) and EXACT.search(title) and COLLECTOR.search(title) and PACKS.search(detail) and ENGLISH.search(detail)):

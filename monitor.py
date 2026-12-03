@@ -29,7 +29,7 @@ COLLECTOR = re.compile(r"collector[\s_-]+(?:boosters?[\s_-]+)?(?:box|display)|(?
 PACKS = re.compile(r"\b12\s*(?:x\s*)?(?:collector[\s-]+boosters?|boosters?[\s-]+collector|sammler[\s-]*boosters?)\b", re.I)
 ENGLISH = re.compile(r"\b(?:(?i:engels(?:talig)?|english|englisch(?:e[nsrm]?)?|anglaise?)|EN|ENG)\b")
 OTHER_LANGUAGE = re.compile(
-    r"\b(?:(?i:german|deutsch|duits|allemand|french|fran[çc]ais|frans|"
+    r"\b(?:(?i:german|deutsch|duits|allemand|french|fran[çc]aise?|frans|"
     r"japanese|japanisch|japonais|chinees|chinese|chinesisch|italian|italienisch|"
     r"spanish|spanisch|espagnol)|DE|FR|JP|CN|ZH|IT|ES)\b"
 )
@@ -500,8 +500,8 @@ def inspect_store(store):
         identity = target_identity(title, primary)
         explicit_sold_out = (
             identity
-            and final_url in (FEENTURM_COLLECTOR_ROUTE, *CARDCOSMOS_COLLECTOR_ROUTES)
-            and re.search(r"\b(?:sold out|ausverkauft|uitverkocht)\b", primary, re.I)
+            and final_url in (FEENTURM_COLLECTOR_ROUTE, TOYSPLANETS_COLLECTOR_ROUTE, *CARDCOSMOS_COLLECTOR_ROUTES)
+            and re.search(r"\b(?:sold out|ausverkauft|uitverkocht|épuisé)\b", primary, re.I)
         )
         if identity:
             result.update(product_title=title, product_identity_text="12 Collector Boosters English")
@@ -644,7 +644,7 @@ def apply_fetch(store, result, hits):
             result["url"] = url
             result["product_title"] = title
             result["product_identity_text"] = "12 Collector Boosters English"
-            positive = re.search(r"add to cart|in winkelwagen|in den warenkorb|ajouter au panier|pre.?order now|jetzt vorbestellen|nu bestellen",primary,re.I)
+            positive = re.search(r"add to cart|in winkelwagen|in den warenkorb|ajouter au panier|précommander|pre.?order now|jetzt vorbestellen|nu bestellen",primary,re.I)
             negative = re.search(r"uitverkocht|sold out|ausverkauft|épuisé|out of stock|nicht verfügbar",primary,re.I)
             soon = re.search(r"prijs en voorraad volgen|coming soon|binnenkort beschikbaar|notify me|benachrichtigen|join (?:the )?waiting list|join waitlist|warteliste|wachtlijst",primary,re.I)
             result["status"] = "kans_onvolledig" if positive else "onbekend"
@@ -893,7 +893,7 @@ def browser_candidate(store, result):
             result["actieve_bestelknop"] = False
             if target_identity(title, body) and forms.count() == 1:
                 buttons = forms.get_by_role("button", name=re.compile(
-                    r"add to cart|in winkelwagen|in den warenkorb|ajouter au panier|pre.?order|vorbestellen|bestellen", re.I
+                    r"add to cart|in winkelwagen|in den warenkorb|ajouter au panier|précommander|pre.?order|vorbestellen|bestellen", re.I
                 ))
                 result["actieve_bestelknop"] = any(
                     buttons.nth(i).is_visible() and buttons.nth(i).is_enabled()
