@@ -1,0 +1,126 @@
+{
+  "batch": "174",
+  "date": "2026-12-03",
+  "implementation_commit": "f0e67b403137be9fc512ba0207e02b2427ebf56f",
+  "ci": {
+    "run_id": 47191015530,
+    "conclusion": "success",
+    "jobs_passed": 7,
+    "local_tests_passed": 174
+  },
+  "sources": {
+    "championship": "https://lorcanaspelen.nl/rph-events?type=championships",
+    "prerelease": "https://lorcanaspelen.nl/rph-events?type=sealed",
+    "official_details": "https://tcg.ravensburgerplay.com/events/"
+  },
+  "development_scanner_live_calendar_audit": {
+    "shops_in_report": 284,
+    "live_webshop_checks": 0,
+    "shop_statuses_simulated": true,
+    "calendar_and_official_event_requests_live": true,
+    "detail_attempt_limit_per_type_for_check": 10,
+    "stats": {
+      "championship": {
+        "eligible": 6,
+        "detail_attempts": 6,
+        "verified": 5,
+        "detail_errors": 0
+      },
+      "prerelease": {
+        "eligible": 30,
+        "detail_attempts": 10,
+        "verified": 6,
+        "detail_errors": 0
+      }
+    },
+    "events": [
+      {
+        "event_id": "1296131",
+        "event_type": "championship",
+        "shop": "De Dondersteen",
+        "country": "NL",
+        "url": "https://tcg.ravensburgerplay.com/events/1296131"
+      },
+      {
+        "event_id": "1216229",
+        "event_type": "prerelease",
+        "shop": "GameForce",
+        "country": "NL",
+        "url": "https://tcg.ravensburgerplay.com/events/1216229"
+      },
+      {
+        "event_id": "1284276",
+        "event_type": "prerelease",
+        "shop": "De Fantasievaarder",
+        "country": "NL",
+        "url": "https://tcg.ravensburgerplay.com/events/1284276"
+      },
+      {
+        "event_id": "1216109",
+        "event_type": "prerelease",
+        "shop": "Games & Greetings",
+        "country": "NL",
+        "url": "https://tcg.ravensburgerplay.com/events/1216109"
+      },
+      {
+        "event_id": "1207776",
+        "event_type": "prerelease",
+        "shop": "It’s all Fun and Games",
+        "country": "NL",
+        "url": "https://tcg.ravensburgerplay.com/events/1207776"
+      },
+      {
+        "event_id": "1296088",
+        "event_type": "championship",
+        "shop": "TCGStore",
+        "country": "BE",
+        "url": "https://tcg.ravensburgerplay.com/events/1296088"
+      },
+      {
+        "event_id": "1238752",
+        "event_type": "prerelease",
+        "shop": "TCGStore",
+        "country": "BE",
+        "url": "https://tcg.ravensburgerplay.com/events/1238752"
+      },
+      {
+        "event_id": "1300211",
+        "event_type": "championship",
+        "shop": "Spel en Meer",
+        "country": "NL",
+        "url": "https://tcg.ravensburgerplay.com/events/1300211"
+      },
+      {
+        "event_id": "1297894",
+        "event_type": "championship",
+        "shop": "Spelkwartier",
+        "country": "NL",
+        "url": "https://tcg.ravensburgerplay.com/events/1297894"
+      },
+      {
+        "event_id": "1296237",
+        "event_type": "championship",
+        "shop": "De Dobbelkelder",
+        "country": "BE",
+        "url": "https://tcg.ravensburgerplay.com/events/1296237"
+      },
+      {
+        "event_id": "1259542",
+        "event_type": "prerelease",
+        "shop": "MagicVortex",
+        "country": "BE",
+        "url": "https://tcg.ravensburgerplay.com/events/1259542"
+      }
+    ]
+  },
+  "limitations": {
+    "opt_in": "ENABLE_PUBLIC_EVENT_DISCOVERY=1",
+    "default_detail_attempt_limit_per_type": 4,
+    "production_enabled": false,
+    "german_source_coverage_verified": false
+  },
+  "closed_action_ids": [
+    "OP-21"
+  ],
+  "added_action_ids": []
+}

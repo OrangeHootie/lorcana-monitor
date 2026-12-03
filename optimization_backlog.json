@@ -39,8 +39,8 @@
       "priority": "P0",
       "title": "Prereleases",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-173-play-hub-prerelease-coverage.json",
-      "progress": "Two official NL/BE Into the Inkdark prereleases imported and verified in the development store report. Prereleases cannot score as Championships. German and recurring prerelease coverage remain open."
+      "evidence_path": "runs/2026-12-03-batch-174-live-calendar-discovery.json",
+      "progress": "Six previously unrecorded NL/BE prereleases discovered and reported without Championship weight. German source coverage and recurring production ingestion remain open."
     },
     {
       "id": "OP-08",
@@ -53,8 +53,8 @@
       "priority": "P0",
       "title": "Play Hub monitoring",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-173-play-hub-prerelease-coverage.json",
-      "progress": "Official event detail retrieval verified in three countries. Official list HTML returns no static event detail links; recurring discovery is not connected."
+      "evidence_path": "runs/2026-12-03-batch-174-live-calendar-discovery.json",
+      "progress": "Public calendar and official event-detail checks connected to the existing scanner behind opt-in. Verified NL/BE end to end; broader German coverage and production enablement remain open."
     },
     {
       "id": "AL-02",
@@ -319,14 +319,6 @@
       "status": "in_progress",
       "progress": "Batch 115 reviewed the three remaining previously unreviewed Belgian records with Play Network profiles: Ludicolor, Spellcasters and Youplacity Games. A primary information site was verified for Youplacity; no retail webshop was verified. 22 domain fields remain empty, including 10 Belgian records.",
       "evidence_path": "runs/2026-12-02-batch-115-coverage.json"
-    },
-    {
-      "id": "OP-21",
-      "title": "Discover future championships automatically",
-      "priority": "P0",
-      "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-173-play-hub-prerelease-coverage.json",
-      "progress": "Three existing future Hyperia City Championships verified against publisher detail pages and present as scheduled in the development report. Found a directory with 68 official links; automatic discovery is still missing."
     },
     {
       "id": "DB-09",
@@ -1566,6 +1558,15 @@
       "progress": "Initial acceptance verified: both automatic sync paths observed, batch completion and validation metadata on development, approved release and matching scanner/database/config hashes in production. Permanent sync remains maintained. The report produced during release reflects the backlog before this archive.",
       "evidence_path": "runs/2026-12-03-batch-172-notification-state-production.json",
       "batch": "172"
+    },
+    {
+      "id": "OP-21",
+      "title": "Discover future championships automatically",
+      "priority": "P0",
+      "status": "completed",
+      "evidence_path": "runs/2026-12-03-batch-174-live-calendar-discovery.json",
+      "progress": "Existing development scanner entry point automatically discovered, verified, linked and reported five previously unrecorded future Championship IDs. Regional coverage and production enablement remain tracked in OP-09.",
+      "batch": "174"
     }
   ],
   "next_batch": [
@@ -11923,13 +11924,43 @@
     },
     {
       "batch": "174",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "OP-09",
         "OP-21",
         "OP-07"
       ],
       "planned": "Build and run a bounded discovery pass from the verified public event indexes with official event ID and country validation. Connect it to existing development ingestion, verify one newly discovered Championship and prerelease end to end, and record remaining regional gaps without adding a schedule or deploying to main.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-03",
+      "coverage": {
+        "evidence_path": "runs/2026-12-03-batch-174-live-calendar-discovery.json",
+        "new_verified_events": 11
+      },
+      "verification": {
+        "validation": "verified",
+        "ci": "success",
+        "code_commit": "f0e67b403137be9fc512ba0207e02b2427ebf56f",
+        "github_run_id": 47191015530
+      },
+      "implemented_action_ids": [
+        "OP-21",
+        "OP-09",
+        "OP-07"
+      ],
+      "closed_action_ids": [
+        "OP-21"
+      ]
+    },
+    {
+      "batch": "175",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "OP-09",
+        "OP-07",
+        "QA-16-event-pages"
+      ],
+      "planned": "Find and verify a German public event-index route with real official IDs. Validate all three countries with existing parser and ingestion checks, including prerelease classification and recurring discovery gaps. Prepare production use only when evidence and coverage warrant it.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ],
