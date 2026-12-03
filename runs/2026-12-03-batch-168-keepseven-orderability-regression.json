@@ -1,0 +1,73 @@
+{
+  "batch": "168",
+  "date": "2026-12-03",
+  "implementation_commit": "18bbd2aaaee2cd9056931bdf505cda9b6ffe5eeb",
+  "ci": {
+    "run_id": 47139382492,
+    "conclusion": "success",
+    "jobs_passed": 7,
+    "local_tests_passed": 170
+  },
+  "live_render": {
+    "endpoint": "https://lorcana-monitor-backup.onrender.com/health",
+    "scan": {
+      "status": "ok",
+      "stage": null,
+      "start_utc": "2026-12-03T15:24:54.993467+00:00",
+      "einde_utc": "2026-12-03T15:25:07.855810+00:00",
+      "totaal": 6
+    },
+    "verified_shops": 5,
+    "rows": [
+      {
+        "shop_id": 7,
+        "shop": "Keepseven",
+        "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+        "status": "binnenkort",
+        "waitlist": true,
+        "active_order_button": false
+      },
+      {
+        "shop_id": 55,
+        "shop": "Feenturm",
+        "url": "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1",
+        "status": "uitverkocht",
+        "waitlist": false,
+        "active_order_button": false
+      },
+      {
+        "shop_id": 8,
+        "shop": "TBHstore",
+        "url": "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/",
+        "status": "binnenkort",
+        "waitlist": false,
+        "active_order_button": null
+      },
+      {
+        "shop_id": 9,
+        "shop": "CardCosmos",
+        "url": "https://cardcosmos.de/en-eu/products/disney-lorcana-into-the-inklands-collector-booster-box-english",
+        "status": "binnenkort",
+        "waitlist": true,
+        "active_order_button": false
+      },
+      {
+        "shop_id": 173,
+        "shop": "TCG GEEK",
+        "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+        "status": "binnenkort",
+        "waitlist": false,
+        "active_order_button": false
+      }
+    ],
+    "open_preorders_confirmed": 0
+  },
+  "regression": {
+    "test": "test_non_orderable_shortlist_pages_do_not_create_notifications",
+    "cases": 5,
+    "notification_candidates": 0,
+    "scanner_logic_changed": false
+  },
+  "closed_action_ids": [],
+  "added_action_ids": []
+}

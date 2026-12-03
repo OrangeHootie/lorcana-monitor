@@ -195,8 +195,8 @@
       "priority": "P0",
       "title": "Dynamic P0+",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-167-live-orderability-audit.json",
-      "progress": "Five NL-shipping shortlist shops checked. No orderable exact English box confirmed, with Keepseven HTTP 403."
+      "evidence_path": "runs/2026-12-03-batch-168-keepseven-orderability-regression.json",
+      "progress": "Live Render recheck confirmed Keepseven is waitlist-only and none of the five shortlist shops is verified open. Five development fixtures exercised direct parsing, backup scan, and notification eligibility through merge."
     },
     {
       "id": "SCAN-02",
@@ -305,8 +305,8 @@
       "priority": "P1",
       "title": "Audit existing functionality against backlog",
       "status": "in_progress",
-      "progress": "Live check classified four accessible product pages as coming soon, waitlist, sold out or catalog placeholder. Keepseven returned 403; previous Render evidence indicates a waitlist.",
-      "evidence_path": "runs/2026-12-03-batch-167-live-orderability-audit.json"
+      "progress": "Live Render recheck confirmed Keepseven is waitlist-only and none of the five shortlist shops is verified open. Five development fixtures exercised direct parsing, backup scan, and notification eligibility through merge.",
+      "evidence_path": "runs/2026-12-03-batch-168-keepseven-orderability-regression.json"
     },
     {
       "id": "DB-07",
@@ -11759,12 +11759,38 @@
     },
     {
       "batch": "168",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "QA-07",
         "SCAN-01"
       ],
       "planned": "Recheck Keepseven through the existing independent Render observation and compare the five route statuses against development fixtures. Add a focused regression if a preorder badge or non-order form can generate a false positive.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-03",
+      "coverage": {
+        "evidence_path": "runs/2026-12-03-batch-168-keepseven-orderability-regression.json",
+        "shops_checked": 5,
+        "regression_cases": 5
+      },
+      "verification": {
+        "validation": "verified",
+        "ci": "success",
+        "code_commit": "18bbd2aaaee2cd9056931bdf505cda9b6ffe5eeb",
+        "github_run_id": 47139382492
+      },
+      "implemented_action_ids": [
+        "QA-07"
+      ],
+      "closed_action_ids": []
+    },
+    {
+      "batch": "169",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "QA-07",
+        "MSG-04"
+      ],
+      "planned": "Exercise the transition from waitlist to a genuine open preorder in the development pipeline. Verify one actionable notification candidate with confirmed evidence and no duplicate in successive scans, without sending a real notification.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ],
