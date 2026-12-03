@@ -1,5 +1,5 @@
 {
-  "version": 207,
+  "version": 208,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -183,8 +183,8 @@
       "priority": "P0",
       "title": "Alternative routes",
       "status": "in_progress",
-      "progress": "Batch 176 added and validated the CollectorStore Lorcana catalog route in the development scanner. Two merchant-specific marketplace profiles are archived separately. No new exact product route, and broader P0 alternative route coverage remains open. Hiveworld's HTTPS fallback was previously released.",
-      "evidence_path": "runs/2026-12-03-batch-176-priority-webshop-shipping-audit.json"
+      "progress": "Batch 177 added direct Lorcana categories for Hasard Ludique and Ludotrotter Bruxelles and removed a dead Nexus Games catalog route. The scanner loads verified same-site routes. Charleroi/Nivelles are in maintenance, Flash-Cards is 403 to direct GET and broader route coverage remains open.",
+      "evidence_path": "runs/2026-12-03-batch-177-p0-be-de-shipping-audit.json"
     },
     {
       "id": "SCAN-01",
@@ -317,16 +317,16 @@
       "title": "Verify remaining webshop and shipping evidence",
       "priority": "P0",
       "status": "in_progress",
-      "progress": "Batch 176 confirmed merchant-level NL delivery for Bumblebeez, CollectorStore, Hiveworld and Mojocards. 243 records overall and 38 P0 records remain to verify; 14 P0 records have a known BE or DE domain with unresolved shipping. Dragon Comics publishes standard delivery for Belgium and metropolitan France; other destinations require confirmation.",
-      "evidence_path": "runs/2026-12-03-batch-176-priority-webshop-shipping-audit.json"
+      "progress": "All 14 outstanding BE/DE P0 records with a known domain were reviewed. Four store records have a verified standard-delivery exclusion for the Netherlands and ten still require the merchant policy or an active storefront. No new NL delivery confirmations. 239 records, of which 34 P0, await a shipping classification overall.",
+      "evidence_path": "runs/2026-12-03-batch-177-p0-be-de-shipping-audit.json"
     },
     {
       "id": "QA-16",
       "priority": "P0",
       "title": "Audit unsupported event and shipping claims in original evidence and CSV; require source verification",
       "status": "in_progress",
-      "evidence_path": "runs/2026-11-30-batch-027-coverage.json",
-      "progress": "Batch 027 reviewed three P0 records. The merchant policy explicitly lists the Netherlands for Spieletastisch (246) and reconfirms it for Spelshop.be (72). Cardinvestor Düsseldorf (245) publishes a generic EU rate but no Netherlands-specific destination in the retrieved primary evidence; keep that classification unverified. Publisher roster statuses support held-event classification for the three matched events. Broader audit remains open."
+      "evidence_path": "runs/2026-12-03-batch-177-p0-be-de-shipping-audit.json",
+      "progress": "Batch 177 checked first-party shipping evidence for the 14 outstanding BE/DE P0 domain records, verified four standard webshop shipping exclusions, and left ten unverified with named blockers. The Ludotrotter policies were scoped to the exact webshop and conflicting archive findings were preserved. Broader event and CSV evidence review remains open."
     },
     {
       "id": "AL-08",
@@ -12036,13 +12036,70 @@
     },
     {
       "batch": "177",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "DB-09",
         "DB-03",
         "QA-16"
       ],
       "planned": "Resolve the full identified cohort of 14 P0 BE/DE store records with known webshop domains and unresolved NL shipping. Group the Ludotrotter branches by confirmed merchant and applicable policy, read first-party delivery and catalog evidence once per distinct shop, and validate remaining product routes. Record confirmed and excluded destinations and explicitly identify records requiring merchant confirmation. Validate consolidated updates and close any master actions whose criteria are met.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-03",
+      "coverage": {
+        "evidence_path": "runs/2026-12-03-batch-177-p0-be-de-shipping-audit.json",
+        "stores_checked": 14,
+        "distinct_domain_groups": 12,
+        "stores_by_country": {
+          "BE": 13,
+          "DE": 1
+        },
+        "new_NL_confirmations": 0,
+        "standard_NL_delivery_exclusions": 4,
+        "unresolved_shipping": 10,
+        "unresolved_by_country": {
+          "BE": 9,
+          "DE": 1
+        },
+        "alternative_catalog_routes_added": 2,
+        "stale_catalog_routes_removed": 1,
+        "exact_english_set15_products_reverified": 1,
+        "verified_open_preorders": 0,
+        "remaining_shipping": {
+          "total": 239,
+          "P0": 34,
+          "P0_NL_with_known_domain": 23,
+          "P0_BE_DE_with_known_domain": 10,
+          "P0_without_domain": 1
+        },
+        "master_actions": {
+          "completed": 117,
+          "open": 50,
+          "closed": [],
+          "added": []
+        }
+      },
+      "verification": {
+        "validation": "verified",
+        "ci": "success",
+        "code_commit": "451b7713313d43a7d606f9216042e797c16d6ae8",
+        "github_run_id": 47194339567
+      },
+      "implemented_action_ids": [
+        "DB-03",
+        "DB-09",
+        "QA-16"
+      ],
+      "closed_action_ids": []
+    },
+    {
+      "batch": "178",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DB-09",
+        "DB-03",
+        "QA-16"
+      ],
+      "planned": "Review all 23 remaining Dutch P0 records with known domains and unresolved NL shipping in one run. Group confirmed shared webshops, verify public delivery and identify local-pickup-only, dead, or non-merchant routes, then validate any changes to the store CSV and scanner. Reconcile all remaining P0 blockers across NL, BE and DE. Track separately whether a destination is corroborated at shop level or for the exact target product.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ],
@@ -12171,12 +12228,12 @@
       "decision_rule": "Treat the master list as the work queue. For each batch select compatible action IDs with shared evidence and a realistic path to closure. Group implementation, validation and production verification in one batch when already authorized. If an external blocker emerges, record it with the dependency and evidence, then move to another closable action in the same scope. Do not mark overlaps closed without verified coverage or turn blocked actions into new batch loops.",
       "progress_target": "Aim to settle two to four related actions per batch where evidence supports it. Count verified closures separately from externally blocked actions. Report both counts, exact IDs, next dependency, and remaining estimate. The target does not override the evidence required to close an action.",
       "progress_review": {
-        "as_of_batch": "176",
-        "batches": 5,
+        "as_of_batch": "177",
+        "batches": 6,
         "closed": 3,
         "open": 50,
-        "pace_per_batch": 0.6,
-        "batches_if_observed_pace_holds": 84,
+        "pace_per_batch": 0.5,
+        "batches_if_observed_pace_holds": 100,
         "initial_18_to_28_requires": "roughly two closures per batch on average; not demonstrated yet"
       }
     }

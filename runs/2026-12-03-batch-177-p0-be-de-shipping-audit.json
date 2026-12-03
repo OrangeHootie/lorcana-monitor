@@ -1,0 +1,229 @@
+{
+  "batch": "177",
+  "date": "2026-12-03",
+  "scope": [
+    "DB-09",
+    "DB-03",
+    "QA-16"
+  ],
+  "branch": "intelligence-3-public-signals",
+  "method": "Reviewed every P0 BE/DE record with known domain and unresolved Dutch shipping at the starting revision. Grouped 14 store records into 12 domain groups by current webshop_id. Compared publicly accessible merchant pages, terms, catalogs and direct read-only HTTP responses. Standard delivery exclusions apply to the identified webshop. General or conflicting policies are not treated as exact checkout evidence. No orders, submissions or paid fallbacks.",
+  "coverage": {
+    "stores_checked": 14,
+    "distinct_domain_groups": 12,
+    "stores_by_country": {
+      "BE": 13,
+      "DE": 1
+    },
+    "new_NL_confirmations": 0,
+    "standard_NL_delivery_exclusions": 4,
+    "unresolved_shipping": 10,
+    "unresolved_by_country": {
+      "BE": 9,
+      "DE": 1
+    },
+    "alternative_catalog_routes_added": 2,
+    "stale_catalog_routes_removed": 1,
+    "exact_english_set15_products_reverified": 1,
+    "verified_open_preorders": 0,
+    "remaining_shipping": {
+      "total": 239,
+      "P0": 34,
+      "P0_NL_with_known_domain": 23,
+      "P0_BE_DE_with_known_domain": 10,
+      "P0_without_domain": 1
+    },
+    "master_actions": {
+      "completed": 117,
+      "open": 50,
+      "closed": [],
+      "added": []
+    }
+  },
+  "stores": [
+    {
+      "id": 68,
+      "store": "flash-cards",
+      "sources": [
+        "https://flash-cards.be/algemene-voorwaarden/",
+        "https://flash-cards.be/lorcana/boosterboxen/"
+      ],
+      "finding": "Terms say shipping rates are shown at checkout; published terms name no delivery countries. Catalog indexed in search but direct HTTP returned 403 for both the configured and English booster-box catalog URLs.",
+      "classification": "NL_te_verifieren",
+      "next_dependency": "Merchant delivery table or readable destination evidence."
+    },
+    {
+      "id": 69,
+      "store": "Game Vault",
+      "sources": [
+        "https://webshop.gamevault.be/terms",
+        "https://webshop.gamevault.be/shop/category/cardgames-disney-lorcana-38"
+      ],
+      "finding": "Direct HTTP retrieved the configured Lorcana catalog and terms. Terms describe dispatch but do not name destinations. Category displays set 13 and 14 products, with no verified target box.",
+      "classification": "NL_te_verifieren",
+      "next_dependency": "Merchant destination policy or shipping-country selector for a qualifying product."
+    },
+    {
+      "id": 73,
+      "store": "Stacks Brugge",
+      "sources": [
+        "https://games.stacks.be/",
+        "https://stacks.be/"
+      ],
+      "finding": "Direct HTTP opened named store site with Lorcana range, Brugge addresses, store events and inquiry form for products/orders; public rendered text and links gave no retail checkout for the target product or NL policy.",
+      "classification": "NL_te_verifieren",
+      "next_dependency": "Merchant confirmation or a public order and shipping route."
+    },
+    {
+      "id": 212,
+      "store": "Hasard Ludique Namur",
+      "sources": [
+        "https://www.hasardludique.com/",
+        "https://www.hasardludique.com/fr/a-propos/nos-conditions-de-vente",
+        "https://www.hasardludique.com/fr/cataloguegrille/?famille=lorcana&id=nt679qz5gj"
+      ],
+      "finding": "Namur is listed on the merchant's webshop. Standard delivery page names Belgium, France and Luxembourg. Terms describe generic delivery without expanding those destinations. Direct GET verified the Lorcana catalog used for the scanner.",
+      "classification": "NL_geen_verzending",
+      "policy_scope": "Standard delivery through this webshop."
+    },
+    {
+      "id": 216,
+      "store": "Koffie & Spel",
+      "sources": [
+        "https://www.koffie-spel.be/",
+        "https://www.koffie-spel.be/product-categorie/tcg/lorcana/"
+      ],
+      "finding": "Public Lorcana category returned 200 but displayed no products. No public NL delivery policy verified.",
+      "classification": "NL_te_verifieren",
+      "next_dependency": "Merchant shipping policy and active product route."
+    },
+    {
+      "id": 226,
+      "store": "Ludotrotter Bruxelles",
+      "sources": [
+        "https://bruxelles.ludotrotter.be/politique-frais-de-livraison/",
+        "https://bruxelles.ludotrotter.be/conditions-utilisation/",
+        "https://bruxelles.ludotrotter.be/categorie-produit/magasin/cartes/lorcana/",
+        "https://ludotrotter.fr/livraison/"
+      ],
+      "finding": "The exact webshop's live policy lists Belgium/Luxembourg plus Germany, Spain, France and Switzerland. Terms scope the agreement to bruxelles.ludotrotter.be. The separate ludotrotter.fr page names NL but has different country sets, thresholds and terms; it does not establish eligibility on the configured route. Direct GET verified the shared Lorcana catalog.",
+      "classification": "NL_geen_verzending",
+      "policy_scope": "Standard delivery on bruxelles.ludotrotter.be only."
+    },
+    {
+      "id": 227,
+      "store": "Ludotrotter Charleroi",
+      "sources": [
+        "https://jeux-de-societe.be/",
+        "https://jeux-de-societe.be/politique-frais-de-livraison/",
+        "https://jeux-de-societe.be/categorie-produit/magasin/cartes/lorcana/"
+      ],
+      "finding": "Direct GET for the shop and existing route gives a maintenance page. Search exposed a cached shipping policy listing NL but its template names Ludotrotter Angers and French carriers. Current applicability to Charleroi could not be established.",
+      "classification": "NL_te_verifieren",
+      "next_dependency": "Active Belgian successor storefront and matching delivery terms."
+    },
+    {
+      "id": 228,
+      "store": "Ludotrotter Ixelles",
+      "sources": [
+        "https://bruxelles.ludotrotter.be/politique-frais-de-livraison/",
+        "https://bruxelles.ludotrotter.be/conditions-utilisation/",
+        "https://namur.ludotrotter.be/magasins/",
+        "https://ludotrotter.fr/livraison/"
+      ],
+      "finding": "Official store list labels Ixelles as Dédale and the existing record has the same webshop ID as Bruxelles. Applied that webshop's live country list, which excludes NL from listed destinations. The separate ludotrotter.fr page does not supersede the terms for this route.",
+      "classification": "NL_geen_verzending",
+      "policy_scope": "Standard delivery on bruxelles.ludotrotter.be only."
+    },
+    {
+      "id": 229,
+      "store": "Ludotrotter Namur",
+      "sources": [
+        "https://namur.ludotrotter.be/politique-frais-de-livraison/",
+        "https://namur.ludotrotter.be/conditions-utilisation/",
+        "https://namur.ludotrotter.be/categorie-produit/magasin/cartes/lorcana/"
+      ],
+      "finding": "Namur's own live policy lists Belgium/Luxembourg plus Germany, Spain, France and Switzerland. Direct GET verified its catalog.",
+      "classification": "NL_geen_verzending",
+      "policy_scope": "Standard delivery on namur.ludotrotter.be."
+    },
+    {
+      "id": 230,
+      "store": "Ludotrotter Nivelles",
+      "sources": [
+        "https://jeux-de-societe.be/",
+        "https://jeux-de-societe.be/politique-frais-de-livraison/",
+        "https://jeux-de-societe.be/categorie-produit/magasin/cartes/lorcana/"
+      ],
+      "finding": "Same configured webshop ID as Charleroi. Direct route gives maintenance page. Cached policy mentions NL with a French service list and reference to Angers, insufficient to confirm current Nivelles checkout.",
+      "classification": "NL_te_verifieren",
+      "next_dependency": "Active Belgian successor storefront and matching delivery terms."
+    },
+    {
+      "id": 234,
+      "store": "Nexus Games",
+      "sources": [
+        "https://nexusgames.be/",
+        "https://nexusgames.be/collections/all",
+        "https://nexusgames.be/algemene-voorwaarden/"
+      ],
+      "finding": "Previously indexed collection returned 404 on direct GET. Current site focuses on in-store play, bookings and memberships. Removed stale collection from configured routes; retained first-party home. No NL shipping confirmation.",
+      "classification": "NL_te_verifieren",
+      "next_dependency": "Current merchant web catalog and delivery terms."
+    },
+    {
+      "id": 236,
+      "store": "Oberonn",
+      "sources": [
+        "https://www.oberonn.be/",
+        "https://www.oberonn.be/contact/"
+      ],
+      "finding": "Merchant site and contact page verify the physical store and events. Public links yielded no qualifying ordering route or NL policy.",
+      "classification": "NL_te_verifieren",
+      "next_dependency": "Merchant confirmation or a public order and shipping route."
+    },
+    {
+      "id": 243,
+      "store": "Dragon Comics / Toysplanets",
+      "sources": [
+        "https://www.toysplanets.be/disney-lorcana-tcg-chapitre-15-entrez-en-encresombre-booster-display-25.html",
+        "https://www.toysplanets.be/delivery-and-returns"
+      ],
+      "finding": "Exact English 12-pack set 15 at EUR 420 still marked sold out. Terms name Belgium and metropolitan France as standard destinations and invite contact for some others; no Netherlands confirmation.",
+      "classification": "NL_te_verifieren",
+      "next_dependency": "Merchant confirmation of NL delivery when the target product becomes available."
+    },
+    {
+      "id": 247,
+      "store": "X-Comics Saarbrücken",
+      "sources": [
+        "https://x-comics.de/",
+        "https://einkaufen.saarbruecken.de/shopping/unternehmen/business-52299c6dbc499",
+        "https://www.ebay.de/str/xcomicsgmbh"
+      ],
+      "finding": "Municipal directory links the same merchant domain. Direct HTTP returned 403; indexed marketplace shop is not evidence for the direct store's NL policy or target listing.",
+      "classification": "NL_te_verifieren",
+      "next_dependency": "Readable policies on the merchant domain or first-party confirmation."
+    }
+  ],
+  "verification_local": {
+    "unit_tests_passed": 174,
+    "database_total": 286,
+    "database_rows_changed": 5,
+    "checked": [
+      "CSV identity and allowed fields",
+      "Scanner route and shipping classification load",
+      "Negative shipping policy prevents a confirmed candidate",
+      "Removed route no longer appears as fallback",
+      "Git diff whitespace"
+    ]
+  },
+  "verification": {
+    "validation": "verified",
+    "ci": "success",
+    "code_commit": "451b7713313d43a7d606f9216042e797c16d6ae8",
+    "github_run_id": 47194339567,
+    "jobs_passed": 7,
+    "jobs_skipped": 2
+  }
+}
