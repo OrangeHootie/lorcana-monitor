@@ -1,0 +1,193 @@
+{
+  "batch": "176",
+  "date": "2026-12-03",
+  "scope": [
+    "DB-07",
+    "DB-09",
+    "DB-03"
+  ],
+  "branch": "intelligence-3-public-signals",
+  "verification_standard": "Use merchant sources for shipping and shop routes. Store-specific marketplace profiles require an address match and remain separate from first-party webshop domains. No purchase, sign-in or checkout mutation.",
+  "metrics": {
+    "stores_reviewed": 11,
+    "known_domain_shipping_candidates": 5,
+    "missing_domain_candidates": 6,
+    "new_first_party_domains": 0,
+    "shipping_classifications_confirmed": 4,
+    "first_party_catalog_routes_added": 1,
+    "marketplace_routes_verified": 2,
+    "exact_products_reverified": 1,
+    "verified_open_preorders": 0,
+    "remaining_missing_domains": {
+      "total": 23,
+      "NL": 5,
+      "BE": 10,
+      "DE": 7,
+      "LU": 1,
+      "P0": 1
+    },
+    "shipping_pending": {
+      "total": 243,
+      "P0": 38,
+      "P0_with_known_domain": 37,
+      "P0_BE_DE_with_known_domain": 14
+    }
+  },
+  "stores": [
+    {
+      "id": 21,
+      "name": "Bumblebeez",
+      "country": "NL",
+      "sources": [
+        "https://bumblebeez.nl/about-us-dark/",
+        "https://bumblebeez.nl/product-categorie/tcg-trading-card-games/disney-lorcana/"
+      ],
+      "finding": "Merchant publishes Netherlands delivery. Existing Lorcana catalog remains the scanner route. No exact product page verified.",
+      "change": "NL_bevestigd"
+    },
+    {
+      "id": 23,
+      "name": "CollectorStore",
+      "country": "NL",
+      "sources": [
+        "https://www.collectorstore.nl/product/disney-lorcana-wilds-unknown-boosterbox/",
+        "https://www.collectorstore.nl/product-categorie/trading-cards/meer-tcg/lorcana1/"
+      ],
+      "finding": "Merchant's Lorcana product page advertises delivery to the Netherlands. Lorcana category page opens and is a valid same-site scanner route. The Wilds Unknown listing is a different product.",
+      "change": "NL_bevestigd; added Lorcana catalog route"
+    },
+    {
+      "id": 93,
+      "name": "Hiveworld + Spieldurst",
+      "country": "DE",
+      "sources": [
+        "https://www.hiveworld.de/informationen/agb/",
+        "https://www.hiveworld.de/shop/sammelspiele/disney-lorcana/"
+      ],
+      "finding": "Merchant terms allow deliveries to EU delivery addresses and list EUR 15 for EU shipping. Existing HTTPS catalog route retained. No exact product page or product-specific shipping verified.",
+      "change": "NL_bevestigd"
+    },
+    {
+      "id": 121,
+      "name": "Mojocards",
+      "country": "NL",
+      "sources": [
+        "https://mojocards.nl/pages/betaling-verzending",
+        "https://mojocards.nl/collections"
+      ],
+      "finding": "Merchant lists Dutch parcel delivery by PostNL/DHL. No exact product page or Lorcana catalog route verified.",
+      "change": "NL_bevestigd"
+    },
+    {
+      "id": 243,
+      "name": "Dragon Comics / Toysplanets",
+      "country": "BE",
+      "sources": [
+        "https://www.toysplanets.be/disney-lorcana-tcg-chapitre-15-entrez-en-encresombre-booster-display-25.html",
+        "https://www.toysplanets.be/delivery-and-returns"
+      ],
+      "finding": "Exact English 12-pack set 15 listing at EUR 420, marked Épuisé; target date February 2027. Standard policy names Belgium and metropolitan France. Other destinations by enquiry, without explicit NL confirmation.",
+      "change": null
+    },
+    {
+      "id": 242,
+      "name": "Station 11",
+      "country": "BE",
+      "sources": [
+        "https://www.wanna-play.be/fr/o/station-11/",
+        "https://www.ans-ville.be/vivre-a/ans-infos/ans-infos/2022/310-juin.pdf#page=18"
+      ],
+      "finding": "Physical store directory and municipal notice match Rue de la Station 11. Municipal notice links Facebook. Independent webshop, online ordering and NL shipping remain unverified.",
+      "change": null
+    },
+    {
+      "id": 281,
+      "name": "Spieleburg Kassel",
+      "country": "DE",
+      "sources": [
+        "https://spieleburg.de/kontakt/",
+        "https://spieleburg.de/agb/",
+        "https://spieleburg.de/versandinformationen/",
+        "https://www.mainphase.de/stores/spieleburg-kassel/"
+      ],
+      "finding": "Merchant assigns webshop to Göttingen and directs Kassel enquiries to a separate Facebook page. Göttingen lists German delivery. Neither domain nor shipping policy attributed to Kassel.",
+      "change": null
+    },
+    {
+      "id": 284,
+      "name": "TCGATZENJENS LOCAL STORE",
+      "country": "DE",
+      "sources": [
+        "https://www.cardmarket.com/de/Lorcana/Users/TCGATZENJENS"
+      ],
+      "finding": "Commercial Lorcana seller profile matches Sonneberger Straße 20 and shows On Vacation in the retrieved snapshot. No exact collector listing or Dutch delivery verified.",
+      "marketplace_route": "https://www.cardmarket.com/de/Lorcana/Users/TCGATZENJENS",
+      "change": null
+    },
+    {
+      "id": 294,
+      "name": "Next Turn Cards&Games",
+      "country": "DE",
+      "sources": [
+        "https://www.cardmarket.com/de/YuGiOh/Users/nextturncards",
+        "https://locator.riftbound.uvsgames.com/stores/7fee2bf7-7277-41ee-890a-54beda144288"
+      ],
+      "finding": "Seller profile matches Bleichstraße 5. Yu-Gi-Oh! marketplace category verifies seller identity. Lorcana-specific seller view not retrievable in this check. Direct webshop and NL shipping remain unverified.",
+      "marketplace_route": "https://www.cardmarket.com/de/YuGiOh/Users/nextturncards",
+      "change": null
+    },
+    {
+      "id": 300,
+      "name": "Black Trading Store",
+      "country": "DE",
+      "sources": [
+        "https://www.blacktradingstore.com/",
+        "https://lorcanamap.org/shops/65523",
+        "https://www.findglocal.com/DE/Ludwigshafen/971511096051688/Blacktradingstore"
+      ],
+      "finding": "Directory and retailer posts corroborate the physical address. Candidate domain not retrievable, so webshop, ordering and shipping remain unverified.",
+      "change": null
+    },
+    {
+      "id": 305,
+      "name": "AT Cards Lüdinghausen",
+      "country": "DE",
+      "sources": [
+        "https://www.mainphase.de/stores/at-cards-ludinghausen/",
+        "https://tcg.ravensburgerplay.com/events/1230886"
+      ],
+      "finding": "Directory and Play Network evidence identify the venue. No merchant checkout or NL delivery policy verified.",
+      "change": null
+    }
+  ],
+  "local": {
+    "unit_tests_passed": 174,
+    "csv_rows": 286,
+    "updated_rows": 4,
+    "changed_columns": [
+      "verzending_nederland",
+      "verzendclassificatie",
+      "zoekroute_webshop"
+    ],
+    "checks": [
+      "Git diff whitespace",
+      "Only intended CSV cells changed",
+      "Scanner loader retained four classifications and new catalog route"
+    ]
+  },
+  "master_backlog": {
+    "complete": 117,
+    "open": 50,
+    "closed_in_batch": [],
+    "new_action_ids": []
+  },
+  "unchanged_blocker": "OP-09 German event index access remains recorded from batch 175 and was not reprobed.",
+  "verification": {
+    "validation": "verified",
+    "ci": "success",
+    "code_commit": "57420a5ed9698fae96f717c6c274c0a124587d70",
+    "github_run_id": 47193121344,
+    "jobs_passed": 7,
+    "jobs_skipped": 2
+  }
+}

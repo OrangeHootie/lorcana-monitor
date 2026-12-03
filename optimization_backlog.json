@@ -1,5 +1,5 @@
 {
-  "version": 206,
+  "version": 207,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -183,8 +183,8 @@
       "priority": "P0",
       "title": "Alternative routes",
       "status": "in_progress",
-      "progress": "Hiveworld canonical HTTPS fallback released and reached in production with no reported errors. Product status remains unknown. Broader alternative route and P0 coverage remain open.",
-      "evidence_path": "runs/2026-12-03-batch-164-hiveworld-production-release.json"
+      "progress": "Batch 176 added and validated the CollectorStore Lorcana catalog route in the development scanner. Two merchant-specific marketplace profiles are archived separately. No new exact product route, and broader P0 alternative route coverage remains open. Hiveworld's HTTPS fallback was previously released.",
+      "evidence_path": "runs/2026-12-03-batch-176-priority-webshop-shipping-audit.json"
     },
     {
       "id": "SCAN-01",
@@ -309,16 +309,16 @@
       "priority": "P0",
       "title": "Resolve missing webshop domains",
       "status": "in_progress",
-      "progress": "Batch 115 reviewed the three remaining previously unreviewed Belgian records with Play Network profiles: Ludicolor, Spellcasters and Youplacity Games. A primary information site was verified for Youplacity; no retail webshop was verified. 22 domain fields remain empty, including 10 Belgian records.",
-      "evidence_path": "runs/2026-12-02-batch-115-coverage.json"
+      "progress": "Batch 176 reviewed six missing-domain records, including the remaining P0 record Station 11. Two address-matched seller profiles are marketplace evidence only. No first-party webshop verified. 23 domain fields remain empty (5 NL, 10 BE, 7 DE, 1 LU), including one P0.",
+      "evidence_path": "runs/2026-12-03-batch-176-priority-webshop-shipping-audit.json"
     },
     {
       "id": "DB-09",
       "title": "Verify remaining webshop and shipping evidence",
       "priority": "P0",
       "status": "in_progress",
-      "progress": "TCG GEEK lists DHL Parcel on the exact product page. Product-level checkout destination remains unverified. Other shops yielded no new product shipping evidence.",
-      "evidence_path": "runs/2026-12-03-batch-167-live-orderability-audit.json"
+      "progress": "Batch 176 confirmed merchant-level NL delivery for Bumblebeez, CollectorStore, Hiveworld and Mojocards. 243 records overall and 38 P0 records remain to verify; 14 P0 records have a known BE or DE domain with unresolved shipping. Dragon Comics publishes standard delivery for Belgium and metropolitan France; other destinations require confirmation.",
+      "evidence_path": "runs/2026-12-03-batch-176-priority-webshop-shipping-audit.json"
     },
     {
       "id": "QA-16",
@@ -11987,13 +11987,62 @@
     },
     {
       "batch": "176",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "DB-07",
         "DB-09",
         "DB-03"
       ],
       "planned": "Use a shared queue of priority stores with genuinely unresolved webshop domains or shipping evidence. Verify domain, ordering route and NL policy together per store, consolidate proven database updates into one CI run, and document the outstanding denominator and blockers. Keep the German event-index access blocker under OP-09 without repeating the same losing probe.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-03",
+      "coverage": {
+        "evidence_path": "runs/2026-12-03-batch-176-priority-webshop-shipping-audit.json",
+        "stores_reviewed": 11,
+        "known_domain_shipping_candidates": 5,
+        "missing_domain_candidates": 6,
+        "new_first_party_domains": 0,
+        "shipping_classifications_confirmed": 4,
+        "first_party_catalog_routes_added": 1,
+        "marketplace_routes_verified": 2,
+        "exact_products_reverified": 1,
+        "verified_open_preorders": 0,
+        "remaining_missing_domains": {
+          "total": 23,
+          "NL": 5,
+          "BE": 10,
+          "DE": 7,
+          "LU": 1,
+          "P0": 1
+        },
+        "shipping_pending": {
+          "total": 243,
+          "P0": 38,
+          "P0_with_known_domain": 37,
+          "P0_BE_DE_with_known_domain": 14
+        }
+      },
+      "verification": {
+        "validation": "verified",
+        "ci": "success",
+        "code_commit": "57420a5ed9698fae96f717c6c274c0a124587d70",
+        "github_run_id": 47193121344
+      },
+      "implemented_action_ids": [
+        "DB-03",
+        "DB-09"
+      ],
+      "closed_action_ids": []
+    },
+    {
+      "batch": "177",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "DB-09",
+        "DB-03",
+        "QA-16"
+      ],
+      "planned": "Resolve the full identified cohort of 14 P0 BE/DE store records with known webshop domains and unresolved NL shipping. Group the Ludotrotter branches by confirmed merchant and applicable policy, read first-party delivery and catalog evidence once per distinct shop, and validate remaining product routes. Record confirmed and excluded destinations and explicitly identify records requiring merchant confirmation. Validate consolidated updates and close any master actions whose criteria are met.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ],
@@ -12122,12 +12171,12 @@
       "decision_rule": "Treat the master list as the work queue. For each batch select compatible action IDs with shared evidence and a realistic path to closure. Group implementation, validation and production verification in one batch when already authorized. If an external blocker emerges, record it with the dependency and evidence, then move to another closable action in the same scope. Do not mark overlaps closed without verified coverage or turn blocked actions into new batch loops.",
       "progress_target": "Aim to settle two to four related actions per batch where evidence supports it. Count verified closures separately from externally blocked actions. Report both counts, exact IDs, next dependency, and remaining estimate. The target does not override the evidence required to close an action.",
       "progress_review": {
-        "as_of_batch": "175",
-        "batches": 4,
+        "as_of_batch": "176",
+        "batches": 5,
         "closed": 3,
         "open": 50,
-        "pace_per_batch": 0.75,
-        "batches_if_observed_pace_holds": 67,
+        "pace_per_batch": 0.6,
+        "batches_if_observed_pace_holds": 84,
         "initial_18_to_28_requires": "roughly two closures per batch on average; not demonstrated yet"
       }
     }
