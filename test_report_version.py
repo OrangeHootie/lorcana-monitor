@@ -143,7 +143,7 @@ class ReportVersionTests(unittest.TestCase):
         self.git("commit", "-qm", "Archive validated implementation")
         self.git("update-ref", version.DEVELOPMENT, "HEAD")
         self.git("checkout", "--detach", self.scanner)
-        self.git("cherry-pick", implementation)
+        self.git("cherry-pick", "--ff", implementation)
         Path(version.RELEASES).write_text(json.dumps({"releases": [
             {"batch": "025", "implementation_commit": implementation}
         ]}), encoding="utf-8")
