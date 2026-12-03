@@ -1,0 +1,195 @@
+{
+  "batch": "186",
+  "date": "2026-12-03",
+  "base_commit": "9dc458a28b008f2a95454def357f6532fbdb1c22",
+  "scope": [
+    "DB-07",
+    "OP-08",
+    "DB-LU-SET15-16"
+  ],
+  "metrics": {
+    "store_records_reviewed": 22,
+    "csv_records": 286,
+    "p0_rows": 59,
+    "missing_webshop_domains": 23,
+    "missing_domains_by_country": {
+      "NL": 5,
+      "BE": 10,
+      "DE": 7,
+      "LU": 1
+    },
+    "p0_missing_webshop_domains": 1,
+    "explicit_store_tier_records": 0,
+    "csv_records_changed": 2,
+    "verified_new_webshop_domains": 0,
+    "verified_new_exact_preorder_offers": 0
+  },
+  "stores": [
+    {
+      "store_id": 51,
+      "store": "The Game-Inn",
+      "source_url": "https://nieuwsnesselande.nl/spotlight/speel-de-leukste-spellen-bij-bordspellenwinkel-cafe-the-game-inn/",
+      "finding": "Historical seller website identified. Its current catalogue was not retrievable."
+    },
+    {
+      "store_id": 60,
+      "store": "2k Company TCG",
+      "source_url": "https://www.monscentreville.be/commerces/2k-company/",
+      "finding": "City centre source matches the shop identity and address. Direct shop route unresolved."
+    },
+    {
+      "store_id": 63,
+      "store": "Conflux",
+      "source_url": "https://lorcanamap.org/shops/54649",
+      "finding": "Dendermonde result is WildCards. No source identified it as the same merchant."
+    },
+    {
+      "store_id": 142,
+      "store": "MiniHobby",
+      "source_url": "https://www.claimsagent.nl/nl/Insolvencies/Details/28841",
+      "finding": "Insolvency record matches former trading name and city. Proceedings ended 2026-06-23 for lack of assets. A current successor or Lorcana route remains unverified."
+    },
+    {
+      "store_id": 144,
+      "store": "Near Mint Gaming",
+      "source_url": "https://cardglobe.co/shops/near-mint-gaming-steenwijk",
+      "finding": "Directory listing did not verify a usable merchant route."
+    },
+    {
+      "store_id": 156,
+      "store": "Speelgoed en Treinen",
+      "source_url": "https://denhelder.online/locatie/m-d-speelgoed-en-treinen/",
+      "finding": "City directory links to social profile. No product ordering route verified."
+    },
+    {
+      "store_id": 200,
+      "store": "Au Bazar de Yiruld",
+      "source_url": "https://www.bizique.be/au-bazar-de-yiruld-0493-37-18-71",
+      "finding": "Business directory surfaced. An online ordering route remains unverified."
+    },
+    {
+      "store_id": 209,
+      "store": "Dés Tour",
+      "source_url": "https://www.wanna-play.be/fr/o/des-tour-bar-jeux/",
+      "finding": "Store and play venue documented. Public source links community channel, no catalogue verified."
+    },
+    {
+      "store_id": 217,
+      "store": "L’Autre Monde SRL",
+      "source_url": "https://tcg.ravensburgerplay.com/stores/54a23cb6-43ca-44db-b0a3-fab5c70bee05",
+      "finding": "Ravensburger verifies physical Organized Play & Retail venue at 20 Rue Hors-Château. Its linked website was not retrievable by the public source reader. Tier, working webshop route and Dutch shipping are unverified."
+    },
+    {
+      "store_id": 225,
+      "store": "Ludicolor",
+      "source_url": "https://lorcanamap.org/shops/3169",
+      "finding": "Lorcana activity listing and address reviewed. Merchant online route unverified."
+    },
+    {
+      "store_id": 235,
+      "store": "Njoy Games",
+      "source_url": "https://www.monscentreville.be/commerces/njoy-games/",
+      "finding": "Municipal directory matches the venue. Direct Lorcana catalogue not verified."
+    },
+    {
+      "store_id": 242,
+      "store": "Station 11",
+      "source_url": "https://tcg.ravensburgerplay.com/stores/21763701-7936-4acc-b6a8-e45f49925c1c",
+      "finding": "Ravensburger profile confirms identity and address. Direct webshop and actual tier still unverified."
+    },
+    {
+      "store_id": 258,
+      "store": "Heldenwelt",
+      "source_url": "https://tcg.ravensburgerplay.com/stores/70bcbea1-1e61-4501-970e-ce099251e276",
+      "finding": "Ravensburger store page and event 752239 document activity. No explicit tier or shop route."
+    },
+    {
+      "store_id": 265,
+      "store": "Spellcasters",
+      "source_url": "https://tcg.ravensburgerplay.com/events/700499",
+      "finding": "Named prerelease page matches venue. A scheduled or past event alone is not a tier or stock confirmation."
+    },
+    {
+      "store_id": 271,
+      "store": "Youplacity Games",
+      "source_url": "https://www.wanna-play.be/fr/o/youplacity-games/",
+      "finding": "Directory identifies Ath location. A checkout-capable Lorcana route remains unverified."
+    },
+    {
+      "store_id": 284,
+      "store": "TCGATZENJENS LOCAL STORE",
+      "source_url": "https://tcgevents.net/profile/17326433742489",
+      "finding": "Public organizer page documents Lorcana events, single cards and a Linktree. Product storefront unverified."
+    },
+    {
+      "store_id": 294,
+      "store": "Next Turn Cards&Games",
+      "source_url": "https://locator.riftbound.uvsgames.com/stores/7fee2bf9-7277-41ee-890a-54beda144288",
+      "finding": "Publisher venue locator matches the address. It provides no Lorcana product route."
+    },
+    {
+      "store_id": 300,
+      "store": "Black Trading Store",
+      "source_url": "https://www.findglocal.com/DE/Ludwigshafen/971511096051688/Blacktradingstore",
+      "finding": "Physical address corroborated. Candidate domain not substantiated by a current storefront source."
+    },
+    {
+      "store_id": 305,
+      "store": "AT Cards Lüdinghausen",
+      "source_url": "https://www.mainphase.de/stores/at-cards-ludinghausen/",
+      "finding": "Store and events corroborated. Merchant route remains unverified."
+    },
+    {
+      "store_id": 311,
+      "store": "Le Réservoir",
+      "source_url": "https://letzshop.lu/en/vendors/le-reservoir",
+      "finding": "Marketplace vendor page reachable. LuxCards EU shipping applies to its own orders and the shop is only its pickup partner. No exact-product route or Dutch shipping attributed to Le Réservoir."
+    },
+    {
+      "store_id": 312,
+      "store": "Meeple Monastery",
+      "source_url": "https://www.meeplemonastery.lu/en_GB/shop/disney-lorcana-fabled-booster-display-24-packs-1180",
+      "finding": "Retailer listing corroborates general Lorcana sales. It is an older 24-pack box. Exact Set 15 listing and Dutch shipping unverified."
+    },
+    {
+      "store_id": 313,
+      "store": "Bei den Manstrapp",
+      "source_url": null,
+      "finding": "Exact-name public search returned no attributable merchant or organized-play source."
+    }
+  ],
+  "tier_policy": {
+    "source_url": "https://disneylorcana.com/en/information-on-ravensburger-play-hub-tiers-and-faq/",
+    "finding": "Standard provides access to select products such as Into the Inkdark Collector Boosters. Legendary increases potential access. Ravensburger representatives approve promotions. Retailer software shows each retailer its tier. Public profiles and event labels do not establish an approved tier or product allocation.",
+    "public_profiles_reviewed": [
+      217,
+      242,
+      258
+    ]
+  },
+  "excluded_signals": [
+    {
+      "store": "Phoenix TCG",
+      "source_url": "https://phoenixtcg.eu/it/blogs/news/lorcana-into-the-inkdark",
+      "reason": "The merchant explicitly excludes Collector Boosters. Its preorder is for the regular 24-pack box."
+    },
+    {
+      "store": "LuxCards",
+      "source_url": "https://luxcards.lu/en/pages/questions-frequentes",
+      "reason": "Merchant EU delivery and pickup at Le Réservoir apply to LuxCards orders only."
+    }
+  ],
+  "verification": {
+    "local_tests": 178,
+    "local_result": "pass",
+    "csv_git_blob": "50ea675b10708113dbdff4135a40eff8f5f8bcde",
+    "csv_sha256": "f9887bfaa566b081e1e8a9e41063227ac4d60dc57203ce3958bad364331071a6",
+    "scanner_loader_keeps_unverified_merchant_routes_and_tiers_out": true
+  },
+  "master_backlog": {
+    "actions_closed": [],
+    "actions_added": [],
+    "actions_open": 49,
+    "actions_completed": 118
+  }
+}
