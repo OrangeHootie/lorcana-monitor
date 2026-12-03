@@ -187,16 +187,16 @@
       "priority": "P0",
       "title": "Alternative routes",
       "status": "in_progress",
-      "progress": "Production reports accepted exact Feenturm and CardCosmos Render evidence. Broader alternative-route coverage remains open.",
-      "evidence_path": "runs/2026-12-02-batch-140-release.json"
+      "progress": "Verified GameForce catalog added as a development fallback without changing canonical shop identity. No exact product page is available from the audited category; broader production route coverage remains open.",
+      "evidence_path": "runs/2026-12-03-batch-156-gameforce-fallback.json"
     },
     {
       "id": "SCAN-01",
       "priority": "P0",
       "title": "Dynamic P0+",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-155-gameforce-storefront.json",
-      "progress": "GameForce storefront verified separately from the scanner entry. General category filter returned a known-positive control but no target. Product coverage remains unknown."
+      "evidence_path": "runs/2026-12-03-batch-156-gameforce-fallback.json",
+      "progress": "GameForce catalog integrated as an alternate P0 route on development. Live check kept exact-product stock unknown. Production approval and broader P0 scope remain open."
     },
     {
       "id": "SCAN-02",
@@ -299,7 +299,7 @@
       "priority": "P1",
       "title": "Avoid overlaps",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-155-gameforce-storefront.json",
+      "evidence_path": "runs/2026-12-03-batch-156-gameforce-fallback.json",
       "progress": "No newer scheduled run after the confirmed 08:48 UTC skip. Scheduled publication with no same-hour report remains unverified."
     },
     {
@@ -11434,13 +11434,40 @@
     },
     {
       "batch": "156",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "JOB-02",
         "SCAN-01",
         "DB-03"
       ],
       "planned": "Recheck scheduled recovery. Validate GameForce storefront as an alternate development route, preserve the current canonical store identity, and test that its general-category filter does not become an out-of-stock claim.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-03",
+      "coverage": {
+        "evidence_path": "runs/2026-12-03-batch-156-gameforce-fallback.json",
+        "shops_checked": 1
+      },
+      "verification": {
+        "validation": "verified",
+        "ci": "success",
+        "code_commit": "d936a1aed5507bd1681a9c18c8291d412300a6c4",
+        "github_run_id": 47092340068
+      },
+      "implemented_action_ids": [
+        "DB-03",
+        "SCAN-01"
+      ],
+      "closed_action_ids": []
+    },
+    {
+      "batch": "157",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "JOB-02",
+        "SCAN-01",
+        "DB-03"
+      ],
+      "planned": "Prepare and validate a focused candidate against main for the verified Comicasa and GameForce discovery routes. Check for new scheduled recovery evidence. Keep deployment approval separate.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ],

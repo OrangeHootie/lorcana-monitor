@@ -1,0 +1,38 @@
+{
+  "batch": "156",
+  "date": "2026-12-03",
+  "implementation_commit": "d936a1aed5507bd1681a9c18c8291d412300a6c4",
+  "ci": {
+    "run_id": 47092340068,
+    "conclusion": "success",
+    "jobs_passed": 7,
+    "jobs_skipped": 2,
+    "local_regressions_passed": 167
+  },
+  "gameforce": {
+    "shop_id": 2,
+    "webshop_id": "WEB-gameforce.nl",
+    "canonical_domain": "gameforce.nl",
+    "canonical_url": "https://www.gameforce.nl/",
+    "fallback_url": "https://store.gameforce.nl/products.php",
+    "database_fields_changed": [
+      "zoekroute_webshop"
+    ],
+    "live_read": {
+      "shops_checked": 1,
+      "catalog_reached": true,
+      "status": "onbekend",
+      "exact_routes_confirmed": 0,
+      "initial_timeout_recovered": true
+    },
+    "catalog_policy": "Discovery only. A general listing without an exact product does not establish stock status."
+  },
+  "production": {
+    "latest_observed_scheduled_run_id": 47069821557,
+    "latest_observed_scheduled_run_utc": "2026-12-03T08:48:00Z",
+    "scheduled_recovery_without_report_observed": false,
+    "release_approved": false
+  },
+  "closed_action_ids": [],
+  "added_action_ids": []
+}
