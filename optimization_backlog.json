@@ -243,8 +243,8 @@
       "priority": "P1",
       "title": "Dedup recovery",
       "status": "in_progress",
-      "progress": "Existing hourly task and recorded chat result inspected. No notification-ID acknowledgement, write-back or receiver-side deduplication interface was exposed. Real delivery status is unknown.",
-      "evidence_path": "runs/2026-11-30-batch-038-coverage.json"
+      "progress": "Scanner-side persistence released and report fields verified. No genuine candidate in the observed scan; automated receipt and writeback from the hourly task remain unavailable.",
+      "evidence_path": "runs/2026-12-03-batch-172-notification-state-production.json"
     },
     {
       "id": "MSG-01",
@@ -275,8 +275,8 @@
       "priority": "P0",
       "title": "Dedup restocks",
       "status": "in_progress",
-      "progress": "Focused main-based candidate tested. Existing report fields preserved, stable ID retained on unacknowledged retry, and acknowledgement suppresses repeated candidates across separate processes. Production approval and receiver-side acknowledgement remain open.",
-      "evidence_path": "runs/2026-12-03-batch-171-notification-state-candidate.json"
+      "progress": "Scanner-side persistence released and report fields verified. No genuine candidate in the observed scan; automated receipt and writeback from the hourly task remain unavailable.",
+      "evidence_path": "runs/2026-12-03-batch-172-notification-state-production.json"
     },
     {
       "id": "MSG-05",
@@ -305,8 +305,8 @@
       "priority": "P1",
       "title": "Audit existing functionality against backlog",
       "status": "in_progress",
-      "progress": "Focused main-based candidate tested. Existing report fields preserved, stable ID retained on unacknowledged retry, and acknowledgement suppresses repeated candidates across separate processes. Production approval and receiver-side acknowledgement remain open.",
-      "evidence_path": "runs/2026-12-03-batch-171-notification-state-candidate.json"
+      "progress": "Notification report schema and legacy coverage verified in production; broader backlog audit remains open.",
+      "evidence_path": "runs/2026-12-03-batch-172-notification-state-production.json"
     },
     {
       "id": "DB-07",
@@ -376,15 +376,6 @@
         ],
         "scope": "Listing only; held results and allocation unknown"
       }
-    },
-    {
-      "id": "VERSION-01",
-      "priority": "P0",
-      "status": "in_progress",
-      "permanent": true,
-      "title": "Synchronize batch versions with the hourly preorder report",
-      "progress": "Production manifest confirms batch 133 ancestry and identifies 37 untreated action IDs; no credits added without proof.",
-      "evidence_path": "runs/2026-12-02-batch-141-checkout-guard.json"
     },
     {
       "id": "DB-BE-SET14-STORE-LINKS",
@@ -1559,6 +1550,16 @@
       "evidence_path": "runs/2026-12-03-batch-157-route-candidate-scheduled-recovery.json",
       "progress": "Production scheduled run 47069821557 skipped a duplicate scan, and scheduled run 47093460739 scanned and published a complete report when the hour had no existing report. Exact recovery cron expression and regular hourly cadence remain unverified.",
       "batch": "157"
+    },
+    {
+      "id": "VERSION-01",
+      "priority": "P0",
+      "status": "completed",
+      "permanent": true,
+      "title": "Synchronize batch versions with the hourly preorder report",
+      "progress": "Initial acceptance verified: both automatic sync paths observed, batch completion and validation metadata on development, approved release and matching scanner/database/config hashes in production. Permanent sync remains maintained. The report produced during release reflects the backlog before this archive.",
+      "evidence_path": "runs/2026-12-03-batch-172-notification-state-production.json",
+      "batch": "172"
     }
   ],
   "next_batch": [
@@ -11856,7 +11857,7 @@
     },
     {
       "batch": "172",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "MSG-04",
         "QA-07",
@@ -11864,6 +11865,38 @@
         "ST-05"
       ],
       "planned": "Use one validation pass for the notification release candidate, version-report synchronization, and scanner-side restart/dedup recovery. Release on main only with explicit approval. Turn the resulting evidence into closures when full acceptance criteria are met. Record the missing receiver acknowledgement interface explicitly and advance another authorized shared-evidence acceptance check if it blocks broader closure.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-03",
+      "coverage": {
+        "evidence_path": "runs/2026-12-03-batch-172-notification-state-production.json",
+        "shops_attempted": 212
+      },
+      "verification": {
+        "validation": "verified",
+        "ci": "success",
+        "code_commit": "171f9d88a0618aaae68ba97a24cb303c2acc5770",
+        "github_run_id": 47159628322,
+        "ci_head_commit": "94c341159a4e49111607175534ff81971e7a1cbb",
+        "production_run_id": 47159628294,
+        "production_commit": "94c341159a4e49111607175534ff81971e7a1cbb"
+      },
+      "implemented_action_ids": [
+        "MSG-04",
+        "ST-05"
+      ],
+      "closed_action_ids": [
+        "VERSION-01"
+      ]
+    },
+    {
+      "batch": "173",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "OP-09",
+        "OP-21",
+        "OP-07"
+      ],
+      "planned": "Group official Play Hub monitoring, future Championships discovery and prerelease ingestion. Use the same verified public source sample and existing pipeline to check coverage and close the actions whose live acceptance criteria are met; record any public-source access limits with exact evidence.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ],
