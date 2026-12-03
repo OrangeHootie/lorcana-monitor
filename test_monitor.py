@@ -359,6 +359,27 @@ class MonitorTests(unittest.TestCase):
         self.assertFalse(m.same_site("example.com","example.com.evil.org"))
 
 class LGSScopeTests(unittest.TestCase):
+    def test_gameforce_catalog_fallback_keeps_unknown_stock(self):
+        catalog = "https://store.gameforce.nl/products.php"
+        store = next(row for row in m.make_stores() if row["id"] == 2)
+        self.assertEqual(store["domein"], "gameforce.nl")
+        self.assertEqual(store["webshop_id"], "WEB-gameforce.nl")
+        self.assertEqual(store["prioriteit"], "P0")
+        self.assertEqual(store["url"], "https://www.gameforce.nl/")
+        self.assertIn(catalog, store["fallback"])
+
+        page = m.ShopPage()
+        page.feed("<h1>General</h1><p>Geen resultaten. Andere producten uitverkocht.</p>")
+        with patch.object(m, "read_page", side_effect=[(store["url"], m.ShopPage()), (catalog, page)]) as read, \
+                patch.object(m, "platform_routes", return_value=([], [])), \
+                patch.object(m, "sitemap_routes", return_value=[]):
+            result = m.inspect_store(store | {"fallback": [catalog], "read_only_p2": True})
+
+        read.assert_any_call(catalog)
+        self.assertTrue(result["eigen_site"])
+        self.assertEqual(result["status"], "onbekend")
+        self.assertIsNone(result["prijs"])
+
     def test_candidate_route(self):
         self.assertFalse(m.candidate_route("https://example.com/into-the-inklands-collector-booster-box"))
         self.assertTrue(m.candidate_route("https://example.com/into-the-inkdark-collector-booster-box"))
