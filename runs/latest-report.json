@@ -6368,22 +6368,19 @@
       "implementation_commit": "bec32b9363f594b671a1697a02b25830524a60c0",
       "observed_in_production_report": true
     },
-    "latest_completed_batch": "158",
-    "latest_validated_batch": "158",
-    "latest_released_batch": "158",
+    "latest_completed_batch": "159",
+    "latest_validated_batch": "159",
+    "latest_released_batch": null,
     "scanner_commit": "5d923982d46409eaa262e2b2519e9f31fb8e84d5",
     "database_sha256": "4fb078325ced004414374c468c25bb5da8a54bead5a9a850ff9d937b0df05853",
     "configuration_version": "8ac0ee3fd91f21a5fdee3a60b099b05c30b58c517c0441a3038cd8462d40cd78",
     "ci": {
       "latest_batch_status": "success",
-      "last_successful_batch": "158",
-      "last_successful_run_id": 47115974235,
-      "last_successful_commit": "bec32b9363f594b671a1697a02b25830524a60c0"
+      "last_successful_batch": "159",
+      "last_successful_run_id": 47118213470,
+      "last_successful_commit": "8acf1175c19d4c8fbba5521f7c599ef2bed030ac"
     },
-    "operational_optimizations": [
-      "DB-03",
-      "SCAN-01"
-    ],
+    "operational_optimizations": [],
     "not_operational_optimizations": [
       "AL-07",
       "API-04",
@@ -6391,6 +6388,7 @@
       "API-08",
       "API-09",
       "API-11",
+      "DB-03",
       "DB-07",
       "DB-09",
       "DB-BAZAAR-OF-MAGIC",
@@ -6413,6 +6411,7 @@
       "QA-12",
       "QA-16",
       "QA-SHARED-WEBSHOP-VERCEL",
+      "SCAN-01",
       "SCAN-03",
       "SCAN-05",
       "SCAN-06",
