@@ -195,8 +195,8 @@
       "priority": "P0",
       "title": "Dynamic P0+",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-152-scheduled-skip-p0-feeds.json",
-      "progress": "Three P0 shops audited via public feed, sitemap or catalog filter. No verified exact product URL. Comicasa filter returned facets only."
+      "evidence_path": "runs/2026-12-03-batch-153-comicasa-catalog.json",
+      "progress": "Confirmed Comicasa public product results endpoint against positive controls. No exact product returned by title, Dutch name, EAN or SKU; 14 Lorcana rows inspected."
     },
     {
       "id": "SCAN-02",
@@ -299,8 +299,8 @@
       "priority": "P1",
       "title": "Avoid overlaps",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-152-scheduled-skip-p0-feeds.json",
-      "progress": "Scheduled same-hour duplicate scan skipped in run 47069821557. Open until a scheduled scan starts and publishes when there is no complete same-hour report."
+      "evidence_path": "runs/2026-12-03-batch-153-comicasa-catalog.json",
+      "progress": "No new scheduled run after the confirmed skip. Scheduled publication with no same-hour report remains unverified."
     },
     {
       "id": "KPI-02",
@@ -11364,12 +11364,34 @@
     },
     {
       "batch": "153",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "JOB-02",
         "SCAN-01"
       ],
       "planned": "Check for a scheduled scan that publishes without a same-hour report. Verify the Comicasa public catalog result route against a known-positive query before checking the exact English product.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-03",
+      "coverage": {
+        "evidence_path": "runs/2026-12-03-batch-153-comicasa-catalog.json",
+        "shops_checked": 1,
+        "exact_product_urls_confirmed": 0
+      },
+      "verification": {
+        "validation": "verified",
+        "ci": null,
+        "latest_observed_scheduled_run_id": 47069821557
+      },
+      "closed_action_ids": []
+    },
+    {
+      "batch": "154",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "JOB-02",
+        "SCAN-01"
+      ],
+      "planned": "Check newly available scheduled runs for actual recovery publication. Build and verify a development-only Comicasa catalog search route with tests for empty and known-positive results.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ],

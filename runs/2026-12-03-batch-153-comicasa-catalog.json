@@ -1,0 +1,37 @@
+{
+  "batch": "153",
+  "date": "2026-12-03",
+  "production": {
+    "latest_observed_scheduled_run_id": 47069821557,
+    "latest_observed_scheduled_run_started_at_utc": "2026-12-03T08:48:00Z",
+    "scheduled_recovery_without_report_observed": false,
+    "latest_report_run_id": 47065214219,
+    "report_utc": "2026-12-03T08:20:06.576991+00:00",
+    "shops_attempted": 212,
+    "product_statuses_known": 6
+  },
+  "p0": {
+    "shop": "Comicasa",
+    "shop_id": 4,
+    "catalog_url": "https://www.comicasa.nl/rest/page/ProductPageJson.php",
+    "catalog_script": "https://www.comicasa.nl/js/products.min.js?v=138",
+    "method": "POST (read-only catalog search)",
+    "encoding": "application/x-www-form-urlencoded",
+    "search_parameter": "pageContext[filter][searchText]",
+    "page_number": 1,
+    "page_size": 20,
+    "results": {
+      "Batman": 1995,
+      "Lorcana": 14,
+      "Into the Inkdark": 0,
+      "donkere inkt": 0,
+      "4005555051169": 0,
+      "RAV12005116": 0
+    },
+    "lorcana_rows_inspected": 14,
+    "exact_matches": 0,
+    "availability": "unknown"
+  },
+  "closed_action_ids": [],
+  "added_action_ids": []
+}
