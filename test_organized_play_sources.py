@@ -4,6 +4,24 @@ import unittest
 from pathlib import Path
 
 class SourcesTests(unittest.TestCase):
+    def test_verified_prereleases_are_reported_without_championship_points(self):
+        from monitor import make_stores, report_event_evidence
+        from organized_play import championship_score
+
+        stores = {store["id"]: store for store in make_stores()}
+        for shop_id, event_id in ((90, "1008144"), (266, "1007178")):
+            with self.subTest(shop_id=shop_id):
+                store = stores[shop_id]
+                events = store["organized_play_evidence"]
+                prerelease, = [event for event in events if event["event_id"] == event_id]
+                self.assertEqual(championship_score({"organized_play_evidence": [prerelease]}), 0)
+                self.assertEqual(championship_score(store), championship_score({
+                    "organized_play_evidence": [event for event in events if event is not prerelease],
+                }))
+                reported, = [event for event in report_event_evidence(store) if event["event_id"] == event_id]
+                self.assertEqual(reported["event_type"], "prerelease")
+                self.assertFalse(reported["held_result_verified"])
+
     def test_candidate_sources(self):
         with open("lorcana_winkeldatabase.csv", encoding="utf-8", newline="") as f:
             rows = list(csv.DictReader(f))

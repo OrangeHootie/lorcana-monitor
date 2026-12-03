@@ -1050,6 +1050,8 @@ def report_event_evidence(store):
             "official_event_verified": True,
             "held_result_verified": False,
         }
+        if "event_type" in event:
+            record["event_type"] = event["event_type"]
         if championship_score({"organized_play_evidence": [event]}) == 15:
             record.update(held_result_verified=True, held_evidence_url=event["held_evidence_url"])
         verified.append(record)

@@ -4644,6 +4644,44 @@
       "identity_evidence_url": "https://www.comicplanet.de/Filialen",
       "store_url": "https://tcg.ravensburgerplay.com/stores/a21a60fc-8ccc-4685-9c38-41a9cd19806a",
       "start_time_review": "Late start as displayed in Play Hub. Organizer confirmation pending."
+    },
+    {
+      "country": "NL",
+      "name": "Speldorado",
+      "event_type": "prerelease",
+      "event_date": "2027-02-05",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/1008144",
+      "allocation": "unknown",
+      "shipping_nl": "unknown",
+      "official_event_verified": true,
+      "event_verification_status": "official_event_verified",
+      "event_id": "1008144",
+      "event_held_status": "unknown",
+      "audit_date": "2026-12-03",
+      "held_result_verified": false,
+      "database_id": 90,
+      "official_name": "Speldorado",
+      "official_event_title": "Into the Inkdark Prerelease (Sealed)",
+      "official_event_address": "25, Hippolytusbuurt, Delft, ZH, 2611 HM, NL"
+    },
+    {
+      "country": "BE",
+      "name": "Pawntheon",
+      "event_type": "prerelease",
+      "event_date": "2027-02-05",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/1007178",
+      "allocation": "unknown",
+      "shipping_nl": "unknown",
+      "official_event_verified": true,
+      "event_verification_status": "official_event_verified",
+      "event_id": "1007178",
+      "event_held_status": "unknown",
+      "audit_date": "2026-12-03",
+      "held_result_verified": false,
+      "database_id": 266,
+      "official_name": "Pawntheon",
+      "official_event_title": "Into the Inkdark Prerelease",
+      "official_event_address": "8 Diksmuidestraat, Ieper, Vlaams Gewest, 8900, BE"
     }
   ]
 }

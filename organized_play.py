@@ -38,7 +38,11 @@ def invalid_claim(item):
     return not official_id(item) and ("event_id" in item or item.get("official_event_verified") is True)
 
 def championship_score(store):
-    events = [e for e in store.get("organized_play_evidence", []) if official_id(e) and e.get("official_event_verified") is True]
+    events = [
+        e for e in store.get("organized_play_evidence", [])
+        if e.get("event_type", "championship") == "championship"
+        and official_id(e) and e.get("official_event_verified") is True
+    ]
     if any(e.get("event_held_status") == "confirmed" and official_id({"evidence_url": e.get("held_evidence_url"), "event_id": official_id(e)}) and e.get("held_result_verified") is True for e in events):
         return 15
     return 5 if events else 0
@@ -61,6 +65,7 @@ def link_evidence(rows, evidence):
         owners[identity].add((
             key(item.get("name"), item.get("country")),
             item.get("event_date"),
+            repr(item.get("event_type", "championship")),
             repr(item.get("official_event_verified")),
             repr(item.get("event_held_status")),
             repr(item.get("held_result_verified")),
