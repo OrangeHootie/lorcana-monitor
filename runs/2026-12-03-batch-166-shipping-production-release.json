@@ -1,0 +1,73 @@
+{
+  "batch": "166",
+  "date": "2026-12-03",
+  "implementation_commit": "50f6da53d2edc322f9ec3777848d803ec3c497eb",
+  "release_commit": "c68cd07f152db116aa05c1f689f557084bc19d24",
+  "publication_commit": "c202116846bae2479a80a2cacb40d962e132fc00",
+  "validation": {
+    "local_tests_passed": 74,
+    "shipping_assertions_passed": 6,
+    "source_development_ci_run_id": 47130938848
+  },
+  "production": {
+    "run_id": 47135655263,
+    "conclusion": "success",
+    "report_utc": "2026-12-03T15:15:13.627483+00:00",
+    "scanner_commit": "c68cd07f152db116aa05c1f689f557084bc19d24",
+    "observed_approved_release": {
+      "batch": "166",
+      "implementation_commit": "50f6da53d2edc322f9ec3777848d803ec3c497eb",
+      "observed_in_production_report": true
+    },
+    "shops_attempted": 212,
+    "shop_sites_reached": 144,
+    "product_statuses_known": 6,
+    "scan_complete": true,
+    "shops": [
+      {
+        "id": 7,
+        "shop": "Keepseven",
+        "status": "binnenkort",
+        "merchant_shipping": "NL_bevestigd",
+        "product_shipping_confirmed": null
+      },
+      {
+        "id": 8,
+        "shop": "TBHstore",
+        "status": "binnenkort",
+        "merchant_shipping": "NL_bevestigd",
+        "product_shipping_confirmed": null
+      },
+      {
+        "id": 9,
+        "shop": "CardCosmos",
+        "status": "binnenkort",
+        "merchant_shipping": "NL_bevestigd",
+        "product_shipping_confirmed": null
+      },
+      {
+        "id": 55,
+        "shop": "Feenturm",
+        "status": "uitverkocht",
+        "merchant_shipping": "NL_bevestigd",
+        "product_shipping_confirmed": null
+      },
+      {
+        "id": 168,
+        "shop": "Cardknights",
+        "status": "uitverkocht",
+        "merchant_shipping": "NL_geen_verzending",
+        "product_shipping_confirmed": false
+      },
+      {
+        "id": 173,
+        "shop": "TCG GEEK",
+        "status": "binnenkort",
+        "merchant_shipping": "NL_bevestigd",
+        "product_shipping_confirmed": null
+      }
+    ]
+  },
+  "closed_action_ids": [],
+  "added_action_ids": []
+}

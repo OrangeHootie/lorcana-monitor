@@ -327,8 +327,8 @@
       "title": "Verify remaining webshop and shipping evidence",
       "priority": "P0",
       "status": "in_progress",
-      "progress": "Six exact-listing cohort merchant shipping policies audited: five support NL and one is Germany-only. Five primary source links added on development. Product-level shipping and the production classification sync remain open.",
-      "evidence_path": "runs/2026-12-03-batch-165-shipping-policy-audit.json"
+      "progress": "Six merchant-policy classifications confirmed in production: five NL shipping policies and one Germany-only restriction. No product-level shipping confirmation. Other shops remain open.",
+      "evidence_path": "runs/2026-12-03-batch-166-shipping-production-release.json"
     },
     {
       "id": "QA-16",
@@ -11707,12 +11707,41 @@
     },
     {
       "batch": "166",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "DB-09",
         "SCAN-01"
       ],
       "planned": "Prepare and validate the scoped sync of six merchant-policy classifications to current main while keeping product-level orderability independent. Release only with explicit approval and verify the resulting report.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-03",
+      "coverage": {
+        "evidence_path": "runs/2026-12-03-batch-166-shipping-production-release.json",
+        "shops_attempted": 212,
+        "shipping_classifications_verified": 6
+      },
+      "verification": {
+        "validation": "verified",
+        "ci": null,
+        "code_commit": "50f6da53d2edc322f9ec3777848d803ec3c497eb",
+        "production_run_id": 47135655263,
+        "production_commit": "c68cd07f152db116aa05c1f689f557084bc19d24"
+      },
+      "implemented_action_ids": [
+        "DB-09",
+        "SCAN-01"
+      ],
+      "closed_action_ids": []
+    },
+    {
+      "batch": "167",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "QA-07",
+        "SCAN-01",
+        "DB-09"
+      ],
+      "planned": "Recheck the five exact-listing merchants with Netherlands shipping policies. Validate live product availability evidence, especially waitlist versus orderable preorder, and record any product-specific delivery evidence publicly available.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ],
