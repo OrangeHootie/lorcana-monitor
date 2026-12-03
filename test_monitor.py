@@ -766,6 +766,63 @@ class NotificationStateTests(unittest.TestCase):
         state = json.loads(json.dumps(previous["notification_state"])) if previous else None
         return merge(direct, {}, "test", previous_notification_state=state)
 
+    def test_waitlist_to_preorder_deduplicates_acknowledged_candidate(self):
+        from combine_report import accept_notification, merge
+
+        title = "Into the Inkdark Collector Booster Box - English"
+        store = dict(id=1, winkel="Example", land="NL", domein="example.org",
+                     url=self.url, fallback=[], platform_checked=True,
+                     fysieke_lgs_status="ja", verzendclassificatie="NL_bevestigd")
+        offer = {
+            "@type": "Product", "name": title,
+            "offers": {
+                "@type": "Offer", "availability": "https://schema.org/PreOrder",
+                "price": "349.99", "priceCurrency": "EUR",
+                "shippingDetails": {
+                    "shippingDestination": {"addressCountry": "NL"},
+                    "shippingRate": {"value": "6.95", "currency": "EUR"},
+                },
+            },
+        }
+
+        def observe(waitlist, previous=None):
+            page = m.ShopPage()
+            page.feed(f"<h1>{title}</h1><p>12 Collector Boosters</p>")
+            if waitlist:
+                page.feed("<button>Join waiting list</button>")
+            else:
+                page.feed('<button>Pre-order now</button><script type="application/ld+json">'
+                          + json.dumps(offer) + "</script>")
+            with patch.object(m, "read_page", return_value=(self.url, page)):
+                row = m.inspect_store(store)
+            if not waitlist:
+                row.update(actieve_bestelknop=True, browser_positief=True, browser_evidence_url=self.url)
+            m.finalize_scan_evidence(row, store)
+            direct = dict(totaal=1, direct_geprobeerd=1, winkels=[row],
+                          kansen_nader_verifieren=[row.copy()] if row["status"].startswith("kans_") else [])
+            state = json.loads(json.dumps(previous["notification_state"])) if previous else None
+            return merge(direct, {}, "fixture", previous_notification_state=state)
+
+        waiting = observe(waitlist=True)
+        self.assertTrue(waiting["winkels"][0]["wachtlijst"])
+        self.assertEqual(waiting["notification_candidates"], [])
+
+        opened = observe(waitlist=False, previous=waiting)
+        candidate, = opened["notification_candidates"]
+        event_id = candidate["notification_id"]
+        self.assertEqual(candidate["status"], "kans_onvolledig")
+        self.assertTrue(candidate["verzending_nederland_bevestigd"])
+        self.assertTrue(candidate["technisch_gecorroboreerd"])
+        self.assertFalse(candidate["onafhankelijk_bevestigd"])
+
+        retry = observe(waitlist=False, previous=opened)
+        self.assertEqual([row["notification_id"] for row in retry["notification_candidates"]], [event_id])
+        self.assertTrue(accept_notification(retry, event_id))
+        for _ in range(2):
+            retry = observe(waitlist=False, previous=retry)
+            self.assertEqual(retry["notification_candidates"], [])
+            self.assertEqual(len(retry["kansen_nader_verifieren"]), 1)
+
     def test_retry_keeps_id_and_acceptance_suppresses_repeats(self):
         from combine_report import accept_notification
 
