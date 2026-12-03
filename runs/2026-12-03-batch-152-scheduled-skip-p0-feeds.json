@@ -1,0 +1,44 @@
+{
+  "batch": "152",
+  "date": "2026-12-03",
+  "production": {
+    "run_id": 47069821557,
+    "job_id": 144126062092,
+    "event": "schedule",
+    "started_at_utc": "2026-12-03T08:48:00Z",
+    "head_sha": "bf7b097101d6d9f18f749251f3addaf07dc31e13",
+    "same_hour_guard": "success",
+    "shop_check": "skipped",
+    "publish_report": "skipped",
+    "same_hour_report_run_id": 47065214219,
+    "scheduled_scan_without_report_observed": false
+  },
+  "p0": [
+    {
+      "shop_id": 1,
+      "shop": "De Dondersteen",
+      "source": "https://de-dondersteen.nl/collections/lorcana/products.json?limit=250",
+      "http_status": 200,
+      "products": 62,
+      "predictive_search_results": 10,
+      "exact_matches": 0
+    },
+    {
+      "shop_id": 0,
+      "shop": "Friends & Foes",
+      "source": "https://www.shopfriendsfoes.nl/sitemap.xml",
+      "http_status": 200,
+      "locations": 2672,
+      "matching_target_slugs": 0
+    },
+    {
+      "shop_id": 4,
+      "shop": "Comicasa",
+      "source": "https://www.comicasa.nl/rest/filter/ProductsFilterJson.php",
+      "http_status": 200,
+      "observation": "Read-only catalog filtering returned facet metadata and no product list for Lorcana, Into the Inkdark, or EAN 4005555051169. Product search is inconclusive."
+    }
+  ],
+  "closed_action_ids": [],
+  "added_action_ids": []
+}
