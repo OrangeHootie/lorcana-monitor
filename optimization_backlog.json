@@ -1,38 +1,38 @@
 {
-  "version": 222,
+  "version": 223,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
       "id": "OP-01",
       "priority": "P0",
       "title": "Set 13 NL",
-      "status": "open",
-      "evidence_path": "runs/2026-11-30-batch-062-coverage.json",
-      "progress": "20 Dutch official event IDs now linked to stores, 18 held, two listings with zero displayed players. National denominator unverified."
+      "status": "in_progress",
+      "evidence_path": "runs/2026-12-03-batch-188-historical-evidence-and-closure-plan.json",
+      "progress": "{'known': 20, 'pages_reached': 20, 'completed_with_players': 18}. National denominator remains unverified."
     },
     {
       "id": "OP-02",
       "priority": "P0",
       "title": "Set 13 BE",
-      "status": "open",
-      "evidence_path": "runs/2026-11-30-batch-068-coverage.json",
-      "progress": "All 19 known Belgian Set 13 events linked. National completeness remains unverified."
+      "status": "in_progress",
+      "evidence_path": "runs/2026-12-03-batch-188-historical-evidence-and-closure-plan.json",
+      "progress": "{'known': 19, 'pages_reached': 19, 'completed_with_players': 18}. Updated held evidence where the publisher showed completion and nonzero players. National denominator remains unverified."
     },
     {
       "id": "OP-03",
       "priority": "P0",
       "title": "Set 13 DE",
-      "status": "open",
-      "evidence_path": "runs/2026-11-30-batch-071-coverage.json",
-      "progress": "All 18 known German Set 13 Championships are now linked to store IDs. National completeness remains unverified. Heldenwelt held status still unknown."
+      "status": "in_progress",
+      "evidence_path": "runs/2026-12-03-batch-188-historical-evidence-and-closure-plan.json",
+      "progress": "{'known': 18, 'pages_reached': 18, 'completed_with_players': 18}. Heldenwelt is now confirmed held. National denominator remains unverified."
     },
     {
       "id": "OP-06",
       "priority": "P0",
       "title": "Set 14 DE",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-01-batch-087-coverage.json",
-      "progress": "48 known German Set 14 announcements linked. Comic Planet Osnabrück confirmed and linked, with 22:30 start pending organizer confirmation. Figuya, start-time reviews and national completeness remain open."
+      "evidence_path": "runs/2026-12-03-batch-188-historical-evidence-and-closure-plan.json",
+      "progress": "48 official Set 14 German IDs remain linked. Rechecked available named exceptions where present; unresolved organizer time and national coverage remain open."
     },
     {
       "id": "OP-08",
@@ -54,9 +54,9 @@
       "id": "AL-02",
       "priority": "P0",
       "title": "Store allocations",
-      "status": "open",
-      "evidence_path": "runs/2026-11-30-batch-060-coverage.json",
-      "progress": "Seven shops reviewed; three exact English 12-pack pages verified. No shop-specific confirmed allocation outcome."
+      "status": "in_progress",
+      "evidence_path": "runs/2026-12-03-batch-188-historical-evidence-and-closure-plan.json",
+      "progress": "First-party historical evidence now confirms a Set 14 supply shortfall at two retailers. No confirmed Set 15 English collector allocation."
     },
     {
       "id": "SM-01",
@@ -108,13 +108,17 @@
       "id": "SM-08",
       "priority": "P0",
       "title": "Reddit",
-      "status": "open"
+      "status": "in_progress",
+      "progress": "Indexed Reddit search produced no verified merchant preorder opening for the exact English collector box. Repeat only with an attributable new lead or validated public source integration.",
+      "evidence_path": "runs/2026-12-03-batch-188-historical-evidence-and-closure-plan.json"
     },
     {
       "id": "SM-09",
       "priority": "P0",
       "title": "YouTube community",
-      "status": "open"
+      "status": "in_progress",
+      "progress": "Indexed YouTube Community search did not surface a verified merchant preorder post. General product-lineup video provides no shop opening evidence.",
+      "evidence_path": "runs/2026-12-03-batch-188-historical-evidence-and-closure-plan.json"
     },
     {
       "id": "SM-10",
@@ -131,18 +135,6 @@
       "status": "open"
     },
     {
-      "id": "HI-01",
-      "priority": "P0",
-      "title": "Set 13 history",
-      "status": "open"
-    },
-    {
-      "id": "HI-02",
-      "priority": "P0",
-      "title": "Set 14 history",
-      "status": "open"
-    },
-    {
       "id": "HI-03",
       "priority": "P0",
       "title": "First announcement channel",
@@ -154,25 +146,33 @@
       "id": "HI-04",
       "priority": "P0",
       "title": "Announcement lead time",
-      "status": "open"
+      "status": "in_progress",
+      "progress": "Recorded one dated shop-blog announcement and next-day, set-wide 18:00 reopening for Set 15. Exact English collector box participation and publication time were not evidenced.",
+      "evidence_path": "runs/2026-12-03-batch-188-historical-evidence-and-closure-plan.json"
     },
     {
       "id": "HI-05",
       "priority": "P0",
       "title": "Sellout times",
-      "status": "open"
+      "status": "in_progress",
+      "progress": "Reviewed first-party sold-out and fulfilment sources. No matched times for first live stock and subsequent sellout.",
+      "evidence_path": "runs/2026-12-03-batch-188-historical-evidence-and-closure-plan.json"
     },
     {
       "id": "HI-06",
       "priority": "P0",
       "title": "Sale weekdays and times",
-      "status": "open"
+      "status": "in_progress",
+      "progress": "One dated Tuesday 18:00 set-wide Set 15 reopening documented. No supported SKU-specific distribution by weekday or time.",
+      "evidence_path": "runs/2026-12-03-batch-188-historical-evidence-and-closure-plan.json"
     },
     {
       "id": "HI-07",
       "priority": "P0",
       "title": "Predictive profiles",
-      "status": "open"
+      "status": "in_progress",
+      "progress": "No sufficient matched SKU-specific openings, sellouts or allocation quantities for a validated predictive profile.",
+      "evidence_path": "runs/2026-12-03-batch-188-historical-evidence-and-closure-plan.json"
     },
     {
       "id": "API-06",
@@ -336,42 +336,9 @@
       "id": "AL-08",
       "title": "Calibrate announced versus held championship scheduling weights against actual allocation observations",
       "priority": "P1",
-      "status": "open",
-      "evidence_path": "runs/2026-11-30-batch-060-coverage.json",
-      "progress": "Compared all seven shops with runtime score. No known allocation outcomes to calibrate weights."
-    },
-    {
-      "id": "QA-16-event-pages",
-      "title": "Reverify historical event pages using actual retrieved sources",
       "status": "in_progress",
-      "evidence": {
-        "date": "2026-11-28",
-        "event_ids": [
-          "867160",
-          "843371",
-          "754691",
-          "777758",
-          "772478",
-          "778419",
-          "796238",
-          "848018",
-          "742328",
-          "775378",
-          "775178",
-          "760716",
-          "856707",
-          "772543",
-          "735933",
-          "729684",
-          "749253",
-          "775545",
-          "857240",
-          "807225"
-        ],
-        "scope": "Listing only; held results and allocation unknown"
-      },
-      "evidence_path": "runs/2026-12-03-batch-175-de-play-hub-prerelease-coverage.json",
-      "progress": "Three historical publisher pages re-fetched successfully, one for each country. Each has explicit Event Completed state and a roster. Remaining historical sample breadth is open."
+      "evidence_path": "runs/2026-12-03-batch-188-historical-evidence-and-closure-plan.json",
+      "progress": "Historical shop allocation shortfalls recorded as qualitative outcomes. Comparable allocation quantities tied to championship activity remain unavailable."
     },
     {
       "id": "DB-BE-SET14-STORE-LINKS",
@@ -1583,13 +1550,66 @@
       "batch": "182",
       "evidence_path": "runs/2026-12-03-batch-182-multilingual-preorder-evidence.json",
       "progress": "Integrated the development announcement and product scanner in Dutch, English, German and French. Validated the separate early warning, waitlist, blocked preorder and order-verification paths in the report. Source snapshots did not show a genuine open preorder. Batch 183 released the corresponding classifier and announcement/report path on main."
+    },
+    {
+      "id": "HI-01",
+      "priority": "P0",
+      "title": "Set 13 history",
+      "status": "completed",
+      "progress": "Compiled the known Set 13 history across NL/BE/DE: 57 linked official championship IDs and first-party retailer evidence for release and fulfilment. Known source universe recorded; national completeness and exact sale timing are tracked by OP-01–03 and HI-03–07.",
+      "evidence_path": "runs/2026-12-03-batch-188-historical-evidence-and-closure-plan.json"
+    },
+    {
+      "id": "HI-02",
+      "priority": "P0",
+      "title": "Set 14 history",
+      "status": "completed",
+      "progress": "Compiled the known Set 14 history across NL/BE/DE: 136 official championship IDs in the registry and first-party retailer evidence of preorder offers and allocation shortfalls. Timing, full national coverage and upcoming held status retain their existing actions.",
+      "evidence_path": "runs/2026-12-03-batch-188-historical-evidence-and-closure-plan.json"
+    },
+    {
+      "id": "QA-16-event-pages",
+      "title": "Reverify historical event pages using actual retrieved sources",
+      "status": "completed",
+      "evidence": {
+        "date": "2026-11-28",
+        "event_ids": [
+          "867160",
+          "843371",
+          "754691",
+          "777758",
+          "772478",
+          "778419",
+          "796238",
+          "848018",
+          "742328",
+          "775378",
+          "775178",
+          "760716",
+          "856707",
+          "772543",
+          "735933",
+          "729684",
+          "749253",
+          "775545",
+          "857240",
+          "807225"
+        ],
+        "scope": "Listing only; held results and allocation unknown"
+      },
+      "evidence_path": "runs/2026-12-03-batch-188-historical-evidence-and-closure-plan.json",
+      "progress": "Re-requested all 57 known Set 13 pages, plus targeted Set 14 pages where present. Four previously unconfirmed cases updated where publisher completion and positive player counts were visible. Unreachable IDs: []; zero-player pages confer no held proof. Full known historical Set 13 recheck complete; Set 14 held review resumes after the event dates."
     }
   ],
   "next_batch": [
-    "SM-01",
-    "SM-03",
-    "SM-10",
-    "HI-03"
+    "DB-03",
+    "SCAN-01",
+    "INF-03",
+    "INF-04",
+    "INF-05",
+    "DB-07",
+    "DB-09",
+    "DB-LU-SET15-16"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -12527,6 +12547,44 @@
         "validation": "verified",
         "local_tests_passed": 178
       }
+    },
+    {
+      "batch": "188",
+      "status": "completed",
+      "date": "2026-12-03",
+      "scope": [
+        "HI-01",
+        "HI-02",
+        "QA-16-event-pages",
+        "OP-01",
+        "OP-02",
+        "OP-03",
+        "OP-06",
+        "AL-02",
+        "AL-08",
+        "HI-04",
+        "HI-05",
+        "HI-06",
+        "HI-07",
+        "SM-08",
+        "SM-09"
+      ],
+      "evidence_path": "runs/2026-12-03-batch-188-historical-evidence-and-closure-plan.json",
+      "coverage": {
+        "known_championship_ids": 193,
+        "event_pages_reached": 58,
+        "newly_confirmed_held": 4
+      },
+      "implemented_action_ids": [],
+      "closed_action_ids": [
+        "HI-01",
+        "HI-02",
+        "QA-16-event-pages"
+      ],
+      "verification": {
+        "validation": "verified",
+        "local_tests_passed": 178
+      }
     }
   ],
   "execution_policy": {
@@ -12662,6 +12720,82 @@
         "batches_if_observed_pace_holds": 160,
         "initial_18_to_28_requires": "roughly two closures per batch on average; not demonstrated yet"
       }
+    },
+    "batch_188_completion_plan": {
+      "packages": [
+        {
+          "batch": 189,
+          "title": "Priority shop routes, shipping, Luxembourg and low-cost fallbacks",
+          "action_ids": [
+            "DB-03",
+            "SCAN-01",
+            "INF-03",
+            "INF-04",
+            "INF-05",
+            "DB-07",
+            "DB-09",
+            "DB-LU-SET15-16"
+          ]
+        },
+        {
+          "batch": 190,
+          "title": "Notification chain, deduplication, production verification and rollout audit",
+          "action_ids": [
+            "ST-05",
+            "MSG-01",
+            "MSG-02",
+            "MSG-03",
+            "MSG-04",
+            "MSG-05",
+            "QA-06",
+            "KPI-02",
+            "QA-07",
+            "QA-16"
+          ]
+        },
+        {
+          "batch": 191,
+          "title": "Public signal channels and shared access/coverage limits",
+          "action_ids": [
+            "SM-01",
+            "SM-02",
+            "SM-03",
+            "SM-04",
+            "SM-05",
+            "SM-06",
+            "SM-07",
+            "SM-08",
+            "SM-09",
+            "SM-10",
+            "SM-11",
+            "API-06"
+          ]
+        },
+        {
+          "batch": 192,
+          "title": "Official event linkage, allocation triggers and historical timing",
+          "action_ids": [
+            "OP-01",
+            "OP-02",
+            "OP-03",
+            "OP-06",
+            "OP-08",
+            "OP-09",
+            "AL-02",
+            "HI-03",
+            "HI-04",
+            "HI-05",
+            "HI-06",
+            "HI-07",
+            "SCAN-02",
+            "SCAN-03",
+            "AL-08",
+            "DB-BE-SET14-STORE-LINKS"
+          ]
+        }
+      ],
+      "estimate": "Four grouped execution passes, one per package, plus up to two corrective verification passes if required. Completion of externally gated actions is conditional on evidence or explicit scope decisions.",
+      "rule": "Execute the entire shared evidence queue once per package, implement and validate together. Keep unmet outcomes open with an explicit resumption trigger. Do not retry an unchanged external dependency per batch."
     }
   }
 }
