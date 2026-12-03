@@ -1,5 +1,5 @@
 {
-  "version": 219,
+  "version": 220,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -179,8 +179,8 @@
       "priority": "P0",
       "title": "Alternative routes",
       "status": "in_progress",
-      "progress": "Batch 184 compared consecutive reports and reached all eight sampled merchant sites outside CI. Production decline of 35 sites was predominantly direct HTTP 429. Development now stops repeat requests for the affected storefront pass after the first 429; current production recovery is unverified.",
-      "evidence_path": "runs/2026-12-03-batch-184-reach-and-opening-evidence.json"
+      "progress": "Batch 184 compared consecutive reports and reached all eight sampled merchant sites outside CI. Production decline of 35 sites was predominantly direct HTTP 429. Development now stops repeat requests for the affected storefront pass after the first 429; current production recovery is unverified. Batch 185: verified first HTTP 429 deferral on main and published a push-triggered report. The regular scheduled comparison remains pending.",
+      "evidence_path": "runs/2026-12-03-batch-185-http-429-production.json"
     },
     {
       "id": "SCAN-01",
@@ -321,8 +321,8 @@
       "priority": "P0",
       "title": "Audit unsupported event and shipping claims in original evidence and CSV; require source verification",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-184-reach-and-opening-evidence.json",
-      "progress": "Delineated the earlier production reach from primary HTTP response failures, keeping 429, 403 and network failures separate. Regression checked that no additional same-scan merchant fallback is triggered after a 429."
+      "evidence_path": "runs/2026-12-03-batch-185-http-429-production.json",
+      "progress": "Delineated the earlier production reach from primary HTTP response failures, keeping 429, 403 and network failures separate. Regression checked that no additional same-scan merchant fallback is triggered after a 429. Batch 185: verified first HTTP 429 deferral on main and published a push-triggered report. The regular scheduled comparison remains pending."
     },
     {
       "id": "AL-08",
@@ -12418,15 +12418,31 @@
       "constraints": "Keep hourly optimization paused. No extra costs, purchases or real test notifications. Production release only with explicit authorization.",
       "date": "2026-12-03",
       "evidence_path": "runs/2026-12-03-batch-185-http-429-production.json",
-      "regular_production_verification": "pending",
+      "regular_production_verification": {
+        "status": "pending",
+        "first_check": "2026-12-03T23:25:20+01:00"
+      },
       "verification": {
         "validation": "verified",
         "ci": "success",
         "code_commit": "8c5432fd945d4ccc267238784ea15f6f44a6b6f8",
         "github_run_id": 47208840869,
-        "production_push_run_id": 47208840843
+        "production_push_run_id": 47208840843,
+        "operational_release": "verified",
+        "production_push_scanner_commit": "cfe2a5cdcfa47855353fedb16651661253b5baac"
       },
-      "closed_action_ids": []
+      "closed_action_ids": [],
+      "implemented_action_ids": [
+        "DB-03",
+        "QA-16"
+      ],
+      "coverage": {
+        "stores_attempted": 213,
+        "release_sites_reached": 148,
+        "release_product_status_known": 7,
+        "release_direct_429_flags": 0,
+        "prior_lost_csv_p0_reached": 4
+      }
     }
   ],
   "execution_policy": {

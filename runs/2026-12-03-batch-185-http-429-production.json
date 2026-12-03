@@ -33,12 +33,46 @@
     "release_commit": "cfe2a5cdcfa47855353fedb16651661253b5baac",
     "trigger": "push",
     "github_run_id": 47208840843,
-    "production_report_status": "pending"
+    "production_report_status": "verified",
+    "code_commit": "cfe2a5cdcfa47855353fedb16651661253b5baac",
+    "rapport_utc": "2026-12-03T21:41:54.731658+00:00",
+    "database_sha256": "7e383ecd08307d035b28acd971942be12276272ad20a0f9d628e9e0e77a4c8d3",
+    "unique_store_attempts": 213,
+    "sites_reached": 148,
+    "product_status_known": 7,
+    "notification_candidates": 0,
+    "stores_with_direct_429_flag": 0,
+    "stores_with_logged_direct_429": 0,
+    "prior_lost_csv_p0": [
+      {
+        "id": 27,
+        "store": "De Dwalende Dwerg",
+        "reached": true
+      },
+      {
+        "id": 43,
+        "store": "Spellcast",
+        "reached": true
+      },
+      {
+        "id": 52,
+        "store": "The Happy Halfling",
+        "reached": true
+      },
+      {
+        "id": 121,
+        "store": "Mojocards",
+        "reached": true
+      }
+    ],
+    "workflow_conclusion": "success"
   },
   "regular_production_verification": {
     "status": "pending",
     "required_event": "schedule",
-    "exclude_watchdog_skip": true
+    "exclude_watchdog_skip": true,
+    "first_check": "2026-12-03T23:25:20+01:00",
+    "existing_hourly_task_id": "6b06e1c0a0988191afd642249a3a3cd1"
   },
   "master_backlog": {
     "actions_closed": [],
