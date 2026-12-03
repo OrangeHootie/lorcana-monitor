@@ -648,6 +648,44 @@ class MultilingualPreorderTests(unittest.TestCase):
                     self.assertEqual([x["status"] for x in report["notification_candidates"]], ["kans_onvolledig"] if candidates else [])
 
 
+class MerchantRateLimitTests(unittest.TestCase):
+    def test_http_429_defers_remaining_reads_in_the_store_scan(self):
+        from urllib.error import HTTPError
+
+        url = "https://example.org/into-the-inkdark-collector-booster-box"
+        catalog = "https://example.org/lorcana/"
+        store = dict(id=1, winkel="Fixture", land="NL", domein="example.org", url=url, fallback=[catalog])
+        with patch.object(m, "read_page", side_effect=HTTPError(url, 429, "Too Many Requests", {"Retry-After": "120"}, None)) as read, \
+                patch.object(m, "platform_routes") as platform, patch.object(m, "search_fallback") as search, \
+                patch.dict("os.environ", {"ENABLE_PRIORITY_TINYFISH": "0", "ENABLE_BROWSER": "1"}):
+            result = m.inspect_store(store)
+            self.assertIs(m.browser_candidate(store, result), result)
+        read.assert_called_once_with(url)
+        platform.assert_not_called()
+        search.assert_not_called()
+        self.assertEqual(result["status"], "technische_fout")
+        self.assertTrue(result["http_rate_limited"])
+        self.assertEqual(result["retry_after"], "120")
+        self.assertEqual(result["url"], url)
+
+    def test_http_429_preserves_an_earlier_successful_shop_read(self):
+        from urllib.error import HTTPError
+
+        home, product = "https://example.org/", "https://example.org/into-the-inkdark-collector-booster-box"
+        store = dict(id=1, winkel="Fixture", land="NL", domein="example.org", url=home, fallback=[product])
+        page = m.ShopPage()
+        page.feed("<title>Shop catalog</title>")
+        with patch.object(m, "read_page", side_effect=[(home, page), HTTPError(product, 429, "Too Many Requests", None, None)]) as read, \
+                patch.object(m, "platform_routes") as platform, patch.object(m, "search_fallback") as search:
+            result = m.inspect_store(store)
+        self.assertEqual(read.call_count, 2)
+        platform.assert_not_called()
+        search.assert_not_called()
+        self.assertTrue(result["eigen_site"])
+        self.assertTrue(result["http_rate_limited"])
+        self.assertEqual(result["status"], "onbekend")
+
+
 class ShippingTests(unittest.TestCase):
     def test_negative_retains_lead(self):
         result=m.apply_shipping({"status":"kans_open","verzending_nederland_bevestigd":True},"NL_geen_verzending")
