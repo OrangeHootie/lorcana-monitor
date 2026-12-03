@@ -38,7 +38,9 @@
       "id": "OP-07",
       "priority": "P0",
       "title": "Prereleases",
-      "status": "open"
+      "status": "in_progress",
+      "evidence_path": "runs/2026-12-03-batch-173-play-hub-prerelease-coverage.json",
+      "progress": "Two official NL/BE Into the Inkdark prereleases imported and verified in the development store report. Prereleases cannot score as Championships. German and recurring prerelease coverage remain open."
     },
     {
       "id": "OP-08",
@@ -50,7 +52,9 @@
       "id": "OP-09",
       "priority": "P0",
       "title": "Play Hub monitoring",
-      "status": "open"
+      "status": "in_progress",
+      "evidence_path": "runs/2026-12-03-batch-173-play-hub-prerelease-coverage.json",
+      "progress": "Official event detail retrieval verified in three countries. Official list HTML returns no static event detail links; recurring discovery is not connected."
     },
     {
       "id": "AL-02",
@@ -320,7 +324,9 @@
       "id": "OP-21",
       "title": "Discover future championships automatically",
       "priority": "P0",
-      "status": "open"
+      "status": "in_progress",
+      "evidence_path": "runs/2026-12-03-batch-173-play-hub-prerelease-coverage.json",
+      "progress": "Three existing future Hyperia City Championships verified against publisher detail pages and present as scheduled in the development report. Found a directory with 68 official links; automatic discovery is still missing."
     },
     {
       "id": "DB-09",
@@ -11890,13 +11896,40 @@
     },
     {
       "batch": "173",
-      "status": "ready_for_manual_start",
+      "status": "completed",
       "scope": [
         "OP-09",
         "OP-21",
         "OP-07"
       ],
       "planned": "Group official Play Hub monitoring, future Championships discovery and prerelease ingestion. Use the same verified public source sample and existing pipeline to check coverage and close the actions whose live acceptance criteria are met; record any public-source access limits with exact evidence.",
+      "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment.",
+      "date": "2026-12-03",
+      "coverage": {
+        "evidence_path": "runs/2026-12-03-batch-173-play-hub-prerelease-coverage.json",
+        "official_samples_verified": 5,
+        "prerelease_imports": 2
+      },
+      "verification": {
+        "validation": "verified",
+        "ci": "success",
+        "code_commit": "359352681c5e4a1d3e1ccd6a0051af6ca5f1d451",
+        "github_run_id": 47161640636
+      },
+      "implemented_action_ids": [
+        "OP-07"
+      ],
+      "closed_action_ids": []
+    },
+    {
+      "batch": "174",
+      "status": "ready_for_manual_start",
+      "scope": [
+        "OP-09",
+        "OP-21",
+        "OP-07"
+      ],
+      "planned": "Build and run a bounded discovery pass from the verified public event indexes with official event ID and country validation. Connect it to existing development ingestion, verify one newly discovered Championship and prerelease end to end, and record remaining regional gaps without adding a schedule or deploying to main.",
       "constraints": "Keep hourly optimization paused. No extra costs, purchases, real test notifications, or production deployment."
     }
   ],

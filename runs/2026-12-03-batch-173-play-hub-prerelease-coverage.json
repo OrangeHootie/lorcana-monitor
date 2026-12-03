@@ -1,0 +1,96 @@
+{
+  "batch": "173",
+  "date": "2026-12-03",
+  "implementation_commit": "359352681c5e4a1d3e1ccd6a0051af6ca5f1d451",
+  "ci": {
+    "run_id": 47161640636,
+    "conclusion": "success",
+    "jobs_passed": 7,
+    "local_tests_passed": 172
+  },
+  "sources": {
+    "official_index": {
+      "url": "https://tcg.ravensburgerplay.com/events",
+      "http": 200,
+      "static_event_detail_links": 0
+    },
+    "championship_index": {
+      "url": "https://lorcanaspelen.nl/rph-events?type=championships",
+      "http": 200,
+      "official_event_links": 68
+    },
+    "prerelease_index": {
+      "url": "https://lorcanaspelen.nl/rph-events?type=sealed",
+      "http": 200,
+      "official_event_links_all_formats": 39,
+      "inkdark_title_matches_observed_at_least": 25
+    }
+  },
+  "event_samples": [
+    {
+      "event_id": "1264119",
+      "shop_id": 4,
+      "country": "NL",
+      "date": "2027-01-17",
+      "event_type": "championship",
+      "verification": "live publisher HTTP",
+      "url": "https://tcg.ravensburgerplay.com/events/1264119",
+      "held_result_verified": false,
+      "visible_in_development_report": true
+    },
+    {
+      "event_id": "1234072",
+      "shop_id": 274,
+      "country": "BE",
+      "date": "2027-01-16",
+      "event_type": "championship",
+      "verification": "live publisher HTTP",
+      "url": "https://tcg.ravensburgerplay.com/events/1234072",
+      "held_result_verified": false,
+      "visible_in_development_report": true
+    },
+    {
+      "event_id": "1176495",
+      "shop_id": 261,
+      "country": "DE",
+      "date": "2027-01-09",
+      "event_type": "championship",
+      "verification": "live publisher HTTP",
+      "url": "https://tcg.ravensburgerplay.com/events/1176495",
+      "held_result_verified": false,
+      "visible_in_development_report": true
+    },
+    {
+      "event_id": "1008144",
+      "shop_id": 90,
+      "country": "NL",
+      "date": "2027-02-05",
+      "event_type": "prerelease",
+      "verification": "indexed publisher page; direct HTTP timed out",
+      "url": "https://tcg.ravensburgerplay.com/events/1008144",
+      "held_result_verified": false,
+      "visible_in_development_report": true
+    },
+    {
+      "event_id": "1007178",
+      "shop_id": 266,
+      "country": "BE",
+      "date": "2027-02-05",
+      "event_type": "prerelease",
+      "verification": "indexed publisher page; direct HTTP timed out",
+      "url": "https://tcg.ravensburgerplay.com/events/1007178",
+      "held_result_verified": false,
+      "visible_in_development_report": true
+    }
+  ],
+  "prerelease_imports": 2,
+  "championship_score_increase_from_prereleases": 0,
+  "shipping_or_allocation_inferred": false,
+  "limitations": {
+    "automatic_discovery_connected_to_existing_scan": false,
+    "prerelease_de_verified": false,
+    "production_deployment": false
+  },
+  "closed_action_ids": [],
+  "added_action_ids": []
+}
