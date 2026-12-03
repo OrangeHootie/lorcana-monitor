@@ -6368,14 +6368,14 @@
       "implementation_commit": "fc4fdecbac3a980e00df2e002d2e4656b36d97fc",
       "observed_in_production_report": true
     },
-    "latest_completed_batch": "154",
-    "latest_validated_batch": "154",
+    "latest_completed_batch": "155",
+    "latest_validated_batch": "155",
     "latest_released_batch": null,
     "scanner_commit": "5d923982d46409eaa262e2b2519e9f31fb8e84d5",
     "database_sha256": "4fb078325ced004414374c468c25bb5da8a54bead5a9a850ff9d937b0df05853",
     "configuration_version": "8ac0ee3fd91f21a5fdee3a60b099b05c30b58c517c0441a3038cd8462d40cd78",
     "ci": {
-      "latest_batch_status": "success",
+      "latest_batch_status": null,
       "last_successful_batch": "154",
       "last_successful_run_id": 47088670743,
       "last_successful_commit": "b416854bd83ae044185af30ae7f7756c72d31a3e"
