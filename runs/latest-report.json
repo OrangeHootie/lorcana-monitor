@@ -6585,23 +6585,24 @@
       "implementation_commit": "b714f1b81302ddcaf0e58b080dd36e7e308b04b9",
       "observed_in_production_report": true
     },
-    "latest_completed_batch": "182",
-    "latest_validated_batch": "182",
-    "latest_released_batch": "181",
+    "latest_completed_batch": "183",
+    "latest_validated_batch": "183",
+    "latest_released_batch": "183",
     "scanner_commit": "2e598da2728c912b1bc58c9b8d394d0603a6476e",
     "database_sha256": "7e383ecd08307d035b28acd971942be12276272ad20a0f9d628e9e0e77a4c8d3",
     "configuration_version": "a30a5330b7ffeaaec57844451122e8495cc9849ed341eb862409ac8d023fdf52",
     "ci": {
       "latest_batch_status": "success",
-      "last_successful_batch": "182",
-      "last_successful_run_id": 47202626444,
-      "last_successful_commit": "2a809a99f373283e0c4e12a0a624333c166953f3"
+      "last_successful_batch": "183",
+      "last_successful_run_id": 47205418463,
+      "last_successful_commit": "b714f1b81302ddcaf0e58b080dd36e7e308b04b9"
     },
     "operational_optimizations": [
       "DB-03",
       "DB-09",
       "MSG-04",
       "QA-16",
+      "SM-12",
       "ST-05"
     ],
     "not_operational_optimizations": [
@@ -6637,7 +6638,6 @@
       "SCAN-03",
       "SCAN-05",
       "SCAN-06",
-      "SM-12",
       "ST-03",
       "ST-04",
       "VERSION-01"
