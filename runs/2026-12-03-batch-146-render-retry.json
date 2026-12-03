@@ -1,0 +1,35 @@
+{
+  "batch": "146",
+  "date": "2026-12-03",
+  "main_base": "f5aae986a14cfd59a6e3d4a248fe83f9d2cfa28b",
+  "candidate": {
+    "branch": "batch-146-render-cold-start-retry",
+    "commit": "47bc41ac7045b81284e195bcf9d5cbd1660c3182"
+  },
+  "retry": {
+    "triggers": [
+      "starting",
+      "HTTP 503"
+    ],
+    "delay_seconds": 15,
+    "max_attempts": 2,
+    "request_budget_seconds": 45,
+    "freshness_limit_seconds": 900
+  },
+  "verification": {
+    "local_tests": 61,
+    "replayed_publication_to_cycle_delays_seconds": [
+      7.2,
+      9.3,
+      9.5,
+      10.5
+    ],
+    "limits": "Fixture delays are measured relative to publication and used as a model for cold-start readiness, not proof of production timing."
+  },
+  "latest_report": {
+    "id": "47042628743",
+    "utc": "2026-12-03T05:29:29.882614+00:00",
+    "render_status": "starting",
+    "render_accepted": 0
+  }
+}
