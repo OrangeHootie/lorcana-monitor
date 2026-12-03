@@ -11,6 +11,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, urlencode, parse_qsl, urlunsplit
 from urllib.request import Request, urlopen, HTTPRedirectHandler, build_opener
+from public_signals import PREORDER_BLOCKED, WAITLIST
 
 DATABASE = Path("lorcana_winkeldatabase.csv")
 TRIAL = Path("runs/2026-11-27-eenmalige-preorderproef.csv")
@@ -47,12 +48,6 @@ RELATED_PRODUCTS = re.compile(
     r"\b(?:gerelateerde (?:producten|artikelen)|related (?:products|items)|ähnliche produkte|"
     r"kunden kauften auch|produits associés|sofort lieferbare alternativen|ook interessant)\b", re.I,
 )
-
-WAITLIST = re.compile(
-    r"\b(?:waiting list|waitlist|warteliste|wachtlijst|"
-    r"notify me|benachrichtige mich|houd mij op de hoogte)\b", re.I,
-)
-
 
 def collector_title(title):
     return (
@@ -92,6 +87,10 @@ def target_identity(title, description):
 
 def preferred_product_title(title, heading):
     return heading if EXACT.search(heading) or COLLECTOR.search(heading) else title
+
+
+def ordering_blocked(row):
+    return bool(row.get("wachtlijst") or row.get("preorder_geblokkeerd"))
 
 
 class ShopPage(HTMLParser):
@@ -507,6 +506,8 @@ def inspect_store(store):
             result.update(product_title=title, product_identity_text="12 Collector Boosters English")
             if WAITLIST.search(primary):
                 return result | {"status":"binnenkort","wachtlijst":True,"actieve_bestelknop":False}
+            if PREORDER_BLOCKED.search(primary):
+                return result | {"status":"binnenkort","preorder_geblokkeerd":True,"actieve_bestelknop":False}
             if not explicit_sold_out and re.search(r"prijs en voorraad volgen|prijs en voorraad worden toegevoegd|preis und verfügbarkeit stehen noch nicht fest|bald verfügbar",primary,re.I):
                 return result | {"status":"binnenkort","actieve_bestelknop":False}
         else:
@@ -644,7 +645,7 @@ def apply_fetch(store, result, hits):
             result["url"] = url
             result["product_title"] = title
             result["product_identity_text"] = "12 Collector Boosters English"
-            positive = re.search(r"add to cart|in winkelwagen|in den warenkorb|ajouter au panier|précommander|pre.?order now|jetzt vorbestellen|nu bestellen",primary,re.I)
+            positive = re.search(r"add to cart|in winkelwagen|in den warenkorb|ajouter au panier|précommander|pre[- ]?order now|jetzt vorbestellen|nu (?:voor)?bestellen",primary,re.I)
             negative = re.search(r"uitverkocht|sold out|ausverkauft|épuisé|out of stock|nicht verfügbar",primary,re.I)
             soon = re.search(r"prijs en voorraad volgen|coming soon|binnenkort beschikbaar|notify me|benachrichtigen|join (?:the )?waiting list|join waitlist|warteliste|wachtlijst",primary,re.I)
             result["status"] = "kans_onvolledig" if positive else "onbekend"
@@ -654,6 +655,9 @@ def apply_fetch(store, result, hits):
                 result["status"] = "binnenkort"
             if WAITLIST.search(primary) or re.search(r"preis und verfügbarkeit stehen noch nicht fest|bald verfügbar\s*[–-]\s*preis folgt", primary, re.I):
                 result.update(status="binnenkort", wachtlijst=True, actieve_bestelknop=False)
+                return result
+            if PREORDER_BLOCKED.search(primary):
+                result.update(status="binnenkort", preorder_geblokkeerd=True, actieve_bestelknop=False)
                 return result
             if positive and (negative or soon):
                 result["bewijs_conflict"] = True
@@ -899,7 +903,7 @@ def browser_candidate(store, result):
                     buttons.nth(i).is_visible() and buttons.nth(i).is_enabled()
                     for i in range(min(buttons.count(), 30))
                 )
-            if result.get("wachtlijst"):
+            if ordering_blocked(result):
                 result["actieve_bestelknop"]=False
             if result["actieve_bestelknop"] and result["status"]=="kans_onvolledig":
                 result["browser_positief"]=True
@@ -1110,7 +1114,8 @@ def finalize_order_status(result, store):
         and store.get("fysieke_lgs_status") == "ja"
         and store.get("verzendclassificatie") == "NL_bevestigd"
         and all(result.get(k) is True for k in ("actieve_bestelknop", "verzending_nederland_bevestigd", "onafhankelijk_bevestigd"))
-        and not any(result.get(k) for k in ("bewijs_conflict", "wachtlijst", "verzendbeperking", "afhaalvoorraad_only"))
+        and not ordering_blocked(result)
+        and not any(result.get(k) for k in ("bewijs_conflict", "verzendbeperking", "afhaalvoorraad_only"))
     )
     if result.get("status") in {"kans_open", "kans_onvolledig"}:
         result["status"] = "kans_open" if valid else "kans_onvolledig"
@@ -1505,7 +1510,7 @@ def main():
             if result["status"] in {"onbekend","technische_fout","kans_onvolledig","kans_open"}:
                 original=result.copy()
                 result=browser_candidate(store,result)
-                if original["status"].startswith("kans_") and not result["status"].startswith("kans_") and not result.get("wachtlijst"):
+                if original["status"].startswith("kans_") and not result["status"].startswith("kans_") and not ordering_blocked(result):
                     result.update(status="kans_onvolledig",bewijs_conflict=True,api_status=original["status"])
             result["fysieke_lgs_status"] = store.get("fysieke_lgs_status", "ongeverifieerd")
             if result["fysieke_lgs_status"] != "ja" and result["status"] == "kans_open":

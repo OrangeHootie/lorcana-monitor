@@ -2,15 +2,30 @@
 import re
 import unicodedata
 
+WAITLIST = re.compile(
+    r"\b(?:wait(?:ing)?[ -]?list|warteliste|wachtlijst|liste\s+d['’]attente|"
+    r"notify me|benachrichtige mich|houd mij op de hoogte|m['’](?:avertir|informer|alerter))\b", re.I,
+)
+PREORDER_BLOCKED = re.compile(
+    r"\b(?:pre[- ]?orders?\s+(?:unavailable|not\s+(?:available|open)|niet\s+beschikbaar)|"
+    r"(?:not\s+(?:available|open)\s+for|unavailable\s+for)\s+pre[- ]?orders?|"
+    r"voorbestell\w*\s+(?:nog\s+)?niet\s+(?:beschikbaar|mogelijk|geopend)|"
+    r"(?:noch\s+)?nicht\s+vorbestellbar|vorbestellungen?\s+(?:noch\s+)?nicht\s+(?:möglich|verfügbar)|"
+    r"pr[ée]commandes?\s+(?:indisponibles?|non\s+disponibles?)|pas\s+de\s+pr[ée]commandes?)\b", re.I,
+)
+
+
 def classify(text):
     t = unicodedata.normalize("NFKC", text).casefold()
-    target = re.search(r"into the inkdark|in die dunkeltinte|in de donkere inkt", t)
+    target = re.search(r"into the inkdark|(?:in die )?dunkeltinte|(?:in de )?donkere inkt|encre[\s-]*sombre", t)
     collector = re.search(r"collector", t)
     if not (target and collector):
         return "irrelevant"
-    if re.search(r"sold out|out of stock|ausverkauft|uitverkocht|épuisé", t):
+    if WAITLIST.search(t):
+        return "waitlist_hint"
+    if PREORDER_BLOCKED.search(t) or re.search(r"sold out|out of stock|ausverkauft|uitverkocht|[ée]puis[ée]", t):
         return "unavailable_hint"
-    if re.search(r"pre.?order|voorbestell|vorbestell|précommande|reserv|allocation|allocatie|zuteilung|restock", t):
+    if re.search(r"pre[- ]?order|voorbestell|vorbestell|pr[ée]command|r[ée]serv|allocation|allocatie|zuteilung|restock", t):
         return "verify_announcement"
     return "product_mention"
 
@@ -49,7 +64,8 @@ def announced_opening_times(text):
 
     pattern = (
         r"\b(?:pre[- ]?orders?\s+(?:open|start)s?|voorbestellingen\s+(?:openen|starten)"
-        r"|vorbestellungen\s+starten)\s*(?:on\s+|op\s+|am\s+|:\s*)?"
+        r"|vorbestellungen\s+(?:starten|öffnen)|pr[ée]commandes?\s+(?:ouvrent|d[ée]butent)"
+        r"|ouverture\s+des\s+pr[ée]commandes?)\s*(?:on\s+|op\s+|am\s+|le\s+|:\s*)?"
         r"(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2}(?::\d{2})?)\s*"
         r"(Z|[+-]\d{2}:\d{2}|UTC|CET|CEST)(?![\w:])"
     )

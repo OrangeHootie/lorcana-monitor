@@ -171,6 +171,32 @@ class PublicSignalsTests(unittest.TestCase):
         self.assertNotIn("opening_at_utc", conflict)
         self.assertNotIn("opening_at_utc", consume(vague))
 
+    def test_localized_announcements_keep_openings_separate_from_waitlists(self):
+        from combine_report import merge
+        from monitor import announcement_signals
+
+        url = "https://example.org/blogs/news/preorder"
+        for title, opening, waitlist, blocked in (
+            ("In de donkere inkt Collector Booster Box - Engels", "Voorbestellingen starten op", "Schrijf je in op de wachtlijst", "Pre-order niet beschikbaar"),
+            ("Into the Inkdark Collector Booster Box - English", "Preorders open on", "Join the waiting list", "Preorder not available"),
+            ("In die Dunkeltinte Collector Booster Display - Englisch", "Vorbestellungen starten am", "Auf die Warteliste setzen", "Nicht vorbestellbar"),
+            ("Entrez en Encresombre Collector Booster Display - anglais", "Ouverture des précommandes le", "Inscrivez-vous sur la liste d’attente", "Précommande indisponible"),
+        ):
+            for label, signal in ((opening, "verify_announcement"), (waitlist, "waitlist_hint"), (blocked, "unavailable_hint")):
+                with self.subTest(title=title, label=label):
+                    source = announcement_signals(url, [{"title": title, "description": f"12 Collector Boosters. {label} 2027-01-08 19:00 CET"}], {"source_url": url})
+                    self.assertEqual(source["aankondigingen"][0]["signal"], signal)
+                    report = merge(dict(winkels=[], totaal=0, direct_geprobeerd=0, onafhankelijke_productbronnen=[source]), {}, "offline")
+                    self.assertEqual(report["notification_candidates"], [])
+                    if signal == "verify_announcement":
+                        self.assertEqual(report["vroege_signalen"][0]["opening_at_utc"], "2027-01-08T18:00:00+00:00")
+                    else:
+                        self.assertEqual(report["vroege_signalen"], [])
+
+            for wrong_title, wrong_packs in ((title.replace("Collector ", ""), 12), (title, 24)):
+                source = announcement_signals(url, [{"title": wrong_title, "description": f"{wrong_packs} Collector Boosters. {opening} 2027-01-08 19:00 CET"}], {"source_url": url})
+                self.assertEqual(source["aankondigingen"], [])
+
     def test_sale_time_prioritizes_only_matching_routes_within_existing_tiers(self):
         from datetime import datetime, timezone
         from unittest.mock import patch

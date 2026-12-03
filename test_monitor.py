@@ -599,6 +599,55 @@ class CardCosmosAliasTests(unittest.TestCase):
         self.assertTrue(result["wachtlijst"])
         self.assertEqual(result["product_identity_text"], "12 Collector Boosters English")
 
+class MultilingualPreorderTests(unittest.TestCase):
+    def test_localized_preorder_states_reach_the_combined_report(self):
+        from combine_report import merge
+        from datetime import datetime, timezone
+
+        url = "https://example.org/into-the-inkdark-collector-booster-box"
+        store = dict(id=1, winkel="Fixture", land="NL", domein="example.org", url=url, fallback=[],
+                     fysieke_lgs_status="ja", verzendclassificatie="NL_bevestigd", platform_checked=True)
+        for title, preorder, waitlist, blocked, other_language in (
+            ("In de donkere inkt Collector Booster Box", "Nu voorbestellen", "Houd mij op de hoogte", "Pre-order niet beschikbaar", "Taal: Duits"),
+            ("Into the Inkdark Collector Booster Box", "Preorder now", "Join the waiting list", "Preorder not available", "Language: German"),
+            ("In die Dunkeltinte Collector Booster Display", "Jetzt vorbestellen", "Auf die Warteliste setzen", "Noch nicht vorbestellbar", "Sprache: Deutsch"),
+            ("Entrez en Encresombre Collector Booster Display", "Précommander", "Liste d’attente", "Précommande indisponible", "Langue: française"),
+        ):
+            cases = (
+                (title, f"12 Collector Boosters English. {preorder}", "kans_onvolledig", None),
+                (title, f"12 Collector Boosters English. {waitlist}. {preorder}", "binnenkort", "wachtlijst"),
+                (title, f"12 Collector Boosters English. {blocked}.", "binnenkort", "preorder_geblokkeerd"),
+                (title.replace("Collector ", ""), f"24 Boosters English. {preorder}", "onbekend", None),
+                (title, f"24 Collector Boosters English. {preorder}", "onbekend", None),
+                (title, f"12 Collector Boosters. {other_language}. {preorder}", "onbekend", None),
+            )
+            for heading, body, expected, blocked_flag in cases:
+                with self.subTest(heading=heading, body=body):
+                    page = m.ShopPage()
+                    page.feed(f"<h1>{heading}</h1><p>{body}</p>")
+                    page.structured = [{"@type": "Product", "name": heading, "offers": {
+                        "availability": "https://schema.org/PreOrder", "price": "420", "priceCurrency": "EUR",
+                    }}]
+                    with patch.object(m, "read_page", return_value=(url, page)), patch.object(m, "search_fallback", side_effect=lambda shop, row: row):
+                        row = m.finalize_scan_evidence(m.inspect_store(store), store)
+                    fetched = m.apply_fetch(store, {"status": "onbekend"}, [{"url": url, "title": heading, "text": body}])
+                    self.assertEqual(fetched["status"], expected)
+                    self.assertEqual(row["status"], expected)
+                    self.assertFalse(row["onafhankelijk_bevestigd"])
+                    self.assertFalse(row["verzending_nederland_bevestigd"])
+                    candidates = [row.copy()] if expected.startswith("kans_") else []
+                    vercel = {}
+                    if blocked_flag:
+                        self.assertTrue(row[blocked_flag])
+                        self.assertTrue(fetched[blocked_flag])
+                        self.assertFalse(row["actieve_bestelknop"])
+                        vercel = {"status": "ok", "data": {"checked_at": datetime.now(timezone.utc).isoformat(), "results": [
+                            {"url": url, "identity": True, "signals": ["https://schema.org/PreOrder"]},
+                        ]}}
+                    report = merge(dict(winkels=[row], totaal=1, direct_geprobeerd=1, kansen_nader_verifieren=candidates), vercel, "offline")
+                    self.assertEqual([x["status"] for x in report["notification_candidates"]], ["kans_onvolledig"] if candidates else [])
+
+
 class ShippingTests(unittest.TestCase):
     def test_negative_retains_lead(self):
         result=m.apply_shipping({"status":"kans_open","verzending_nederland_bevestigd":True},"NL_geen_verzending")

@@ -9,7 +9,7 @@ from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import build_opener, Request, HTTPRedirectHandler
 from report_version import add_version_overview, write_report
-from monitor import CARDCOSMOS_COLLECTOR_ROUTES, TOYSPLANETS_COLLECTOR_ROUTE, product_url_allowed, candidate_route, same_site, host, EXACT, COLLECTOR, PACKS, ENGLISH, apply_shipping, merchant_status_scope
+from monitor import CARDCOSMOS_COLLECTOR_ROUTES, TOYSPLANETS_COLLECTOR_ROUTE, product_url_allowed, candidate_route, same_site, host, EXACT, COLLECTOR, PACKS, ENGLISH, apply_shipping, merchant_status_scope, ordering_blocked
 
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs): return None
@@ -71,7 +71,7 @@ def merge_vercel(by_url, vercel, now, direct_time):
     candidates, shared_evidence = [], []
     for url, records in findings.items():
         shops = by_url[url]
-        if any(shop.get("wachtlijst") or shop.get("variantvoorraad_gemengd") for shop in shops):
+        if any(ordering_blocked(shop) or shop.get("variantvoorraad_gemengd") for shop in shops):
             continue
         positive = next((record for record in records if any(
             signal.rsplit("/", 1)[-1].lower() in {"instock", "preorder"}
@@ -125,7 +125,7 @@ def update_notification_state(previous, shops, candidates):
         url = row.get("url", "").rstrip("/")
         status = row.get("status")
         if (not product_url_allowed(url) or status not in {"kans_open", "kans_onvolledig"}
-                or row.get("wachtlijst") or row.get("verzendbeperking")
+                or ordering_blocked(row) or row.get("verzendbeperking")
                 or row.get("verzendclassificatie") == "NL_geen_verzending"):
             continue
         if url not in current or status == "kans_open":
@@ -274,8 +274,11 @@ def merge(direct, vercel, run_id, render=None, previous_notification_state=None)
                 shop.update(status=evidence["status"], url=url, status_bron="render", betrouwbaarheid=2,
                             productstatus_bereik=merchant_status_scope(evidence))
                 shop.pop("gedeeld_webshop_bewijs_van", None)
-                if evidence.get("wachtlijst"): shop.update(wachtlijst=True,actieve_bestelknop=False)
-            if evidence.get("status","").startswith("kans_") and not evidence.get("wachtlijst") and not shop.get("wachtlijst"):
+                if ordering_blocked(evidence):
+                    shop.update(wachtlijst=bool(evidence.get("wachtlijst")),
+                                preorder_geblokkeerd=bool(evidence.get("preorder_geblokkeerd")),
+                                actieve_bestelknop=False)
+            if evidence.get("status", "").startswith("kans_") and not (ordering_blocked(evidence) or ordering_blocked(shop)):
                 candidates.append({"id":shop["id"],"winkel":shop["winkel"],"land":shop["land"],"url":url,"status":"kans_onvolledig","bron":"render","productstatus_bereik":merchant_status_scope(evidence),"bewijs_conflict":shop.get("status") in {"uitverkocht","binnenkort"}})
     elif render.get("status")=="ok":
         render={"status":"stale_or_invalid"}
