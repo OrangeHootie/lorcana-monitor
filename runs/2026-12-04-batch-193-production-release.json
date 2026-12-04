@@ -1,0 +1,362 @@
+{
+  "batch": "193",
+  "date": "2026-12-04",
+  "implementation_commit": "9bbac31b5a162f1b5228c7e4c76affe8497dd965",
+  "release_commit": "95197f6e2ad528420332a3da17dd691343daa2f8",
+  "regression_run_id": 47282601663,
+  "production_run_id": 47282601492,
+  "production_report": {
+    "code_commit": "95197f6e2ad528420332a3da17dd691343daa2f8",
+    "rapport_utc": "2026-12-04T06:39:19.082339+00:00",
+    "totaal": 213,
+    "direct_geprobeerd": 213,
+    "eigen_sites": 146,
+    "productstatus_bekend": 7,
+    "scan_onvolledig": false,
+    "render_status": "starting",
+    "vercel_status": "ok"
+  },
+  "notification_candidates": 0,
+  "feenturm_feed": {
+    "url": "https://feenturm.de/blogs/news.atom",
+    "source_url": "https://feenturm.de/blogs/news.atom",
+    "checked_at": "2026-12-04T06:36:46.109406+00:00",
+    "status": "bereikt",
+    "aankondigingen": [],
+    "kandidaat_urls": []
+  },
+  "organized_play": {
+    "discovery": {
+      "championship": {
+        "eligible": 0,
+        "detail_attempts": 0,
+        "verified": 0,
+        "detail_errors": 0
+      },
+      "prerelease": {
+        "eligible": 23,
+        "detail_attempts": 4,
+        "verified": 1,
+        "detail_errors": 0
+      }
+    },
+    "new_event_ids": [
+      "1297894",
+      "1300211",
+      "1296088",
+      "1296237",
+      "1300377",
+      "1296131",
+      "1216229",
+      "1207776",
+      "1238752"
+    ],
+    "linked_stores": 89,
+    "linked_events": 125
+  },
+  "vercel": {
+    "production_payload_source": "vercel",
+    "production_payload_results": 2,
+    "standalone_13_source_offline_regression": "passed",
+    "hosted_deploy_attempted": false
+  },
+  "local_tests_passed": 110,
+  "master_inventory": [
+    {
+      "action": "OP-01",
+      "status": "in_progress",
+      "package": "Public evidence and access",
+      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
+      "resume_when": "Publisher historical export or another independently exhaustive national Set 13 calendar."
+    },
+    {
+      "action": "OP-02",
+      "status": "in_progress",
+      "package": "Public evidence and access",
+      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
+      "resume_when": "Publisher historical export or another independently exhaustive national Set 13 calendar."
+    },
+    {
+      "action": "OP-03",
+      "status": "in_progress",
+      "package": "Public evidence and access",
+      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
+      "resume_when": "Publisher historical export or another independently exhaustive national Set 13 calendar."
+    },
+    {
+      "action": "OP-06",
+      "status": "in_progress",
+      "package": "Public evidence and access",
+      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
+      "resume_when": "Official Figuya Play Hub ID, organizer confirmation of late start, or new German Set 14 event IDs."
+    },
+    {
+      "action": "OP-08",
+      "status": "in_progress",
+      "package": "Public evidence and access",
+      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
+      "resume_when": "Retailer self-disclosure or authorized access to its displayed tier."
+    },
+    {
+      "action": "OP-09",
+      "status": "in_progress",
+      "package": "Release candidate and regular production validation",
+      "evidence_path": "runs/2026-12-04-batch-193-production-release.json",
+      "resume_when": "A stable permitted German index and production evidence verifying records from it."
+    },
+    {
+      "action": "AL-02",
+      "status": "in_progress",
+      "package": "Public evidence and access",
+      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
+      "resume_when": "An attributable merchant or EU distributor disclosure for the English 12-pack SKU."
+    },
+    {
+      "action": "SM-02",
+      "status": "in_progress",
+      "package": "Public evidence and access",
+      "evidence_path": "runs/2026-12-04-batch-191-public-announcement-channels.json",
+      "resume_when": "A public merchant post permalink or a verified, permitted feed."
+    },
+    {
+      "action": "SM-04",
+      "status": "in_progress",
+      "package": "Public evidence and access",
+      "evidence_path": "runs/2026-12-04-batch-191-public-announcement-channels.json",
+      "resume_when": "A public retailer post permalink with exact English 12-pack evidence."
+    },
+    {
+      "action": "SM-05",
+      "status": "in_progress",
+      "package": "Public evidence and access",
+      "evidence_path": "runs/2026-12-04-batch-191-public-announcement-channels.json",
+      "resume_when": "A publicly accessible story or retailer-published archive with the actual media and timestamp."
+    },
+    {
+      "action": "SM-06",
+      "status": "in_progress",
+      "package": "Public evidence and access",
+      "evidence_path": "runs/2026-12-04-batch-191-public-announcement-channels.json",
+      "resume_when": "A public merchant announcement-channel page with official attribution."
+    },
+    {
+      "action": "SM-07",
+      "status": "in_progress",
+      "package": "Public evidence and access",
+      "evidence_path": "runs/2026-12-04-batch-191-public-announcement-channels.json",
+      "resume_when": "An authorized, user-approved and publicly documented source with a free read path."
+    },
+    {
+      "action": "SM-08",
+      "status": "in_progress",
+      "package": "Public evidence and access",
+      "evidence_path": "runs/2026-12-04-batch-191-public-announcement-channels.json",
+      "resume_when": "An attributable public merchant permalink or usable listed feed with independently verifiable details."
+    },
+    {
+      "action": "SM-09",
+      "status": "in_progress",
+      "package": "Public evidence and access",
+      "evidence_path": "runs/2026-12-04-batch-191-public-announcement-channels.json",
+      "resume_when": "A public merchant Community post permalink or documented free feed with attributable posts."
+    },
+    {
+      "action": "SM-10",
+      "status": "completed",
+      "package": "Release candidate and regular production validation",
+      "evidence_path": "runs/2026-12-04-batch-193-production-release.json",
+      "resume_when": null
+    },
+    {
+      "action": "SM-11",
+      "status": "in_progress",
+      "package": "Public evidence and access",
+      "evidence_path": "runs/2026-12-04-batch-191-public-announcement-channels.json",
+      "resume_when": "A dated public image-only merchant announcement with readable exact product and language evidence."
+    },
+    {
+      "action": "HI-03",
+      "status": "in_progress",
+      "package": "Receiver acknowledgement and verified stock",
+      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
+      "resume_when": "A timestamped first-party announcement explicitly identifying the English 12-pack box."
+    },
+    {
+      "action": "HI-04",
+      "status": "in_progress",
+      "package": "Receiver acknowledgement and verified stock",
+      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
+      "resume_when": "Matched publication and exact English box opening timestamps."
+    },
+    {
+      "action": "HI-05",
+      "status": "in_progress",
+      "package": "Receiver acknowledgement and verified stock",
+      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
+      "resume_when": "A verified exact-box opening and later stock closure in the same store and sale episode."
+    },
+    {
+      "action": "HI-06",
+      "status": "in_progress",
+      "package": "Receiver acknowledgement and verified stock",
+      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
+      "resume_when": "Multiple timestamped exact SKU openings across retailers."
+    },
+    {
+      "action": "HI-07",
+      "status": "in_progress",
+      "package": "Receiver acknowledgement and verified stock",
+      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
+      "resume_when": "Matched exact-product observations across several comparable retailers or release waves."
+    },
+    {
+      "action": "API-06",
+      "status": "in_progress",
+      "package": "Public evidence and access",
+      "evidence_path": "runs/2026-12-04-batch-191-public-announcement-channels.json",
+      "resume_when": "A first-party public newsletter issue URL with attributable send date or a merchant archive feed."
+    },
+    {
+      "action": "SCAN-02",
+      "status": "in_progress",
+      "package": "Production policy and audit",
+      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
+      "resume_when": "A dated NL/BE/DE allocation trigger and authorization for increased frequency."
+    },
+    {
+      "action": "SCAN-03",
+      "status": "in_progress",
+      "package": "Production policy and audit",
+      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
+      "resume_when": "A verified exact opening and authorization to exercise a higher-frequency schedule."
+    },
+    {
+      "action": "INF-03",
+      "status": "in_progress",
+      "package": "Public evidence and access",
+      "evidence_path": "runs/2026-12-03-batch-189-store-routes-shipping-and-fallbacks.json",
+      "resume_when": "A verifiable free live quota or a production log that confirms read-only merchant retrieval."
+    },
+    {
+      "action": "INF-04",
+      "status": "in_progress",
+      "package": "Public evidence and access",
+      "evidence_path": "runs/2026-12-03-batch-189-store-routes-shipping-and-fallbacks.json",
+      "resume_when": "A verifiable free live quota or a production log that confirms read-only merchant retrieval."
+    },
+    {
+      "action": "INF-05",
+      "status": "in_progress",
+      "package": "Release candidate and regular production validation",
+      "evidence_path": "runs/2026-12-04-batch-193-production-release.json",
+      "resume_when": "Authorized hosted release and production payload proving 13 configured sources."
+    },
+    {
+      "action": "ST-05",
+      "status": "in_progress",
+      "package": "Receiver acknowledgement and verified stock",
+      "evidence_path": "runs/2026-12-04-batch-190-notifications-and-production-verification.json",
+      "resume_when": "Verify receipt write-back and recovery in the actual hourly task when an acknowledgement interface is available."
+    },
+    {
+      "action": "MSG-01",
+      "status": "in_progress",
+      "package": "Receiver acknowledgement and verified stock",
+      "evidence_path": "runs/2026-12-04-batch-190-notifications-and-production-verification.json",
+      "resume_when": "Observe a real early warning in the existing Preorderchat."
+    },
+    {
+      "action": "MSG-02",
+      "status": "in_progress",
+      "package": "Receiver acknowledgement and verified stock",
+      "evidence_path": "runs/2026-12-04-batch-190-notifications-and-production-verification.json",
+      "resume_when": "A first-party exact-box opening with a date and time, and corresponding production delivery."
+    },
+    {
+      "action": "MSG-03",
+      "status": "in_progress",
+      "package": "Receiver acknowledgement and verified stock",
+      "evidence_path": "runs/2026-12-04-batch-190-notifications-and-production-verification.json",
+      "resume_when": "A real exact-box offer with an active order control, independent corroboration and Dutch delivery."
+    },
+    {
+      "action": "MSG-04",
+      "status": "in_progress",
+      "package": "Receiver acknowledgement and verified stock",
+      "evidence_path": "runs/2026-12-04-batch-190-notifications-and-production-verification.json",
+      "resume_when": "Verify live delivery and receiver acknowledgement with two actual observations from a real restock."
+    },
+    {
+      "action": "MSG-05",
+      "status": "in_progress",
+      "package": "Receiver acknowledgement and verified stock",
+      "evidence_path": "runs/2026-12-04-batch-190-notifications-and-production-verification.json",
+      "resume_when": "A real notification and a verifiable receiver acknowledgement in the existing Preorderchat."
+    },
+    {
+      "action": "QA-06",
+      "status": "in_progress",
+      "package": "Production policy and audit",
+      "evidence_path": "runs/2026-12-04-batch-190-notifications-and-production-verification.json",
+      "resume_when": "Hosted deployment or scheduler rollback evidence under an explicitly authorized production change."
+    },
+    {
+      "action": "QA-07",
+      "status": "completed",
+      "package": "Production policy and audit",
+      "evidence_path": "runs/2026-12-04-batch-193-production-release.json",
+      "resume_when": null
+    },
+    {
+      "action": "DB-07",
+      "status": "in_progress",
+      "package": "Public evidence and access",
+      "evidence_path": "runs/2026-12-03-batch-189-store-routes-shipping-and-fallbacks.json",
+      "resume_when": "A reachable first-party catalogue or an attributable seller route for the outstanding records."
+    },
+    {
+      "action": "DB-09",
+      "status": "in_progress",
+      "package": "Public evidence and access",
+      "evidence_path": "runs/2026-12-03-batch-189-store-routes-shipping-and-fallbacks.json",
+      "resume_when": "An explicit Dutch rate or eligible Dutch shipping at an independently confirmed exact-box offer."
+    },
+    {
+      "action": "QA-16",
+      "status": "in_progress",
+      "package": "Public evidence and access",
+      "evidence_path": "runs/2026-12-04-batch-190-notifications-and-production-verification.json",
+      "resume_when": "Review remaining historical merchant shipping attributions against their first-party sources."
+    },
+    {
+      "action": "AL-08",
+      "status": "in_progress",
+      "package": "Public evidence and access",
+      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
+      "resume_when": "Observed comparable allocation outcomes for retailers with both announced and held event histories."
+    },
+    {
+      "action": "DB-BE-SET14-STORE-LINKS",
+      "status": "in_progress",
+      "package": "Public evidence and access",
+      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
+      "resume_when": "Organizer or publisher evidence naming the set on event 1232264."
+    },
+    {
+      "action": "DB-LU-SET15-16",
+      "status": "in_progress",
+      "package": "Public evidence and access",
+      "evidence_path": "runs/2026-12-03-batch-189-store-routes-shipping-and-fallbacks.json",
+      "resume_when": "A Set 15/16 product route, explicit NL delivery policy, verified Organized Play record or identifiable merchant for the unresolved lead."
+    }
+  ],
+  "closed_action_ids": [
+    "SM-10",
+    "QA-07"
+  ],
+  "master": {
+    "completed": 128,
+    "open": 39,
+    "new": 0
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "version": 227,
+  "version": 228,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -52,9 +52,9 @@
       "priority": "P0",
       "title": "Play Hub monitoring",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
-      "progress": "Live upcoming calendars led to nine publisher-verified events, all added to development evidence. The German public map gave inconsistent 200/403 responses and no stable Germany-wide integration was verified.",
-      "resume_when": "A stable permitted German index and an explicitly authorized release to verify production discovery."
+      "evidence_path": "runs/2026-12-04-batch-193-production-release.json",
+      "progress": "Production reports all nine newly archived announced IDs. Both current calendar indexes were reached and one newly discovered prerelease was verified. German national discovery is still unverified.",
+      "resume_when": "A stable permitted German index and production evidence verifying records from it."
     },
     {
       "id": "AL-02",
@@ -127,15 +127,6 @@
       "progress": "A public YouTube product overview was reachable but no Community post from a merchant confirmed an exact-box preorder.",
       "evidence_path": "runs/2026-12-04-batch-191-public-announcement-channels.json",
       "resume_when": "A public merchant Community post permalink or documented free feed with attributable posts."
-    },
-    {
-      "id": "SM-10",
-      "priority": "P0",
-      "title": "Other public channels",
-      "status": "in_progress",
-      "evidence_path": "runs/2026-12-04-batch-191-public-announcement-channels.json",
-      "progress": "Added and live-validated the first-party Feenturm Atom feed as announcement-only on development. The archived November drop is set-wide and produced no candidate.",
-      "resume_when": "An explicitly authorized release to main and a regular production report showing the new source."
     },
     {
       "id": "SM-11",
@@ -241,9 +232,9 @@
       "priority": "P1",
       "title": "Vercel 13 sources",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-189-store-routes-shipping-and-fallbacks.json",
-      "progress": "Exercised all 13 configured sources from the standalone handler. Removed single packs, fragment duplicates, feeds, images and action URLs from its candidate output. The live production fallback reports a distinct two-result payload.",
-      "resume_when": "An authorized release and a measured production report for the 13-source handler."
+      "evidence_path": "runs/2026-12-04-batch-193-production-release.json",
+      "progress": "The tested standalone 13-source handler and candidate-filtering code are on main. The existing hosted fallback still returned its two-result payload.",
+      "resume_when": "Authorized hosted release and production payload proving 13 configured sources."
     },
     {
       "id": "ST-05",
@@ -307,15 +298,6 @@
       "evidence_path": "runs/2026-12-04-batch-190-notifications-and-production-verification.json",
       "progress": "Local report publication rollback verified by interrupting atomic replacement; previous report remained readable and retry resumed from its state.",
       "resume_when": "Hosted deployment or scheduler rollback evidence under an explicitly authorized production change."
-    },
-    {
-      "id": "QA-07",
-      "priority": "P1",
-      "title": "Audit existing functionality against backlog",
-      "status": "in_progress",
-      "progress": "Mapped each open backlog item to its current package and evidence-path coverage. Ran 178 regressions and verified five production report contracts. Missing evidence paths and outstanding functionality remain explicit in the audit.",
-      "evidence_path": "runs/2026-12-04-batch-190-notifications-and-production-verification.json",
-      "resume_when": "Finish remaining packages and verify operational evidence where implementation is present."
     },
     {
       "id": "DB-07",
@@ -1654,13 +1636,28 @@
       "status": "completed",
       "evidence_path": "runs/2026-12-04-batch-191-public-announcement-channels.json",
       "progress": "Completed public Instagram account inventory for 59 P0 store records. Recorded 38 unique public profiles across 36 records. Missing routes are explicitly represented and account attribution does not certify post access."
+    },
+    {
+      "id": "SM-10",
+      "priority": "P0",
+      "title": "Other public channels",
+      "status": "completed",
+      "evidence_path": "runs/2026-12-04-batch-193-production-release.json",
+      "progress": "Production run reached the newly released Feenturm Atom feed. It produced no exact SKU announcement or candidate; the source remains announcement-only."
+    },
+    {
+      "id": "QA-07",
+      "priority": "P1",
+      "title": "Audit existing functionality against backlog",
+      "status": "completed",
+      "progress": "Completed traceability audit across the four grouped work packages. Recorded evidence references, operational scope and outstanding evidence triggers for every prior open action.",
+      "evidence_path": "runs/2026-12-04-batch-193-production-release.json"
     }
   ],
   "next_batch": [
-    "SM-10",
     "INF-05",
     "OP-09",
-    "QA-07"
+    "QA-06"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -12782,6 +12779,34 @@
       "verification": {
         "validation": "verified",
         "local_tests_passed": 178
+      }
+    },
+    {
+      "batch": "193",
+      "status": "completed",
+      "date": "2026-12-04",
+      "scope": [
+        "SM-10",
+        "INF-05",
+        "OP-09",
+        "QA-07"
+      ],
+      "evidence_path": "runs/2026-12-04-batch-193-production-release.json",
+      "implemented_action_ids": [
+        "SM-10",
+        "OP-09"
+      ],
+      "closed_action_ids": [
+        "SM-10",
+        "QA-07"
+      ],
+      "verification": {
+        "validation": "verified",
+        "ci": "success",
+        "code_commit": "9bbac31b5a162f1b5228c7e4c76affe8497dd965",
+        "github_run_id": 47282601663,
+        "local_tests_passed": 110,
+        "production_run_id": 47282601492
       }
     }
   ],
