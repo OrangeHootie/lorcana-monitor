@@ -105,6 +105,7 @@ jobs:
           POSTHOG_HOST: ${{ vars.POSTHOG_HOST }}
         run: python3 -c 'import json, monitoring_integrations as i; print(i.publish(json.load(open("runs/latest-report.json"))))'
       - name: Bewaar laatste meting
+        id: publish_report
         if: success() && steps.cadence.outputs.skip_scan != 'true'
         run: |
           git config user.name 'github-actions[bot]'
@@ -139,6 +140,8 @@ jobs:
           exit 1
       - name: Preserve audit artifact
         if: always() && steps.cadence.outputs.skip_scan != 'true'
+        continue-on-error: ${{ steps.publish_report.outcome == 'success' }}
+        timeout-minutes: 2
         uses: actions/upload-artifact@v4
         with:
           name: shop-audit-${{ github.run_id }}-${{ github.run_attempt }}
