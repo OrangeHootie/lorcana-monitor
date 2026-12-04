@@ -1,0 +1,31 @@
+{
+  "batch": "196",
+  "date": "2026-12-04",
+  "implementation_commit": "c42d84e6ef744ceb8a9da6fcc507123268c5740d",
+  "release_commit": "e5a297463254f9b97cb3d72fcc096e6fd51c948e",
+  "local_tests_passed": 113,
+  "ci_run_id": 47318756301,
+  "production_run_id": 47318756588,
+  "production": {
+    "report_utc": "2026-12-04T10:47:45.824094+00:00",
+    "attempted": 213,
+    "reached": 145,
+    "known_product_status": 7,
+    "merchant_429_unreached": 0,
+    "notification_candidates": 0,
+    "render": "ok",
+    "render_evidence": 6,
+    "vercel": "ok",
+    "release_seen": true
+  },
+  "scheduled_recovery": {
+    "status": "pending_real_trigger",
+    "archived_incident_replay": "passed",
+    "avoids_duplicate_posthog_round": true
+  },
+  "master": {
+    "completed": 127,
+    "open": 40,
+    "new": 0
+  }
+}

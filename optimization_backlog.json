@@ -1,5 +1,5 @@
 {
-  "version": 230,
+  "version": 231,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -358,9 +358,9 @@
       "priority": "P0",
       "title": "Alternative routes",
       "status": "in_progress",
-      "progress": "Validated a main-based candidate that uses the existing :47 schedule for Render snapshot recovery when a finished direct report contains merchant 429 for at least 10% of planned stores. Uses the existing direct sweep and fresh supplemental evidence only; it does not rerun merchant or Vercel reads. Replayed four production reports and tested the combined report contract.",
-      "evidence_path": "runs/2026-12-04-batch-195-render-recovery-candidate.json",
-      "resume_when": "Explicitly authorize release to main and verify the existing scheduled recovery path against production evidence."
+      "progress": "Batch 196 released Render-only recovery on main. Release scan attempted 213 stores, reached 145 and had zero unreached stores flagged for direct merchant HTTP 429. Recorded report on the released SHA; recovery-specific execution remains pending a qualifying scheduled incident.",
+      "evidence_path": "runs/2026-12-04-batch-196-render-recovery-production.json",
+      "resume_when": "A regular :47 workflow following a same-hour scan with unreached merchant 429 for at least 10% of planned stores. Verify the backup-only path and report provenance."
     }
   ],
   "completed": [
@@ -1657,7 +1657,9 @@
   ],
   "next_batch": [
     "DB-03",
-    "QA-06"
+    "QA-06",
+    "INF-05",
+    "OP-09"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -12850,6 +12852,29 @@
         "validation": "verified",
         "local_tests_passed": 113,
         "code_commit": "84a56b9f3bd9e10e44af6d2ba8c53dd04671753f"
+      }
+    },
+    {
+      "batch": "196",
+      "status": "completed",
+      "date": "2026-12-04",
+      "scope": [
+        "DB-03",
+        "QA-06"
+      ],
+      "evidence_path": "runs/2026-12-04-batch-196-render-recovery-production.json",
+      "implemented_action_ids": [
+        "DB-03"
+      ],
+      "closed_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "ci": "success",
+        "code_commit": "c42d84e6ef744ceb8a9da6fcc507123268c5740d",
+        "github_run_id": 47318756301,
+        "production_run_id": 47318756588,
+        "local_tests_passed": 113,
+        "scheduled_recovery": "pending_real_trigger"
       }
     }
   ],
