@@ -1,0 +1,132 @@
+{
+  "batch": "194",
+  "date": "2026-12-04",
+  "reports": [
+    {
+      "report_commit": "97bccec",
+      "run_id": "47282601492",
+      "published_utc": "2026-12-04T06:39:19.082339+00:00",
+      "reached": 146,
+      "attempted": 213,
+      "known_product_status": 7,
+      "render_status": "starting",
+      "notifications": 0
+    },
+    {
+      "report_commit": "269dd6b",
+      "run_id": "47291921441",
+      "published_utc": "2026-12-04T07:53:19.539929+00:00",
+      "reached": 146,
+      "attempted": 213,
+      "known_product_status": 7,
+      "render_status": "ok",
+      "notifications": 0
+    },
+    {
+      "report_commit": "80b9093",
+      "run_id": "47296379635",
+      "published_utc": "2026-12-04T08:21:33.443549+00:00",
+      "reached": 145,
+      "attempted": 213,
+      "known_product_status": 7,
+      "render_status": "ok",
+      "notifications": 0
+    },
+    {
+      "report_commit": "7d89fc4",
+      "run_id": "47306632682",
+      "published_utc": "2026-12-04T09:30:09.915251+00:00",
+      "reached": 109,
+      "attempted": 213,
+      "known_product_status": 7,
+      "render_status": "ok",
+      "notifications": 0
+    }
+  ],
+  "german_sources": [
+    {
+      "url": "https://lorcanamap.org/de",
+      "status": 403
+    },
+    {
+      "url": "https://lorcanamap.org/de/nds",
+      "status": 403
+    },
+    {
+      "url": "https://www.mainphase.de/events/lorcana-cd00f3ac/",
+      "status": 403
+    },
+    {
+      "url": "https://tavernfinder.com/en/venues/spielekeller-obbornhofen-die-falltorgarten",
+      "status": 403
+    },
+    {
+      "url": "https://tcg.ravensburgerplay.com/events/1225318",
+      "status": 200,
+      "official_ids": [],
+      "title": "Event Details | Disney Lorcana Play Network"
+    }
+  ],
+  "incident": {
+    "unreached_merchant_429": 35,
+    "of_which_reached_in_release_scan": 35,
+    "lost": 40,
+    "gained": 3,
+    "same_hour_recovery_would_skip": true,
+    "replay_at": "2026-12-04T09:47:00+00:00"
+  },
+  "scheduled_recovery": {
+    "run_id": 47310756283,
+    "shop_step": "skipped"
+  },
+  "german_official_event": {
+    "official_event_id": "1225318",
+    "store_id": 55,
+    "venue": "Feenturm",
+    "already_registered": true
+  },
+  "vercel": {
+    "hosted_latest_deployment": "dpl_8iMAREP71hTdd2xvSA5NvLDhbZxw",
+    "hosted_route": "/api/check",
+    "hosted_source": "vercel",
+    "hosted_results": 2,
+    "standalone_route": "/api/discover",
+    "standalone_source": "vercel-discovery",
+    "standalone_configured_sources": 13,
+    "workflow_consumer_for_standalone": false
+  },
+  "rollback": {
+    "base": "97d646c",
+    "release": "95197f6",
+    "reversed_on": "7d89fc4",
+    "rollback_tests_passed": 96,
+    "restore_tests_passed": 110,
+    "release_patch_forward_and_reverse": true,
+    "clean_diff_after_restore": true,
+    "hosted_execution": false
+  },
+  "results": {
+    "INF-05": [
+      "The hosted fallback is still the legacy /api/check endpoint and returns two results. The 13-source handler uses /api/discover and a separate envelope, which the current production consumer does not ingest.",
+      "Authorize a separate hosted release with compatibility and rollback validation."
+    ],
+    "OP-09": [
+      "Three post-release scheduled reports preserve the released Organized Play path. Four German discovery pages returned 403 on direct access. Feenturm event 1225318 is authoritative and already in the archive.",
+      "A stable permitted German event index and production-verified discovery."
+    ],
+    "QA-06": [
+      "Batch 193 patch reversed cleanly against the latest production tree, passed 96 tests, then reapplied cleanly and passed 110 tests. Actual hosted rollback remains unverified.",
+      "Authorized hosted rollback proof or an eligible existing deployment rehearsal."
+    ],
+    "DB-03": [
+      "Reopened after run 47306632682 reached 109/213. Thirty-five previously reachable stores hit merchant HTTP 429 and the regularly scheduled fallback skipped because all stores had an attempt.",
+      "Validate degraded-run handling without extra schedules or repeated requests to throttled merchants."
+    ]
+  },
+  "master": {
+    "completed": 127,
+    "open": 40,
+    "new": 0,
+    "reopened": 1
+  }
+}

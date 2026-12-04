@@ -1,5 +1,5 @@
 {
-  "version": 228,
+  "version": 229,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -52,9 +52,9 @@
       "priority": "P0",
       "title": "Play Hub monitoring",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-04-batch-193-production-release.json",
-      "progress": "Production reports all nine newly archived announced IDs. Both current calendar indexes were reached and one newly discovered prerelease was verified. German national discovery is still unverified.",
-      "resume_when": "A stable permitted German index and production evidence verifying records from it."
+      "evidence_path": "runs/2026-12-04-batch-194-fallback-and-recovery-audit.json",
+      "progress": "Three post-release scheduled reports preserve the released Organized Play path. Four German discovery pages returned 403 on direct access. Feenturm event 1225318 is authoritative and already in the archive.",
+      "resume_when": "A stable permitted German event index and production-verified discovery."
     },
     {
       "id": "AL-02",
@@ -232,9 +232,9 @@
       "priority": "P1",
       "title": "Vercel 13 sources",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-04-batch-193-production-release.json",
-      "progress": "The tested standalone 13-source handler and candidate-filtering code are on main. The existing hosted fallback still returned its two-result payload.",
-      "resume_when": "Authorized hosted release and production payload proving 13 configured sources."
+      "evidence_path": "runs/2026-12-04-batch-194-fallback-and-recovery-audit.json",
+      "progress": "The hosted fallback is still the legacy /api/check endpoint and returns two results. The 13-source handler uses /api/discover and a separate envelope, which the current production consumer does not ingest.",
+      "resume_when": "Authorize a separate hosted release with compatibility and rollback validation."
     },
     {
       "id": "ST-05",
@@ -295,9 +295,9 @@
       "priority": "P1",
       "title": "Safe deployment rollback",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-04-batch-190-notifications-and-production-verification.json",
-      "progress": "Local report publication rollback verified by interrupting atomic replacement; previous report remained readable and retry resumed from its state.",
-      "resume_when": "Hosted deployment or scheduler rollback evidence under an explicitly authorized production change."
+      "evidence_path": "runs/2026-12-04-batch-194-fallback-and-recovery-audit.json",
+      "progress": "Batch 193 patch reversed cleanly against the latest production tree, passed 96 tests, then reapplied cleanly and passed 110 tests. Actual hosted rollback remains unverified.",
+      "resume_when": "Authorized hosted rollback proof or an eligible existing deployment rehearsal."
     },
     {
       "id": "DB-07",
@@ -352,6 +352,15 @@
       "progress": "Le Réservoir now uses its canonical Lorcana category; Meeple Monastery’s first-party trading-card category was reachable and listed other Lorcana sets. Bei den Manstrapp remains unidentified; no exact box or Dutch shipping was verified.",
       "evidence_path": "runs/2026-12-03-batch-189-store-routes-shipping-and-fallbacks.json",
       "resume_when": "A Set 15/16 product route, explicit NL delivery policy, verified Organized Play record or identifiable merchant for the unresolved lead."
+    },
+    {
+      "id": "DB-03",
+      "priority": "P0",
+      "title": "Alternative routes",
+      "status": "in_progress",
+      "progress": "Reopened after run 47306632682 reached 109/213. Thirty-five previously reachable stores hit merchant HTTP 429 and the regularly scheduled fallback skipped because all stores had an attempt.",
+      "evidence_path": "runs/2026-12-04-batch-194-fallback-and-recovery-audit.json",
+      "resume_when": "Validate degraded-run handling without extra schedules or repeated requests to throttled merchants."
     }
   ],
   "completed": [
@@ -1606,14 +1615,6 @@
       "progress": "Verified in a controlled same-P0 comparator: discovery attaches a matching exact route and dynamically raises its priority; an urgent lower-tier record still follows P0. Rechecked five shortlisted merchants among the ten product and catalogue probes. No positive signal promoted to an alert."
     },
     {
-      "id": "DB-03",
-      "priority": "P0",
-      "title": "Alternative routes",
-      "status": "completed",
-      "progress": "Verified batch 185 on five scheduled production reports. All attempted 213 stores; 144–146 sites reached, 0 direct merchant HTTP 429 flags, and all four previously lost P0 sites reached in every report. Le Réservoir alternative route validated in batch 189.",
-      "evidence_path": "runs/2026-12-04-batch-190-notifications-and-production-verification.json"
-    },
-    {
       "id": "KPI-02",
       "priority": "P1",
       "title": "Missed sale review",
@@ -1655,9 +1656,10 @@
     }
   ],
   "next_batch": [
+    "DB-03",
+    "QA-06",
     "INF-05",
-    "OP-09",
-    "QA-06"
+    "OP-09"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -12807,6 +12809,28 @@
         "github_run_id": 47282601663,
         "local_tests_passed": 110,
         "production_run_id": 47282601492
+      }
+    },
+    {
+      "batch": "194",
+      "status": "completed",
+      "date": "2026-12-04",
+      "scope": [
+        "INF-05",
+        "OP-09",
+        "QA-06",
+        "DB-03"
+      ],
+      "evidence_path": "runs/2026-12-04-batch-194-fallback-and-recovery-audit.json",
+      "implemented_action_ids": [],
+      "closed_action_ids": [],
+      "reopened_action_ids": [
+        "DB-03"
+      ],
+      "verification": {
+        "validation": "verified",
+        "local_tests_passed": 110,
+        "rollback_local_tests_passed": 96
       }
     }
   ],
