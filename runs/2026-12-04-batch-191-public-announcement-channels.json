@@ -1,0 +1,982 @@
+{
+  "batch": "191",
+  "date": "2026-12-04",
+  "coverage": {
+    "p0_store_records": 59,
+    "prior_missing_domains_retried": 12,
+    "candidate_social_links_rechecked": 19,
+    "facebook_unique_profiles": 40,
+    "instagram_unique_profiles": 38,
+    "new_verified_exact_posts": 0,
+    "new_verified_exact_orderable_offers": 0
+  },
+  "account_inventory": [
+    {
+      "winkel_id": "0",
+      "winkel": "Friends & Foes",
+      "land": "NL",
+      "domein": "shopfriendsfoes.nl",
+      "facebook": [
+        "https://facebook.com/friendsfoes"
+      ],
+      "instagram": [
+        "https://instagram.com/friendsfoes"
+      ]
+    },
+    {
+      "winkel_id": "1",
+      "winkel": "De Dondersteen",
+      "land": "NL",
+      "domein": "de-dondersteen.nl",
+      "facebook": [
+        "https://www.facebook.com/DeDondersteen"
+      ],
+      "instagram": [
+        "https://www.instagram.com/de_dondersteen"
+      ]
+    },
+    {
+      "winkel_id": "2",
+      "winkel": "GameForce",
+      "land": "NL",
+      "domein": "gameforce.nl",
+      "facebook": [
+        "https://www.facebook.com/spellenwinkelGameForce"
+      ],
+      "instagram": [
+        "https://www.instagram.com/gameforce.nl"
+      ]
+    },
+    {
+      "winkel_id": "4",
+      "winkel": "Comicasa",
+      "land": "NL",
+      "domein": "comicasa.nl",
+      "facebook": [
+        "https://www.facebook.com/comicasa.enschede"
+      ],
+      "instagram": []
+    },
+    {
+      "winkel_id": "5",
+      "winkel": "Tabletop Kingdom",
+      "land": "NL",
+      "domein": "tabletopkingdom.nl",
+      "facebook": [],
+      "instagram": []
+    },
+    {
+      "winkel_id": "9",
+      "winkel": "CardCosmos",
+      "land": "DE",
+      "domein": "cardcosmos.de",
+      "facebook": [
+        "https://www.facebook.com/cardcosmos.de"
+      ],
+      "instagram": [
+        "https://www.instagram.com/cardcosmos.de"
+      ]
+    },
+    {
+      "winkel_id": "14",
+      "winkel": "4 Your Games",
+      "land": "NL",
+      "domein": "4yourgames.nl",
+      "facebook": [],
+      "instagram": []
+    },
+    {
+      "winkel_id": "16",
+      "winkel": "Animerch",
+      "land": "NL",
+      "domein": "animerch.nl",
+      "facebook": [],
+      "instagram": [
+        "https://www.instagram.com/animerch_NL"
+      ]
+    },
+    {
+      "winkel_id": "17",
+      "winkel": "ArlyToys",
+      "land": "NL",
+      "domein": "arlytrading.nl",
+      "facebook": [
+        "https://www.facebook.com/ArlyTrading"
+      ],
+      "instagram": [
+        "https://www.instagram.com/arlytoys"
+      ]
+    },
+    {
+      "winkel_id": "19",
+      "winkel": "Bonfire Collectibles",
+      "land": "NL",
+      "domein": "bonfirecollectibles.com",
+      "facebook": [
+        "https://www.facebook.com/profile.php?id=61569654881758"
+      ],
+      "instagram": [
+        "https://www.instagram.com/bonfirecollectibles"
+      ]
+    },
+    {
+      "winkel_id": "20",
+      "winkel": "Bordspelers",
+      "land": "NL",
+      "domein": "magicers.nl",
+      "facebook": [
+        "https://www.facebook.com/magicers"
+      ],
+      "instagram": []
+    },
+    {
+      "winkel_id": "21",
+      "winkel": "Bumblebeez",
+      "land": "NL",
+      "domein": "bumblebeez.nl",
+      "facebook": [
+        "https://www.facebook.com/bumblebeeznl"
+      ],
+      "instagram": [
+        "https://www.instagram.com/bumblebeez2016"
+      ]
+    },
+    {
+      "winkel_id": "23",
+      "winkel": "CollectorStore",
+      "land": "NL",
+      "domein": "collectorstore.nl",
+      "facebook": [],
+      "instagram": []
+    },
+    {
+      "winkel_id": "25",
+      "winkel": "Dave & Adam’s Europe",
+      "land": "NL",
+      "domein": "cardculture.com",
+      "facebook": [
+        "https://www.facebook.com/cardculturebylh"
+      ],
+      "instagram": [
+        "https://www.instagram.com/cardculturebylh"
+      ]
+    },
+    {
+      "winkel_id": "26",
+      "winkel": "De Dobbelsteen",
+      "land": "NL",
+      "domein": "dedobbelsteen.com",
+      "facebook": [],
+      "instagram": []
+    },
+    {
+      "winkel_id": "27",
+      "winkel": "De Dwalende Dwerg",
+      "land": "NL",
+      "domein": "dedwalendedwerg.nl",
+      "facebook": [
+        "https://www.facebook.com/DeDwalendeDwerg"
+      ],
+      "instagram": [
+        "https://www.instagram.com/dedwalendedwerg"
+      ]
+    },
+    {
+      "winkel_id": "29",
+      "winkel": "De Schildknaap",
+      "land": "NL",
+      "domein": "deschildknaap.nl",
+      "facebook": [
+        "https://www.facebook.com/profile.php?id=61552012721271&name=xhp_nt__fb__action__open_user"
+      ],
+      "instagram": [
+        "https://www.instagram.com/deschildknaap"
+      ]
+    },
+    {
+      "winkel_id": "32",
+      "winkel": "De Zilveren Vos",
+      "land": "NL",
+      "domein": "dezilverenvos.nl",
+      "facebook": [],
+      "instagram": [
+        "https://www.instagram.com/dezilverenvos"
+      ]
+    },
+    {
+      "winkel_id": "33",
+      "winkel": "Dobbel & Dwars",
+      "land": "NL",
+      "domein": "dobbelendwars.nl",
+      "facebook": [],
+      "instagram": [
+        "https://www.instagram.com/dobbeldwars"
+      ]
+    },
+    {
+      "winkel_id": "36",
+      "winkel": "Games & Greetings",
+      "land": "NL",
+      "domein": "games-greetings.nl",
+      "facebook": [
+        "https://facebook.com/games-greetings"
+      ],
+      "instagram": [
+        "https://instagram.com/games_en_greetings_bladel"
+      ]
+    },
+    {
+      "winkel_id": "37",
+      "winkel": "Halte 13",
+      "land": "NL",
+      "domein": "halte13.nl",
+      "facebook": [
+        "https://www.facebook.com/Halte13"
+      ],
+      "instagram": [
+        "https://www.instagram.com/halte_13"
+      ]
+    },
+    {
+      "winkel_id": "39",
+      "winkel": "Hoge Ogen",
+      "land": "NL",
+      "domein": "hogeogen-alphen.nl",
+      "facebook": [
+        "https://www.facebook.com/profile.php?id=100063165341898"
+      ],
+      "instagram": []
+    },
+    {
+      "winkel_id": "40",
+      "winkel": "It’s all Fun and Games",
+      "land": "NL",
+      "domein": "itsallfunandgames.nl",
+      "facebook": [],
+      "instagram": [
+        "https://www.instagram.com/itsallfunandgames_hoogeveen"
+      ]
+    },
+    {
+      "winkel_id": "42",
+      "winkel": "Labyrinth",
+      "land": "NL",
+      "domein": "labyrinth.shop",
+      "facebook": [
+        "https://www.facebook.com/JolieSpellen",
+        "https://www.facebook.com/LabyrinthDenBosch",
+        "https://www.facebook.com/LabyrinthTilburg"
+      ],
+      "instagram": [
+        "https://www.instagram.com/labyrinthdenbosch",
+        "https://www.instagram.com/labyrintheindhoven",
+        "https://www.instagram.com/labyrinthtilburg"
+      ]
+    },
+    {
+      "winkel_id": "43",
+      "winkel": "Spellcast",
+      "land": "NL",
+      "domein": "spellcast.nl",
+      "facebook": [
+        "http://facebook.com/spellcastnl"
+      ],
+      "instagram": [
+        "http://instagram.com/spellcastnl",
+        "https://www.instagram.com/spellcastnl"
+      ]
+    },
+    {
+      "winkel_id": "52",
+      "winkel": "The Happy Halfling",
+      "land": "NL",
+      "domein": "thehappyhalfling.com",
+      "facebook": [
+        "https://www.facebook.com/profile.php?id=100092951299768"
+      ],
+      "instagram": [
+        "https://www.instagram.com/thehappyhalfling"
+      ]
+    },
+    {
+      "winkel_id": "68",
+      "winkel": "flash-cards",
+      "land": "BE",
+      "domein": "flash-cards.be",
+      "facebook": [],
+      "instagram": []
+    },
+    {
+      "winkel_id": "69",
+      "winkel": "Game Vault",
+      "land": "BE",
+      "domein": "webshop.gamevault.be",
+      "facebook": [
+        "https://www.facebook.com/GameVault.be"
+      ],
+      "instagram": []
+    },
+    {
+      "winkel_id": "72",
+      "winkel": "Spelshop.be",
+      "land": "BE",
+      "domein": "spelshop.be",
+      "facebook": [],
+      "instagram": []
+    },
+    {
+      "winkel_id": "73",
+      "winkel": "Stacks Brugge",
+      "land": "BE",
+      "domein": "games.stacks.be",
+      "facebook": [
+        "https://facebook.com/GamesbyStacks"
+      ],
+      "instagram": []
+    },
+    {
+      "winkel_id": "74",
+      "winkel": "StartSpeler",
+      "land": "BE",
+      "domein": "startspeler.com",
+      "facebook": [],
+      "instagram": []
+    },
+    {
+      "winkel_id": "77",
+      "winkel": "TCGStore",
+      "land": "BE",
+      "domein": "tradingcardgamestore.com",
+      "facebook": [
+        "https://www.facebook.com/TradingCardGameStore"
+      ],
+      "instagram": []
+    },
+    {
+      "winkel_id": "93",
+      "winkel": "Hiveworld + Spieldurst",
+      "land": "DE",
+      "domein": "hiveworld.de",
+      "facebook": [],
+      "instagram": []
+    },
+    {
+      "winkel_id": "121",
+      "winkel": "Mojocards",
+      "land": "NL",
+      "domein": "mojocards.nl",
+      "facebook": [],
+      "instagram": [
+        "https://www.instagram.com/mojocardcapital"
+      ]
+    },
+    {
+      "winkel_id": "141",
+      "winkel": "Magus Games",
+      "land": "NL",
+      "domein": "magusgames.nl",
+      "facebook": [
+        "https://www.facebook.com/magusgames"
+      ],
+      "instagram": [
+        "https://www.instagram.com/magus_games"
+      ]
+    },
+    {
+      "winkel_id": "148",
+      "winkel": "PlayOurGames",
+      "land": "NL",
+      "domein": "playourgames.nl",
+      "facebook": [
+        "https://www.facebook.com/playourgamesnl"
+      ],
+      "instagram": [
+        "https://www.instagram.com/playourgames.nl"
+      ]
+    },
+    {
+      "winkel_id": "153",
+      "winkel": "ShibeTCG",
+      "land": "NL",
+      "domein": "shibetcg.com",
+      "facebook": [
+        "https://www.facebook.com/photo.php",
+        "https://www.facebook.com/shibetcg"
+      ],
+      "instagram": [
+        "https://www.instagram.com/shibetcg"
+      ]
+    },
+    {
+      "winkel_id": "154",
+      "winkel": "Side7",
+      "land": "NL",
+      "domein": "side7.nl",
+      "facebook": [
+        "https://www.facebook.com/shop.side7"
+      ],
+      "instagram": [
+        "https://www.instagram.com/shopside7"
+      ]
+    },
+    {
+      "winkel_id": "158",
+      "winkel": "Spelkwartier",
+      "land": "NL",
+      "domein": "spelkwartier.nl",
+      "facebook": [
+        "https://www.facebook.com/Spelkwartier"
+      ],
+      "instagram": [
+        "https://www.instagram.com/spelkwartier_arnhem"
+      ]
+    },
+    {
+      "winkel_id": "180",
+      "winkel": "Tabletop Kingdom Haarlem",
+      "land": "NL",
+      "domein": "tabletopkingdom.nl",
+      "facebook": [],
+      "instagram": []
+    },
+    {
+      "winkel_id": "181",
+      "winkel": "Tabletop Kingdom Rotterdam",
+      "land": "NL",
+      "domein": "tabletopkingdom.nl",
+      "facebook": [],
+      "instagram": []
+    },
+    {
+      "winkel_id": "212",
+      "winkel": "Hasard Ludique Namur",
+      "land": "BE",
+      "domein": "hasardludique.com",
+      "facebook": [
+        "https://www.facebook.com/HasardLudique/reviews",
+        "https://www.facebook.com/hasardludique",
+        "https://www.facebook.com/hasardludiquenamur",
+        "https://www.facebook.com/hasardludiquenamur/reviews"
+      ],
+      "instagram": [
+        "https://www.instagram.com/hasard_ludique",
+        "https://www.instagram.com/hasard_ludique_namur"
+      ]
+    },
+    {
+      "winkel_id": "216",
+      "winkel": "Koffie & Spel",
+      "land": "BE",
+      "domein": "koffie-spel.be",
+      "facebook": [
+        "https://www.facebook.com/profile.php?id=61558563417716"
+      ],
+      "instagram": []
+    },
+    {
+      "winkel_id": "226",
+      "winkel": "Ludotrotter Bruxelles",
+      "land": "BE",
+      "domein": "bruxelles.ludotrotter.be",
+      "facebook": [
+        "https://www.facebook.com/ludotrotterbruxelles"
+      ],
+      "instagram": [
+        "https://www.instagram.com/ludotrotterbruxelles"
+      ]
+    },
+    {
+      "winkel_id": "227",
+      "winkel": "Ludotrotter Charleroi",
+      "land": "BE",
+      "domein": "jeux-de-societe.be",
+      "facebook": [],
+      "instagram": []
+    },
+    {
+      "winkel_id": "228",
+      "winkel": "Ludotrotter Ixelles",
+      "land": "BE",
+      "domein": "bruxelles.ludotrotter.be",
+      "facebook": [
+        "https://www.facebook.com/ludotrotterbruxelles"
+      ],
+      "instagram": [
+        "https://www.instagram.com/ludotrotterbruxelles"
+      ]
+    },
+    {
+      "winkel_id": "229",
+      "winkel": "Ludotrotter Namur",
+      "land": "BE",
+      "domein": "namur.ludotrotter.be",
+      "facebook": [
+        "https://www.facebook.com/LudotrotterNamur"
+      ],
+      "instagram": [
+        "https://www.instagram.com/ludotrotternamur"
+      ]
+    },
+    {
+      "winkel_id": "230",
+      "winkel": "Ludotrotter Nivelles",
+      "land": "BE",
+      "domein": "jeux-de-societe.be",
+      "facebook": [],
+      "instagram": []
+    },
+    {
+      "winkel_id": "234",
+      "winkel": "Nexus Games",
+      "land": "BE",
+      "domein": "nexusgames.be",
+      "facebook": [
+        "https://www.facebook.com/NexusGamesBE"
+      ],
+      "instagram": [
+        "https://www.instagram.com/nexusgamesbe"
+      ]
+    },
+    {
+      "winkel_id": "236",
+      "winkel": "Oberonn",
+      "land": "BE",
+      "domein": "oberonn.be",
+      "facebook": [
+        "https://www.facebook.com/OberonnHasselt"
+      ],
+      "instagram": [
+        "https://www.instagram.com/oberonn_hasselt"
+      ]
+    },
+    {
+      "winkel_id": "238",
+      "winkel": "Outpost Ghent",
+      "land": "BE",
+      "domein": "web.outpost.be",
+      "facebook": [],
+      "instagram": []
+    },
+    {
+      "winkel_id": "239",
+      "winkel": "WildCards",
+      "land": "BE",
+      "domein": "wildcards.be",
+      "facebook": [
+        "https://www.facebook.com/WildCards.be"
+      ],
+      "instagram": [
+        "https://www.instagram.com/wildcards.be"
+      ]
+    },
+    {
+      "winkel_id": "241",
+      "winkel": "Outpost Antwerp",
+      "land": "BE",
+      "domein": "web.outpost.be",
+      "facebook": [],
+      "instagram": []
+    },
+    {
+      "winkel_id": "242",
+      "winkel": "Station 11",
+      "land": "BE",
+      "domein": "",
+      "facebook": [],
+      "instagram": []
+    },
+    {
+      "winkel_id": "243",
+      "winkel": "Dragon Comics",
+      "land": "BE",
+      "domein": "toysplanets.be",
+      "facebook": [
+        "https://www.facebook.com/toysplanets.liege"
+      ],
+      "instagram": [
+        "https://www.instagram.com/toysplanetsliege"
+      ]
+    },
+    {
+      "winkel_id": "244",
+      "winkel": "FUNtainment Berlin",
+      "land": "DE",
+      "domein": "shop-funtainment.de",
+      "facebook": [
+        "https://www.facebook.com/FUNtainmentBerlin"
+      ],
+      "instagram": [
+        "https://www.instagram.com/funtainment_berlin"
+      ]
+    },
+    {
+      "winkel_id": "245",
+      "winkel": "Cardinvestor Düsseldorf",
+      "land": "DE",
+      "domein": "cardinvestor.de",
+      "facebook": [],
+      "instagram": [
+        "https://www.instagram.com/cardinvestor.de"
+      ]
+    },
+    {
+      "winkel_id": "246",
+      "winkel": "Spieletastisch",
+      "land": "DE",
+      "domein": "spieletastisch.de",
+      "facebook": [
+        "https://www.facebook.com/spieletastisch.de"
+      ],
+      "instagram": [
+        "https://www.instagram.com/spieletastisch.de"
+      ]
+    },
+    {
+      "winkel_id": "247",
+      "winkel": "X-Comics Saarbrücken",
+      "land": "DE",
+      "domein": "x-comics.de",
+      "facebook": [],
+      "instagram": []
+    }
+  ],
+  "first_party_domain_rechecks": [
+    {
+      "domain": "4yourgames.nl",
+      "source": "https://4yourgames.nl/",
+      "http": 200,
+      "profiles": []
+    },
+    {
+      "domain": "collectorstore.nl",
+      "source": "https://collectorstore.nl/",
+      "error": 403,
+      "profiles": []
+    },
+    {
+      "domain": "dedobbelsteen.com",
+      "source": "https://dedobbelsteen.com/",
+      "http": 200,
+      "profiles": []
+    },
+    {
+      "domain": "flash-cards.be",
+      "source": "https://flash-cards.be/",
+      "error": 403,
+      "profiles": []
+    },
+    {
+      "domain": "hiveworld.de",
+      "source": "https://www.hiveworld.de/",
+      "http": 200,
+      "profiles": []
+    },
+    {
+      "domain": "jeux-de-societe.be",
+      "source": "https://jeux-de-societe.be/",
+      "http": 200,
+      "profiles": []
+    },
+    {
+      "domain": "magicers.nl",
+      "source": "https://www.magicers.nl/home",
+      "http": 200,
+      "profiles": [
+        "https://www.facebook.com/magicers"
+      ]
+    },
+    {
+      "domain": "spelshop.be",
+      "source": "https://spelshop.be/",
+      "error": 502,
+      "profiles": []
+    },
+    {
+      "domain": "startspeler.com",
+      "source": "https://www.startspeler.com/",
+      "http": 200,
+      "profiles": []
+    },
+    {
+      "domain": "tabletopkingdom.nl",
+      "source": "https://www.tabletopkingdom.nl/",
+      "http": 200,
+      "profiles": []
+    },
+    {
+      "domain": "web.outpost.be",
+      "source": "https://web.outpost.be/",
+      "error": 403,
+      "profiles": []
+    },
+    {
+      "domain": "x-comics.de",
+      "source": "https://x-comics.de/",
+      "error": 403,
+      "profiles": []
+    }
+  ],
+  "public_profile_and_channel_checks": [
+    {
+      "requested": "https://facebook.com/friendsfoes",
+      "http": 200,
+      "final": "https://www.facebook.com/friendsfoes",
+      "title": "Friends & Foes Amsterdam | Amsterdam",
+      "body_bytes": 616603,
+      "https_login_target": false
+    },
+    {
+      "requested": "https://instagram.com/friendsfoes",
+      "http": 200,
+      "final": "https://www.instagram.com/friendsfoes",
+      "title": "Friends & Foes Amsterdam (@friendsfoes) • Instagram photos and videos",
+      "body_bytes": 694777,
+      "https_login_target": false
+    },
+    {
+      "requested": "https://www.facebook.com/DeDondersteen",
+      "http": 200,
+      "final": "https://www.facebook.com/DeDondersteen",
+      "title": "De Dondersteen | Hengelo",
+      "body_bytes": 616396,
+      "https_login_target": false
+    },
+    {
+      "requested": "https://www.facebook.com/LudotrotterNamur",
+      "http": 200,
+      "final": "https://www.facebook.com/LudotrotterNamur",
+      "title": "LudoTrotter Namur",
+      "body_bytes": 617556,
+      "https_login_target": false
+    },
+    {
+      "requested": "https://www.facebook.com/Spelkwartier",
+      "http": 200,
+      "final": "https://www.facebook.com/Spelkwartier",
+      "title": "Spelkwartier | Arnhem",
+      "body_bytes": 616573,
+      "https_login_target": false
+    },
+    {
+      "requested": "https://www.facebook.com/cardcosmos.de",
+      "http": 200,
+      "final": "https://www.facebook.com/cardcosmos.de",
+      "title": "Cardcosmos | Flensburg",
+      "body_bytes": 616422,
+      "https_login_target": false
+    },
+    {
+      "requested": "https://www.facebook.com/comicasa.enschede",
+      "http": 200,
+      "final": "https://www.facebook.com/comicasa.enschede",
+      "title": "Comicasa | Enschede",
+      "body_bytes": 621027,
+      "https_login_target": false
+    },
+    {
+      "requested": "https://www.facebook.com/hasardludique",
+      "http": 200,
+      "final": "https://www.facebook.com/HasardLudique/",
+      "title": "Hasard Ludique - Mons | Mons",
+      "body_bytes": 617363,
+      "https_login_target": false
+    },
+    {
+      "requested": "https://www.facebook.com/hasardludiquenamur",
+      "http": 200,
+      "final": "https://www.facebook.com/hasardludiquenamur",
+      "title": "Hasard Ludique - Namur | Namur",
+      "body_bytes": 616665,
+      "https_login_target": false
+    },
+    {
+      "requested": "https://www.facebook.com/ludotrotterbruxelles",
+      "http": 200,
+      "final": "https://www.facebook.com/ludotrotterbruxelles",
+      "title": "Ludotrotter Bruxelles | Brussels",
+      "body_bytes": 616588,
+      "https_login_target": false
+    },
+    {
+      "requested": "https://www.facebook.com/spellenwinkelGameForce",
+      "http": 200,
+      "final": "https://www.facebook.com/spellenwinkelGameForce",
+      "title": "GameForce | Eindhoven",
+      "body_bytes": 616452,
+      "https_login_target": false
+    },
+    {
+      "requested": "https://www.instagram.com/cardcosmos.de",
+      "http": 200,
+      "final": "https://www.instagram.com/cardcosmos.de",
+      "title": "cardcosmos (@cardcosmos.de) • Instagram photos and videos",
+      "body_bytes": 694902,
+      "https_login_target": false
+    },
+    {
+      "requested": "https://www.instagram.com/de_dondersteen",
+      "http": 200,
+      "final": "https://www.instagram.com/de_dondersteen",
+      "title": "De Dondersteen, Spel & Plezier (@de_dondersteen) • Instagram photos and videos",
+      "body_bytes": 695132,
+      "https_login_target": false
+    },
+    {
+      "requested": "https://www.instagram.com/gameforce.nl",
+      "http": 200,
+      "final": "https://www.instagram.com/gameforce.nl",
+      "title": "GameForce (@gameforce.nl) • Instagram photos and videos",
+      "body_bytes": 694857,
+      "https_login_target": false
+    },
+    {
+      "requested": "https://www.instagram.com/hasard_ludique",
+      "http": 200,
+      "final": "https://www.instagram.com/hasard_ludique",
+      "title": "Hasard Ludique Mons (@hasard_ludique) • Instagram photos and videos",
+      "body_bytes": 695058,
+      "https_login_target": false
+    },
+    {
+      "requested": "https://www.instagram.com/hasard_ludique_namur",
+      "http": 200,
+      "final": "https://www.instagram.com/hasard_ludique_namur",
+      "title": "Hasard Ludique Namur (@hasard_ludique_namur) • Instagram photos and videos",
+      "body_bytes": 695625,
+      "https_login_target": false
+    },
+    {
+      "requested": "https://www.instagram.com/ludotrotterbruxelles",
+      "http": 200,
+      "final": "https://www.instagram.com/ludotrotterbruxelles",
+      "title": "Ludotrotter Bruxelles (@ludotrotterbruxelles) • Instagram photos and videos",
+      "body_bytes": 695702,
+      "https_login_target": false
+    },
+    {
+      "requested": "https://www.instagram.com/ludotrotternamur",
+      "http": 200,
+      "final": "https://www.instagram.com/ludotrotternamur",
+      "title": "Ludotrotter Namur (@ludotrotternamur) • Instagram photos and videos",
+      "body_bytes": 695265,
+      "https_login_target": false
+    },
+    {
+      "requested": "https://www.instagram.com/spelkwartier_arnhem",
+      "http": 200,
+      "final": "https://www.instagram.com/spelkwartier_arnhem",
+      "title": "Spelkwartier (@spelkwartier_arnhem) • Instagram photos and videos",
+      "body_bytes": 695509,
+      "https_login_target": false
+    },
+    {
+      "requested": "https://discord.com/servers/disney-lorcana-tcg-official-1144046303437930636",
+      "http": 200,
+      "final": "https://discord.com/servers/disney-lorcana-tcg-official-1144046303437930636",
+      "title": "Disney Lorcana TCG Official - Official Discord Server",
+      "body_bytes": 105146,
+      "https_login_target": false
+    },
+    {
+      "requested": "https://www.reddit.com/r/Lorcana/comments/1y1fi07/how_to_get_booster_boxespacks_at_msrp/",
+      "http": 403,
+      "final": "https://www.reddit.com/r/Lorcana/comments/1y1fi07/how_to_get_booster_boxespacks_at_msrp/"
+    },
+    {
+      "requested": "https://www.youtube.com/watch?v=Y6HhTgmaIo8",
+      "http": 200,
+      "final": "https://www.youtube.com/watch?v=Y6HhTgmaIo8",
+      "title": "Into the Inkdark Product Line-up Disney Lorcana  #lorcana #disneylorcana #intotheinkdark - YouTube",
+      "body_bytes": 999999,
+      "https_login_target": false
+    },
+    {
+      "requested": "https://feenturm.de/pages/erscheinungs-liefertermine",
+      "http": 200,
+      "final": "https://feenturm.de/pages/erscheinungs-liefertermine",
+      "title": "Erscheinungs & Liefertermine\n – Feenturm.de",
+      "body_bytes": 521157,
+      "https_login_target": false
+    },
+    {
+      "requested": "https://www.instagram.com/stories/cardcosmos.de/",
+      "http": 200,
+      "final": "https://www.instagram.com/stories/cardcosmos.de/",
+      "title": "Watch this story by cardcosmos on Instagram before it disappears.",
+      "body_bytes": 505318,
+      "https_login_target": false
+    }
+  ],
+  "feenturm_atom": {
+    "scanner": {
+      "url": "https://feenturm.de/blogs/news.atom",
+      "source_url": "https://feenturm.de/blogs/news.atom",
+      "evidence_class": "discovery_only",
+      "onafhankelijk_bevestigd": false,
+      "checked_at": "2026-12-04T06:25:11.710969+00:00",
+      "status": "bereikt",
+      "aankondigingen": [],
+      "kandidaat_urls": []
+    },
+    "verified_entries_sampled": 30,
+    "development_only": true
+  },
+  "image_check": {
+    "url": "https://feenturm.de/cdn/shop/articles/feenturm_blog_dunkeltinte_3ccb9849-2dc0-4c6d-96c3-255b7d96d30a.png?v=1794239099&width=1100",
+    "ocr_usable_text": false
+  },
+  "action_results": {
+    "SM-01": [
+      "Completed public Facebook account inventory for 59 P0 store records. Recorded 40 unique public links with missing routes explicitly represented; 37 records have at least one linked profile. Magicers was newly confirmed via its first-party website and matching Facebook title.",
+      null
+    ],
+    "SM-03": [
+      "Completed public Instagram account inventory for 59 P0 store records. Recorded 38 unique public profiles across 36 records. Missing routes are explicitly represented and account attribution does not certify post access.",
+      null
+    ],
+    "SM-02": [
+      "Re-read public Facebook profiles and searched indexed posts. Reachable profile headings did not verify a dated exact-box merchant announcement.",
+      "A public merchant post permalink or a verified, permitted feed."
+    ],
+    "SM-04": [
+      "Re-read Instagram profiles and searched indexed posts. No dated exact-box post was verified.",
+      "A public retailer post permalink with exact English 12-pack evidence."
+    ],
+    "SM-05": [
+      "The public CardCosmos story URL returned a profile/story shell; media, date and text for an active story were not verified.",
+      "A publicly accessible story or retailer-published archive with the actual media and timestamp."
+    ],
+    "SM-06": [
+      "The Ravensburger-operated Discord server has a public directory page. The Happy Halfling mentions its store Discord publicly. Readable merchant announcement channels were not verified.",
+      "A public merchant announcement-channel page with official attribution."
+    ],
+    "SM-07": [
+      "Public Discord directory and store references did not expose a verified authorized message stream.",
+      "An authorized, user-approved and publicly documented source with a free read path."
+    ],
+    "SM-08": [
+      "Indexed r/Lorcana discussion concerns MSRP and a non-attributed local shop. Direct page returned 403; RSS search returned 404. No exact merchant opening verified.",
+      "An attributable public merchant permalink or usable listed feed with independently verifiable details."
+    ],
+    "SM-09": [
+      "A public YouTube product overview was reachable but no Community post from a merchant confirmed an exact-box preorder.",
+      "A public merchant Community post permalink or documented free feed with attributable posts."
+    ],
+    "SM-10": [
+      "Added and live-validated the first-party Feenturm Atom feed as announcement-only on development. The archived November drop is set-wide and produced no candidate.",
+      "An explicitly authorized release to main and a regular production report showing the new source."
+    ],
+    "SM-11": [
+      "Ran offline OCR on Feenturm’s official public article image. It returned no usable text or exact SKU evidence.",
+      "A dated public image-only merchant announcement with readable exact product and language evidence."
+    ],
+    "API-06": [
+      "Feenturm’s public calendar mentions planned newsletters. Its public Atom feed is a shop-news feed. Reviewed evidence did not verify a newsletter archive.",
+      "A first-party public newsletter issue URL with attributable send date or a merchant archive feed."
+    ]
+  },
+  "closed_action_ids": [
+    "SM-01",
+    "SM-03"
+  ]
+}

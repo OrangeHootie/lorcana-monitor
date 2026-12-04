@@ -1,5 +1,5 @@
 {
-  "version": 225,
+  "version": 226,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -59,80 +59,85 @@
       "progress": "First-party historical evidence now confirms a Set 14 supply shortfall at two retailers. No confirmed Set 15 English collector allocation."
     },
     {
-      "id": "SM-01",
-      "priority": "P0",
-      "title": "Facebook accounts",
-      "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-187-priority-social-audit.json",
-      "progress": "39 distinct Facebook profiles discovered through P0 first-party sites; store-to-domain mappings and HTTP results recorded. Missing and restricted profiles remain open."
-    },
-    {
       "id": "SM-02",
       "priority": "P0",
       "title": "Facebook posts",
-      "status": "open"
-    },
-    {
-      "id": "SM-03",
-      "priority": "P0",
-      "title": "Instagram accounts",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-187-priority-social-audit.json",
-      "progress": "38 distinct Instagram profiles discovered through P0 first-party sites; store-to-domain mappings and HTTP results recorded. Missing and restricted profiles remain open."
+      "progress": "Re-read public Facebook profiles and searched indexed posts. Reachable profile headings did not verify a dated exact-box merchant announcement.",
+      "evidence_path": "runs/2026-12-04-batch-191-public-announcement-channels.json",
+      "resume_when": "A public merchant post permalink or a verified, permitted feed."
     },
     {
       "id": "SM-04",
       "priority": "P0",
       "title": "Instagram posts",
-      "status": "open"
+      "status": "in_progress",
+      "progress": "Re-read Instagram profiles and searched indexed posts. No dated exact-box post was verified.",
+      "evidence_path": "runs/2026-12-04-batch-191-public-announcement-channels.json",
+      "resume_when": "A public retailer post permalink with exact English 12-pack evidence."
     },
     {
       "id": "SM-05",
       "priority": "P0",
       "title": "Accessible stories",
-      "status": "open"
+      "status": "in_progress",
+      "progress": "The public CardCosmos story URL returned a profile/story shell; media, date and text for an active story were not verified.",
+      "evidence_path": "runs/2026-12-04-batch-191-public-announcement-channels.json",
+      "resume_when": "A publicly accessible story or retailer-published archive with the actual media and timestamp."
     },
     {
       "id": "SM-06",
       "priority": "P0",
       "title": "Discord channels",
-      "status": "open"
+      "status": "in_progress",
+      "progress": "The Ravensburger-operated Discord server has a public directory page. The Happy Halfling mentions its store Discord publicly. Readable merchant announcement channels were not verified.",
+      "evidence_path": "runs/2026-12-04-batch-191-public-announcement-channels.json",
+      "resume_when": "A public merchant announcement-channel page with official attribution."
     },
     {
       "id": "SM-07",
       "priority": "P0",
       "title": "Authorized Discord monitoring",
-      "status": "open"
+      "status": "in_progress",
+      "progress": "Public Discord directory and store references did not expose a verified authorized message stream.",
+      "evidence_path": "runs/2026-12-04-batch-191-public-announcement-channels.json",
+      "resume_when": "An authorized, user-approved and publicly documented source with a free read path."
     },
     {
       "id": "SM-08",
       "priority": "P0",
       "title": "Reddit",
       "status": "in_progress",
-      "progress": "Indexed Reddit search produced no verified merchant preorder opening for the exact English collector box. Repeat only with an attributable new lead or validated public source integration.",
-      "evidence_path": "runs/2026-12-03-batch-188-historical-evidence-and-closure-plan.json"
+      "progress": "Indexed r/Lorcana discussion concerns MSRP and a non-attributed local shop. Direct page returned 403; RSS search returned 404. No exact merchant opening verified.",
+      "evidence_path": "runs/2026-12-04-batch-191-public-announcement-channels.json",
+      "resume_when": "An attributable public merchant permalink or usable listed feed with independently verifiable details."
     },
     {
       "id": "SM-09",
       "priority": "P0",
       "title": "YouTube community",
       "status": "in_progress",
-      "progress": "Indexed YouTube Community search did not surface a verified merchant preorder post. General product-lineup video provides no shop opening evidence.",
-      "evidence_path": "runs/2026-12-03-batch-188-historical-evidence-and-closure-plan.json"
+      "progress": "A public YouTube product overview was reachable but no Community post from a merchant confirmed an exact-box preorder.",
+      "evidence_path": "runs/2026-12-04-batch-191-public-announcement-channels.json",
+      "resume_when": "A public merchant Community post permalink or documented free feed with attributable posts."
     },
     {
       "id": "SM-10",
       "priority": "P0",
       "title": "Other public channels",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-187-priority-social-audit.json",
-      "progress": "48/53 distinct P0 home domains returned HTTP 200 on the audited first-party pages. The CardCosmos category and exact English box page show sold out. Other public channel coverage remains open."
+      "evidence_path": "runs/2026-12-04-batch-191-public-announcement-channels.json",
+      "progress": "Added and live-validated the first-party Feenturm Atom feed as announcement-only on development. The archived November drop is set-wide and produced no candidate.",
+      "resume_when": "An explicitly authorized release to main and a regular production report showing the new source."
     },
     {
       "id": "SM-11",
       "priority": "P0",
       "title": "Announcement image text",
-      "status": "open"
+      "status": "in_progress",
+      "progress": "Ran offline OCR on Feenturm’s official public article image. It returned no usable text or exact SKU evidence.",
+      "evidence_path": "runs/2026-12-04-batch-191-public-announcement-channels.json",
+      "resume_when": "A dated public image-only merchant announcement with readable exact product and language evidence."
     },
     {
       "id": "HI-03",
@@ -179,8 +184,9 @@
       "priority": "P0",
       "title": "Public newsletter archives",
       "status": "in_progress",
-      "evidence_path": "runs/2026-11-30-batch-043-coverage.json",
-      "progress": "Bounded public search and source read did not verify a merchant newsletter archive. CardCosmos and Spellenrijk describe mailbox newsletters and signup; The Great Illuminary publishes a public preorder update. No subscription or archive registration."
+      "evidence_path": "runs/2026-12-04-batch-191-public-announcement-channels.json",
+      "progress": "Feenturm’s public calendar mentions planned newsletters. Its public Atom feed is a shop-news feed. Reviewed evidence did not verify a newsletter archive.",
+      "resume_when": "A first-party public newsletter issue URL with attributable send date or a merchant archive feed."
     },
     {
       "id": "SCAN-02",
@@ -1616,21 +1622,41 @@
       "status": "completed",
       "progress": "Completed retrospective review for five scheduled publication windows and six independent direct product probes. No independently corroborated missed exact English 12-pack preorder in the sample. Unknown historical and between-run observations remain unknown.",
       "evidence_path": "runs/2026-12-04-batch-190-notifications-and-production-verification.json"
+    },
+    {
+      "id": "SM-01",
+      "priority": "P0",
+      "title": "Facebook accounts",
+      "status": "completed",
+      "evidence_path": "runs/2026-12-04-batch-191-public-announcement-channels.json",
+      "progress": "Completed public Facebook account inventory for 59 P0 store records. Recorded 40 unique public links with missing routes explicitly represented; 37 records have at least one linked profile. Magicers was newly confirmed via its first-party website and matching Facebook title."
+    },
+    {
+      "id": "SM-03",
+      "priority": "P0",
+      "title": "Instagram accounts",
+      "status": "completed",
+      "evidence_path": "runs/2026-12-04-batch-191-public-announcement-channels.json",
+      "progress": "Completed public Instagram account inventory for 59 P0 store records. Recorded 38 unique public profiles across 36 records. Missing routes are explicitly represented and account attribution does not certify post access."
     }
   ],
   "next_batch": [
-    "SM-01",
-    "SM-02",
-    "SM-03",
-    "SM-04",
-    "SM-05",
-    "SM-06",
-    "SM-07",
-    "SM-08",
-    "SM-09",
-    "SM-10",
-    "SM-11",
-    "API-06"
+    "OP-01",
+    "OP-02",
+    "OP-03",
+    "OP-06",
+    "OP-08",
+    "OP-09",
+    "AL-02",
+    "HI-03",
+    "HI-04",
+    "HI-05",
+    "HI-06",
+    "HI-07",
+    "SCAN-02",
+    "SCAN-03",
+    "AL-08",
+    "DB-BE-SET14-STORE-LINKS"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -12672,6 +12698,46 @@
         "KPI-02"
       ],
       "implemented_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "local_tests_passed": 178
+      }
+    },
+    {
+      "batch": "191",
+      "status": "completed",
+      "date": "2026-12-04",
+      "scope": [
+        "SM-01",
+        "SM-02",
+        "SM-03",
+        "SM-04",
+        "SM-05",
+        "SM-06",
+        "SM-07",
+        "SM-08",
+        "SM-09",
+        "SM-10",
+        "SM-11",
+        "API-06"
+      ],
+      "evidence_path": "runs/2026-12-04-batch-191-public-announcement-channels.json",
+      "coverage": {
+        "p0_store_records": 59,
+        "prior_missing_domains_retried": 12,
+        "candidate_social_links_rechecked": 19,
+        "facebook_unique_profiles": 40,
+        "instagram_unique_profiles": 38,
+        "new_verified_exact_posts": 0,
+        "new_verified_exact_orderable_offers": 0
+      },
+      "implemented_action_ids": [
+        "SM-10"
+      ],
+      "closed_action_ids": [
+        "SM-01",
+        "SM-03"
+      ],
       "verification": {
         "validation": "verified",
         "local_tests_passed": 178
