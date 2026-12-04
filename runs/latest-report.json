@@ -6361,24 +6361,24 @@
   "bereikdekking": 0.4953,
   "version_sync": {
     "schema_version": 1,
-    "production_report_scanner_commit": "2bc42d9dcc77ab33412432ca47f0867334de027a",
+    "production_report_scanner_commit": "e448429348ca3d7891f32784b4a8e7071fa03cba",
     "release_ledger_status": "available",
     "latest_approved_release": {
-      "batch": "200",
-      "implementation_commit": "b53fa4876903ad2690d7ef53308408401a0ca63a",
+      "batch": "202",
+      "implementation_commit": "2d65f20841dbbb4654b540b162efe9c25df645d1",
       "observed_in_production_report": true
     },
-    "latest_completed_batch": "201",
-    "latest_validated_batch": "201",
-    "latest_released_batch": "200",
+    "latest_completed_batch": "202",
+    "latest_validated_batch": "202",
+    "latest_released_batch": "202",
     "scanner_commit": "5d923982d46409eaa262e2b2519e9f31fb8e84d5",
     "database_sha256": "4fb078325ced004414374c468c25bb5da8a54bead5a9a850ff9d937b0df05853",
     "configuration_version": "8ac0ee3fd91f21a5fdee3a60b099b05c30b58c517c0441a3038cd8462d40cd78",
     "ci": {
-      "latest_batch_status": "unknown",
-      "last_successful_batch": "200",
-      "last_successful_run_id": 47322468832,
-      "last_successful_commit": "b53fa4876903ad2690d7ef53308408401a0ca63a"
+      "latest_batch_status": "success",
+      "last_successful_batch": "202",
+      "last_successful_run_id": 47330112251,
+      "last_successful_commit": "2d65f20841dbbb4654b540b162efe9c25df645d1"
     },
     "operational_optimizations": [
       "DB-03",
@@ -6386,6 +6386,7 @@
       "INF-05",
       "MSG-04",
       "OP-09",
+      "QA-06",
       "QA-16",
       "SM-10",
       "SM-12",
@@ -6415,7 +6416,6 @@
       "OP-07",
       "OP-18",
       "OP-21",
-      "QA-06",
       "QA-07",
       "QA-12",
       "QA-SHARED-WEBSHOP-VERCEL",
