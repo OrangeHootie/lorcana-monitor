@@ -1,0 +1,57 @@
+{
+  "batch": "195",
+  "date": "2026-12-04",
+  "candidate_commit": "84a56b9f3bd9e10e44af6d2ba8c53dd04671753f",
+  "branch": "batch-195-render-recovery-candidate",
+  "base_commit": "7d89fc4c0d33b9c0d0ef11754b624284c5536e27",
+  "validation": {
+    "local_tests": 113,
+    "archived_report_replay": [
+      {
+        "run": 47282601492,
+        "reached": 146,
+        "mode": "skip"
+      },
+      {
+        "run": 47291921441,
+        "reached": 146,
+        "mode": "skip"
+      },
+      {
+        "run": 47296379635,
+        "reached": 145,
+        "mode": "skip"
+      },
+      {
+        "run": 47306632682,
+        "reached": 109,
+        "attempted": 213,
+        "merchant_429": 35,
+        "mode": "render_recovery"
+      }
+    ],
+    "fixture": {
+      "stale_snapshot_preserved_previous_report": true,
+      "new_snapshot_without_usable_evidence_preserved_previous_report": true,
+      "fresh_usable_snapshot_added_known_status": 1,
+      "direct_reach_preserved": 109,
+      "notification_candidates": 0,
+      "merchant_requests": 0
+    }
+  },
+  "threshold": {
+    "unique_throttled_unreached_shop_ids_percent": 10,
+    "source_field": "http_rate_limited",
+    "recovery_schedule": "47 * * * *"
+  },
+  "retained_dependencies": [
+    "Hosted Vercel deployment authorization",
+    "Stable permitted German event index",
+    "Hosted rollback proof"
+  ],
+  "master": {
+    "completed": 127,
+    "open": 40,
+    "new": 0
+  }
+}

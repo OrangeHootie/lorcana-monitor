@@ -1,5 +1,5 @@
 {
-  "version": 229,
+  "version": 230,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -296,7 +296,7 @@
       "title": "Safe deployment rollback",
       "status": "in_progress",
       "evidence_path": "runs/2026-12-04-batch-194-fallback-and-recovery-audit.json",
-      "progress": "Batch 193 patch reversed cleanly against the latest production tree, passed 96 tests, then reapplied cleanly and passed 110 tests. Actual hosted rollback remains unverified.",
+      "progress": "Batch 195 rollback can restore four changed files on a main-based isolated candidate; production host rollback remains unverified. Batch 194 release reverse-and-reapply rehearsal remains the hosted rollback readiness evidence.",
       "resume_when": "Authorized hosted rollback proof or an eligible existing deployment rehearsal."
     },
     {
@@ -358,9 +358,9 @@
       "priority": "P0",
       "title": "Alternative routes",
       "status": "in_progress",
-      "progress": "Reopened after run 47306632682 reached 109/213. Thirty-five previously reachable stores hit merchant HTTP 429 and the regularly scheduled fallback skipped because all stores had an attempt.",
-      "evidence_path": "runs/2026-12-04-batch-194-fallback-and-recovery-audit.json",
-      "resume_when": "Validate degraded-run handling without extra schedules or repeated requests to throttled merchants."
+      "progress": "Validated a main-based candidate that uses the existing :47 schedule for Render snapshot recovery when a finished direct report contains merchant 429 for at least 10% of planned stores. Uses the existing direct sweep and fresh supplemental evidence only; it does not rerun merchant or Vercel reads. Replayed four production reports and tested the combined report contract.",
+      "evidence_path": "runs/2026-12-04-batch-195-render-recovery-candidate.json",
+      "resume_when": "Explicitly authorize release to main and verify the existing scheduled recovery path against production evidence."
     }
   ],
   "completed": [
@@ -1657,9 +1657,7 @@
   ],
   "next_batch": [
     "DB-03",
-    "QA-06",
-    "INF-05",
-    "OP-09"
+    "QA-06"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -12831,6 +12829,27 @@
         "validation": "verified",
         "local_tests_passed": 110,
         "rollback_local_tests_passed": 96
+      }
+    },
+    {
+      "batch": "195",
+      "status": "completed",
+      "date": "2026-12-04",
+      "scope": [
+        "DB-03",
+        "QA-06",
+        "INF-05",
+        "OP-09"
+      ],
+      "evidence_path": "runs/2026-12-04-batch-195-render-recovery-candidate.json",
+      "implemented_action_ids": [
+        "DB-03"
+      ],
+      "closed_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "local_tests_passed": 113,
+        "code_commit": "84a56b9f3bd9e10e44af6d2ba8c53dd04671753f"
       }
     }
   ],
