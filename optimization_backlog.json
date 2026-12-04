@@ -1,5 +1,5 @@
 {
-  "version": 242,
+  "version": 243,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -397,7 +397,7 @@
       "priority": "P0",
       "title": "Evidence-backed effective coverage and autonomous detection benchmark",
       "status": "in_progress",
-      "progress": "Development KPI foundation and regression tests committed; catalogue and alternate route evidence, independent autonomous benchmark and CI pending.",
+      "progress": "B/C classification guards and catalogue/alternate observations committed; B scope_verified not emitted pending multilingual scope validation; regression tests added, execution and independent live benchmark pending.",
       "execution_state": "in_progress"
     }
   ],
@@ -13151,9 +13151,14 @@
       ],
       "closed_action_ids": [],
       "verification": {
-        "validation": "pending"
+        "validation": "pending",
+        "blockers": [
+          "B catalogue scope not validated",
+          "independent autonomous benchmark not executed",
+          "CI not confirmed"
+        ]
       },
-      "checkpoint_commit": "c0d7565852d6a6867ae316d76819a1a16dc32a93"
+      "checkpoint_commit": "da0f1494a6ece965351e06fad79c0ce5626c3243"
     }
   ],
   "execution_policy": {
