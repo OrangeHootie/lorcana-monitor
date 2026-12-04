@@ -54,9 +54,11 @@ jobs:
       - name: Controleer of dit uur al is gescand
         id: cadence
         if: github.event_name == 'schedule'
+        env:
+          SCAN_SCHEDULE: ${{ github.event.schedule }}
         run: python3 scan_slot.py >> "$GITHUB_OUTPUT"
       - name: Install browser fallback
-        if: steps.cadence.outputs.skip_scan != 'true'
+        if: steps.cadence.outputs.skip_scan != 'true' && steps.cadence.outputs.scan_mode != 'render_recovery'
         run: |
           python3 -m pip install playwright 'posthog>=8,<9'
           python3 -m playwright install --with-deps chromium
@@ -64,7 +66,7 @@ jobs:
         if: steps.cadence.outputs.skip_scan != 'true'
         run: python3 -m unittest -q test_report_version test_scan_slot
       - name: Controleer winkels
-        if: steps.cadence.outputs.skip_scan != 'true'
+        if: steps.cadence.outputs.skip_scan != 'true' && steps.cadence.outputs.scan_mode != 'render_recovery'
         env:
           TINYFISH_API_KEY: ${{ secrets.TINYFISH_API_KEY }}
           FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
@@ -82,13 +84,15 @@ jobs:
           python3 -m unittest -v test_monitor
           python3 monitor.py | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Vercel onafhankelijke controle
-        if: always() && steps.cadence.outputs.skip_scan != 'true' && (github.event_name != 'push' || steps.verify_release.outcome == 'success')
+        if: always() && steps.cadence.outputs.skip_scan != 'true' && steps.cadence.outputs.scan_mode != 'render_recovery' && (github.event_name != 'push' || steps.verify_release.outcome == 'success')
         env:
           VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
           VERCEL_FALLBACK_URL: ${{ vars.VERCEL_FALLBACK_URL }}
         run: python3 vercel_fallback.py
       - name: Combineer rapportage
         if: steps.cadence.outputs.skip_scan != 'true'
+        env:
+          SCAN_MODE: ${{ steps.cadence.outputs.scan_mode }}
         run: python3 combine_report.py
       - name: Publiceer gecombineerde kwaliteitsmeting
         if: steps.cadence.outputs.skip_scan != 'true'

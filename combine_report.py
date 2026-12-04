@@ -211,10 +211,31 @@ if __name__=="__main__":
     p=Path("runs")
     latest = p / "latest-report.json"
     previous = json.loads(latest.read_text()) if latest.exists() else {}
-    result = merge(json.loads((p / "latest-direct.json").read_text()),
-                   json.loads((p / "latest-vercel.json").read_text()),
-                   os.environ["GITHUB_RUN_ID"], fetch_render(),
-                   previous.get("notification_state"))
+    direct = json.loads((p / "latest-direct.json").read_text())
+    vercel = json.loads((p / "latest-vercel.json").read_text())
+    is_recovery = os.getenv("SCAN_MODE") == "render_recovery"
+    if is_recovery and direct.get("einde_utc") != previous.get("einde_utc"):
+        print("Direct sweep does not match the previous combined report")
+        raise SystemExit(0)
+    render = fetch_render()
+    now = datetime.now(timezone.utc)
+    if is_recovery:
+        # Keep the original sweep if the backup has no newer snapshot.
+        if (not fresh_render(render, now)
+                or datetime.fromisoformat(render["einde_utc"]) <= datetime.fromisoformat(previous["rapport_utc"])):
+            print("No newer Render snapshot for the current direct sweep")
+            raise SystemExit(0)
+        direct["kansen_nader_verifieren"] = [
+            row for row in direct.get("kansen_nader_verifieren", [])
+            if evidence_age(row.get("checked_at"), now) is not None
+        ]
+    result = merge(direct, vercel, os.environ["GITHUB_RUN_ID"], render, previous.get("notification_state"))
+    if is_recovery:
+        if not result["render_bewijzen"]:
+            print("Newer Render snapshot contained no usable product evidence")
+            raise SystemExit(0)
+        result.update(scan_mode="render_recovery", direct_github_run_id=previous["github_run_id"],
+                      render_recovery_previous_report_utc=previous["rapport_utc"])
     add_version_overview(result, hourly=True)
     write_report(p / "latest-report.json", result)
     print("Combined report:",result["github_run_id"],result["totaal"],"candidates",len(result["kansen_nader_verifieren"]))
