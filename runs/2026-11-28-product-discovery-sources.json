@@ -11,6 +11,10 @@
       "type": "shop_news"
     },
     {
+      "url": "https://feenturm.de/blogs/news.atom",
+      "type": "announcement_feed"
+    },
+    {
       "url": "https://www.tcgsniper.nl/product/357543-disney-lorcana-into-the-inkdark-collector-booster-display",
       "type": "independent_comparator",
       "status": "no_stock"

@@ -996,9 +996,54 @@ def attach_discovered_routes(stores, discovery):
     return count
 
 
+def report_event_evidence(store):
+    from organized_play import championship_score, official_id
+
+    verified = []
+    for event in store.get("organized_play_evidence", []):
+        event_id = official_id(event)
+        if not event_id or event.get("official_event_verified") is not True:
+            continue
+        record = {
+            "event_id": event_id,
+            "evidence_url": event["evidence_url"],
+            "event_date": event["event_date"],
+            "official_event_title": event.get("official_event_title", ""),
+            "official_event_verified": True,
+            "held_result_verified": False,
+        }
+        if "event_type" in event:
+            record["event_type"] = event["event_type"]
+        if championship_score({"organized_play_evidence": [event]}) == 15:
+            record.update(held_result_verified=True, held_evidence_url=event["held_evidence_url"])
+        verified.append(record)
+    return verified
+
+
+def organized_play_snapshot(stores, today):
+    from organized_play import link_evidence
+    from organized_play_discovery import discover_events
+
+    try:
+        archived = json.loads(Path("organized_play_evidence.json").read_text(encoding="utf-8"))["stores"]
+        if not isinstance(archived, list):
+            archived = []
+    except (OSError, ValueError, KeyError, TypeError):
+        archived = []
+    linked, unresolved = link_evidence([dict(store, winkel_id=str(store["id"])) for store in stores], archived)
+    discovery = discover_events(linked, today)
+    return {
+        "discovery": discovery,
+        "unresolved_archive_records": len(unresolved),
+        "stores": [{"id": store["id"], "events": events} for store in linked
+                   if (events := report_event_evidence(store))],
+    }
+
+
 def main():
     started = datetime.now(timezone.utc)
     stores = list(make_stores())
+    organized_play = organized_play_snapshot(stores, started.date())
     discovery = scan_discovery_sources()
     linked = attach_discovered_routes(stores, discovery)
     stores.sort(key=store_priority)
@@ -1046,6 +1091,7 @@ def main():
         print("WARNING: Route cache unavailable; continuing report")
     summary = {
         "onafhankelijke_productbronnen": discovery,
+        "organized_play": organized_play,
         "winkels_met_nieuwe_zoekroute": linked,
         "supabase_storage": storage_status,
         "productstatus_bekend": sum(row["status"] in {"uitverkocht","binnenkort","kans_open"} for row in results),
