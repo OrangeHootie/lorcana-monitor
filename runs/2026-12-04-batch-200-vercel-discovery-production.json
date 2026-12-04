@@ -1,0 +1,45 @@
+{
+  "batch": "200",
+  "date": "2026-12-04",
+  "implementation_commit": "b53fa4876903ad2690d7ef53308408401a0ca63a",
+  "release_commit": "2bc42d9dcc77ab33412432ca47f0867334de027a",
+  "regression_run_id": 47322468832,
+  "local_tests_passed": 116,
+  "vercel": {
+    "plan": "hobby",
+    "preview_deployment": "dpl_HtZfGCe66fXM3FhxY4BX87HuG53b",
+    "preview_promote_http": 422,
+    "release_method": "production redeploy of exact validated preview",
+    "production_deployment": "dpl_GcBFF4i5sM9qadGTVqabrZhAm51K",
+    "previous_production_deployment": "dpl_8iMAREP71hTdd2xvSA5NvLDhbZxw",
+    "production_target": "production",
+    "legacy_http": 200,
+    "legacy_entries": 2,
+    "discovery_http": 200,
+    "discovery_sources": 13
+  },
+  "production": {
+    "run_id": 47322468439,
+    "published_at": "2026-12-04T11:11:21.239797+00:00",
+    "attempted": 213,
+    "reached": 147,
+    "known_product_status": 7,
+    "notification_candidates": 0,
+    "discovery": {
+      "status": "processed",
+      "expected": 13,
+      "reported": 13,
+      "unexpected": 0,
+      "reached": 7,
+      "reached_source_hosts": 5
+    },
+    "discovery_http_403": 6,
+    "legacy_fallback_status": "ok",
+    "legacy_entries": 2
+  },
+  "master": {
+    "completed": 128,
+    "open": 39,
+    "new": 0
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "version": 234,
+  "version": 235,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -226,15 +226,6 @@
       "progress": "Zero-budget guard verified even with the feature and a fixture token enabled. No external API request needed or sent.",
       "evidence_path": "runs/2026-12-03-batch-189-store-routes-shipping-and-fallbacks.json",
       "resume_when": "A verifiable free live quota or a production log that confirms read-only merchant retrieval."
-    },
-    {
-      "id": "INF-05",
-      "priority": "P1",
-      "title": "Vercel 13 sources",
-      "status": "in_progress",
-      "evidence_path": "runs/2026-12-04-batch-199-vercel-production-consumer-candidate.json",
-      "progress": "Development now has an opt-in, single-request consumer for the fixed /api/discover route of the existing Vercel project. Verified transport with a local fixture and replayed the real protected preview response (13 reported, 7 reached, 6 HTTP 403) through the same parser. Four comparator links yielded zero direct merchant routes. The separate legacy /api/check contract remains covered.",
-      "resume_when": "Explicitly authorize hosted promotion and main integration. Verify one regular production report containing discovery coverage and expected legacy fallback behavior."
     },
     {
       "id": "ST-05",
@@ -1653,10 +1644,17 @@
       "status": "completed",
       "progress": "Completed traceability audit across the four grouped work packages. Recorded evidence references, operational scope and outstanding evidence triggers for every prior open action.",
       "evidence_path": "runs/2026-12-04-batch-193-production-release.json"
+    },
+    {
+      "id": "INF-05",
+      "priority": "P1",
+      "title": "Vercel 13 sources",
+      "status": "completed",
+      "evidence_path": "runs/2026-12-04-batch-200-vercel-discovery-production.json",
+      "progress": "Released the validated 13-source discovery route on Vercel and the authenticated consumer on main. Production run 47322468439 recorded all 13 configured source results, 7 reached and 6 HTTP 403, while the independent legacy fallback still returned 2 entries with status ok."
     }
   ],
   "next_batch": [
-    "INF-05",
     "DB-03",
     "QA-06",
     "OP-09"
@@ -12928,6 +12926,29 @@
       "verification": {
         "validation": "verified",
         "local_tests_passed": 181
+      }
+    },
+    {
+      "batch": "200",
+      "status": "completed",
+      "date": "2026-12-04",
+      "scope": [
+        "INF-05"
+      ],
+      "evidence_path": "runs/2026-12-04-batch-200-vercel-discovery-production.json",
+      "implemented_action_ids": [
+        "INF-05"
+      ],
+      "closed_action_ids": [
+        "INF-05"
+      ],
+      "verification": {
+        "validation": "verified",
+        "ci": "success",
+        "code_commit": "b53fa4876903ad2690d7ef53308408401a0ca63a",
+        "github_run_id": 47322468832,
+        "production_run_id": 47322468439,
+        "local_tests_passed": 116
       }
     }
   ],
