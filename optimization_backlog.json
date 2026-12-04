@@ -1,5 +1,5 @@
 {
-  "version": 240,
+  "version": 241,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -9,7 +9,8 @@
       "status": "in_progress",
       "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
       "progress": "All 20 Set 13 NL event IDs previously known and checked are linked. The current calendar is an upcoming-event snapshot and supplies no independent historical national denominator.",
-      "resume_when": "Publisher historical export or another independently exhaustive national Set 13 calendar."
+      "resume_when": "Publisher historical export or another independently exhaustive national Set 13 calendar.",
+      "execution_state": "parked_pending_trigger"
     },
     {
       "id": "OP-02",
@@ -18,7 +19,8 @@
       "status": "in_progress",
       "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
       "progress": "All 19 Set 13 BE event IDs previously known and checked are linked. The current calendar is an upcoming-event snapshot and supplies no independent historical national denominator.",
-      "resume_when": "Publisher historical export or another independently exhaustive national Set 13 calendar."
+      "resume_when": "Publisher historical export or another independently exhaustive national Set 13 calendar.",
+      "execution_state": "parked_pending_trigger"
     },
     {
       "id": "OP-03",
@@ -27,7 +29,8 @@
       "status": "in_progress",
       "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
       "progress": "All 18 Set 13 DE event IDs previously known and checked are linked. The current calendar is an upcoming-event snapshot and supplies no independent historical national denominator.",
-      "resume_when": "Publisher historical export or another independently exhaustive national Set 13 calendar."
+      "resume_when": "Publisher historical export or another independently exhaustive national Set 13 calendar.",
+      "execution_state": "parked_pending_trigger"
     },
     {
       "id": "OP-06",
@@ -36,7 +39,8 @@
       "status": "in_progress",
       "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
       "progress": "48 known linked German announcements. Play Hub still displays Comic Planet Osnabrück at 22:30 CET; Figuya organizer confirms own event but no attributable Play Hub ID was found.",
-      "resume_when": "Official Figuya Play Hub ID, organizer confirmation of late start, or new German Set 14 event IDs."
+      "resume_when": "Official Figuya Play Hub ID, organizer confirmation of late start, or new German Set 14 event IDs.",
+      "execution_state": "parked_pending_trigger"
     },
     {
       "id": "OP-08",
@@ -45,7 +49,8 @@
       "status": "in_progress",
       "progress": "Publisher tier guidance was accessible; no explicit individual retailer tier was established.",
       "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
-      "resume_when": "Retailer self-disclosure or authorized access to its displayed tier."
+      "resume_when": "Retailer self-disclosure or authorized access to its displayed tier.",
+      "execution_state": "parked_pending_trigger"
     },
     {
       "id": "OP-09",
@@ -54,7 +59,8 @@
       "status": "in_progress",
       "evidence_path": "runs/2026-12-04-batch-197-recovery-and-vercel-compatibility.json",
       "progress": "Reviewed the indexed public DACH calendar candidate. Direct GET of the Mainphase index returned HTTP 403, so no stable German machine-readable recurring source was admitted.",
-      "resume_when": "A stable permitted German event index and production-verified discovery."
+      "resume_when": "A stable permitted German event index and production-verified discovery.",
+      "execution_state": "parked_pending_trigger"
     },
     {
       "id": "AL-02",
@@ -63,7 +69,8 @@
       "status": "in_progress",
       "evidence_path": "runs/2026-12-04-batch-204-merchant-evidence-audit.json",
       "progress": "Exact UPC research returned a Canadian distributor listing. Confirmed NL/BE/DE merchant allocation remains unsupported.",
-      "resume_when": "An attributable merchant or EU distributor disclosure for the English 12-pack SKU."
+      "resume_when": "An attributable merchant or EU distributor disclosure for the English 12-pack SKU.",
+      "execution_state": "parked_pending_trigger"
     },
     {
       "id": "SM-02",
@@ -72,7 +79,8 @@
       "status": "in_progress",
       "progress": "Re-read public Facebook profiles and searched indexed posts. Reachable profile headings did not verify a dated exact-box merchant announcement.",
       "evidence_path": "runs/2026-12-04-batch-191-public-announcement-channels.json",
-      "resume_when": "A public merchant post permalink or a verified, permitted feed."
+      "resume_when": "A public merchant post permalink or a verified, permitted feed.",
+      "execution_state": "parked_pending_trigger"
     },
     {
       "id": "SM-04",
@@ -81,7 +89,8 @@
       "status": "in_progress",
       "progress": "Re-read Instagram profiles and searched indexed posts. No dated exact-box post was verified.",
       "evidence_path": "runs/2026-12-04-batch-191-public-announcement-channels.json",
-      "resume_when": "A public retailer post permalink with exact English 12-pack evidence."
+      "resume_when": "A public retailer post permalink with exact English 12-pack evidence.",
+      "execution_state": "parked_pending_trigger"
     },
     {
       "id": "SM-05",
@@ -90,7 +99,8 @@
       "status": "in_progress",
       "progress": "The public CardCosmos story URL returned a profile/story shell; media, date and text for an active story were not verified.",
       "evidence_path": "runs/2026-12-04-batch-191-public-announcement-channels.json",
-      "resume_when": "A publicly accessible story or retailer-published archive with the actual media and timestamp."
+      "resume_when": "A publicly accessible story or retailer-published archive with the actual media and timestamp.",
+      "execution_state": "parked_pending_trigger"
     },
     {
       "id": "SM-06",
@@ -99,7 +109,8 @@
       "status": "in_progress",
       "progress": "The Ravensburger-operated Discord server has a public directory page. The Happy Halfling mentions its store Discord publicly. Readable merchant announcement channels were not verified.",
       "evidence_path": "runs/2026-12-04-batch-191-public-announcement-channels.json",
-      "resume_when": "A public merchant announcement-channel page with official attribution."
+      "resume_when": "A public merchant announcement-channel page with official attribution.",
+      "execution_state": "parked_pending_trigger"
     },
     {
       "id": "SM-07",
@@ -108,7 +119,8 @@
       "status": "in_progress",
       "progress": "Public Discord directory and store references did not expose a verified authorized message stream.",
       "evidence_path": "runs/2026-12-04-batch-191-public-announcement-channels.json",
-      "resume_when": "An authorized, user-approved and publicly documented source with a free read path."
+      "resume_when": "An authorized, user-approved and publicly documented source with a free read path.",
+      "execution_state": "parked_pending_trigger"
     },
     {
       "id": "SM-08",
@@ -117,7 +129,8 @@
       "status": "in_progress",
       "progress": "Indexed r/Lorcana discussion concerns MSRP and a non-attributed local shop. Direct page returned 403; RSS search returned 404. No exact merchant opening verified.",
       "evidence_path": "runs/2026-12-04-batch-191-public-announcement-channels.json",
-      "resume_when": "An attributable public merchant permalink or usable listed feed with independently verifiable details."
+      "resume_when": "An attributable public merchant permalink or usable listed feed with independently verifiable details.",
+      "execution_state": "parked_pending_trigger"
     },
     {
       "id": "SM-09",
@@ -126,7 +139,8 @@
       "status": "in_progress",
       "progress": "A public YouTube product overview was reachable but no Community post from a merchant confirmed an exact-box preorder.",
       "evidence_path": "runs/2026-12-04-batch-191-public-announcement-channels.json",
-      "resume_when": "A public merchant Community post permalink or documented free feed with attributable posts."
+      "resume_when": "A public merchant Community post permalink or documented free feed with attributable posts.",
+      "execution_state": "parked_pending_trigger"
     },
     {
       "id": "SM-11",
@@ -135,7 +149,8 @@
       "status": "in_progress",
       "progress": "Ran offline OCR on Feenturm’s official public article image. It returned no usable text or exact SKU evidence.",
       "evidence_path": "runs/2026-12-04-batch-191-public-announcement-channels.json",
-      "resume_when": "A dated public image-only merchant announcement with readable exact product and language evidence."
+      "resume_when": "A dated public image-only merchant announcement with readable exact product and language evidence.",
+      "execution_state": "parked_pending_trigger"
     },
     {
       "id": "HI-03",
@@ -144,7 +159,8 @@
       "status": "in_progress",
       "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
       "progress": "Feenturm Atom entry timestamps a known general Set 15 announcement. No dated exact-SKU announcement channel was independently established.",
-      "resume_when": "A timestamped first-party announcement explicitly identifying the English 12-pack box."
+      "resume_when": "A timestamped first-party announcement explicitly identifying the English 12-pack box.",
+      "execution_state": "parked_pending_trigger"
     },
     {
       "id": "HI-04",
@@ -153,7 +169,8 @@
       "status": "in_progress",
       "progress": "Feenturm Atom timestamp implies 25:15:04 notice for a general Set 15 reopening. SKU participation is unknown.",
       "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
-      "resume_when": "Matched publication and exact English box opening timestamps."
+      "resume_when": "Matched publication and exact English box opening timestamps.",
+      "execution_state": "parked_pending_trigger"
     },
     {
       "id": "HI-05",
@@ -162,7 +179,8 @@
       "status": "in_progress",
       "progress": "Retailer sold-out and waitlist states lack matching opening and sellout observation timestamps.",
       "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
-      "resume_when": "A verified exact-box opening and later stock closure in the same store and sale episode."
+      "resume_when": "A verified exact-box opening and later stock closure in the same store and sale episode.",
+      "execution_state": "parked_pending_trigger"
     },
     {
       "id": "HI-06",
@@ -171,7 +189,8 @@
       "status": "in_progress",
       "progress": "Feenturm general reopening was announced for Tuesday at 18:00 CET. No repeatable exact SKU time pattern can be estimated.",
       "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
-      "resume_when": "Multiple timestamped exact SKU openings across retailers."
+      "resume_when": "Multiple timestamped exact SKU openings across retailers.",
+      "execution_state": "parked_pending_trigger"
     },
     {
       "id": "HI-07",
@@ -180,7 +199,8 @@
       "status": "in_progress",
       "progress": "Allocation outcomes, stock intervals and SKU-specific opening timestamps remain too sparse for fitting and held-out verification.",
       "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
-      "resume_when": "Matched exact-product observations across several comparable retailers or release waves."
+      "resume_when": "Matched exact-product observations across several comparable retailers or release waves.",
+      "execution_state": "parked_pending_trigger"
     },
     {
       "id": "API-06",
@@ -189,7 +209,8 @@
       "status": "in_progress",
       "evidence_path": "runs/2026-12-04-batch-191-public-announcement-channels.json",
       "progress": "Feenturm’s public calendar mentions planned newsletters. Its public Atom feed is a shop-news feed. Reviewed evidence did not verify a newsletter archive.",
-      "resume_when": "A first-party public newsletter issue URL with attributable send date or a merchant archive feed."
+      "resume_when": "A first-party public newsletter issue URL with attributable send date or a merchant archive feed.",
+      "execution_state": "parked_pending_trigger"
     },
     {
       "id": "SCAN-02",
@@ -198,7 +219,8 @@
       "status": "in_progress",
       "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
       "progress": "Regional allocation trigger absent; the known North American distributor is excluded as EU trigger evidence.",
-      "resume_when": "A dated NL/BE/DE allocation trigger and authorization for increased frequency."
+      "resume_when": "A dated NL/BE/DE allocation trigger and authorization for increased frequency.",
+      "execution_state": "parked_pending_trigger"
     },
     {
       "id": "SCAN-03",
@@ -207,7 +229,8 @@
       "status": "in_progress",
       "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
       "progress": "Regression verifies proximity-window weighting, ambiguous signals ignored, and retention of P0 order. No higher-frequency schedule was changed.",
-      "resume_when": "A verified exact opening and authorization to exercise a higher-frequency schedule."
+      "resume_when": "A verified exact opening and authorization to exercise a higher-frequency schedule.",
+      "execution_state": "parked_pending_trigger"
     },
     {
       "id": "INF-03",
@@ -216,7 +239,8 @@
       "status": "in_progress",
       "progress": "Zero-budget guard verified even when a test token is present. No external API request needed or sent.",
       "evidence_path": "runs/2026-12-03-batch-189-store-routes-shipping-and-fallbacks.json",
-      "resume_when": "A verifiable free live quota or a production log that confirms read-only merchant retrieval."
+      "resume_when": "A verifiable free live quota or a production log that confirms read-only merchant retrieval.",
+      "execution_state": "parked_pending_trigger"
     },
     {
       "id": "INF-04",
@@ -225,7 +249,8 @@
       "status": "in_progress",
       "progress": "Zero-budget guard verified even with the feature and a fixture token enabled. No external API request needed or sent.",
       "evidence_path": "runs/2026-12-03-batch-189-store-routes-shipping-and-fallbacks.json",
-      "resume_when": "A verifiable free live quota or a production log that confirms read-only merchant retrieval."
+      "resume_when": "A verifiable free live quota or a production log that confirms read-only merchant retrieval.",
+      "execution_state": "parked_pending_trigger"
     },
     {
       "id": "ST-05",
@@ -234,7 +259,8 @@
       "status": "in_progress",
       "progress": "A file-backed replay interrupted report replacement, recovered the previous on-disk state, retried with the same ID and suppressed repeats after a simulated receipt was saved.",
       "evidence_path": "runs/2026-12-04-batch-190-notifications-and-production-verification.json",
-      "resume_when": "Verify receipt write-back and recovery in the actual hourly task when an acknowledgement interface is available."
+      "resume_when": "Verify receipt write-back and recovery in the actual hourly task when an acknowledgement interface is available.",
+      "execution_state": "parked_pending_trigger"
     },
     {
       "id": "MSG-01",
@@ -243,7 +269,8 @@
       "status": "in_progress",
       "evidence_path": "runs/2026-12-04-batch-190-notifications-and-production-verification.json",
       "progress": "Exact-product early-warning serialization and separation from stock candidates verified by regression. No exact early warning appeared in five production reports.",
-      "resume_when": "Observe a real early warning in the existing Preorderchat."
+      "resume_when": "Observe a real early warning in the existing Preorderchat.",
+      "execution_state": "parked_pending_trigger"
     },
     {
       "id": "MSG-02",
@@ -252,7 +279,8 @@
       "status": "in_progress",
       "evidence_path": "runs/2026-12-04-batch-190-notifications-and-production-verification.json",
       "progress": "Regression verifies explicit timezone/date and exact-product checks. Five scheduled production reports had no exact opening warnings.",
-      "resume_when": "A first-party exact-box opening with a date and time, and corresponding production delivery."
+      "resume_when": "A first-party exact-box opening with a date and time, and corresponding production delivery.",
+      "execution_state": "parked_pending_trigger"
     },
     {
       "id": "MSG-03",
@@ -261,7 +289,8 @@
       "status": "in_progress",
       "evidence_path": "runs/2026-12-04-batch-190-notifications-and-production-verification.json",
       "progress": "HTTP/browser/shipping positive and negative fixtures passed. Six live merchant probes produced no open confirmed offer.",
-      "resume_when": "A real exact-box offer with an active order control, independent corroboration and Dutch delivery."
+      "resume_when": "A real exact-box offer with an active order control, independent corroboration and Dutch delivery.",
+      "execution_state": "parked_pending_trigger"
     },
     {
       "id": "MSG-04",
@@ -270,7 +299,8 @@
       "status": "in_progress",
       "progress": "Persisted receipt replay suppressed duplicate IDs and a verified sold-out transition yielded a new episode on restock.",
       "evidence_path": "runs/2026-12-04-batch-190-notifications-and-production-verification.json",
-      "resume_when": "Verify live delivery and receiver acknowledgement with two actual observations from a real restock."
+      "resume_when": "Verify live delivery and receiver acknowledgement with two actual observations from a real restock.",
+      "execution_state": "parked_pending_trigger"
     },
     {
       "id": "MSG-05",
@@ -279,7 +309,8 @@
       "status": "in_progress",
       "evidence_path": "runs/2026-12-04-batch-190-notifications-and-production-verification.json",
       "progress": "Production report candidate/state fields exist; Telegram workflow is disabled. Local receipt handling was replayed without messaging.",
-      "resume_when": "A real notification and a verifiable receiver acknowledgement in the existing Preorderchat."
+      "resume_when": "A real notification and a verifiable receiver acknowledgement in the existing Preorderchat.",
+      "execution_state": "parked_pending_trigger"
     },
     {
       "id": "QA-06",
@@ -288,7 +319,8 @@
       "status": "in_progress",
       "evidence_path": "runs/2026-12-04-batch-202-audit-upload-production.json",
       "progress": "Batch 202 released the bounded archive step. The production workflow succeeded, report and artifact were published. The conditional failure path did not occur on the release run; hosted rollback remains unverified.",
-      "resume_when": "Capture a real archive failure after successful report publication or an authorized hosted rollback rehearsal."
+      "resume_when": "Capture a real archive failure after successful report publication or an authorized hosted rollback rehearsal.",
+      "execution_state": "parked_pending_trigger"
     },
     {
       "id": "DB-07",
@@ -297,7 +329,8 @@
       "status": "in_progress",
       "progress": "Confirmed the first-party sites of two Luxembourg leads, without a verified Lorcana order route for either lead.",
       "evidence_path": "runs/2026-12-04-batch-205-cross-border-shipping-and-luxembourg.json",
-      "resume_when": "A reachable first-party catalogue or an attributable seller route for the outstanding records."
+      "resume_when": "A reachable first-party catalogue or an attributable seller route for the outstanding records.",
+      "execution_state": "parked_pending_trigger"
     },
     {
       "id": "DB-09",
@@ -306,7 +339,8 @@
       "status": "in_progress",
       "progress": "Reviewed the four cross-border exceptions from batch 205. Yugi-Oase explicitly lists NL, Cardinvestor's first-party text provides a general EU rate, and the published documents for Hiveworld and MagicVortex do not establish an NL delivery rate. Exact product delivery remains unverified.",
       "evidence_path": "runs/2026-12-04-batch-206-shipping-evidence-exceptions.json",
-      "resume_when": "An explicit Dutch rate or eligible Dutch shipping at an independently confirmed exact-box offer."
+      "resume_when": "An explicit Dutch rate or eligible Dutch shipping at an independently confirmed exact-box offer.",
+      "execution_state": "parked_pending_trigger"
     },
     {
       "id": "QA-16",
@@ -315,7 +349,8 @@
       "status": "in_progress",
       "evidence_path": "runs/2026-12-04-batch-206-shipping-evidence-exceptions.json",
       "progress": "Reviewed the four cross-border exceptions from batch 205. Yugi-Oase explicitly lists NL, Cardinvestor's first-party text provides a general EU rate, and the published documents for Hiveworld and MagicVortex do not establish an NL delivery rate. Exact product delivery remains unverified.",
-      "resume_when": "Review remaining historical merchant shipping attributions against their first-party sources."
+      "resume_when": "Review remaining historical merchant shipping attributions against their first-party sources.",
+      "execution_state": "parked_pending_trigger"
     },
     {
       "id": "AL-08",
@@ -324,7 +359,8 @@
       "status": "in_progress",
       "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
       "progress": "Published held/announced scoring is testable; no paired exact-SKU allocation outcomes were available to calibrate weights.",
-      "resume_when": "Observed comparable allocation outcomes for retailers with both announced and held event histories."
+      "resume_when": "Observed comparable allocation outcomes for retailers with both announced and held event histories.",
+      "execution_state": "parked_pending_trigger"
     },
     {
       "id": "DB-BE-SET14-STORE-LINKS",
@@ -333,7 +369,8 @@
       "status": "in_progress",
       "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
       "progress": "Added two Belgian official Hyperia City announcements. Code Geek official event 1232264 still lacks explicit set identity; retained as unresolved.",
-      "resume_when": "Organizer or publisher evidence naming the set on event 1232264."
+      "resume_when": "Organizer or publisher evidence naming the set on event 1232264.",
+      "execution_state": "parked_pending_trigger"
     },
     {
       "id": "DB-LU-SET15-16",
@@ -342,7 +379,8 @@
       "status": "in_progress",
       "progress": "Reached four first-party sites. Two existing TCG catalogues were readable and neither supplied an exact English 12-pack listing. Luxembourg Cards Game and Inked Geeks have published sites; no exact box order or NL shipping verified. Bei den Manstrapp remains unidentified.",
       "evidence_path": "runs/2026-12-04-batch-205-cross-border-shipping-and-luxembourg.json",
-      "resume_when": "A Set 15/16 product route, explicit NL delivery policy, verified Organized Play record or identifiable merchant for the unresolved lead."
+      "resume_when": "A Set 15/16 product route, explicit NL delivery policy, verified Organized Play record or identifiable merchant for the unresolved lead.",
+      "execution_state": "parked_pending_trigger"
     },
     {
       "id": "DB-03",
@@ -351,7 +389,8 @@
       "status": "in_progress",
       "progress": "No post-release scheduled workflow was present in the GitHub schedule history at the batch 197 cutoff. The latest published result remains release run 47318756588, with 145/213 reached and zero unreached merchant 429 rows. Recovery-specific run remains unverified.",
       "evidence_path": "runs/2026-12-04-batch-197-recovery-and-vercel-compatibility.json",
-      "resume_when": "A regular :47 workflow following a same-hour scan with unreached merchant 429 for at least 10% of planned stores."
+      "resume_when": "A regular :47 workflow following a same-hour scan with unreached merchant 429 for at least 10% of planned stores.",
+      "execution_state": "parked_pending_trigger"
     }
   ],
   "completed": [
@@ -1654,11 +1693,7 @@
       "progress": "Released the validated 13-source discovery route on Vercel and the authenticated consumer on main. Production run 47322468439 recorded all 13 configured source results, 7 reached and 6 HTTP 403, while the independent legacy fallback still returned 2 entries with status ok."
     }
   ],
-  "next_batch": [
-    "DB-07",
-    "DB-LU-SET15-16",
-    "QA-16"
-  ],
+  "next_batch": [],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
     {
@@ -13042,6 +13077,60 @@
         "validation": "verified",
         "first_party_pages_reached": 4
       }
+    },
+    {
+      "batch": "207",
+      "status": "completed",
+      "date": "2026-12-04",
+      "scope": [
+        "OP-01",
+        "OP-02",
+        "OP-03",
+        "OP-06",
+        "OP-08",
+        "OP-09",
+        "AL-02",
+        "SM-02",
+        "SM-04",
+        "SM-05",
+        "SM-06",
+        "SM-07",
+        "SM-08",
+        "SM-09",
+        "SM-11",
+        "HI-03",
+        "HI-04",
+        "HI-05",
+        "HI-06",
+        "HI-07",
+        "API-06",
+        "SCAN-02",
+        "SCAN-03",
+        "INF-03",
+        "INF-04",
+        "ST-05",
+        "MSG-01",
+        "MSG-02",
+        "MSG-03",
+        "MSG-04",
+        "MSG-05",
+        "QA-06",
+        "DB-07",
+        "DB-09",
+        "QA-16",
+        "AL-08",
+        "DB-BE-SET14-STORE-LINKS",
+        "DB-LU-SET15-16",
+        "DB-03"
+      ],
+      "evidence_path": "runs/2026-12-04-batch-207-active-optimization-closeout.json",
+      "implemented_action_ids": [],
+      "closed_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "actions_reviewed": 39,
+        "actions_parked": 39
+      }
     }
   ],
   "execution_policy": {
@@ -13325,6 +13414,13 @@
         }
       ],
       "rule": "Resolve release-ready items in a combined pass if expressly authorized. Revisit external dependencies only when the evidence trigger changes."
+    },
+    "batch_207_closeout": {
+      "state": "parked_pending_trigger",
+      "batch": "207",
+      "evidence_path": "runs/2026-12-04-batch-207-active-optimization-closeout.json",
+      "automatic_next_batch": false,
+      "rule": "Reopen an affected action only when its existing evidence trigger is met or the user explicitly authorizes the operation. Continue the existing hourly preorder monitoring."
     }
   }
 }

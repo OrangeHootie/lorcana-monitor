@@ -1,0 +1,303 @@
+{
+  "batch": "207",
+  "date": "2026-12-04",
+  "latest_scan": {
+    "run_id": 47330112251,
+    "attempted": 213,
+    "reached": 148,
+    "known": 7,
+    "notification_candidates": 0
+  },
+  "checks": {
+    "shop_domain_searches": 12,
+    "new_attributable_lorcana_catalogues": 0,
+    "boosterhound": "regular items surfaced; no exact merchant checkout verified",
+    "asmodee": "Canadian exact-SKU listing is not EU allocation",
+    "code_geek": "public calendar names Hyperia City on league listings; the January tournament listing still lacks explicit set identity",
+    "figuya": "no official matching Play Hub ID surfaced",
+    "latest_scheduled_run": 47333264786,
+    "qualifying_recovery_observed": false
+  },
+  "parked_actions": [
+    {
+      "id": "OP-01",
+      "title": "Set 13 NL",
+      "group": "Publisher or organizer evidence",
+      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
+      "resume_when": "Publisher historical export or another independently exhaustive national Set 13 calendar."
+    },
+    {
+      "id": "OP-02",
+      "title": "Set 13 BE",
+      "group": "Publisher or organizer evidence",
+      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
+      "resume_when": "Publisher historical export or another independently exhaustive national Set 13 calendar."
+    },
+    {
+      "id": "OP-03",
+      "title": "Set 13 DE",
+      "group": "Publisher or organizer evidence",
+      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
+      "resume_when": "Publisher historical export or another independently exhaustive national Set 13 calendar."
+    },
+    {
+      "id": "OP-06",
+      "title": "Set 14 DE",
+      "group": "Publisher or organizer evidence",
+      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
+      "resume_when": "Official Figuya Play Hub ID, organizer confirmation of late start, or new German Set 14 event IDs."
+    },
+    {
+      "id": "OP-08",
+      "title": "Legendary Standard",
+      "group": "Publisher or organizer evidence",
+      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
+      "resume_when": "Retailer self-disclosure or authorized access to its displayed tier."
+    },
+    {
+      "id": "OP-09",
+      "title": "Play Hub monitoring",
+      "group": "Publisher or organizer evidence",
+      "evidence_path": "runs/2026-12-04-batch-197-recovery-and-vercel-compatibility.json",
+      "resume_when": "A stable permitted German event index and production-verified discovery."
+    },
+    {
+      "id": "AL-02",
+      "title": "Store allocations",
+      "group": "Merchant product, allocation or sale history",
+      "evidence_path": "runs/2026-12-04-batch-204-merchant-evidence-audit.json",
+      "resume_when": "An attributable merchant or EU distributor disclosure for the English 12-pack SKU."
+    },
+    {
+      "id": "SM-02",
+      "title": "Facebook posts",
+      "group": "Accessible public announcement sources",
+      "evidence_path": "runs/2026-12-04-batch-191-public-announcement-channels.json",
+      "resume_when": "A public merchant post permalink or a verified, permitted feed."
+    },
+    {
+      "id": "SM-04",
+      "title": "Instagram posts",
+      "group": "Accessible public announcement sources",
+      "evidence_path": "runs/2026-12-04-batch-191-public-announcement-channels.json",
+      "resume_when": "A public retailer post permalink with exact English 12-pack evidence."
+    },
+    {
+      "id": "SM-05",
+      "title": "Accessible stories",
+      "group": "Accessible public announcement sources",
+      "evidence_path": "runs/2026-12-04-batch-191-public-announcement-channels.json",
+      "resume_when": "A publicly accessible story or retailer-published archive with the actual media and timestamp."
+    },
+    {
+      "id": "SM-06",
+      "title": "Discord channels",
+      "group": "Accessible public announcement sources",
+      "evidence_path": "runs/2026-12-04-batch-191-public-announcement-channels.json",
+      "resume_when": "A public merchant announcement-channel page with official attribution."
+    },
+    {
+      "id": "SM-07",
+      "title": "Authorized Discord monitoring",
+      "group": "Accessible public announcement sources",
+      "evidence_path": "runs/2026-12-04-batch-191-public-announcement-channels.json",
+      "resume_when": "An authorized, user-approved and publicly documented source with a free read path."
+    },
+    {
+      "id": "SM-08",
+      "title": "Reddit",
+      "group": "Accessible public announcement sources",
+      "evidence_path": "runs/2026-12-04-batch-191-public-announcement-channels.json",
+      "resume_when": "An attributable public merchant permalink or usable listed feed with independently verifiable details."
+    },
+    {
+      "id": "SM-09",
+      "title": "YouTube community",
+      "group": "Accessible public announcement sources",
+      "evidence_path": "runs/2026-12-04-batch-191-public-announcement-channels.json",
+      "resume_when": "A public merchant Community post permalink or documented free feed with attributable posts."
+    },
+    {
+      "id": "SM-11",
+      "title": "Announcement image text",
+      "group": "Accessible public announcement sources",
+      "evidence_path": "runs/2026-12-04-batch-191-public-announcement-channels.json",
+      "resume_when": "A dated public image-only merchant announcement with readable exact product and language evidence."
+    },
+    {
+      "id": "HI-03",
+      "title": "First announcement channel",
+      "group": "Merchant product, allocation or sale history",
+      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
+      "resume_when": "A timestamped first-party announcement explicitly identifying the English 12-pack box."
+    },
+    {
+      "id": "HI-04",
+      "title": "Announcement lead time",
+      "group": "Merchant product, allocation or sale history",
+      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
+      "resume_when": "Matched publication and exact English box opening timestamps."
+    },
+    {
+      "id": "HI-05",
+      "title": "Sellout times",
+      "group": "Merchant product, allocation or sale history",
+      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
+      "resume_when": "A verified exact-box opening and later stock closure in the same store and sale episode."
+    },
+    {
+      "id": "HI-06",
+      "title": "Sale weekdays and times",
+      "group": "Merchant product, allocation or sale history",
+      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
+      "resume_when": "Multiple timestamped exact SKU openings across retailers."
+    },
+    {
+      "id": "HI-07",
+      "title": "Predictive profiles",
+      "group": "Merchant product, allocation or sale history",
+      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
+      "resume_when": "Matched exact-product observations across several comparable retailers or release waves."
+    },
+    {
+      "id": "API-06",
+      "title": "Public newsletter archives",
+      "group": "Accessible public announcement sources",
+      "evidence_path": "runs/2026-12-04-batch-191-public-announcement-channels.json",
+      "resume_when": "A first-party public newsletter issue URL with attributable send date or a merchant archive feed."
+    },
+    {
+      "id": "SCAN-02",
+      "title": "Allocation-triggered frequency",
+      "group": "Authorized changes or production evidence",
+      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
+      "resume_when": "A dated NL/BE/DE allocation trigger and authorization for increased frequency."
+    },
+    {
+      "id": "SCAN-03",
+      "title": "Sale-time frequency",
+      "group": "Authorized changes or production evidence",
+      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
+      "resume_when": "A verified exact opening and authorization to exercise a higher-frequency schedule."
+    },
+    {
+      "id": "INF-03",
+      "title": "TinyFish",
+      "group": "Authorized changes or production evidence",
+      "evidence_path": "runs/2026-12-03-batch-189-store-routes-shipping-and-fallbacks.json",
+      "resume_when": "A verifiable free live quota or a production log that confirms read-only merchant retrieval."
+    },
+    {
+      "id": "INF-04",
+      "title": "Firecrawl",
+      "group": "Authorized changes or production evidence",
+      "evidence_path": "runs/2026-12-03-batch-189-store-routes-shipping-and-fallbacks.json",
+      "resume_when": "A verifiable free live quota or a production log that confirms read-only merchant retrieval."
+    },
+    {
+      "id": "ST-05",
+      "title": "Dedup recovery",
+      "group": "Real product signal and receipt evidence",
+      "evidence_path": "runs/2026-12-04-batch-190-notifications-and-production-verification.json",
+      "resume_when": "Verify receipt write-back and recovery in the actual hourly task when an acknowledgement interface is available."
+    },
+    {
+      "id": "MSG-01",
+      "title": "Early warning",
+      "group": "Real product signal and receipt evidence",
+      "evidence_path": "runs/2026-12-04-batch-190-notifications-and-production-verification.json",
+      "resume_when": "Observe a real early warning in the existing Preorderchat."
+    },
+    {
+      "id": "MSG-02",
+      "title": "Scheduled openings",
+      "group": "Real product signal and receipt evidence",
+      "evidence_path": "runs/2026-12-04-batch-190-notifications-and-production-verification.json",
+      "resume_when": "A first-party exact-box opening with a date and time, and corresponding production delivery."
+    },
+    {
+      "id": "MSG-03",
+      "title": "Confirmed opportunities",
+      "group": "Real product signal and receipt evidence",
+      "evidence_path": "runs/2026-12-04-batch-190-notifications-and-production-verification.json",
+      "resume_when": "A real exact-box offer with an active order control, independent corroboration and Dutch delivery."
+    },
+    {
+      "id": "MSG-04",
+      "title": "Dedup restocks",
+      "group": "Real product signal and receipt evidence",
+      "evidence_path": "runs/2026-12-04-batch-190-notifications-and-production-verification.json",
+      "resume_when": "Verify live delivery and receiver acknowledgement with two actual observations from a real restock."
+    },
+    {
+      "id": "MSG-05",
+      "title": "Preorderchat only",
+      "group": "Real product signal and receipt evidence",
+      "evidence_path": "runs/2026-12-04-batch-190-notifications-and-production-verification.json",
+      "resume_when": "A real notification and a verifiable receiver acknowledgement in the existing Preorderchat."
+    },
+    {
+      "id": "QA-06",
+      "title": "Safe deployment rollback",
+      "group": "Authorized changes or production evidence",
+      "evidence_path": "runs/2026-12-04-batch-202-audit-upload-production.json",
+      "resume_when": "Capture a real archive failure after successful report publication or an authorized hosted rollback rehearsal."
+    },
+    {
+      "id": "DB-07",
+      "title": "Resolve missing webshop domains",
+      "group": "Merchant product, allocation or sale history",
+      "evidence_path": "runs/2026-12-04-batch-205-cross-border-shipping-and-luxembourg.json",
+      "resume_when": "A reachable first-party catalogue or an attributable seller route for the outstanding records."
+    },
+    {
+      "id": "DB-09",
+      "title": "Verify remaining webshop and shipping evidence",
+      "group": "Merchant product, allocation or sale history",
+      "evidence_path": "runs/2026-12-04-batch-206-shipping-evidence-exceptions.json",
+      "resume_when": "An explicit Dutch rate or eligible Dutch shipping at an independently confirmed exact-box offer."
+    },
+    {
+      "id": "QA-16",
+      "title": "Audit unsupported event and shipping claims in original evidence and CSV; require source verification",
+      "group": "Merchant product, allocation or sale history",
+      "evidence_path": "runs/2026-12-04-batch-206-shipping-evidence-exceptions.json",
+      "resume_when": "Review remaining historical merchant shipping attributions against their first-party sources."
+    },
+    {
+      "id": "AL-08",
+      "title": "Calibrate announced versus held championship scheduling weights against actual allocation observations",
+      "group": "Merchant product, allocation or sale history",
+      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
+      "resume_when": "Observed comparable allocation outcomes for retailers with both announced and held event histories."
+    },
+    {
+      "id": "DB-BE-SET14-STORE-LINKS",
+      "title": "Resolve Belgian Set 14 venue identity and Code Geek set confirmation",
+      "group": "Publisher or organizer evidence",
+      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
+      "resume_when": "Organizer or publisher evidence naming the set on event 1232264."
+    },
+    {
+      "id": "DB-LU-SET15-16",
+      "title": "Verify Luxembourg Organized Play, Collector Booster availability and shipping for sets 15–16",
+      "group": "Merchant product, allocation or sale history",
+      "evidence_path": "runs/2026-12-04-batch-205-cross-border-shipping-and-luxembourg.json",
+      "resume_when": "A Set 15/16 product route, explicit NL delivery policy, verified Organized Play record or identifiable merchant for the unresolved lead."
+    },
+    {
+      "id": "DB-03",
+      "title": "Alternative routes",
+      "group": "Authorized changes or production evidence",
+      "evidence_path": "runs/2026-12-04-batch-197-recovery-and-vercel-compatibility.json",
+      "resume_when": "A regular :47 workflow following a same-hour scan with unreached merchant 429 for at least 10% of planned stores."
+    }
+  ],
+  "master": {
+    "open": 39,
+    "completed": 128,
+    "new": 0,
+    "parked": 39
+  },
+  "next_batch": null
+}
