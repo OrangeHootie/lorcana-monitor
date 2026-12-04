@@ -1,0 +1,61 @@
+{
+  "batch": "197",
+  "date": "2026-12-04",
+  "production": {
+    "latest_run": 47318756588,
+    "published_at": "2026-12-04T10:47:45.824094+00:00",
+    "attempted": 213,
+    "reached": 145,
+    "known_status": 7,
+    "notification_candidates": 0,
+    "merchant_429_unreached": 0,
+    "latest_scheduled_run": 47310756283,
+    "latest_scheduled_started_utc": "2026-12-04T09:53:32Z",
+    "qualifying_recovery_observed": false
+  },
+  "rollback": {
+    "released_revision": "e5a2974",
+    "rehearsal_base": "595c891",
+    "reversed_110_tests_passed": true,
+    "restored_113_tests_passed": true,
+    "restored_clean": true
+  },
+  "vercel": {
+    "project": "lorcana-monitor-fallback",
+    "production_deployment": "dpl_8iMAREP71hTdd2xvSA5NvLDhbZxw",
+    "git_linked": false,
+    "protection_enabled": true,
+    "legacy_replay_results": 2,
+    "discovery_replay_results": 13,
+    "real_merchant_requests": 0,
+    "hosted_mutation": false
+  },
+  "german_index": {
+    "url": "https://www.mainphase.de/events/",
+    "http": 403,
+    "admitted": false
+  },
+  "open_dependencies": {
+    "DB-03": [
+      "No post-release scheduled workflow was present in the GitHub schedule history at the batch 197 cutoff. The latest published result remains release run 47318756588, with 145/213 reached and zero unreached merchant 429 rows. Recovery-specific run remains unverified.",
+      "A regular :47 workflow following a same-hour scan with unreached merchant 429 for at least 10% of planned stores."
+    ],
+    "QA-06": [
+      "Reversed and reapplied the full batch 196 patch on an isolated checkout of the latest production tree, including workflow and release ledger, preserving the published report. Before and after suites passed 110 and 113 tests. Hosted rollback remains unverified.",
+      "An authorized hosted rollback rehearsal or evidence of equivalent deployment reversal."
+    ],
+    "INF-05": [
+      "The protected Vercel project has no Git link. Read the actual legacy deployed check handler and replayed it beside the new handler with mocked HTTP. Both returned their own compatible payloads: /api/check kept two entries and /api/discover returned 13. No hosted mutation was made.",
+      "Authorize a protected preview assessment and verify 13-source discovery packaging and an explicit production consumer before promotion."
+    ],
+    "OP-09": [
+      "Reviewed the indexed public DACH calendar candidate. Direct GET of the Mainphase index returned HTTP 403, so no stable German machine-readable recurring source was admitted.",
+      "A stable permitted German event index and production-verified discovery."
+    ]
+  },
+  "master": {
+    "completed": 127,
+    "open": 40,
+    "new": 0
+  }
+}

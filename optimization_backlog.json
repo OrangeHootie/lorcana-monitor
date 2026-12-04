@@ -1,5 +1,5 @@
 {
-  "version": 231,
+  "version": 232,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -52,8 +52,8 @@
       "priority": "P0",
       "title": "Play Hub monitoring",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-04-batch-194-fallback-and-recovery-audit.json",
-      "progress": "Three post-release scheduled reports preserve the released Organized Play path. Four German discovery pages returned 403 on direct access. Feenturm event 1225318 is authoritative and already in the archive.",
+      "evidence_path": "runs/2026-12-04-batch-197-recovery-and-vercel-compatibility.json",
+      "progress": "Reviewed the indexed public DACH calendar candidate. Direct GET of the Mainphase index returned HTTP 403, so no stable German machine-readable recurring source was admitted.",
       "resume_when": "A stable permitted German event index and production-verified discovery."
     },
     {
@@ -232,9 +232,9 @@
       "priority": "P1",
       "title": "Vercel 13 sources",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-04-batch-194-fallback-and-recovery-audit.json",
-      "progress": "The hosted fallback is still the legacy /api/check endpoint and returns two results. The 13-source handler uses /api/discover and a separate envelope, which the current production consumer does not ingest.",
-      "resume_when": "Authorize a separate hosted release with compatibility and rollback validation."
+      "evidence_path": "runs/2026-12-04-batch-197-recovery-and-vercel-compatibility.json",
+      "progress": "The protected Vercel project has no Git link. Read the actual legacy deployed check handler and replayed it beside the new handler with mocked HTTP. Both returned their own compatible payloads: /api/check kept two entries and /api/discover returned 13. No hosted mutation was made.",
+      "resume_when": "Authorize a protected preview assessment and verify 13-source discovery packaging and an explicit production consumer before promotion."
     },
     {
       "id": "ST-05",
@@ -295,9 +295,9 @@
       "priority": "P1",
       "title": "Safe deployment rollback",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-04-batch-194-fallback-and-recovery-audit.json",
-      "progress": "Batch 195 rollback can restore four changed files on a main-based isolated candidate; production host rollback remains unverified. Batch 194 release reverse-and-reapply rehearsal remains the hosted rollback readiness evidence.",
-      "resume_when": "Authorized hosted rollback proof or an eligible existing deployment rehearsal."
+      "evidence_path": "runs/2026-12-04-batch-197-recovery-and-vercel-compatibility.json",
+      "progress": "Reversed and reapplied the full batch 196 patch on an isolated checkout of the latest production tree, including workflow and release ledger, preserving the published report. Before and after suites passed 110 and 113 tests. Hosted rollback remains unverified.",
+      "resume_when": "An authorized hosted rollback rehearsal or evidence of equivalent deployment reversal."
     },
     {
       "id": "DB-07",
@@ -358,9 +358,9 @@
       "priority": "P0",
       "title": "Alternative routes",
       "status": "in_progress",
-      "progress": "Batch 196 released Render-only recovery on main. Release scan attempted 213 stores, reached 145 and had zero unreached stores flagged for direct merchant HTTP 429. Recorded report on the released SHA; recovery-specific execution remains pending a qualifying scheduled incident.",
-      "evidence_path": "runs/2026-12-04-batch-196-render-recovery-production.json",
-      "resume_when": "A regular :47 workflow following a same-hour scan with unreached merchant 429 for at least 10% of planned stores. Verify the backup-only path and report provenance."
+      "progress": "No post-release scheduled workflow was present in the GitHub schedule history at the batch 197 cutoff. The latest published result remains release run 47318756588, with 145/213 reached and zero unreached merchant 429 rows. Recovery-specific run remains unverified.",
+      "evidence_path": "runs/2026-12-04-batch-197-recovery-and-vercel-compatibility.json",
+      "resume_when": "A regular :47 workflow following a same-hour scan with unreached merchant 429 for at least 10% of planned stores."
     }
   ],
   "completed": [
@@ -1656,9 +1656,9 @@
     }
   ],
   "next_batch": [
+    "INF-05",
     "DB-03",
     "QA-06",
-    "INF-05",
     "OP-09"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
@@ -12875,6 +12875,25 @@
         "production_run_id": 47318756588,
         "local_tests_passed": 113,
         "scheduled_recovery": "pending_real_trigger"
+      }
+    },
+    {
+      "batch": "197",
+      "status": "completed",
+      "date": "2026-12-04",
+      "scope": [
+        "DB-03",
+        "QA-06",
+        "INF-05",
+        "OP-09"
+      ],
+      "evidence_path": "runs/2026-12-04-batch-197-recovery-and-vercel-compatibility.json",
+      "implemented_action_ids": [],
+      "closed_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "local_tests_passed": 113,
+        "rollback_tests_passed": 110
       }
     }
   ],
