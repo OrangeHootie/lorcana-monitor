@@ -6361,16 +6361,16 @@
   "bereikdekking": 0.4953,
   "version_sync": {
     "schema_version": 1,
-    "production_report_scanner_commit": "cfe2a5cdcfa47855353fedb16651661253b5baac",
+    "production_report_scanner_commit": "a0facba4838b6868de3d418ac6c42bd91f07d40e",
     "release_ledger_status": "available",
     "latest_approved_release": {
       "batch": "185",
       "implementation_commit": "8c5432fd945d4ccc267238784ea15f6f44a6b6f8",
       "observed_in_production_report": true
     },
-    "latest_completed_batch": "189",
-    "latest_validated_batch": "189",
-    "latest_released_batch": "183",
+    "latest_completed_batch": "190",
+    "latest_validated_batch": "190",
+    "latest_released_batch": "185",
     "scanner_commit": "5d923982d46409eaa262e2b2519e9f31fb8e84d5",
     "database_sha256": "4fb078325ced004414374c468c25bb5da8a54bead5a9a850ff9d937b0df05853",
     "configuration_version": "8ac0ee3fd91f21a5fdee3a60b099b05c30b58c517c0441a3038cd8462d40cd78",
