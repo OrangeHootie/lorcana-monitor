@@ -1,0 +1,60 @@
+{
+  "batch": "201",
+  "date": "2026-12-04",
+  "latest_production": {
+    "run": 47322468439,
+    "attempted": 213,
+    "reached": 147,
+    "report_published": true,
+    "artifact_files": 173,
+    "archive_failure_stage": "FinalizeArtifact",
+    "attempts": 5
+  },
+  "scheduled_checks": [
+    {
+      "run": 47328100445,
+      "steps": [
+        [
+          "Controleer winkels",
+          "skipped"
+        ],
+        [
+          "Vercel onafhankelijke controle",
+          "skipped"
+        ],
+        [
+          "Combineer rapportage",
+          "skipped"
+        ]
+      ]
+    },
+    {
+      "run": 47323194216,
+      "steps": [
+        [
+          "Controleer winkels",
+          "skipped"
+        ],
+        [
+          "Vercel onafhankelijke controle",
+          "skipped"
+        ],
+        [
+          "Combineer rapportage",
+          "skipped"
+        ]
+      ]
+    }
+  ],
+  "candidate": {
+    "commit": "2d65f20841dbbb4654b540b162efe9c25df645d1",
+    "timeout_minutes": 2,
+    "optional_only_after_publication": true,
+    "local_tests_passed": 116
+  },
+  "master": {
+    "completed": 128,
+    "open": 39,
+    "new": 0
+  }
+}

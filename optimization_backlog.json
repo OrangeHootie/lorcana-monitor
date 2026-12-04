@@ -1,5 +1,5 @@
 {
-  "version": 235,
+  "version": 236,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -286,9 +286,9 @@
       "priority": "P1",
       "title": "Safe deployment rollback",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-04-batch-197-recovery-and-vercel-compatibility.json",
-      "progress": "Reversed and reapplied the full batch 196 patch on an isolated checkout of the latest production tree, including workflow and release ledger, preserving the published report. Before and after suites passed 110 and 113 tests. Hosted rollback remains unverified.",
-      "resume_when": "An authorized hosted rollback rehearsal or evidence of equivalent deployment reversal."
+      "evidence_path": "runs/2026-12-04-batch-201-audit-upload-candidate.json",
+      "progress": "Batch 201 verified batch 200's report was published before GitHub failed to finalize its optional audit artifact. Prepared a main-based candidate that caps that step and treats failure as non-blocking only after publication succeeds.",
+      "resume_when": "Release and validate audit upload isolation on main after explicit approval; hosted rollback evidence still outstanding."
     },
     {
       "id": "DB-07",
@@ -1655,8 +1655,8 @@
     }
   ],
   "next_batch": [
-    "DB-03",
     "QA-06",
+    "DB-03",
     "OP-09"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
@@ -12949,6 +12949,25 @@
         "github_run_id": 47322468832,
         "production_run_id": 47322468439,
         "local_tests_passed": 116
+      }
+    },
+    {
+      "batch": "201",
+      "status": "completed",
+      "date": "2026-12-04",
+      "scope": [
+        "QA-06",
+        "DB-03"
+      ],
+      "evidence_path": "runs/2026-12-04-batch-201-audit-upload-candidate.json",
+      "implemented_action_ids": [
+        "QA-06"
+      ],
+      "closed_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "local_tests_passed": 116,
+        "code_commit": "2d65f20841dbbb4654b540b162efe9c25df645d1"
       }
     }
   ],
