@@ -1,3 +1,8 @@
+from datetime import datetime, timedelta, timezone
+from io import BytesIO
+from pathlib import Path
+from urllib.error import HTTPError
+import vercel_fallback
 from unittest.mock import Mock, patch
 from urllib.parse import parse_qs
 import json
@@ -733,3 +738,55 @@ class NotificationStateTests(unittest.TestCase):
                 report = self.scan("kans_onvolledig", **overrides)
                 self.assertEqual(report["notification_candidates"], [])
                 self.assertEqual(report["notification_state"], {})
+
+
+class ProtectedVercelDiscoveryTests(unittest.TestCase):
+    def setUp(self):
+        self.sources = json.loads(Path("vercel-discovery/sources.json").read_text())
+
+    def test_scanner_uses_one_protected_discovery_request(self):
+        now = datetime.now(timezone.utc)
+        stamp = (now - timedelta(seconds=1)).isoformat()
+        payload = {"source": "vercel-discovery", "checked_at": stamp, "results": [
+            {"url": url, "checked_at": stamp, "status": "reached" if i < 11 else 403,
+             "candidates": []} for i, url in enumerate(self.sources)
+        ]}
+        opener = Mock()
+        opener.open.return_value = BytesIO(json.dumps(payload).encode())
+        env = {
+            "ENABLE_VERCEL_DISCOVERY": "1",
+            "VERCEL_FALLBACK_URL": vercel_fallback.URL,
+            "VERCEL_AUTOMATION_BYPASS_SECRET": "offline-fixture",
+        }
+        with patch.dict("os.environ", env, clear=True), patch("urllib.request.build_opener", return_value=opener):
+            imported = m.configured_vercel_discovery(now - timedelta(seconds=5))
+        opener.open.assert_called_once()
+        request = opener.open.call_args.args[0]
+        self.assertEqual(request.full_url, vercel_fallback.URL.removesuffix("/check") + "/discover")
+        self.assertEqual(request.get_header("X-vercel-protection-bypass"), "offline-fixture")
+        self.assertEqual((imported["expected"], imported["reported"], imported["reached"]), (13, 13, 11))
+
+    def test_discovery_errors_or_missing_configuration_leave_no_leads(self):
+        env = {"ENABLE_VERCEL_DISCOVERY": "1", "VERCEL_FALLBACK_URL": vercel_fallback.URL,
+               "VERCEL_AUTOMATION_BYPASS_SECRET": "offline-fixture"}
+        opener = Mock()
+        opener.open.side_effect = HTTPError(vercel_fallback.URL, 403, "offline fixture", None, None)
+        with patch.dict("os.environ", env, clear=True), patch("urllib.request.build_opener", return_value=opener):
+            self.assertEqual(m.configured_vercel_discovery(datetime.now(timezone.utc)),
+                             {"status": "http_error", "http": 403, "sources": []})
+            opener.open.assert_called_once()
+        with patch.dict("os.environ", env | {"VERCEL_FALLBACK_URL": "https://example.org/api/check"}, clear=True):
+            self.assertEqual(vercel_fallback.check_discovery(), {"status": "configuration_missing"})
+        with patch.dict("os.environ", {}, clear=True):
+            self.assertIsNone(m.configured_vercel_discovery(datetime.now(timezone.utc)))
+
+    def test_import_rejects_action_fragment_and_feed_links(self):
+        now = datetime.now(timezone.utc)
+        stamp = now.isoformat()
+        row = {"url": next(url for url in self.sources if "keepseven.de" in url),
+               "checked_at": stamp, "status": "reached"}
+        payload = {"source": "vercel-discovery", "checked_at": stamp, "results": [row]}
+        box = "https://keepseven.de/products/into-the-inkdark-collector-booster-box-en"
+        row["candidates"] = [box, box + "?add-to-cart=1", box + "#details", box + "/feed/"]
+        result = next(item for item in m.parse_vercel_discovery(payload, now)["sources"] if item["url"] == row["url"])
+        self.assertEqual(result["kandidaat_urls"], [box])

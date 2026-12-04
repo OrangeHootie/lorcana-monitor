@@ -13,6 +13,7 @@ CONFIG_FILES = (
     ".github/workflows/lorcana-preorder.yml",
     "organized_play_evidence.json",
     "runs/2026-11-28-product-discovery-sources.json",
+    "vercel-discovery/sources.json",
     "runs/2026-11-27-eenmalige-preorderproef.csv",
     "runs/product-route-cache.json",
 )

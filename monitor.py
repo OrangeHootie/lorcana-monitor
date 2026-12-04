@@ -6,7 +6,7 @@ import threading
 from urllib.error import HTTPError
 import re
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, urlencode, parse_qsl, urlunsplit
@@ -977,7 +977,7 @@ def attach_discovered_routes(stores, discovery):
     urls = {}
     for result in discovery:
         leads = result.get("kandidaat_urls", [])
-        if "aankondigingen" not in result:
+        if "aankondigingen" not in result and not result.get("reference_only"):
             leads = [result.get("url", ""), *leads]
         for url in leads:
             if candidate_route(url):
@@ -1040,11 +1040,107 @@ def organized_play_snapshot(stores, today):
     }
 
 
+def load_vercel_discovery(snapshot, now):
+    """Import local discovery evidence as unverified, same-host route leads."""
+    try:
+        payload = json.loads(snapshot.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return parse_vercel_discovery({}, now, missing_snapshot=True)
+    return parse_vercel_discovery(payload, now)
+
+
+def parse_vercel_discovery(payload, now, *, missing_snapshot=False):
+    try:
+        expected = json.loads(Path(__file__).with_name("vercel-discovery").joinpath("sources.json").read_text())
+    except (OSError, ValueError):
+        return {"status": "source_manifest_unavailable", "sources": []}
+    if missing_snapshot:
+        return {"status": "snapshot_unavailable", "expected": len(expected), "sources": []}
+
+    def fresh(timestamp):
+        try:
+            checked = datetime.fromisoformat(timestamp)
+            return timedelta(0) <= now - checked <= timedelta(minutes=75)
+        except (ValueError, TypeError):
+            return False
+
+    if (not isinstance(payload, dict) or payload.get("source") != "vercel-discovery"
+            or not isinstance(payload.get("results"), list)):
+        return {"status": "invalid_snapshot", "expected": len(expected), "sources": []}
+    if not fresh(payload.get("checked_at")):
+        return {"status": "stale_or_undated", "expected": len(expected), "sources": []}
+    by_url = {url: [] for url in expected}
+    unexpected = 0
+    for row in payload["results"]:
+        url = row.get("url") if isinstance(row, dict) else None
+        if not isinstance(url, str) or url not in by_url:
+            unexpected += 1
+            continue
+        by_url[url].append(row)
+
+    sources = []
+    for url, rows in by_url.items():
+        result = {"url": url, "reference_only": True, "evidence_class": "discovery_only",
+                  "onafhankelijk_bevestigd": False, "kandidaat_urls": []}
+        if len(rows) != 1:
+            result["status"] = "source_missing" if not rows else "duplicate_source"
+        else:
+            row = rows[0]
+            status = row.get("status")
+            result["checked_at"] = row.get("checked_at") if isinstance(row.get("checked_at"), str) else None
+            if not fresh(result["checked_at"]):
+                result["status"] = "stale_or_undated"
+            elif status == "reached" and isinstance(row.get("candidates"), list):
+                result["status"] = "reached"
+                result["kandidaat_urls"] = list(dict.fromkeys(
+                    lead for lead in row["candidates"][:20]
+                    if isinstance(lead, str) and candidate_route(lead) and host(lead) == host(url)
+                    and not (urlsplit(lead).query or urlsplit(lead).fragment)
+                    and not set(urlsplit(lead).path.lower().split("/")) & {
+                        "collections", "product-category", "feed",
+                    }
+                ))
+            elif type(status) is int and 100 <= status <= 599:
+                result.update(status="http_error", http=status)
+            elif status == "error":
+                result["status"] = "source_error"
+                if isinstance(row.get("error"), str):
+                    result["error"] = row["error"][:80]
+            else:
+                result["status"] = "invalid_source_result"
+        sources.append(result)
+    # The allowlisted host identifies a discovery source across locale URLs.
+    # This counter measures source coverage, never stock corroboration.
+    reached_source_hosts = {host(row["url"]) for row in sources if row["status"] == "reached"}
+    return {"status": "processed", "expected": len(expected),
+            "reported": sum(bool(rows) for rows in by_url.values()), "unexpected": unexpected,
+            "reached": sum(row["status"] == "reached" for row in sources),
+            "reached_source_hosts": len(reached_source_hosts), "sources": sources}
+
+
+def configured_vercel_discovery(started):
+    snapshot = os.getenv("VERCEL_DISCOVERY_SNAPSHOT")
+    if snapshot:
+        return load_vercel_discovery(Path(snapshot), started)
+    if os.getenv("ENABLE_VERCEL_DISCOVERY") != "1":
+        return None
+
+    from vercel_fallback import check_discovery
+    result = check_discovery()
+    if result["status"] != "ok":
+        return result | {"sources": []}
+    # The remote function timestamps its response after the scan has started.
+    return parse_vercel_discovery(result["data"], datetime.now(timezone.utc))
+
+
 def main():
     started = datetime.now(timezone.utc)
     stores = list(make_stores())
     organized_play = organized_play_snapshot(stores, started.date())
     discovery = scan_discovery_sources()
+    vercel_discovery = configured_vercel_discovery(started)
+    if vercel_discovery is not None:
+        discovery.extend(vercel_discovery["sources"])
     linked = attach_discovered_routes(stores, discovery)
     stores.sort(key=store_priority)
     def safe_inspect(store):
@@ -1104,6 +1200,10 @@ def main():
         "kansen_nader_verifieren": [row for row in results if row["status"].startswith("kans_")],
         "winkels": results,
     }
+    if vercel_discovery is not None:
+        summary["vercel_discovery_dekking"] = {
+            key: value for key, value in vercel_discovery.items() if key != "sources"
+        }
     summary["kansen_nader_verifieren"].extend({"url": r["url"], "winkel": host(r["url"]), "status": "kans_onvolledig", "bron": "onafhankelijke_productbron", "voorraadsignalen": r["voorraadsignalen"]} for r in summary["onafhankelijke_productbronnen"] if r.get("nader_verifieren"))
     assert len({row["id"] for row in results}) == len(stores), "Dubbele winkel-ID"
     stamp = started.strftime("%Y-%m-%dT%H%M%SZ")
