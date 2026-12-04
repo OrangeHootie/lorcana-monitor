@@ -1,5 +1,5 @@
 {
-  "version": 237,
+  "version": 238,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -52,8 +52,8 @@
       "priority": "P0",
       "title": "Play Hub monitoring",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-04-batch-197-recovery-and-vercel-compatibility.json",
-      "progress": "Reviewed the indexed public DACH calendar candidate. Direct GET of the Mainphase index returned HTTP 403, so no stable German machine-readable recurring source was admitted.",
+      "evidence_path": "runs/2026-12-04-batch-203-scheduled-recovery-and-rollback-evidence.json",
+      "progress": "Indexed public calendar search did not identify a new stable German event feed. Two official indexed candidate pages were Dutch fixtures and were excluded.",
       "resume_when": "A stable permitted German event index and production-verified discovery."
     },
     {
@@ -286,8 +286,8 @@
       "priority": "P1",
       "title": "Safe deployment rollback",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-04-batch-202-audit-upload-production.json",
-      "progress": "Batch 202 released the bounded archive step. The production workflow succeeded, report and artifact were published. The conditional failure path did not occur on the release run; hosted rollback remains unverified.",
+      "evidence_path": "runs/2026-12-04-batch-203-scheduled-recovery-and-rollback-evidence.json",
+      "progress": "Confirmed the current and previous Vercel production deployments are both ready and exposed as rollback candidates. The batch 202 audit archive and report were published. No traffic switch was performed.",
       "resume_when": "Capture a real archive failure after successful report publication or an authorized hosted rollback rehearsal."
     },
     {
@@ -349,8 +349,8 @@
       "priority": "P0",
       "title": "Alternative routes",
       "status": "in_progress",
-      "progress": "No post-release scheduled workflow was present in the GitHub schedule history at the batch 197 cutoff. The latest published result remains release run 47318756588, with 145/213 reached and zero unreached merchant 429 rows. Recovery-specific run remains unverified.",
-      "evidence_path": "runs/2026-12-04-batch-197-recovery-and-vercel-compatibility.json",
+      "progress": "After the batch 202 release run reached 148/213 with zero unreached merchant 429, scheduled run 47333264786 skipped direct, Vercel and report steps as expected for a completed same-hour scan. Qualifying recovery execution remains pending.",
+      "evidence_path": "runs/2026-12-04-batch-203-scheduled-recovery-and-rollback-evidence.json",
       "resume_when": "A regular :47 workflow following a same-hour scan with unreached merchant 429 for at least 10% of planned stores."
     }
   ],
@@ -12988,6 +12988,23 @@
         "code_commit": "2d65f20841dbbb4654b540b162efe9c25df645d1",
         "github_run_id": 47330112251,
         "local_tests_passed": 116
+      }
+    },
+    {
+      "batch": "203",
+      "status": "completed",
+      "date": "2026-12-04",
+      "scope": [
+        "DB-03",
+        "QA-06",
+        "OP-09"
+      ],
+      "evidence_path": "runs/2026-12-04-batch-203-scheduled-recovery-and-rollback-evidence.json",
+      "implemented_action_ids": [],
+      "closed_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "scheduled_run_id": 47333264786
       }
     }
   ],

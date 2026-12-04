@@ -1,0 +1,91 @@
+{
+  "batch": "203",
+  "date": "2026-12-04",
+  "latest_scan": {
+    "run": 47330112251,
+    "attempted": 213,
+    "reached": 148,
+    "known": 7,
+    "merchant_429_unreached": 0,
+    "notification_candidates": 0
+  },
+  "scheduled": {
+    "id": 47333264786,
+    "steps": [
+      {
+        "name": "Set up job",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "conclusion": "success"
+      },
+      {
+        "name": "Controleer vrijgavecommit",
+        "conclusion": "skipped"
+      },
+      {
+        "name": "Controleer of dit uur al is gescand",
+        "conclusion": "success"
+      },
+      {
+        "name": "Install browser fallback",
+        "conclusion": "skipped"
+      },
+      {
+        "name": "Test de versierapportage",
+        "conclusion": "skipped"
+      },
+      {
+        "name": "Controleer winkels",
+        "conclusion": "skipped"
+      },
+      {
+        "name": "Vercel onafhankelijke controle",
+        "conclusion": "skipped"
+      },
+      {
+        "name": "Combineer rapportage",
+        "conclusion": "skipped"
+      },
+      {
+        "name": "Publiceer gecombineerde kwaliteitsmeting",
+        "conclusion": "skipped"
+      },
+      {
+        "name": "Bewaar laatste meting",
+        "conclusion": "skipped"
+      },
+      {
+        "name": "Preserve audit artifact",
+        "conclusion": "skipped"
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "conclusion": "success"
+      },
+      {
+        "name": "Complete job",
+        "conclusion": "success"
+      }
+    ],
+    "qualifying_recovery_observed": false
+  },
+  "vercel_rollback_candidates": [
+    {
+      "id": "dpl_GcBFF4i5sM9qadGTVqabrZhAm51K",
+      "state": "READY",
+      "rollback_candidate": true
+    },
+    {
+      "id": "dpl_8iMAREP71hTdd2xvSA5NvLDhbZxw",
+      "state": "READY",
+      "rollback_candidate": true
+    }
+  ],
+  "master": {
+    "open": 39,
+    "completed": 128,
+    "new": 0
+  }
+}
