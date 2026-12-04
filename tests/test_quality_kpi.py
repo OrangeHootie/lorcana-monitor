@@ -20,3 +20,15 @@ class QualityKpiTests(unittest.TestCase):
         self.assertFalse(s["total"]["complete_measurement"])
         with self.assertRaises(ValueError):
             summarize(rows+rows)
+
+    def test_catalogue_and_alternative_guards(self):
+        stamp = "2026-12-04T14:00:00+00:00"
+        row = dict(eigen_site=True, checked_at=stamp, quality_merchant_domain="example.com")
+        obs = dict(kind="catalogue_query", provider="woo", url="https://example.com/wp-json/wc/store/v1/products", query="Into the Inkdark", checked_at=stamp, items=0, limit=20, match=False, scope_verified=True)
+        self.assertEqual(classify(row | {"quality_catalogue_observations":[obs]}), "B")
+        for change in (dict(scope_verified=False), dict(items=20), dict(match=True), dict(url="https://other.example/products"), dict(checked_at="2026-12-04T12:00:00+00:00")):
+            self.assertEqual(classify(row | {"quality_catalogue_observations":[obs | change]}), "D")
+        alt = dict(kind="alternate_exact_product", provider="tinyfish_fetch", url="https://example.com/products/collector", checked_at=stamp, identity="12 Collector Boosters English", verified=True)
+        self.assertEqual(classify(row | {"quality_alternative_observations":[alt]}), "C")
+        self.assertEqual(classify(row | {"quality_alternative_observations":[alt | {"verified":False}]}), "D")
+        self.assertEqual(classify(row | {"quality_alternative_observations":[alt], "bewijs_conflict":True}), "D")
