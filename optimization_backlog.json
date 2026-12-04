@@ -1,5 +1,5 @@
 {
-  "version": 226,
+  "version": 227,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -7,56 +7,63 @@
       "priority": "P0",
       "title": "Set 13 NL",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-188-historical-evidence-and-closure-plan.json",
-      "progress": "{'known': 20, 'pages_reached': 20, 'completed_with_players': 18}. National denominator remains unverified."
+      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
+      "progress": "All 20 Set 13 NL event IDs previously known and checked are linked. The current calendar is an upcoming-event snapshot and supplies no independent historical national denominator.",
+      "resume_when": "Publisher historical export or another independently exhaustive national Set 13 calendar."
     },
     {
       "id": "OP-02",
       "priority": "P0",
       "title": "Set 13 BE",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-188-historical-evidence-and-closure-plan.json",
-      "progress": "{'known': 19, 'pages_reached': 19, 'completed_with_players': 18}. Updated held evidence where the publisher showed completion and nonzero players. National denominator remains unverified."
+      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
+      "progress": "All 19 Set 13 BE event IDs previously known and checked are linked. The current calendar is an upcoming-event snapshot and supplies no independent historical national denominator.",
+      "resume_when": "Publisher historical export or another independently exhaustive national Set 13 calendar."
     },
     {
       "id": "OP-03",
       "priority": "P0",
       "title": "Set 13 DE",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-188-historical-evidence-and-closure-plan.json",
-      "progress": "{'known': 18, 'pages_reached': 18, 'completed_with_players': 18}. Heldenwelt is now confirmed held. National denominator remains unverified."
+      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
+      "progress": "All 18 Set 13 DE event IDs previously known and checked are linked. The current calendar is an upcoming-event snapshot and supplies no independent historical national denominator.",
+      "resume_when": "Publisher historical export or another independently exhaustive national Set 13 calendar."
     },
     {
       "id": "OP-06",
       "priority": "P0",
       "title": "Set 14 DE",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-188-historical-evidence-and-closure-plan.json",
-      "progress": "48 official Set 14 German IDs remain linked. Rechecked available named exceptions where present; unresolved organizer time and national coverage remain open."
+      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
+      "progress": "48 known linked German announcements. Play Hub still displays Comic Planet Osnabrück at 22:30 CET; Figuya organizer confirms own event but no attributable Play Hub ID was found.",
+      "resume_when": "Official Figuya Play Hub ID, organizer confirmation of late start, or new German Set 14 event IDs."
     },
     {
       "id": "OP-08",
       "priority": "P0",
       "title": "Legendary Standard",
       "status": "in_progress",
-      "progress": "Batch 186 audited the 286-row CSV and three public Play Hub merchant pages. Zero explicit tiers found. Ravensburger states that the actual tier is shown in retailer software and promotions require representative approval. Public event and store links are retained as activity evidence. Store-level tier verification needs explicit self-disclosure or authorized access.",
-      "evidence_path": "runs/2026-12-03-batch-186-store-identities-and-play-hub-tiers.json"
+      "progress": "Publisher tier guidance was accessible; no explicit individual retailer tier was established.",
+      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
+      "resume_when": "Retailer self-disclosure or authorized access to its displayed tier."
     },
     {
       "id": "OP-09",
       "priority": "P0",
       "title": "Play Hub monitoring",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-175-de-play-hub-prerelease-coverage.json",
-      "progress": "German Lorcanamap index can be read through search but returns 403 to the scanner. Official German event details and store profiles return 200; store profiles do not expose static event detail links. German recurring discovery and production enablement remain open."
+      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
+      "progress": "Live upcoming calendars led to nine publisher-verified events, all added to development evidence. The German public map gave inconsistent 200/403 responses and no stable Germany-wide integration was verified.",
+      "resume_when": "A stable permitted German index and an explicitly authorized release to verify production discovery."
     },
     {
       "id": "AL-02",
       "priority": "P0",
       "title": "Store allocations",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-188-historical-evidence-and-closure-plan.json",
-      "progress": "First-party historical evidence now confirms a Set 14 supply shortfall at two retailers. No confirmed Set 15 English collector allocation."
+      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
+      "progress": "Checked the official Dutch catalogue and North American exact-SKU distributor. No current Set 15 allocation quantity or firm NL/BE/DE merchant allocation was verified.",
+      "resume_when": "An attributable merchant or EU distributor disclosure for the English 12-pack SKU."
     },
     {
       "id": "SM-02",
@@ -144,40 +151,45 @@
       "priority": "P0",
       "title": "First announcement channel",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-187-priority-social-audit.json",
-      "progress": "No dated public post verified for the exact English Collector Booster Box. Earliest announcement channel and opening time remain unverified."
+      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
+      "progress": "Feenturm Atom entry timestamps a known general Set 15 announcement. No dated exact-SKU announcement channel was independently established.",
+      "resume_when": "A timestamped first-party announcement explicitly identifying the English 12-pack box."
     },
     {
       "id": "HI-04",
       "priority": "P0",
       "title": "Announcement lead time",
       "status": "in_progress",
-      "progress": "Recorded one dated shop-blog announcement and next-day, set-wide 18:00 reopening for Set 15. Exact English collector box participation and publication time were not evidenced.",
-      "evidence_path": "runs/2026-12-03-batch-188-historical-evidence-and-closure-plan.json"
+      "progress": "Feenturm Atom timestamp implies 25:15:04 notice for a general Set 15 reopening. SKU participation is unknown.",
+      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
+      "resume_when": "Matched publication and exact English box opening timestamps."
     },
     {
       "id": "HI-05",
       "priority": "P0",
       "title": "Sellout times",
       "status": "in_progress",
-      "progress": "Reviewed first-party sold-out and fulfilment sources. No matched times for first live stock and subsequent sellout.",
-      "evidence_path": "runs/2026-12-03-batch-188-historical-evidence-and-closure-plan.json"
+      "progress": "Retailer sold-out and waitlist states lack matching opening and sellout observation timestamps.",
+      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
+      "resume_when": "A verified exact-box opening and later stock closure in the same store and sale episode."
     },
     {
       "id": "HI-06",
       "priority": "P0",
       "title": "Sale weekdays and times",
       "status": "in_progress",
-      "progress": "One dated Tuesday 18:00 set-wide Set 15 reopening documented. No supported SKU-specific distribution by weekday or time.",
-      "evidence_path": "runs/2026-12-03-batch-188-historical-evidence-and-closure-plan.json"
+      "progress": "Feenturm general reopening was announced for Tuesday at 18:00 CET. No repeatable exact SKU time pattern can be estimated.",
+      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
+      "resume_when": "Multiple timestamped exact SKU openings across retailers."
     },
     {
       "id": "HI-07",
       "priority": "P0",
       "title": "Predictive profiles",
       "status": "in_progress",
-      "progress": "No sufficient matched SKU-specific openings, sellouts or allocation quantities for a validated predictive profile.",
-      "evidence_path": "runs/2026-12-03-batch-188-historical-evidence-and-closure-plan.json"
+      "progress": "Allocation outcomes, stock intervals and SKU-specific opening timestamps remain too sparse for fitting and held-out verification.",
+      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
+      "resume_when": "Matched exact-product observations across several comparable retailers or release waves."
     },
     {
       "id": "API-06",
@@ -193,16 +205,18 @@
       "priority": "P0",
       "title": "Allocation-triggered frequency",
       "status": "in_progress",
-      "evidence_path": "runs/2026-11-30-batch-047-coverage.json",
-      "progress": "Publisher policy and the Southern Hobby distributor date were retrieved. No verified market-specific NL/BE/DE allocation trigger was established; frequency unchanged."
+      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
+      "progress": "Regional allocation trigger absent; the known North American distributor is excluded as EU trigger evidence.",
+      "resume_when": "A dated NL/BE/DE allocation trigger and authorization for increased frequency."
     },
     {
       "id": "SCAN-03",
       "priority": "P0",
       "title": "Sale-time frequency",
       "status": "in_progress",
-      "evidence_path": "runs/2026-11-30-batch-046-coverage.json",
-      "progress": "Development scanner prioritizes the matched route in its existing tier near an explicit opening. P0 remains first. No increased frequency or schedule was authorized or tested."
+      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
+      "progress": "Regression verifies proximity-window weighting, ambiguous signals ignored, and retention of P0 order. No higher-frequency schedule was changed.",
+      "resume_when": "A verified exact opening and authorization to exercise a higher-frequency schedule."
     },
     {
       "id": "INF-03",
@@ -335,16 +349,18 @@
       "title": "Calibrate announced versus held championship scheduling weights against actual allocation observations",
       "priority": "P1",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-188-historical-evidence-and-closure-plan.json",
-      "progress": "Historical shop allocation shortfalls recorded as qualitative outcomes. Comparable allocation quantities tied to championship activity remain unavailable."
+      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
+      "progress": "Published held/announced scoring is testable; no paired exact-SKU allocation outcomes were available to calibrate weights.",
+      "resume_when": "Observed comparable allocation outcomes for retailers with both announced and held event histories."
     },
     {
       "id": "DB-BE-SET14-STORE-LINKS",
       "title": "Resolve Belgian Set 14 venue identity and Code Geek set confirmation",
       "priority": "P0",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-01-batch-093-coverage.json",
-      "progress": "Eleven confirmed venue links resolved in batch 075. Batch 093 verified the specific January event again; official event text confirms championship format but does not state the set. Public sources did not identify this event as Hyperia City."
+      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
+      "progress": "Added two Belgian official Hyperia City announcements. Code Geek official event 1232264 still lacks explicit set identity; retained as unresolved.",
+      "resume_when": "Organizer or publisher evidence naming the set on event 1232264."
     },
     {
       "id": "DB-LU-SET15-16",
@@ -1641,22 +1657,10 @@
     }
   ],
   "next_batch": [
-    "OP-01",
-    "OP-02",
-    "OP-03",
-    "OP-06",
-    "OP-08",
+    "SM-10",
+    "INF-05",
     "OP-09",
-    "AL-02",
-    "HI-03",
-    "HI-04",
-    "HI-05",
-    "HI-06",
-    "HI-07",
-    "SCAN-02",
-    "SCAN-03",
-    "AL-08",
-    "DB-BE-SET14-STORE-LINKS"
+    "QA-07"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -12742,6 +12746,43 @@
         "validation": "verified",
         "local_tests_passed": 178
       }
+    },
+    {
+      "batch": "192",
+      "status": "completed",
+      "date": "2026-12-04",
+      "scope": [
+        "OP-01",
+        "OP-02",
+        "OP-03",
+        "OP-06",
+        "OP-08",
+        "OP-09",
+        "AL-02",
+        "HI-03",
+        "HI-04",
+        "HI-05",
+        "HI-06",
+        "HI-07",
+        "SCAN-02",
+        "SCAN-03",
+        "AL-08",
+        "DB-BE-SET14-STORE-LINKS"
+      ],
+      "evidence_path": "runs/2026-12-04-batch-192-organized-play-allocations-and-timing.json",
+      "coverage": {
+        "new_official_events": 9,
+        "stores": 8
+      },
+      "implemented_action_ids": [
+        "OP-09",
+        "DB-BE-SET14-STORE-LINKS"
+      ],
+      "closed_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "local_tests_passed": 178
+      }
     }
   ],
   "execution_policy": {
@@ -12953,6 +12994,78 @@
       ],
       "estimate": "Four grouped execution passes, one per package, plus up to two corrective verification passes if required. Completion of externally gated actions is conditional on evidence or explicit scope decisions.",
       "rule": "Execute the entire shared evidence queue once per package, implement and validate together. Keep unmet outcomes open with an explicit resumption trigger. Do not retry an unchanged external dependency per batch."
+    },
+    "batch_192_handoff": {
+      "next_batch_focus": [
+        "SM-10",
+        "INF-05",
+        "OP-09",
+        "QA-07"
+      ],
+      "groups": [
+        {
+          "label": "Release candidate and regular production validation",
+          "action_ids": [
+            "SM-10",
+            "INF-05",
+            "OP-09"
+          ]
+        },
+        {
+          "label": "Receiver acknowledgement and verified stock",
+          "action_ids": [
+            "ST-05",
+            "MSG-01",
+            "MSG-02",
+            "MSG-03",
+            "MSG-04",
+            "MSG-05",
+            "HI-03",
+            "HI-04",
+            "HI-05",
+            "HI-06",
+            "HI-07"
+          ]
+        },
+        {
+          "label": "Public evidence and access",
+          "action_ids": [
+            "SM-02",
+            "SM-04",
+            "SM-05",
+            "SM-06",
+            "SM-07",
+            "SM-08",
+            "SM-09",
+            "SM-11",
+            "API-06",
+            "INF-03",
+            "INF-04",
+            "DB-07",
+            "DB-09",
+            "DB-LU-SET15-16",
+            "QA-16",
+            "OP-01",
+            "OP-02",
+            "OP-03",
+            "OP-06",
+            "OP-08",
+            "AL-02",
+            "AL-08",
+            "DB-BE-SET14-STORE-LINKS"
+          ]
+        },
+        {
+          "label": "Production policy and audit",
+          "action_ids": [
+            "QA-06",
+            "QA-07",
+            "SCAN-02",
+            "SCAN-03"
+          ]
+        }
+      ],
+      "rule": "Resolve release-ready items in a combined pass if expressly authorized. Revisit external dependencies only when the evidence trigger changes."
     }
   }
 }

@@ -1,0 +1,652 @@
+{
+  "batch": "192",
+  "date": "2026-12-04",
+  "official_checks": {
+    "sources": {
+      "calendar": {
+        "url": "https://lorcanaspelen.nl/rph-events?type=championships",
+        "http": 200,
+        "final": "https://lorcanaspelen.nl/rph-events?type=championships",
+        "rows": 69,
+        "new_set14": [
+          {
+            "Evenementnaam": "Zondagochtend Hyperia City Set Championship",
+            "url": "https://tcg.ravensburgerplay.com/events/1297894",
+            "Datum": "zo 03-01-2027 11:00",
+            "Winkel": "Spelkwartier",
+            "Plaats": "Arnhem",
+            "Inschrijvingen": "10"
+          },
+          {
+            "Evenementnaam": "Hyperia City Set Championship",
+            "url": "https://tcg.ravensburgerplay.com/events/1300211",
+            "Datum": "zo 03-01-2027 13:30",
+            "Winkel": "Spel en Meer",
+            "Plaats": "Zoetermeer",
+            "Inschrijvingen": "7"
+          },
+          {
+            "Evenementnaam": "TCGStore Hyperia City Set Championship",
+            "url": "https://tcg.ravensburgerplay.com/events/1296088",
+            "Datum": "za 16-01-2027 10:30",
+            "Winkel": "TCGStore",
+            "Plaats": "Geel",
+            "Inschrijvingen": "17"
+          },
+          {
+            "Evenementnaam": "Saturday Morning Hyperia City Set Championship",
+            "url": "https://tcg.ravensburgerplay.com/events/1296237",
+            "Datum": "za 16-01-2027 11:00",
+            "Winkel": "De Dobbelkelder",
+            "Plaats": "Stokkem",
+            "Inschrijvingen": "7"
+          },
+          {
+            "Evenementnaam": "Hyperia City Set Championship",
+            "url": "https://tcg.ravensburgerplay.com/events/1300377",
+            "Datum": "za 16-01-2027 23:00",
+            "Winkel": "The Joker",
+            "Plaats": "Utrecht",
+            "Inschrijvingen": "9"
+          },
+          {
+            "Evenementnaam": "De Dondersteen Lorcana - Hyperia City Set Championship",
+            "url": "https://tcg.ravensburgerplay.com/events/1296131",
+            "Datum": "za 23-01-2027 13:00",
+            "Winkel": "De Dondersteen",
+            "Plaats": "Hengelo",
+            "Inschrijvingen": "9"
+          }
+        ]
+      },
+      "calendar_prerelease": {
+        "url": "https://lorcanaspelen.nl/rph-events?type=sealed",
+        "http": 200,
+        "final": "https://lorcanaspelen.nl/rph-events?type=sealed",
+        "rows": 40,
+        "new_set14": []
+      },
+      "german_index": {
+        "url": "https://lorcanamap.org/de",
+        "http": 200,
+        "final": "https://lorcanamap.org/de"
+      },
+      "code_geek": {
+        "url": "https://tcg.ravensburgerplay.com/events/1232264",
+        "http": 200,
+        "final": "https://tcg.ravensburgerplay.com/events/1232264",
+        "title": "🌵🎶Tournoi de Set @Code Geek 🎶🌵",
+        "venue": "CITY CASH - CODE GEEK",
+        "address": "9, Rue Gallait, Tournai, Région wallonne, 7500, BE",
+        "hyperia_in_visible": false,
+        "time_matches": [
+          "Starts at 10:00 AM (GMT+1)",
+          "START TIME 10:00 AM (GMT+1)"
+        ]
+      },
+      "comic_planet": {
+        "url": "https://tcg.ravensburgerplay.com/events/999964",
+        "http": 200,
+        "final": "https://tcg.ravensburgerplay.com/events/999964",
+        "title": "Sunday Night Hyperia City Set Championship",
+        "venue": "Comic Planet Osnabrück",
+        "address": "20 Hakenstraße, Hakenstrasse 20 49074 Osnabrück, Osnabrück, NDS, 49074, DE",
+        "hyperia_in_visible": true,
+        "time_matches": [
+          "Starts at 10:30 PM (GMT+1)",
+          "START TIME 10:30 PM (GMT+1)"
+        ]
+      },
+      "shibetcg": {
+        "url": "https://tcg.ravensburgerplay.com/events/1033980",
+        "http": 200,
+        "final": "https://tcg.ravensburgerplay.com/events/1033980",
+        "title": "[ShibeTCG] Hyperia City Set Championship",
+        "venue": "ShibeTCG",
+        "address": "Operetteweg 21E, Almere, 1323 VK, NL",
+        "hyperia_in_visible": true,
+        "time_matches": [
+          "Starts at 10:00 AM (GMT+1)",
+          "START TIME 10:00 AM (GMT+1)"
+        ]
+      },
+      "outpost_vine": {
+        "url": "https://tcg.ravensburgerplay.com/events/777758",
+        "http": 200,
+        "final": "https://tcg.ravensburgerplay.com/events/777758",
+        "title": "Lorcana Set Championship | Attack of the Vine",
+        "venue": "Outpost Ghent",
+        "address": "",
+        "hyperia_in_visible": false,
+        "time_matches": [
+          "Starts at 12:00 PM (GMT+2)",
+          "START TIME 12:00 PM (GMT+2)"
+        ]
+      },
+      "publisher_tiers": {
+        "url": "https://disneylorcana.com/en/information-on-ravensburger-play-hub-tiers-and-faq/",
+        "http": 200,
+        "final": "https://disneylorcana.com/en/information-on-ravensburger-play-hub-tiers-and-faq/",
+        "exact_sku_in_response": false
+      },
+      "direct_nl": {
+        "url": "https://www.ravensburger.nl/nl-NL/ravensburger/products/disney-lorcana",
+        "http": 200,
+        "final": "https://www.ravensburger.nl/nl-NL/ravensburger/products/disney-lorcana",
+        "exact_sku_in_response": false
+      },
+      "distributor": {
+        "url": "https://www.southernhobby.com/lorcana-tcg-into-the-inkdark-collector-booster-display-pre-allocated-/p83781/",
+        "http": 200,
+        "final": "https://www.southernhobby.com/lorcana-tcg-into-the-inkdark-collector-booster-display-pre-allocated-/p83781/",
+        "exact_sku_in_response": true
+      }
+    },
+    "discovery_stats": {
+      "championship": {
+        "eligible": 6,
+        "detail_attempts": 4,
+        "verified": 3,
+        "detail_errors": 1
+      },
+      "prerelease": {
+        "eligible": 30,
+        "detail_attempts": 4,
+        "verified": 3,
+        "detail_errors": 0
+      }
+    },
+    "live_new": [
+      {
+        "id": 2,
+        "store": "GameForce",
+        "country": "NL",
+        "event": {
+          "event_id": "1216229",
+          "event_type": "prerelease",
+          "evidence_url": "https://tcg.ravensburgerplay.com/events/1216229",
+          "event_date": "2027-02-05",
+          "official_event_title": "Friday Evening - Into the Inkdark Prerelease (Sealed)",
+          "official_event_verified": true,
+          "held_result_verified": false
+        }
+      },
+      {
+        "id": 40,
+        "store": "It’s all Fun and Games",
+        "country": "NL",
+        "event": {
+          "event_id": "1207776",
+          "event_type": "prerelease",
+          "evidence_url": "https://tcg.ravensburgerplay.com/events/1207776",
+          "event_date": "2027-02-05",
+          "official_event_title": "Vrijdagavond Prerelease Into the Inkdark (Sealed)",
+          "official_event_verified": true,
+          "held_result_verified": false
+        }
+      },
+      {
+        "id": 77,
+        "store": "TCGStore",
+        "country": "BE",
+        "event": {
+          "event_id": "1296088",
+          "event_type": "championship",
+          "evidence_url": "https://tcg.ravensburgerplay.com/events/1296088",
+          "event_date": "2027-01-16",
+          "official_event_title": "TCGStore Hyperia City Set Championship",
+          "official_event_verified": true,
+          "held_result_verified": false
+        }
+      },
+      {
+        "id": 77,
+        "store": "TCGStore",
+        "country": "BE",
+        "event": {
+          "event_id": "1238752",
+          "event_type": "prerelease",
+          "evidence_url": "https://tcg.ravensburgerplay.com/events/1238752",
+          "event_date": "2027-02-05",
+          "official_event_title": "Into the Inkdark Prerelease (Sealed) Sessie 1",
+          "official_event_verified": true,
+          "held_result_verified": false
+        }
+      },
+      {
+        "id": 158,
+        "store": "Spelkwartier",
+        "country": "NL",
+        "event": {
+          "event_id": "1297894",
+          "event_type": "championship",
+          "evidence_url": "https://tcg.ravensburgerplay.com/events/1297894",
+          "event_date": "2027-01-03",
+          "official_event_title": "Zondagochtend Hyperia City Set Championship",
+          "official_event_verified": true,
+          "held_result_verified": false
+        }
+      },
+      {
+        "id": 207,
+        "store": "De Dobbelkelder",
+        "country": "BE",
+        "event": {
+          "event_id": "1296237",
+          "event_type": "championship",
+          "evidence_url": "https://tcg.ravensburgerplay.com/events/1296237",
+          "event_date": "2027-01-16",
+          "official_event_title": "Saturday Morning Hyperia City Set Championship",
+          "official_event_verified": true,
+          "held_result_verified": false
+        }
+      }
+    ]
+  },
+  "detail_rechecks": [
+    {
+      "Evenementnaam": "Zondagochtend Hyperia City Set Championship",
+      "url": "https://tcg.ravensburgerplay.com/events/1297894",
+      "Datum": "zo 03-01-2027 11:00",
+      "Winkel": "Spelkwartier",
+      "Plaats": "Arnhem",
+      "Inschrijvingen": "10",
+      "http": 200,
+      "verified": true,
+      "country": "NL",
+      "venue": "Spelkwartier",
+      "official_title": "Zondagochtend Hyperia City Set Championship",
+      "address": "4 Steenstraat, Arnhem, GE, 6828CJ, NL",
+      "store_id": 158,
+      "date": "2027-01-03",
+      "local_start": "2027-01-03T11:00:00+01:00"
+    },
+    {
+      "Evenementnaam": "Hyperia City Set Championship",
+      "url": "https://tcg.ravensburgerplay.com/events/1300211",
+      "Datum": "zo 03-01-2027 13:30",
+      "Winkel": "Spel en Meer",
+      "Plaats": "Zoetermeer",
+      "Inschrijvingen": "7",
+      "http": 200,
+      "verified": true,
+      "country": "NL",
+      "venue": "Spel en Meer",
+      "official_title": "Hyperia City Set Championship",
+      "address": "12 Warande, Zoetermeer, ZH, 2711HZ, NL",
+      "store_id": 157,
+      "date": "2027-01-03",
+      "local_start": "2027-01-03T13:30:00+01:00"
+    },
+    {
+      "Evenementnaam": "TCGStore Hyperia City Set Championship",
+      "url": "https://tcg.ravensburgerplay.com/events/1296088",
+      "Datum": "za 16-01-2027 10:30",
+      "Winkel": "TCGStore",
+      "Plaats": "Geel",
+      "Inschrijvingen": "17",
+      "http": 200,
+      "verified": true,
+      "country": "BE",
+      "venue": "TCGStore",
+      "official_title": "TCGStore Hyperia City Set Championship",
+      "address": "92 Nieuwstraat, Geel, Vlaams Gewest, 2440, BE",
+      "store_id": 77,
+      "date": "2027-01-16",
+      "local_start": "2027-01-16T10:30:00+01:00"
+    },
+    {
+      "Evenementnaam": "Saturday Morning Hyperia City Set Championship",
+      "url": "https://tcg.ravensburgerplay.com/events/1296237",
+      "Datum": "za 16-01-2027 11:00",
+      "Winkel": "De Dobbelkelder",
+      "Plaats": "Stokkem",
+      "Inschrijvingen": "7",
+      "http": 200,
+      "verified": true,
+      "country": "BE",
+      "venue": "De Dobbelkelder",
+      "official_title": "Saturday Morning Hyperia City Set Championship",
+      "address": "24 Brammert, Stokkem, Vlaams Gewest, 3650, BE",
+      "store_id": 207,
+      "date": "2027-01-16",
+      "local_start": "2027-01-16T11:00:00+01:00"
+    },
+    {
+      "Evenementnaam": "Hyperia City Set Championship",
+      "url": "https://tcg.ravensburgerplay.com/events/1300377",
+      "Datum": "za 16-01-2027 23:00",
+      "Winkel": "The Joker",
+      "Plaats": "Utrecht",
+      "Inschrijvingen": "9",
+      "http": 200,
+      "verified": true,
+      "country": "NL",
+      "venue": "The Joker Utrecht",
+      "official_title": "Hyperia City Set Championship",
+      "address": "230A Oudegracht, Utrecht, UT, 3511NT, NL",
+      "store_id": 53,
+      "date": "2027-01-16",
+      "local_start": "2027-01-16T23:00:00+01:00",
+      "match_basis": "Prior verified official venue alias and identical street address"
+    },
+    {
+      "Evenementnaam": "De Dondersteen Lorcana - Hyperia City Set Championship",
+      "url": "https://tcg.ravensburgerplay.com/events/1296131",
+      "Datum": "za 23-01-2027 13:00",
+      "Winkel": "De Dondersteen",
+      "Plaats": "Hengelo",
+      "Inschrijvingen": "9",
+      "http": 200,
+      "verified": true,
+      "country": "NL",
+      "venue": "De Dondersteen",
+      "official_title": "De Dondersteen Lorcana - Hyperia City Set Championship",
+      "address": "18 Wemenstraat, Hengelo, OV, 7551EX, NL",
+      "store_id": 1,
+      "date": "2027-01-23",
+      "local_start": "2027-01-23T13:00:00+01:00"
+    },
+    {
+      "url": "https://tcg.ravensburgerplay.com/events/1216229",
+      "Winkel": "GameForce",
+      "Datum": "05-02-2027",
+      "Evenementnaam": "Friday Evening - Into the Inkdark Prerelease (Sealed)",
+      "http": 200,
+      "verified": true,
+      "country": "NL",
+      "venue": "GameForce",
+      "official_title": "Friday Evening - Into the Inkdark Prerelease (Sealed)",
+      "address": "Geldropseweg 83, Eindhoven, NB, 5611 SE, NL",
+      "store_id": 2,
+      "date": "2027-02-05",
+      "local_start": "2027-02-05T19:00:00+01:00"
+    },
+    {
+      "url": "https://tcg.ravensburgerplay.com/events/1207776",
+      "Winkel": "It’s all Fun and Games",
+      "Datum": "05-02-2027",
+      "Evenementnaam": "Vrijdagavond Prerelease Into the Inkdark (Sealed)",
+      "http": 200,
+      "verified": true,
+      "country": "NL",
+      "venue": "It's all Fun and Games",
+      "official_title": "Vrijdagavond Prerelease Into the Inkdark (Sealed)",
+      "address": "104, Hoofdstraat, Hoogeveen, DR, 7901 JT, NL",
+      "store_id": 40,
+      "date": "2027-02-05",
+      "local_start": "2027-02-05T19:00:00+01:00"
+    },
+    {
+      "url": "https://tcg.ravensburgerplay.com/events/1238752",
+      "Winkel": "TCGStore",
+      "Datum": "05-02-2027",
+      "Evenementnaam": "Into the Inkdark Prerelease (Sealed) Sessie 1",
+      "http": 200,
+      "verified": true,
+      "country": "BE",
+      "venue": "TCGStore",
+      "official_title": "Into the Inkdark Prerelease (Sealed) Sessie 1",
+      "address": "92 Nieuwstraat, Geel, Vlaams Gewest, 2440, BE",
+      "store_id": 77,
+      "date": "2027-02-05",
+      "local_start": "2027-02-05T19:00:00+01:00"
+    }
+  ],
+  "new_official_event_records": [
+    {
+      "country": "NL",
+      "name": "Spelkwartier",
+      "event_type": "championship",
+      "event_date": "2027-01-03",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/1297894",
+      "event_id": "1297894",
+      "official_event_verified": true,
+      "event_verification_status": "official_event_verified",
+      "event_held_status": "unknown",
+      "held_result_verified": false,
+      "announcement_status": "announced",
+      "audit_date": "2026-12-04",
+      "database_id": 158,
+      "official_name": "Spelkwartier",
+      "official_event_title": "Zondagochtend Hyperia City Set Championship",
+      "official_event_address": "4 Steenstraat, Arnhem, GE, 6828CJ, NL",
+      "product_set": "Hyperia City",
+      "set_number": 14,
+      "allocation": "unknown",
+      "shipping_nl": "unknown",
+      "priority": "P0_candidate",
+      "event_starts_local": "2027-01-03T11:00:00+01:00"
+    },
+    {
+      "country": "NL",
+      "name": "Spel en Meer",
+      "event_type": "championship",
+      "event_date": "2027-01-03",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/1300211",
+      "event_id": "1300211",
+      "official_event_verified": true,
+      "event_verification_status": "official_event_verified",
+      "event_held_status": "unknown",
+      "held_result_verified": false,
+      "announcement_status": "announced",
+      "audit_date": "2026-12-04",
+      "database_id": 157,
+      "official_name": "Spel en Meer",
+      "official_event_title": "Hyperia City Set Championship",
+      "official_event_address": "12 Warande, Zoetermeer, ZH, 2711HZ, NL",
+      "product_set": "Hyperia City",
+      "set_number": 14,
+      "allocation": "unknown",
+      "shipping_nl": "unknown",
+      "priority": "P0_candidate",
+      "event_starts_local": "2027-01-03T13:30:00+01:00"
+    },
+    {
+      "country": "BE",
+      "name": "TCGStore",
+      "event_type": "championship",
+      "event_date": "2027-01-16",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/1296088",
+      "event_id": "1296088",
+      "official_event_verified": true,
+      "event_verification_status": "official_event_verified",
+      "event_held_status": "unknown",
+      "held_result_verified": false,
+      "announcement_status": "announced",
+      "audit_date": "2026-12-04",
+      "database_id": 77,
+      "official_name": "TCGStore",
+      "official_event_title": "TCGStore Hyperia City Set Championship",
+      "official_event_address": "92 Nieuwstraat, Geel, Vlaams Gewest, 2440, BE",
+      "product_set": "Hyperia City",
+      "set_number": 14,
+      "allocation": "unknown",
+      "shipping_nl": "unknown",
+      "priority": "P0_candidate",
+      "event_starts_local": "2027-01-16T10:30:00+01:00"
+    },
+    {
+      "country": "BE",
+      "name": "De Dobbelkelder",
+      "event_type": "championship",
+      "event_date": "2027-01-16",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/1296237",
+      "event_id": "1296237",
+      "official_event_verified": true,
+      "event_verification_status": "official_event_verified",
+      "event_held_status": "unknown",
+      "held_result_verified": false,
+      "announcement_status": "announced",
+      "audit_date": "2026-12-04",
+      "database_id": 207,
+      "official_name": "De Dobbelkelder",
+      "official_event_title": "Saturday Morning Hyperia City Set Championship",
+      "official_event_address": "24 Brammert, Stokkem, Vlaams Gewest, 3650, BE",
+      "product_set": "Hyperia City",
+      "set_number": 14,
+      "allocation": "unknown",
+      "shipping_nl": "unknown",
+      "priority": "P0_candidate",
+      "event_starts_local": "2027-01-16T11:00:00+01:00"
+    },
+    {
+      "country": "NL",
+      "name": "The Joker",
+      "event_type": "championship",
+      "event_date": "2027-01-16",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/1300377",
+      "event_id": "1300377",
+      "official_event_verified": true,
+      "event_verification_status": "official_event_verified",
+      "event_held_status": "unknown",
+      "held_result_verified": false,
+      "announcement_status": "announced",
+      "audit_date": "2026-12-04",
+      "database_id": 53,
+      "official_name": "The Joker Utrecht",
+      "official_event_title": "Hyperia City Set Championship",
+      "official_event_address": "230A Oudegracht, Utrecht, UT, 3511NT, NL",
+      "product_set": "Hyperia City",
+      "set_number": 14,
+      "allocation": "unknown",
+      "shipping_nl": "unknown",
+      "priority": "P0_candidate",
+      "event_starts_local": "2027-01-16T23:00:00+01:00",
+      "start_time_review": "23:00 displayed by publisher; organizer corroboration pending."
+    },
+    {
+      "country": "NL",
+      "name": "De Dondersteen",
+      "event_type": "championship",
+      "event_date": "2027-01-23",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/1296131",
+      "event_id": "1296131",
+      "official_event_verified": true,
+      "event_verification_status": "official_event_verified",
+      "event_held_status": "unknown",
+      "held_result_verified": false,
+      "announcement_status": "announced",
+      "audit_date": "2026-12-04",
+      "database_id": 1,
+      "official_name": "De Dondersteen",
+      "official_event_title": "De Dondersteen Lorcana - Hyperia City Set Championship",
+      "official_event_address": "18 Wemenstraat, Hengelo, OV, 7551EX, NL",
+      "product_set": "Hyperia City",
+      "set_number": 14,
+      "allocation": "unknown",
+      "shipping_nl": "unknown",
+      "priority": "P0_candidate",
+      "event_starts_local": "2027-01-23T13:00:00+01:00"
+    },
+    {
+      "country": "NL",
+      "name": "GameForce",
+      "event_type": "prerelease",
+      "event_date": "2027-02-05",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/1216229",
+      "event_id": "1216229",
+      "official_event_verified": true,
+      "event_verification_status": "official_event_verified",
+      "event_held_status": "unknown",
+      "held_result_verified": false,
+      "announcement_status": "announced",
+      "audit_date": "2026-12-04",
+      "database_id": 2,
+      "official_name": "GameForce",
+      "official_event_title": "Friday Evening - Into the Inkdark Prerelease (Sealed)",
+      "official_event_address": "Geldropseweg 83, Eindhoven, NB, 5611 SE, NL",
+      "product_set": "Into the Inkdark",
+      "set_number": 15,
+      "allocation": "unknown",
+      "shipping_nl": "unknown",
+      "priority": "P0_candidate",
+      "event_starts_local": "2027-02-05T19:00:00+01:00"
+    },
+    {
+      "country": "NL",
+      "name": "It’s all Fun and Games",
+      "event_type": "prerelease",
+      "event_date": "2027-02-05",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/1207776",
+      "event_id": "1207776",
+      "official_event_verified": true,
+      "event_verification_status": "official_event_verified",
+      "event_held_status": "unknown",
+      "held_result_verified": false,
+      "announcement_status": "announced",
+      "audit_date": "2026-12-04",
+      "database_id": 40,
+      "official_name": "It's all Fun and Games",
+      "official_event_title": "Vrijdagavond Prerelease Into the Inkdark (Sealed)",
+      "official_event_address": "104, Hoofdstraat, Hoogeveen, DR, 7901 JT, NL",
+      "product_set": "Into the Inkdark",
+      "set_number": 15,
+      "allocation": "unknown",
+      "shipping_nl": "unknown",
+      "priority": "P0_candidate",
+      "event_starts_local": "2027-02-05T19:00:00+01:00"
+    },
+    {
+      "country": "BE",
+      "name": "TCGStore",
+      "event_type": "prerelease",
+      "event_date": "2027-02-05",
+      "evidence_url": "https://tcg.ravensburgerplay.com/events/1238752",
+      "event_id": "1238752",
+      "official_event_verified": true,
+      "event_verification_status": "official_event_verified",
+      "event_held_status": "unknown",
+      "held_result_verified": false,
+      "announcement_status": "announced",
+      "audit_date": "2026-12-04",
+      "database_id": 77,
+      "official_name": "TCGStore",
+      "official_event_title": "Into the Inkdark Prerelease (Sealed) Sessie 1",
+      "official_event_address": "92 Nieuwstraat, Geel, Vlaams Gewest, 2440, BE",
+      "product_set": "Into the Inkdark",
+      "set_number": 15,
+      "allocation": "unknown",
+      "shipping_nl": "unknown",
+      "priority": "P0_candidate",
+      "event_starts_local": "2027-02-05T19:00:00+01:00"
+    }
+  ],
+  "retail_timing": {
+    "source": "https://feenturm.de/blogs/news.atom",
+    "published_at": "2026-11-09T16:44:56+01:00",
+    "announced_opening": "2026-11-10T18:00:00+01:00",
+    "lead_seconds": 90904,
+    "scope": "General set reopening; SKU participation unverified"
+  },
+  "verified_exact_box_allocations": 0,
+  "verified_new_exact_orderable_offers": 0,
+  "de_scope": {
+    "figuya_organizer": "https://figuya.com/de/products/lorcana-hyperia-city-set-championship-im-bikini-berlin-16-01-2027",
+    "map_status_without_custom_agent": 403
+  },
+  "resumption_triggers": {
+    "OP-01": "Publisher historical export or another independently exhaustive national Set 13 calendar.",
+    "OP-02": "Publisher historical export or another independently exhaustive national Set 13 calendar.",
+    "OP-03": "Publisher historical export or another independently exhaustive national Set 13 calendar.",
+    "OP-06": "Official Figuya Play Hub ID, organizer confirmation of late start, or new German Set 14 event IDs.",
+    "OP-08": "Retailer self-disclosure or authorized access to its displayed tier.",
+    "OP-09": "A stable permitted German index and an explicitly authorized release to verify production discovery.",
+    "AL-02": "An attributable merchant or EU distributor disclosure for the English 12-pack SKU.",
+    "HI-03": "A timestamped first-party announcement explicitly identifying the English 12-pack box.",
+    "HI-04": "Matched publication and exact English box opening timestamps.",
+    "HI-05": "A verified exact-box opening and later stock closure in the same store and sale episode.",
+    "HI-06": "Multiple timestamped exact SKU openings across retailers.",
+    "HI-07": "Matched exact-product observations across several comparable retailers or release waves.",
+    "SCAN-02": "A dated NL/BE/DE allocation trigger and authorization for increased frequency.",
+    "SCAN-03": "A verified exact opening and authorization to exercise a higher-frequency schedule.",
+    "AL-08": "Observed comparable allocation outcomes for retailers with both announced and held event histories.",
+    "DB-BE-SET14-STORE-LINKS": "Organizer or publisher evidence naming the set on event 1232264."
+  },
+  "master_actions": {
+    "completed": 126,
+    "open": 41,
+    "added": 0
+  },
+  "closed_action_ids": []
+}
