@@ -1,5 +1,5 @@
 {
-  "version": 233,
+  "version": 234,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -232,9 +232,9 @@
       "priority": "P1",
       "title": "Vercel 13 sources",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-04-batch-198-protected-vercel-preview.json",
-      "progress": "Verified both handlers in a protected Hobby-plan preview in the existing project. Legacy /api/check returned 2 entries and standalone /api/discover returned 13 URL results (7 reached, 6 HTTP 403). Existing development importer consumed the actual payload. Production deployment was unchanged.",
-      "resume_when": "Validate how the authenticated live scanner consumes the separate discovery endpoint. A hosted production promotion requires explicit authorization."
+      "evidence_path": "runs/2026-12-04-batch-199-vercel-production-consumer-candidate.json",
+      "progress": "Development now has an opt-in, single-request consumer for the fixed /api/discover route of the existing Vercel project. Verified transport with a local fixture and replayed the real protected preview response (13 reported, 7 reached, 6 HTTP 403) through the same parser. Four comparator links yielded zero direct merchant routes. The separate legacy /api/check contract remains covered.",
+      "resume_when": "Explicitly authorize hosted promotion and main integration. Verify one regular production report containing discovery coverage and expected legacy fallback behavior."
     },
     {
       "id": "ST-05",
@@ -12911,6 +12911,23 @@
         "validation": "verified",
         "local_tests_passed": 7,
         "preview_deployment": "dpl_HtZfGCe66fXM3FhxY4BX87HuG53b"
+      }
+    },
+    {
+      "batch": "199",
+      "status": "completed",
+      "date": "2026-12-04",
+      "scope": [
+        "INF-05"
+      ],
+      "evidence_path": "runs/2026-12-04-batch-199-vercel-production-consumer-candidate.json",
+      "implemented_action_ids": [
+        "INF-05"
+      ],
+      "closed_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "local_tests_passed": 181
       }
     }
   ],

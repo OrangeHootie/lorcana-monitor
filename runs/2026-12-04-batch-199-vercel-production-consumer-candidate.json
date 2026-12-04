@@ -1,0 +1,37 @@
+{
+  "batch": "199",
+  "date": "2026-12-04",
+  "preview": {
+    "id": "dpl_HtZfGCe66fXM3FhxY4BX87HuG53b",
+    "provider_http": 200,
+    "envelope_source": "vercel-discovery",
+    "reported": 13,
+    "reached": 7,
+    "http_403": 6,
+    "raw_candidate_links": 4,
+    "registry_entries_evaluated": 284,
+    "merchant_routes_attached": 0,
+    "inventory_confirmations": 0
+  },
+  "transport_replay": {
+    "authorized_preview_payload": true,
+    "fixture_secret_only": true,
+    "transport_calls": 1,
+    "fixture_shipping_or_stock_notifications": 0,
+    "off_by_default": true,
+    "same_existing_project_host_only": true,
+    "follow_redirects": false
+  },
+  "production": {
+    "deployed": false,
+    "latest_report_run": 47318756588,
+    "attempted": 213,
+    "reached": 145
+  },
+  "master": {
+    "completed": 127,
+    "open": 40,
+    "new": 0
+  },
+  "local_tests_passed": 181
+}

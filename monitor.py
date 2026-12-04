@@ -1388,12 +1388,18 @@ def follow_comparator_leads(stores, discovery, diagnostics=None, rendered_links=
 def load_vercel_discovery(snapshot, now):
     """Import local discovery evidence as unverified, same-host route leads."""
     try:
+        payload = json.loads(snapshot.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return parse_vercel_discovery({}, now, missing_snapshot=True)
+    return parse_vercel_discovery(payload, now)
+
+
+def parse_vercel_discovery(payload, now, *, missing_snapshot=False):
+    try:
         expected = json.loads(Path(__file__).with_name("vercel-discovery").joinpath("sources.json").read_text())
     except (OSError, ValueError):
         return {"status": "source_manifest_unavailable", "sources": []}
-    try:
-        payload = json.loads(snapshot.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
+    if missing_snapshot:
         return {"status": "snapshot_unavailable", "expected": len(expected), "sources": []}
 
     def fresh(timestamp):
@@ -1434,8 +1440,9 @@ def load_vercel_discovery(snapshot, now):
                 result["kandidaat_urls"] = list(dict.fromkeys(
                     lead for lead in row["candidates"][:20]
                     if isinstance(lead, str) and candidate_route(lead) and host(lead) == host(url)
+                    and not (urlsplit(lead).query or urlsplit(lead).fragment)
                     and not set(urlsplit(lead).path.lower().split("/")) & {
-                        "collections", "product-category",
+                        "collections", "product-category", "feed",
                     }
                 ))
             elif type(status) is int and 100 <= status <= 599:
@@ -1497,6 +1504,21 @@ def scan_online_only():
     return results
 
 
+def configured_vercel_discovery(started):
+    snapshot = os.getenv("VERCEL_DISCOVERY_SNAPSHOT")
+    if snapshot:
+        return load_vercel_discovery(Path(snapshot), started)
+    if os.getenv("ENABLE_VERCEL_DISCOVERY") != "1":
+        return None
+
+    from vercel_fallback import check_discovery
+    result = check_discovery()
+    if result["status"] != "ok":
+        return result | {"sources": []}
+    # The remote function timestamps its response after the scan has started.
+    return parse_vercel_discovery(result["data"], datetime.now(timezone.utc))
+
+
 def main():
     started = datetime.now(timezone.utc)
     stores = list(make_stores(snapshot=Path("runs/organized-play-unresolved.json")))
@@ -1506,8 +1528,7 @@ def main():
         event_discovery = discover_events(stores, started.date())
     discovery = scan_discovery_sources()
     discovery.extend(follow_comparator_leads(stores, discovery))
-    snapshot = os.getenv("VERCEL_DISCOVERY_SNAPSHOT")
-    vercel_discovery = load_vercel_discovery(Path(snapshot), started) if snapshot else None
+    vercel_discovery = configured_vercel_discovery(started)
     if vercel_discovery is not None:
         discovery.extend(vercel_discovery["sources"])
     linked = attach_discovered_routes(stores, discovery)
