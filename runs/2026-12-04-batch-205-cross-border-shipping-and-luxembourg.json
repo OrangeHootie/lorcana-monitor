@@ -1,0 +1,100 @@
+{
+  "batch": "205",
+  "date": "2026-12-04",
+  "shipping_claims_sampled": 14,
+  "merchant_policy_evidence": [
+    {
+      "store_id": 252,
+      "url": "https://trader-online.de/Zahlung-und-Lieferung/",
+      "scope": "merchant_policy_only"
+    },
+    {
+      "store_id": 259,
+      "url": "https://underpaidcollectibles.com/pages/faq-fragen-und-antworten",
+      "scope": "merchant_policy_only"
+    },
+    {
+      "store_id": 261,
+      "url": "https://www.heldenschmiede.eu/Versandinformationen",
+      "scope": "merchant_policy_only"
+    },
+    {
+      "store_id": 246,
+      "url": "https://www.spieletastisch.de/de/webeditcontent/versand_und_lieferung",
+      "scope": "merchant_policy_only"
+    },
+    {
+      "store_id": 233,
+      "url": "https://www.nerdgeek.eu/privacy",
+      "scope": "merchant_policy_only"
+    },
+    {
+      "store_id": 224,
+      "url": "https://www.goldenmeeple.be/informations-sur-la-livraison/",
+      "scope": "merchant_policy_only"
+    },
+    {
+      "store_id": 231,
+      "url": "https://shop.magicfranco.be/nl/219-verpakking",
+      "scope": "merchant_policy_only"
+    },
+    {
+      "store_id": 250,
+      "url": "https://www.panterland.be/pages/verzending-retour",
+      "scope": "merchant_policy_only"
+    },
+    {
+      "store_id": 205,
+      "url": "https://www.crachcardclub.be/en/service/shipping-returns/",
+      "scope": "merchant_policy_only"
+    },
+    {
+      "store_id": 248,
+      "url": "https://retrogamecollector.be/faq/",
+      "scope": "merchant_policy_only"
+    }
+  ],
+  "inconclusive_store_ids": [
+    296,
+    245,
+    249,
+    93
+  ],
+  "luxembourg": [
+    {
+      "store": "Luxembourg Cards Game",
+      "url": "https://www.luxembourgcardsgame.com/",
+      "finding": "official site, no catalogue linked in response",
+      "http": 200
+    },
+    {
+      "store": "Inked Geeks",
+      "url": "https://www.inkedgeeks.lu/",
+      "finding": "official shop site, no verified Lorcana order route",
+      "http": 200
+    },
+    {
+      "store": "Le Réservoir",
+      "url": "https://www.lereservoir.lu/catalogue-gamme-disney_lorcana-parent-3429.html",
+      "finding": "Lorcana catalogue reached, no exact box",
+      "http": 200
+    },
+    {
+      "store": "Meeple Monastery",
+      "url": "https://www.meeplemonastery.lu/en_GB/shop/category/trading-card-games-7",
+      "finding": "TCG catalogue reached, no exact box",
+      "http": 200
+    }
+  ],
+  "exact_preorders_verified": 0,
+  "latest_scan": {
+    "run_id": 47330112251,
+    "attempted": 213,
+    "reached": 148
+  },
+  "master": {
+    "open": 39,
+    "completed": 128,
+    "new": 0
+  }
+}

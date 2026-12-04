@@ -1,5 +1,5 @@
 {
-  "version": 238,
+  "version": 239,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -295,8 +295,8 @@
       "priority": "P0",
       "title": "Resolve missing webshop domains",
       "status": "in_progress",
-      "progress": "Rechecked public seller discovery for Station 11. No attributable first-party catalogue was verified.",
-      "evidence_path": "runs/2026-12-04-batch-204-merchant-evidence-audit.json",
+      "progress": "Confirmed the first-party sites of two Luxembourg leads, without a verified Lorcana order route for either lead.",
+      "evidence_path": "runs/2026-12-04-batch-205-cross-border-shipping-and-luxembourg.json",
       "resume_when": "A reachable first-party catalogue or an attributable seller route for the outstanding records."
     },
     {
@@ -304,8 +304,8 @@
       "title": "Verify remaining webshop and shipping evidence",
       "priority": "P0",
       "status": "in_progress",
-      "progress": "Five established merchant-level Dutch shipping policies were cross-checked. No corresponding orderable exact English 12-pack or product-specific Dutch rate was verified.",
-      "evidence_path": "runs/2026-12-04-batch-204-merchant-evidence-audit.json",
+      "progress": "Ten general Dutch-delivery policies corroborated; no product-specific shipping tied to a confirmed orderable exact SKU.",
+      "evidence_path": "runs/2026-12-04-batch-205-cross-border-shipping-and-luxembourg.json",
       "resume_when": "An explicit Dutch rate or eligible Dutch shipping at an independently confirmed exact-box offer."
     },
     {
@@ -313,8 +313,8 @@
       "priority": "P0",
       "title": "Audit unsupported event and shipping claims in original evidence and CSV; require source verification",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-04-batch-204-merchant-evidence-audit.json",
-      "progress": "Batch 204 sampled 16 historical merchant shipping attributions and recorded five explicit first-party policy references outside batches 165 and 181. Existing classifications agree with these five policies; remaining attributions still require an explicit source.",
+      "evidence_path": "runs/2026-12-04-batch-205-cross-border-shipping-and-luxembourg.json",
+      "progress": "Audited 14 cross-border legacy shipping claims, recording 10 first-party Dutch delivery statements and four inconclusive entries. Existing classifications were not altered based on missing evidence.",
       "resume_when": "Review remaining historical merchant shipping attributions against their first-party sources."
     },
     {
@@ -340,8 +340,8 @@
       "priority": "P1",
       "title": "Verify Luxembourg Organized Play, Collector Booster availability and shipping for sets 15–16",
       "status": "in_progress",
-      "progress": "Identified Luxembourg Cards Game and Inked Geeks as directory leads. No first-party exact product route, official Lorcana event, or Dutch shipping confirmation was established.",
-      "evidence_path": "runs/2026-12-04-batch-204-merchant-evidence-audit.json",
+      "progress": "Reached four first-party sites. Two existing TCG catalogues were readable and neither supplied an exact English 12-pack listing. Luxembourg Cards Game and Inked Geeks have published sites; no exact box order or NL shipping verified. Bei den Manstrapp remains unidentified.",
+      "evidence_path": "runs/2026-12-04-batch-205-cross-border-shipping-and-luxembourg.json",
       "resume_when": "A Set 15/16 product route, explicit NL delivery policy, verified Organized Play record or identifiable merchant for the unresolved lead."
     },
     {
@@ -13007,6 +13007,24 @@
       "verification": {
         "validation": "verified",
         "merchant_policy_sources_verified": 5
+      }
+    },
+    {
+      "batch": "205",
+      "status": "completed",
+      "date": "2026-12-04",
+      "scope": [
+        "QA-16",
+        "DB-09",
+        "DB-07",
+        "DB-LU-SET15-16"
+      ],
+      "evidence_path": "runs/2026-12-04-batch-205-cross-border-shipping-and-luxembourg.json",
+      "implemented_action_ids": [],
+      "closed_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "merchant_policy_sources_verified": 10
       }
     }
   ],
