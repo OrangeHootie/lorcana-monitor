@@ -351,7 +351,7 @@ def comicasa_routes():
         return list(dict.fromkeys(url for routes in executor.map(search, queries) for url in routes))[:4]
 
 
-def platform_routes(store):
+def platform_routes(store, quality_evidence=None):
     """Read-only product discovery; API failures never imply no stock."""
     domain = store["domein"]
     if not domain:
@@ -368,12 +368,19 @@ def platform_routes(store):
     def check(endpoint):
         path, kind = endpoint
         routes, evidence = [], []
+        observation = None
         try:
             with build_opener(SafeRedirect()).open(Request(base+path,headers={"Accept":"application/json","User-Agent":"LorcanaAvailabilityCheck/1.0"}),timeout=5) as response:
                 if not same_site(domain,host(response.geturl())):
                     return routes, evidence
                 data=json.loads(response.read(500000))
-            items=data.get("resources",{}).get("results",{}).get("products",[]) if kind=="shopify" else data
+                observed_url = response.geturl()
+            items=data["resources"]["results"]["products"] if kind=="shopify" else data
+            if not isinstance(items, list) or not all(isinstance(item, dict) and isinstance(item.get("title") or item.get("name"), str) for item in items):
+                return routes, evidence
+            if quality_evidence is not None:
+                observation = {"kind": "catalogue_query", "provider": kind, "url": observed_url, "query": "Into the Inkdark", "checked_at": datetime.now(timezone.utc).isoformat(), "items": len(items), "limit": 10 if kind=="shopify" else 20, "match": any(collector_title(item.get("title") or item.get("name","")) for item in items)}
+                quality_evidence.append(observation)
             for item in items:
                 title=item.get("title") or item.get("name","")
                 url=urljoin(base,item.get("url") or item.get("permalink",""))
@@ -559,7 +566,9 @@ def inspect_store(store):
         if not result["eigen_site"]:
             result["status"] = "technische_fout"
     if result["status"] in {"onbekend","technische_fout"} and not store.get("platform_checked"):
-        routes, evidence = platform_routes(store)
+        quality_evidence = []
+        routes, evidence = platform_routes(store, quality_evidence)
+        result["quality_catalogue_observations"] = quality_evidence
         if not routes and store["domein"]:
             routes=sitemap_routes(store["domein"])
         if routes:
@@ -568,6 +577,7 @@ def inspect_store(store):
                 signals_by_route.setdefault(signal["url"].rstrip("/"), signal)
             routes.sort(key=lambda url: url.rstrip("/") not in signals_by_route)
             checked = inspect_store(store | {"url": routes[0], "fallback": routes[1:], "platform_checked": True})
+            checked["quality_catalogue_observations"] = quality_evidence
             signal = signals_by_route.get(checked["url"].rstrip("/"))
             if signal and not checked.get("wachtlijst") and checked["status"] in {"onbekend", "technische_fout", "geen_route", "uitverkocht"}:
                 return checked | signal | {"poging": True, "eigen_site": True, "bewijs_conflict": checked["status"] == "uitverkocht"}
