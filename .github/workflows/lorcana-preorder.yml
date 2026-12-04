@@ -95,7 +95,7 @@ jobs:
           SCAN_MODE: ${{ steps.cadence.outputs.scan_mode }}
         run: python3 combine_report.py
       - name: Publiceer gecombineerde kwaliteitsmeting
-        if: steps.cadence.outputs.skip_scan != 'true'
+        if: steps.cadence.outputs.skip_scan != 'true' && steps.cadence.outputs.scan_mode != 'render_recovery'
         env:
           ENABLE_POSTHOG: ${{ vars.ENABLE_POSTHOG }}
           POSTHOG_PROJECT_API_KEY: ${{ secrets.POSTHOG_PROJECT_API_KEY }}
