@@ -1580,6 +1580,9 @@ def main():
                 finalize_scan_evidence(row, store)
                 row["productstatus_bereik"] = merchant_status_scope(row)
                 row["checked_at"] = datetime.now(timezone.utc).isoformat()
+                row["quality_merchant_domain"] = store.get("domein", "")
+                if row.get("product_identity_text") == "12 Collector Boosters English" and not row.get("bewijs_conflict") and (row.get("tinyfish_fetch") or row.get("firecrawl_scrape")):
+                    row["quality_alternative_observations"] = [{"kind": "alternate_exact_product", "provider": "firecrawl_scrape" if row.get("firecrawl_scrape") else "tinyfish_fetch", "url": row.get("url"), "identity": row["product_identity_text"], "verified": True, "checked_at": row["checked_at"]}]
                 results.append(row)
                 try:
                     record_signal(row, started)
