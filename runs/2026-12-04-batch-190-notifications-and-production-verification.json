@@ -1,0 +1,535 @@
+{
+  "batch": "190",
+  "date": "2026-12-04",
+  "scheduled_reports": [
+    {
+      "id": 47227713561,
+      "event": "schedule",
+      "started_at": "2026-12-03T23:28:56Z",
+      "published_at": "2026-12-03T23:32:02.023424+00:00",
+      "report_commit": "13f26da74972e6d5c90c5df955b7cf32e993b10f",
+      "scanner_commit": "b76a2569126c0a84e5230beef3bd4b320e0d87f5",
+      "attempts": 213,
+      "reached": 146,
+      "product_status_known": 7,
+      "direct_429": 0,
+      "google_429": 1,
+      "prior_lost_p0": {
+        "27": true,
+        "43": true,
+        "52": true,
+        "121": true
+      },
+      "early_warnings": 0,
+      "notification_candidates": 0,
+      "render_status": "starting",
+      "vercel_status": "ok"
+    },
+    {
+      "id": 47246345148,
+      "event": "schedule",
+      "started_at": "2026-12-04T01:46:45Z",
+      "published_at": "2026-12-04T01:50:09.412965+00:00",
+      "report_commit": "dea852519b587bb37c0b15edac89b9fd35401957",
+      "scanner_commit": "13f26da74972e6d5c90c5df955b7cf32e993b10f",
+      "attempts": 213,
+      "reached": 144,
+      "product_status_known": 7,
+      "direct_429": 0,
+      "google_429": 1,
+      "prior_lost_p0": {
+        "27": true,
+        "43": true,
+        "52": true,
+        "121": true
+      },
+      "early_warnings": 0,
+      "notification_candidates": 0,
+      "render_status": "ok",
+      "vercel_status": "ok"
+    },
+    {
+      "id": 47252421671,
+      "event": "schedule",
+      "started_at": "2026-12-04T02:32:49Z",
+      "published_at": "2026-12-04T02:36:06.745996+00:00",
+      "report_commit": "9092a4a1d1d6711bb14dbb5b41c94ad354f0ff60",
+      "scanner_commit": "dea852519b587bb37c0b15edac89b9fd35401957",
+      "attempts": 213,
+      "reached": 144,
+      "product_status_known": 7,
+      "direct_429": 0,
+      "google_429": 1,
+      "prior_lost_p0": {
+        "27": true,
+        "43": true,
+        "52": true,
+        "121": true
+      },
+      "early_warnings": 0,
+      "notification_candidates": 0,
+      "render_status": "ok",
+      "vercel_status": "ok"
+    },
+    {
+      "id": 47259607233,
+      "event": "schedule",
+      "started_at": "2026-12-04T03:29:50Z",
+      "published_at": "2026-12-04T03:42:22.812153+00:00",
+      "report_commit": "90425f5fc3ff6229d604b9c7c68424653b180bc3",
+      "scanner_commit": "9092a4a1d1d6711bb14dbb5b41c94ad354f0ff60",
+      "attempts": 213,
+      "reached": 145,
+      "product_status_known": 7,
+      "direct_429": 0,
+      "google_429": 1,
+      "prior_lost_p0": {
+        "27": true,
+        "43": true,
+        "52": true,
+        "121": true
+      },
+      "early_warnings": 0,
+      "notification_candidates": 0,
+      "render_status": "ok",
+      "vercel_status": "ok"
+    },
+    {
+      "id": 47267189816,
+      "event": "schedule",
+      "started_at": "2026-12-04T04:31:27Z",
+      "published_at": "2026-12-04T04:35:11.192798+00:00",
+      "report_commit": "a0facba4838b6868de3d418ac6c42bd91f07d40e",
+      "scanner_commit": "90425f5fc3ff6229d604b9c7c68424653b180bc3",
+      "attempts": 213,
+      "reached": 145,
+      "product_status_known": 7,
+      "direct_429": 0,
+      "google_429": 1,
+      "prior_lost_p0": {
+        "27": true,
+        "43": true,
+        "52": true,
+        "121": true
+      },
+      "early_warnings": 0,
+      "notification_candidates": 0,
+      "render_status": "starting",
+      "vercel_status": "ok"
+    }
+  ],
+  "independent_shop_probes": [
+    {
+      "id": 7,
+      "winkel": "Keepseven",
+      "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+      "status": "binnenkort",
+      "eigen_site": true,
+      "actieve_bestelknop": false,
+      "wachtlijst": true
+    },
+    {
+      "id": 8,
+      "winkel": "TBHstore",
+      "url": "https://tbhstore.eu/a-146166714/sealed-producten-lorcana-tcg/pre-order-disney-lorcana-tcg-into-the-inkdark-collector-booster-box/",
+      "status": "binnenkort",
+      "eigen_site": true,
+      "actieve_bestelknop": null,
+      "wachtlijst": null
+    },
+    {
+      "id": 9,
+      "winkel": "CardCosmos",
+      "url": "https://cardcosmos.de/en-eu/products/disney-lorcana-into-the-inklands-collector-booster-box-english",
+      "status": "binnenkort",
+      "eigen_site": true,
+      "actieve_bestelknop": false,
+      "wachtlijst": true
+    },
+    {
+      "id": 55,
+      "winkel": "Feenturm",
+      "url": "https://feenturm.de/products/disney-lorcana-tcg-into-the-inkdark-booster-display-24-booster-en-1",
+      "status": "uitverkocht",
+      "eigen_site": true,
+      "actieve_bestelknop": false,
+      "wachtlijst": null
+    },
+    {
+      "id": 173,
+      "winkel": "TCG GEEK",
+      "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
+      "status": "binnenkort",
+      "eigen_site": true,
+      "actieve_bestelknop": false,
+      "wachtlijst": null
+    },
+    {
+      "id": 243,
+      "winkel": "Dragon Comics",
+      "url": "https://www.toysplanets.be/disney-lorcana-tcg-chapitre-15-entrez-en-encresombre-booster-display-25.html",
+      "status": "uitverkocht",
+      "eigen_site": true,
+      "actieve_bestelknop": false,
+      "wachtlijst": null
+    }
+  ],
+  "missed_sale_review": {
+    "independently_corroborated_misses": 0,
+    "status": "bounded retrospective; no claim about between-run availability"
+  },
+  "local_validation": {
+    "suite_passed": 178,
+    "file_roundtrip_and_interrupted_atomic_replacement": "passed",
+    "notification_retry_id_stability": "passed",
+    "duplicate_after_receipt": "suppressed",
+    "restock_episode_increment": "passed",
+    "messages_sent": 0
+  },
+  "claim_audit": {
+    "csv_rows": 286,
+    "shipping_classification_and_legacy_field": {
+      "NL_bevestigd / ja": 48,
+      "NL_te_verifieren / onbekend": 230,
+      "NL_geen_verzending / nee": 8
+    },
+    "confirmed_held_events_with_matching_official_evidence": 54,
+    "missing_csv_held_source": 0
+  },
+  "active_backlog_inventory": [
+    {
+      "id": "OP-01",
+      "status": "in_progress",
+      "evidence_path": "runs/2026-12-03-batch-188-historical-evidence-and-closure-plan.json",
+      "evidence_file_present": true,
+      "handoff": null
+    },
+    {
+      "id": "OP-02",
+      "status": "in_progress",
+      "evidence_path": "runs/2026-12-03-batch-188-historical-evidence-and-closure-plan.json",
+      "evidence_file_present": true,
+      "handoff": null
+    },
+    {
+      "id": "OP-03",
+      "status": "in_progress",
+      "evidence_path": "runs/2026-12-03-batch-188-historical-evidence-and-closure-plan.json",
+      "evidence_file_present": true,
+      "handoff": null
+    },
+    {
+      "id": "OP-06",
+      "status": "in_progress",
+      "evidence_path": "runs/2026-12-03-batch-188-historical-evidence-and-closure-plan.json",
+      "evidence_file_present": true,
+      "handoff": null
+    },
+    {
+      "id": "OP-08",
+      "status": "in_progress",
+      "evidence_path": "runs/2026-12-03-batch-186-store-identities-and-play-hub-tiers.json",
+      "evidence_file_present": true,
+      "handoff": null
+    },
+    {
+      "id": "OP-09",
+      "status": "in_progress",
+      "evidence_path": "runs/2026-12-03-batch-175-de-play-hub-prerelease-coverage.json",
+      "evidence_file_present": true,
+      "handoff": null
+    },
+    {
+      "id": "AL-02",
+      "status": "in_progress",
+      "evidence_path": "runs/2026-12-03-batch-188-historical-evidence-and-closure-plan.json",
+      "evidence_file_present": true,
+      "handoff": null
+    },
+    {
+      "id": "SM-01",
+      "status": "in_progress",
+      "evidence_path": "runs/2026-12-03-batch-187-priority-social-audit.json",
+      "evidence_file_present": true,
+      "handoff": null
+    },
+    {
+      "id": "SM-02",
+      "status": "open",
+      "evidence_path": null,
+      "evidence_file_present": null,
+      "handoff": null
+    },
+    {
+      "id": "SM-03",
+      "status": "in_progress",
+      "evidence_path": "runs/2026-12-03-batch-187-priority-social-audit.json",
+      "evidence_file_present": true,
+      "handoff": null
+    },
+    {
+      "id": "SM-04",
+      "status": "open",
+      "evidence_path": null,
+      "evidence_file_present": null,
+      "handoff": null
+    },
+    {
+      "id": "SM-05",
+      "status": "open",
+      "evidence_path": null,
+      "evidence_file_present": null,
+      "handoff": null
+    },
+    {
+      "id": "SM-06",
+      "status": "open",
+      "evidence_path": null,
+      "evidence_file_present": null,
+      "handoff": null
+    },
+    {
+      "id": "SM-07",
+      "status": "open",
+      "evidence_path": null,
+      "evidence_file_present": null,
+      "handoff": null
+    },
+    {
+      "id": "SM-08",
+      "status": "in_progress",
+      "evidence_path": "runs/2026-12-03-batch-188-historical-evidence-and-closure-plan.json",
+      "evidence_file_present": true,
+      "handoff": null
+    },
+    {
+      "id": "SM-09",
+      "status": "in_progress",
+      "evidence_path": "runs/2026-12-03-batch-188-historical-evidence-and-closure-plan.json",
+      "evidence_file_present": true,
+      "handoff": null
+    },
+    {
+      "id": "SM-10",
+      "status": "in_progress",
+      "evidence_path": "runs/2026-12-03-batch-187-priority-social-audit.json",
+      "evidence_file_present": true,
+      "handoff": null
+    },
+    {
+      "id": "SM-11",
+      "status": "open",
+      "evidence_path": null,
+      "evidence_file_present": null,
+      "handoff": null
+    },
+    {
+      "id": "HI-03",
+      "status": "in_progress",
+      "evidence_path": "runs/2026-12-03-batch-187-priority-social-audit.json",
+      "evidence_file_present": true,
+      "handoff": null
+    },
+    {
+      "id": "HI-04",
+      "status": "in_progress",
+      "evidence_path": "runs/2026-12-03-batch-188-historical-evidence-and-closure-plan.json",
+      "evidence_file_present": true,
+      "handoff": null
+    },
+    {
+      "id": "HI-05",
+      "status": "in_progress",
+      "evidence_path": "runs/2026-12-03-batch-188-historical-evidence-and-closure-plan.json",
+      "evidence_file_present": true,
+      "handoff": null
+    },
+    {
+      "id": "HI-06",
+      "status": "in_progress",
+      "evidence_path": "runs/2026-12-03-batch-188-historical-evidence-and-closure-plan.json",
+      "evidence_file_present": true,
+      "handoff": null
+    },
+    {
+      "id": "HI-07",
+      "status": "in_progress",
+      "evidence_path": "runs/2026-12-03-batch-188-historical-evidence-and-closure-plan.json",
+      "evidence_file_present": true,
+      "handoff": null
+    },
+    {
+      "id": "API-06",
+      "status": "in_progress",
+      "evidence_path": "runs/2026-11-30-batch-043-coverage.json",
+      "evidence_file_present": true,
+      "handoff": null
+    },
+    {
+      "id": "DB-03",
+      "status": "in_progress",
+      "evidence_path": "runs/2026-12-03-batch-189-store-routes-shipping-and-fallbacks.json",
+      "evidence_file_present": true,
+      "handoff": "Compare the first scheduled production report containing the batch 185 HTTP 429 deferral."
+    },
+    {
+      "id": "SCAN-02",
+      "status": "in_progress",
+      "evidence_path": "runs/2026-11-30-batch-047-coverage.json",
+      "evidence_file_present": true,
+      "handoff": null
+    },
+    {
+      "id": "SCAN-03",
+      "status": "in_progress",
+      "evidence_path": "runs/2026-11-30-batch-046-coverage.json",
+      "evidence_file_present": true,
+      "handoff": null
+    },
+    {
+      "id": "INF-03",
+      "status": "in_progress",
+      "evidence_path": "runs/2026-12-03-batch-189-store-routes-shipping-and-fallbacks.json",
+      "evidence_file_present": true,
+      "handoff": "A verifiable free live quota or a production log that confirms read-only merchant retrieval."
+    },
+    {
+      "id": "INF-04",
+      "status": "in_progress",
+      "evidence_path": "runs/2026-12-03-batch-189-store-routes-shipping-and-fallbacks.json",
+      "evidence_file_present": true,
+      "handoff": "A verifiable free live quota or a production log that confirms read-only merchant retrieval."
+    },
+    {
+      "id": "INF-05",
+      "status": "in_progress",
+      "evidence_path": "runs/2026-12-03-batch-189-store-routes-shipping-and-fallbacks.json",
+      "evidence_file_present": true,
+      "handoff": "An authorized release and a measured production report for the 13-source handler."
+    },
+    {
+      "id": "ST-05",
+      "status": "in_progress",
+      "evidence_path": "runs/2026-12-03-batch-172-notification-state-production.json",
+      "evidence_file_present": true,
+      "handoff": null
+    },
+    {
+      "id": "MSG-01",
+      "status": "in_progress",
+      "evidence_path": "runs/2026-11-30-batch-045-coverage.json",
+      "evidence_file_present": true,
+      "handoff": null
+    },
+    {
+      "id": "MSG-02",
+      "status": "in_progress",
+      "evidence_path": "runs/2026-12-03-batch-184-reach-and-opening-evidence.json",
+      "evidence_file_present": true,
+      "handoff": null
+    },
+    {
+      "id": "MSG-03",
+      "status": "in_progress",
+      "evidence_path": "runs/2026-11-30-batch-046-coverage.json",
+      "evidence_file_present": true,
+      "handoff": null
+    },
+    {
+      "id": "MSG-04",
+      "status": "in_progress",
+      "evidence_path": "runs/2026-12-03-batch-172-notification-state-production.json",
+      "evidence_file_present": true,
+      "handoff": null
+    },
+    {
+      "id": "MSG-05",
+      "status": "in_progress",
+      "evidence_path": "runs/2026-11-30-batch-038-coverage.json",
+      "evidence_file_present": true,
+      "handoff": null
+    },
+    {
+      "id": "QA-06",
+      "status": "in_progress",
+      "evidence_path": "runs/2026-12-01-batch-107-coverage.json",
+      "evidence_file_present": true,
+      "handoff": null
+    },
+    {
+      "id": "KPI-02",
+      "status": "open",
+      "evidence_path": null,
+      "evidence_file_present": null,
+      "handoff": null
+    },
+    {
+      "id": "QA-07",
+      "status": "in_progress",
+      "evidence_path": "runs/2026-12-03-batch-172-notification-state-production.json",
+      "evidence_file_present": true,
+      "handoff": null
+    },
+    {
+      "id": "DB-07",
+      "status": "in_progress",
+      "evidence_path": "runs/2026-12-03-batch-189-store-routes-shipping-and-fallbacks.json",
+      "evidence_file_present": true,
+      "handoff": "A reachable first-party catalogue or an attributable seller route for the outstanding records."
+    },
+    {
+      "id": "DB-09",
+      "status": "in_progress",
+      "evidence_path": "runs/2026-12-03-batch-189-store-routes-shipping-and-fallbacks.json",
+      "evidence_file_present": true,
+      "handoff": "An explicit Dutch rate or eligible Dutch shipping at an independently confirmed exact-box offer."
+    },
+    {
+      "id": "QA-16",
+      "status": "in_progress",
+      "evidence_path": "runs/2026-12-03-batch-185-http-429-production.json",
+      "evidence_file_present": true,
+      "handoff": null
+    },
+    {
+      "id": "AL-08",
+      "status": "in_progress",
+      "evidence_path": "runs/2026-12-03-batch-188-historical-evidence-and-closure-plan.json",
+      "evidence_file_present": true,
+      "handoff": null
+    },
+    {
+      "id": "DB-BE-SET14-STORE-LINKS",
+      "status": "in_progress",
+      "evidence_path": "runs/2026-12-01-batch-093-coverage.json",
+      "evidence_file_present": true,
+      "handoff": null
+    },
+    {
+      "id": "DB-LU-SET15-16",
+      "status": "in_progress",
+      "evidence_path": "runs/2026-12-03-batch-189-store-routes-shipping-and-fallbacks.json",
+      "evidence_file_present": true,
+      "handoff": "A Set 15/16 product route, explicit NL delivery policy, verified Organized Play record or identifiable merchant for the unresolved lead."
+    }
+  ],
+  "closed_action_ids": [
+    "DB-03",
+    "KPI-02"
+  ],
+  "remaining_actions": 43,
+  "batch_191_scope": [
+    "SM-01",
+    "SM-02",
+    "SM-03",
+    "SM-04",
+    "SM-05",
+    "SM-06",
+    "SM-07",
+    "SM-08",
+    "SM-09",
+    "SM-10",
+    "SM-11",
+    "API-06"
+  ]
+}

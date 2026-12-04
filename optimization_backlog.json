@@ -1,5 +1,5 @@
 {
-  "version": 224,
+  "version": 225,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -183,15 +183,6 @@
       "progress": "Bounded public search and source read did not verify a merchant newsletter archive. CardCosmos and Spellenrijk describe mailbox newsletters and signup; The Great Illuminary publishes a public preorder update. No subscription or archive registration."
     },
     {
-      "id": "DB-03",
-      "priority": "P0",
-      "title": "Alternative routes",
-      "status": "in_progress",
-      "progress": "Recovered the Le Réservoir direct catalogue route. The latest published production report still predates any confirmed schedule-triggered post-fix report.",
-      "evidence_path": "runs/2026-12-03-batch-189-store-routes-shipping-and-fallbacks.json",
-      "resume_when": "Compare the first scheduled production report containing the batch 185 HTTP 429 deferral."
-    },
-    {
       "id": "SCAN-02",
       "priority": "P0",
       "title": "Allocation-triggered frequency",
@@ -239,70 +230,72 @@
       "priority": "P1",
       "title": "Dedup recovery",
       "status": "in_progress",
-      "progress": "Scanner-side persistence released and report fields verified. No genuine candidate in the observed scan; automated receipt and writeback from the hourly task remain unavailable.",
-      "evidence_path": "runs/2026-12-03-batch-172-notification-state-production.json"
+      "progress": "A file-backed replay interrupted report replacement, recovered the previous on-disk state, retried with the same ID and suppressed repeats after a simulated receipt was saved.",
+      "evidence_path": "runs/2026-12-04-batch-190-notifications-and-production-verification.json",
+      "resume_when": "Verify receipt write-back and recovery in the actual hourly task when an acknowledgement interface is available."
     },
     {
       "id": "MSG-01",
       "priority": "P0",
       "title": "Early warning",
       "status": "in_progress",
-      "evidence_path": "runs/2026-11-30-batch-045-coverage.json",
-      "progress": "A simulated consumer read serialized early warnings separately from stock and delivery candidates. Actual Preorderchat delivery remains unverified."
+      "evidence_path": "runs/2026-12-04-batch-190-notifications-and-production-verification.json",
+      "progress": "Exact-product early-warning serialization and separation from stock candidates verified by regression. No exact early warning appeared in five production reports.",
+      "resume_when": "Observe a real early warning in the existing Preorderchat."
     },
     {
       "id": "MSG-02",
       "priority": "P0",
       "title": "Scheduled openings",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-184-reach-and-opening-evidence.json",
-      "progress": "Replayed the retrieved public pages through the exact-identity announcement classifier and report. General set time and publisher release dates were kept out of dated exact-product warnings. No live merchant source verified a future exact-product opening or operational delivery."
+      "evidence_path": "runs/2026-12-04-batch-190-notifications-and-production-verification.json",
+      "progress": "Regression verifies explicit timezone/date and exact-product checks. Five scheduled production reports had no exact opening warnings.",
+      "resume_when": "A first-party exact-box opening with a date and time, and corresponding production delivery."
     },
     {
       "id": "MSG-03",
       "priority": "P0",
       "title": "Confirmed opportunities",
       "status": "in_progress",
-      "evidence_path": "runs/2026-11-30-batch-046-coverage.json",
-      "progress": "Existing HTTP/browser/shipping fixtures validated complete read-only confirmation and rejection of missing or conflicting evidence. Live availability and delivery not verified."
+      "evidence_path": "runs/2026-12-04-batch-190-notifications-and-production-verification.json",
+      "progress": "HTTP/browser/shipping positive and negative fixtures passed. Six live merchant probes produced no open confirmed offer.",
+      "resume_when": "A real exact-box offer with an active order control, independent corroboration and Dutch delivery."
     },
     {
       "id": "MSG-04",
       "priority": "P0",
       "title": "Dedup restocks",
       "status": "in_progress",
-      "progress": "Scanner-side persistence released and report fields verified. No genuine candidate in the observed scan; automated receipt and writeback from the hourly task remain unavailable.",
-      "evidence_path": "runs/2026-12-03-batch-172-notification-state-production.json"
+      "progress": "Persisted receipt replay suppressed duplicate IDs and a verified sold-out transition yielded a new episode on restock.",
+      "evidence_path": "runs/2026-12-04-batch-190-notifications-and-production-verification.json",
+      "resume_when": "Verify live delivery and receiver acknowledgement with two actual observations from a real restock."
     },
     {
       "id": "MSG-05",
       "priority": "P0",
       "title": "Preorderchat only",
       "status": "in_progress",
-      "evidence_path": "runs/2026-11-30-batch-038-coverage.json",
-      "progress": "Existing hourly task and recorded chat result inspected. No notification-ID acknowledgement, write-back or receiver-side deduplication interface was exposed. Real delivery status is unknown."
+      "evidence_path": "runs/2026-12-04-batch-190-notifications-and-production-verification.json",
+      "progress": "Production report candidate/state fields exist; Telegram workflow is disabled. Local receipt handling was replayed without messaging.",
+      "resume_when": "A real notification and a verifiable receiver acknowledgement in the existing Preorderchat."
     },
     {
       "id": "QA-06",
       "priority": "P1",
       "title": "Safe deployment rollback",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-01-batch-107-coverage.json",
-      "progress": "Batch 106 restored local baseline routes; hosted deployment and scheduler rollback remain unverified."
-    },
-    {
-      "id": "KPI-02",
-      "priority": "P1",
-      "title": "Missed sale review",
-      "status": "open"
+      "evidence_path": "runs/2026-12-04-batch-190-notifications-and-production-verification.json",
+      "progress": "Local report publication rollback verified by interrupting atomic replacement; previous report remained readable and retry resumed from its state.",
+      "resume_when": "Hosted deployment or scheduler rollback evidence under an explicitly authorized production change."
     },
     {
       "id": "QA-07",
       "priority": "P1",
       "title": "Audit existing functionality against backlog",
       "status": "in_progress",
-      "progress": "Notification report schema and legacy coverage verified in production; broader backlog audit remains open.",
-      "evidence_path": "runs/2026-12-03-batch-172-notification-state-production.json"
+      "progress": "Mapped each open backlog item to its current package and evidence-path coverage. Ran 178 regressions and verified five production report contracts. Missing evidence paths and outstanding functionality remain explicit in the audit.",
+      "evidence_path": "runs/2026-12-04-batch-190-notifications-and-production-verification.json",
+      "resume_when": "Finish remaining packages and verify operational evidence where implementation is present."
     },
     {
       "id": "DB-07",
@@ -327,8 +320,9 @@
       "priority": "P0",
       "title": "Audit unsupported event and shipping claims in original evidence and CSV; require source verification",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-03-batch-185-http-429-production.json",
-      "progress": "Delineated the earlier production reach from primary HTTP response failures, keeping 429, 403 and network failures separate. Regression checked that no additional same-scan merchant fallback is triggered after a 429. Batch 185: verified first HTTP 429 deferral on main and published a push-triggered report. The regular scheduled comparison remains pending."
+      "evidence_path": "runs/2026-12-04-batch-190-notifications-and-production-verification.json",
+      "progress": "Confirmed scheduled post-429 behavior and audited CSV shipping-field consistency and official held-event provenance. This pass did not re-read every original Dutch shipping source.",
+      "resume_when": "Review remaining historical merchant shipping attributions against their first-party sources."
     },
     {
       "id": "AL-08",
@@ -1606,19 +1600,37 @@
       "status": "completed",
       "evidence_path": "runs/2026-12-03-batch-189-store-routes-shipping-and-fallbacks.json",
       "progress": "Verified in a controlled same-P0 comparator: discovery attaches a matching exact route and dynamically raises its priority; an urgent lower-tier record still follows P0. Rechecked five shortlisted merchants among the ten product and catalogue probes. No positive signal promoted to an alert."
+    },
+    {
+      "id": "DB-03",
+      "priority": "P0",
+      "title": "Alternative routes",
+      "status": "completed",
+      "progress": "Verified batch 185 on five scheduled production reports. All attempted 213 stores; 144–146 sites reached, 0 direct merchant HTTP 429 flags, and all four previously lost P0 sites reached in every report. Le Réservoir alternative route validated in batch 189.",
+      "evidence_path": "runs/2026-12-04-batch-190-notifications-and-production-verification.json"
+    },
+    {
+      "id": "KPI-02",
+      "priority": "P1",
+      "title": "Missed sale review",
+      "status": "completed",
+      "progress": "Completed retrospective review for five scheduled publication windows and six independent direct product probes. No independently corroborated missed exact English 12-pack preorder in the sample. Unknown historical and between-run observations remain unknown.",
+      "evidence_path": "runs/2026-12-04-batch-190-notifications-and-production-verification.json"
     }
   ],
   "next_batch": [
-    "ST-05",
-    "MSG-01",
-    "MSG-02",
-    "MSG-03",
-    "MSG-04",
-    "MSG-05",
-    "QA-06",
-    "KPI-02",
-    "QA-07",
-    "QA-16"
+    "SM-01",
+    "SM-02",
+    "SM-03",
+    "SM-04",
+    "SM-05",
+    "SM-06",
+    "SM-07",
+    "SM-08",
+    "SM-09",
+    "SM-10",
+    "SM-11",
+    "API-06"
   ],
   "notes": "Migrated from chat master list; existing implementation statuses require verification.",
   "batch_history": [
@@ -12447,7 +12459,7 @@
     },
     {
       "batch": "185",
-      "status": "in_progress",
+      "status": "completed",
       "scope": [
         "DB-03",
         "QA-16",
@@ -12459,8 +12471,9 @@
       "date": "2026-12-03",
       "evidence_path": "runs/2026-12-03-batch-185-http-429-production.json",
       "regular_production_verification": {
-        "status": "pending",
-        "first_check": "2026-12-03T23:25:20+01:00"
+        "status": "verified",
+        "run_id": 47227713561,
+        "evidence_path": "runs/2026-12-04-batch-190-notifications-and-production-verification.json"
       },
       "verification": {
         "validation": "verified",
@@ -12627,6 +12640,38 @@
       "closed_action_ids": [
         "SCAN-01"
       ],
+      "verification": {
+        "validation": "verified",
+        "local_tests_passed": 178
+      }
+    },
+    {
+      "batch": "190",
+      "status": "completed",
+      "date": "2026-12-04",
+      "scope": [
+        "ST-05",
+        "MSG-01",
+        "MSG-02",
+        "MSG-03",
+        "MSG-04",
+        "MSG-05",
+        "QA-06",
+        "KPI-02",
+        "QA-07",
+        "QA-16",
+        "DB-03"
+      ],
+      "evidence_path": "runs/2026-12-04-batch-190-notifications-and-production-verification.json",
+      "coverage": {
+        "scheduled_reports": 5,
+        "independent_shop_probes": 6
+      },
+      "closed_action_ids": [
+        "DB-03",
+        "KPI-02"
+      ],
+      "implemented_action_ids": [],
       "verification": {
         "validation": "verified",
         "local_tests_passed": 178
