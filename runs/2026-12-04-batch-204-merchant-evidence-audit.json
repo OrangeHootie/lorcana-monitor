@@ -1,0 +1,68 @@
+{
+  "batch": "204",
+  "date": "2026-12-04",
+  "historical_merchant_policies_reviewed": 16,
+  "merchant_policy_evidence": [
+    {
+      "id": 20,
+      "merchant": "Magicers",
+      "url": "https://www.magicers.nl/info/faq",
+      "finding": "Dutch parcel and letter rates.",
+      "scope": "merchant_policy_only"
+    },
+    {
+      "id": 26,
+      "merchant": "De Dobbelsteen",
+      "url": "https://dedobbelsteen.com/verzenden-retourneren/",
+      "finding": "Domestic rates tied to basket value.",
+      "scope": "merchant_policy_only"
+    },
+    {
+      "id": 27,
+      "merchant": "De Dwalende Dwerg",
+      "url": "https://dedwalendedwerg.nl/policies/shipping-policy",
+      "finding": "Published domestic rate of EUR 5.50.",
+      "scope": "merchant_policy_only"
+    },
+    {
+      "id": 43,
+      "merchant": "Spellcast",
+      "url": "https://www.spellcast.nl/policies/shipping-policy",
+      "finding": "Explicit domestic delivery time.",
+      "scope": "merchant_policy_only"
+    },
+    {
+      "id": 121,
+      "merchant": "Mojocards",
+      "url": "https://mojocards.nl/pages/verzendkosten",
+      "finding": "Published domestic rate of EUR 6.99.",
+      "scope": "merchant_policy_only"
+    }
+  ],
+  "luxembourg_leads": [
+    {
+      "store": "Luxembourg Cards Game",
+      "source": "https://cardaround.fr/boutiques/luxembourg-cards-game-dudelange"
+    },
+    {
+      "store": "Inked Geeks",
+      "source": "https://www.eschopping.lu/site.php?id=317&lang=fr&p=shop"
+    }
+  ],
+  "allocations": {
+    "exact_product_source": "https://shop.asmodee.ca/en/into-the-inkdark/rav12005116",
+    "market": "Canada",
+    "european_confirmations": 0
+  },
+  "latest_published_store_scan": {
+    "run_id": 47330112251,
+    "attempted": 213,
+    "reached": 148
+  },
+  "master": {
+    "open": 39,
+    "completed": 128,
+    "new": 0
+  },
+  "closed_action_ids": []
+}
