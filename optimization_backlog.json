@@ -1,5 +1,5 @@
 {
-  "version": 241,
+  "version": 242,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -391,6 +391,14 @@
       "evidence_path": "runs/2026-12-04-batch-197-recovery-and-vercel-compatibility.json",
       "resume_when": "A regular :47 workflow following a same-hour scan with unreached merchant 429 for at least 10% of planned stores.",
       "execution_state": "parked_pending_trigger"
+    },
+    {
+      "id": "KPI-208",
+      "priority": "P0",
+      "title": "Evidence-backed effective coverage and autonomous detection benchmark",
+      "status": "in_progress",
+      "progress": "Development KPI foundation and regression tests committed; catalogue and alternate route evidence, independent autonomous benchmark and CI pending.",
+      "execution_state": "in_progress"
     }
   ],
   "completed": [
@@ -13131,6 +13139,21 @@
         "actions_reviewed": 39,
         "actions_parked": 39
       }
+    },
+    {
+      "batch": "208",
+      "status": "in_progress",
+      "scope": [
+        "KPI-208"
+      ],
+      "implemented_action_ids": [
+        "KPI-208"
+      ],
+      "closed_action_ids": [],
+      "verification": {
+        "validation": "pending"
+      },
+      "checkpoint_commit": "c0d7565852d6a6867ae316d76819a1a16dc32a93"
     }
   ],
   "execution_policy": {
