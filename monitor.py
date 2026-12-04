@@ -1576,6 +1576,10 @@ def main():
                 except OSError:
                     print("WARNING: Signal journal unavailable; continuing scan")
     results.sort(key=lambda row: row["id"])
+    from quality_kpi import classify, summarize
+    for row in results:
+        row["quality_kpi_class"] = classify(row)
+    quality = summarize(results)
     from supabase_storage import persist
     storage_status = persist("shop_state", [{"shop_id":r["id"],"status":r["status"],"product_url":r.get("url"),"checked_at":r.get("checked_at",started.isoformat()),"evidence":r} for r in results])
     try:
@@ -1596,6 +1600,7 @@ def main():
         "eigen_sites": sum(row["eigen_site"] for row in results),
         "kansen_nader_verifieren": [row for row in results if row["status"].startswith("kans_")],
         "winkels": results,
+        "quality_kpi": quality,
     }
     if event_discovery is not None:
         summary["organized_play_discovery"] = event_discovery
