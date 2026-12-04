@@ -1,0 +1,117 @@
+{
+  "batch": "198",
+  "date": "2026-12-04",
+  "plan": "hobby",
+  "preview": {
+    "id": "dpl_HtZfGCe66fXM3FhxY4BX87HuG53b",
+    "target": "preview",
+    "state": "READY",
+    "unauthenticated_status": 302,
+    "unauthenticated_redirect_host": "vercel.com",
+    "legacy": {
+      "http": 200,
+      "results": 2
+    },
+    "discovery": {
+      "http": 200,
+      "reported": 13,
+      "reached": 7,
+      "http_403": 6,
+      "candidate_links": 4,
+      "results": [
+        {
+          "url": "https://www.tcgsniper.nl/product/357543-disney-lorcana-into-the-inkdark-collector-booster-display",
+          "checked_at": "2026-12-04T10:58:35.398Z",
+          "candidates": [
+            "https://www.tcgsniper.nl/product/357543-disney-lorcana-into-the-inkdark-collector-booster-display",
+            "https://www.tcgsniper.nl/en/product/357543-disney-lorcana-into-the-inkdark-collector-booster-display",
+            "https://www.tcgsniper.nl/de/product/357543-disney-lorcana-into-the-inkdark-collector-booster-display",
+            "https://www.tcgsniper.nl/fr/product/357543-disney-lorcana-into-the-inkdark-collector-booster-display"
+          ],
+          "status": "reached"
+        },
+        {
+          "url": "https://restockhero.eu/en/price-comparison/disney-lorcana/into-the-inkdark-collector-booster-box-922981",
+          "checked_at": "2026-12-04T10:58:35.413Z",
+          "candidates": [],
+          "status": "reached"
+        },
+        {
+          "url": "https://cardcosmos.de/en-eu/collections/disney-lorcana-set-15-into-the-inklands",
+          "checked_at": "2026-12-04T10:58:35.415Z",
+          "candidates": [],
+          "status": "reached"
+        },
+        {
+          "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
+          "checked_at": "2026-12-04T10:58:35.417Z",
+          "status": 403
+        },
+        {
+          "url": "https://card-pulse.org/en/blog/into-the-inkdark-preorder-prices-collector-booster/",
+          "checked_at": "2026-12-04T10:58:35.418Z",
+          "status": 403
+        },
+        {
+          "url": "https://restockhero.eu/preisvergleich/disney-lorcana/into-the-inkdark-collector-display-922981",
+          "checked_at": "2026-12-04T10:58:35.420Z",
+          "candidates": [],
+          "status": "reached"
+        },
+        {
+          "url": "https://keepseven.de/product-category/pre-order/",
+          "checked_at": "2026-12-04T10:58:35.420Z",
+          "status": 403
+        },
+        {
+          "url": "https://cardcosmos.nl/collections/disney-lorcana-set-15-in-de-donkere-inkt",
+          "checked_at": "2026-12-04T10:58:35.420Z",
+          "candidates": [],
+          "status": "reached"
+        },
+        {
+          "url": "https://lorcanaplayer.com/product/into-the-inkdark-collector-booster-box/",
+          "checked_at": "2026-12-04T10:58:35.421Z",
+          "status": 403
+        },
+        {
+          "url": "https://mtcg.app/en/blog/into-the-inkdark-illustrious-cards",
+          "checked_at": "2026-12-04T10:58:35.423Z",
+          "status": 403
+        },
+        {
+          "url": "https://cardcosmos.nl/products/disney-lorcana-into-the-inklands-collector-booster-box-engels",
+          "checked_at": "2026-12-04T10:58:35.424Z",
+          "candidates": [],
+          "status": "reached"
+        },
+        {
+          "url": "https://keepseven.de/product-category/expansions-disney-lorcana/in-die-dunkeltinte-into-the-inkdark/",
+          "checked_at": "2026-12-04T10:58:35.425Z",
+          "status": 403
+        },
+        {
+          "url": "https://business.cardsandtoys.de/Ravensburger__Display",
+          "checked_at": "2026-12-04T10:58:35.425Z",
+          "candidates": [],
+          "status": "reached"
+        }
+      ]
+    },
+    "dev_importer": "processed",
+    "dev_importer_regressions_passed": 7
+  },
+  "production": {
+    "deployment": "dpl_8iMAREP71hTdd2xvSA5NvLDhbZxw",
+    "unchanged": true,
+    "latest_scan": 47318756588,
+    "attempted": 213,
+    "reached": 145,
+    "receipt_candidates": 0
+  },
+  "master": {
+    "completed": 127,
+    "open": 40,
+    "new": 0
+  }
+}

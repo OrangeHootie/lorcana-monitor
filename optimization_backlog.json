@@ -1,5 +1,5 @@
 {
-  "version": 232,
+  "version": 233,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -232,9 +232,9 @@
       "priority": "P1",
       "title": "Vercel 13 sources",
       "status": "in_progress",
-      "evidence_path": "runs/2026-12-04-batch-197-recovery-and-vercel-compatibility.json",
-      "progress": "The protected Vercel project has no Git link. Read the actual legacy deployed check handler and replayed it beside the new handler with mocked HTTP. Both returned their own compatible payloads: /api/check kept two entries and /api/discover returned 13. No hosted mutation was made.",
-      "resume_when": "Authorize a protected preview assessment and verify 13-source discovery packaging and an explicit production consumer before promotion."
+      "evidence_path": "runs/2026-12-04-batch-198-protected-vercel-preview.json",
+      "progress": "Verified both handlers in a protected Hobby-plan preview in the existing project. Legacy /api/check returned 2 entries and standalone /api/discover returned 13 URL results (7 reached, 6 HTTP 403). Existing development importer consumed the actual payload. Production deployment was unchanged.",
+      "resume_when": "Validate how the authenticated live scanner consumes the separate discovery endpoint. A hosted production promotion requires explicit authorization."
     },
     {
       "id": "ST-05",
@@ -12894,6 +12894,23 @@
         "validation": "verified",
         "local_tests_passed": 113,
         "rollback_tests_passed": 110
+      }
+    },
+    {
+      "batch": "198",
+      "status": "completed",
+      "date": "2026-12-04",
+      "scope": [
+        "INF-05",
+        "DB-03"
+      ],
+      "evidence_path": "runs/2026-12-04-batch-198-protected-vercel-preview.json",
+      "implemented_action_ids": [],
+      "closed_action_ids": [],
+      "verification": {
+        "validation": "verified",
+        "local_tests_passed": 7,
+        "preview_deployment": "dpl_HtZfGCe66fXM3FhxY4BX87HuG53b"
       }
     }
   ],
