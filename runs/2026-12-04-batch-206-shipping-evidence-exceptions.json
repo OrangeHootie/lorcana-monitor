@@ -1,0 +1,48 @@
+{
+  "batch": "206",
+  "date": "2026-12-04",
+  "shipping_exceptions": [
+    {
+      "id": 296,
+      "shop": "Yugi-Oase",
+      "source": "https://yugi-oase.de/policies/shipping-policy",
+      "http": 200,
+      "status": "confirmed_nl_merchant_policy",
+      "rate_eur": 13.9
+    },
+    {
+      "id": 245,
+      "shop": "Cardinvestor",
+      "source": "https://www.cardinvestor.de/zahlung-versand",
+      "http": 200,
+      "status": "general_eu_policy_from_indexed_first_party_text",
+      "rate_eur": 14.99,
+      "exact_nl_checkout_verified": false
+    },
+    {
+      "id": 249,
+      "shop": "MagicVortex",
+      "source": "https://shop.magicvortex.be/service/shipping-returns/",
+      "http": 200,
+      "status": "nl_delivery_unverified"
+    },
+    {
+      "id": 93,
+      "shop": "Hiveworld",
+      "source": "https://www.hiveworld.de/informationen/agb/",
+      "http": 200,
+      "status": "nl_delivery_unverified"
+    }
+  ],
+  "exact_product_checkout_confirmations": 0,
+  "latest_scan": {
+    "run_id": 47330112251,
+    "attempted": 213,
+    "reached": 148
+  },
+  "master": {
+    "open": 39,
+    "completed": 128,
+    "new": 0
+  }
+}
