@@ -1807,28 +1807,7 @@
   "totaal": 213,
   "direct_geprobeerd": 213,
   "eigen_sites": 105,
-  "kansen_nader_verifieren": [
-    {
-      "url": "https://restockhero.eu/en/price-comparison/disney-lorcana/into-the-inkdark-collector-booster-box-922981",
-      "winkel": "restockhero.eu",
-      "status": "kans_onvolledig",
-      "bron": "onafhankelijke_productbron",
-      "voorraadsignalen": [
-        "https://schema.org/InStock"
-      ],
-      "verzendclassificatie": "NL_te_verifieren"
-    },
-    {
-      "url": "https://restockhero.eu/preisvergleich/disney-lorcana/into-the-inkdark-collector-display-922981",
-      "winkel": "restockhero.eu",
-      "status": "kans_onvolledig",
-      "bron": "onafhankelijke_productbron",
-      "voorraadsignalen": [
-        "https://schema.org/InStock"
-      ],
-      "verzendclassificatie": "NL_te_verifieren"
-    }
-  ],
+  "kansen_nader_verifieren": [],
   "winkels": [
     {
       "id": 0,
@@ -5964,30 +5943,7 @@
       "accepted": false
     }
   },
-  "notification_candidates": [
-    {
-      "url": "https://restockhero.eu/en/price-comparison/disney-lorcana/into-the-inkdark-collector-booster-box-922981",
-      "winkel": "restockhero.eu",
-      "status": "kans_onvolledig",
-      "bron": "onafhankelijke_productbron",
-      "voorraadsignalen": [
-        "https://schema.org/InStock"
-      ],
-      "verzendclassificatie": "NL_te_verifieren",
-      "notification_id": "fcf44b53a7cb65669a52d07b09417144252b1d8d489e27d3be9d24a21066f0bb"
-    },
-    {
-      "url": "https://restockhero.eu/preisvergleich/disney-lorcana/into-the-inkdark-collector-display-922981",
-      "winkel": "restockhero.eu",
-      "status": "kans_onvolledig",
-      "bron": "onafhankelijke_productbron",
-      "voorraadsignalen": [
-        "https://schema.org/InStock"
-      ],
-      "verzendclassificatie": "NL_te_verifieren",
-      "notification_id": "d95f3751032410057b06c2fb31abac2f1250f4d335e35446ee2d6b078618f21c"
-    }
-  ],
+  "notification_candidates": [],
   "scan_onvolledig": false,
   "render_status": "ok",
   "render_error": null,
@@ -8083,16 +8039,19 @@
       "successful_route": "https://www.toysplanets.be/disney-lorcana-tcg-chapitre-15-entrez-en-encresombre-booster-display-25.html"
     }
   ],
-  "github_run_id": "48184529551",
+  "github_run_id": "48189453939",
   "github_run_attempt": "1",
-  "vercel_status": "ok",
-  "rapport_utc": "2026-12-08T23:16:38.360172+00:00",
-  "code_commit": "2f7f4318fa56af4eb915c6464b307cf2c7858e8d",
+  "vercel_status": "stale_or_undated",
+  "rapport_utc": "2026-12-08T23:44:25.403139+00:00",
+  "code_commit": "d1c5d8d0947e75d08a11f0459d9c5b15f9be9e6a",
   "productstatusdekking": 0.0329,
   "bereikdekking": 0.493,
+  "scan_mode": "render_recovery",
+  "direct_github_run_id": "48184529551",
+  "render_recovery_previous_report_utc": "2026-12-08T23:16:38.360172+00:00",
   "version_sync": {
     "schema_version": 1,
-    "production_report_scanner_commit": "2f7f4318fa56af4eb915c6464b307cf2c7858e8d",
+    "production_report_scanner_commit": "d1c5d8d0947e75d08a11f0459d9c5b15f9be9e6a",
     "release_ledger_status": "available",
     "latest_approved_release": {
       "batch": "202",
@@ -8102,9 +8061,9 @@
     "latest_completed_batch": "207",
     "latest_validated_batch": "207",
     "latest_released_batch": "202",
-    "scanner_commit": "2f7f4318fa56af4eb915c6464b307cf2c7858e8d",
+    "scanner_commit": "d1c5d8d0947e75d08a11f0459d9c5b15f9be9e6a",
     "database_sha256": "7e383ecd08307d035b28acd971942be12276272ad20a0f9d628e9e0e77a4c8d3",
-    "configuration_version": "181f543ecee68b89a553d7012179ee888dd8dbe29f5c7d50d45c3ce3e2402ae6",
+    "configuration_version": "5605805d487e4c8facd816aed232e70874b381b9865760a125a309d68723208d",
     "ci": {
       "latest_batch_status": "unknown",
       "last_successful_batch": "202",
