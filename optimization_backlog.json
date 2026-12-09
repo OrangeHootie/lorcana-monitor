@@ -1,5 +1,5 @@
 {
-  "version": 244,
+  "version": 245,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -405,13 +405,19 @@
       "priority": "P0",
       "title": "TCGSniper comparator follow-up without stock promotion",
       "status": "in_progress",
-      "execution_state": "ready_for_validation",
-      "progress": "Implementation and targeted regression committed; exact test readback verified. Push CI for test commit not yet visible; no acceptance or release.",
+      "execution_state": "validated_pending_release",
+      "progress": "Specific offline regression passed in CI; full workflow and production release remain pending.",
       "evidence": {
         "implementation_commit": "6e1ff814d4350c85489624e06629e882c97b33ab",
         "test_commit": "62a3dff7457593991c0e165888bd2c39739e7453",
         "test_blob": "e43566fd7132eb132497854398cbe5b2db376127",
-        "prior_ci_run": 48367984437
+        "prior_ci_run": 48367984437,
+        "validation_commit": "63a31873b9c46cd3e2608c5df3a2102e0bad1d62",
+        "run_id": 48369336240,
+        "job_id": 148537040902,
+        "test": "test_tcgsniper_followup_preserves_unconfirmed_merchant_lead",
+        "result": "ok",
+        "offline_suite": "184 + 16 + 39 test executions passed"
       }
     },
     {
@@ -419,13 +425,19 @@
       "priority": "P0",
       "title": "L'Antre de Po merchant-specific NL shipping exclusion",
       "status": "in_progress",
-      "execution_state": "ready_for_validation",
-      "progress": "Implementation and targeted regression committed; exact test readback verified. Push CI for test commit not yet visible; no acceptance or release.",
+      "execution_state": "validated_pending_release",
+      "progress": "Specific offline regression passed in CI; full workflow and production release remain pending.",
       "evidence": {
         "implementation_commit": "6e1ff814d4350c85489624e06629e882c97b33ab",
         "test_commit": "62a3dff7457593991c0e165888bd2c39739e7453",
         "test_blob": "e43566fd7132eb132497854398cbe5b2db376127",
-        "prior_ci_run": 48367984437
+        "prior_ci_run": 48367984437,
+        "validation_commit": "63a31873b9c46cd3e2608c5df3a2102e0bad1d62",
+        "run_id": 48369336240,
+        "job_id": 148537040902,
+        "test": "test_lantre_shipping_exclusion_is_merchant_specific",
+        "result": "ok",
+        "offline_suite": "184 + 16 + 39 test executions passed"
       }
     },
     {
@@ -433,13 +445,19 @@
       "priority": "P0",
       "title": "Outpost Brussels preserve original routes and exact alias",
       "status": "in_progress",
-      "execution_state": "ready_for_validation",
-      "progress": "Implementation and targeted regression committed; exact test readback verified. Push CI for test commit not yet visible; no acceptance or release.",
+      "execution_state": "validated_pending_release",
+      "progress": "Specific offline regression passed in CI; full workflow and production release remain pending.",
       "evidence": {
         "implementation_commit": "6e1ff814d4350c85489624e06629e882c97b33ab",
         "test_commit": "62a3dff7457593991c0e165888bd2c39739e7453",
         "test_blob": "e43566fd7132eb132497854398cbe5b2db376127",
-        "prior_ci_run": 48367984437
+        "prior_ci_run": 48367984437,
+        "validation_commit": "63a31873b9c46cd3e2608c5df3a2102e0bad1d62",
+        "run_id": 48369336240,
+        "job_id": 148537040902,
+        "test": "test_outpost_preserves_original_domain_and_routes",
+        "result": "ok",
+        "offline_suite": "184 + 16 + 39 test executions passed"
       }
     }
   ],
