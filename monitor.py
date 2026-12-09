@@ -1404,6 +1404,13 @@ def follow_comparator_leads(stores, discovery, diagnostics=None, rendered_links=
                             resolved = None
                         if not resolved:
                             note(source, 'unknown_or_indirect_domain')
+                            parts = urlsplit(link)
+                            if same_site(host(source), host(link)):
+                                note(source, 'rejected_same_comparator_domain')
+                            elif parts.scheme != 'https':
+                                note(source, 'rejected_non_https')
+                            else:
+                                note(source, 'rejected_external_domain')
                             continue
                         link = resolved
                         note(source, 'embedded_merchant_url')
