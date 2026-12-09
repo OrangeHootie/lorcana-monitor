@@ -1,5 +1,5 @@
 {
-  "version": 252,
+  "version": 253,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -1854,7 +1854,7 @@
     }
   ],
   "next_batch": [],
-  "notes": "Migrated from chat master list; existing implementation statuses require verification.",
+  "notes": "Migrated from chat master list; existing implementation statuses require verification.\n2026-12-09 Cardverse ID314 registered in development verification queue, NL shipping explicitly confirmed https://cardverse.it/en/policies/shipping-policy (policy dated 2026-09-25); exact product and physical status unknown. DB commit 6ebdc3fb151b7f70cab55fe36d144a37a4bb574c; no production release.",
   "batch_history": [
     {
       "batch": "001D",
