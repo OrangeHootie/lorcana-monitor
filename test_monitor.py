@@ -1058,3 +1058,36 @@ class RenderedEmbeddedComparatorRegressionTests(unittest.TestCase):
         self.assertEqual(diagnostics[source]["embedded_merchant_url"], 1)
         self.assertEqual(leads[0]["evidence_class"], "discovery_only")
         self.assertFalse(leads[0]["onafhankelijk_bevestigd"])
+
+
+class RestockHeroOfferTests(unittest.TestCase):
+    def test_redirect_allowlist_and_no_follow(self):
+        from urllib.error import HTTPError
+        from email.message import Message
+        source = "https://restockhero.eu/product"
+        link = "https://restockhero.eu/api/go/offer/12345678-1234-1234-1234-123456789abc?plain=1"
+        target = "https://example.com/products/into-the-inkdark-collector-booster-box"
+        known = {"example.com", "lantredepo.com"}
+        for dest, expected in [(target, target), (target.replace("example.com", "evil.com"), None), (target.replace("example.com", "lantredepo.com"), None), (target.replace("https:", "http:"), None), (target.replace("example.com", "example.com:8443"), None), ("https://example.com/cart", None)]:
+            with self.subTest(dest=dest), patch.object(m, "build_opener") as opener:
+                headers = Message()
+                headers["Location"] = dest
+                opener.return_value.open.side_effect = HTTPError(link, 302, "redirect", headers, None)
+                self.assertEqual(m.restockhero_offer_target(link, source, known), expected)
+                self.assertIsInstance(opener.call_args.args[0], m.NoOfferRedirect)
+                opener.return_value.open.assert_called_once()
+        with patch.object(m, "build_opener") as opener:
+            self.assertIsNone(m.restockhero_offer_target(link.replace("restockhero.eu", "evil.com"), source, known))
+            opener.assert_not_called()
+        with patch.object(m, "build_opener") as opener:
+            opener.return_value.open.side_effect = TimeoutError()
+            self.assertIsNone(m.restockhero_offer_target(link, source, known))
+
+    def test_offer_attempt_budget(self):
+        source = "https://restockhero.eu/product"
+        page = m.ShopPage()
+        for i in range(5):
+            page.feed('<a href="https://restockhero.eu/api/go/offer/12345678-1234-1234-1234-%012d?plain=1">offer</a>' % i)
+        with patch.object(m, "safe_read_url", side_effect=lambda url: url), patch.object(m, "read_page", return_value=(source, page)), patch.object(m, "restockhero_offer_target", return_value=None) as resolve:
+            m.follow_comparator_leads([{"domein":"example.com"}], [{"source_url":source,"kandidaat_urls":[source]}])
+            self.assertEqual(resolve.call_count, 3)
