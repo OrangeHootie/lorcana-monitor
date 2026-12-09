@@ -814,6 +814,8 @@ def make_stores():
         observed = cached.get(index, {})
         observed_url = observed.get("url", "") if observed.get("winkel") == row["winkel"] and observed.get("land") == row["land"] else ""
         aliases = ["https://cardcosmos.de/en-eu/products/disney-lorcana-into-the-inklands-collector-booster-box-english"] if known == "cardcosmos.de" else []
+        if known == "web.outpost.be":
+            aliases.append("https://outpostbrussels.be/products/lorcana-into-the-inkdark-collector-booster-display-12-packs-en")
         # Hiveworld's bare-domain homepage redirects to HTTP.
         homepage_host = "www.hiveworld.de" if known == "hiveworld.de" else known
         options = [
@@ -828,7 +830,7 @@ def make_stores():
         ]
         routes = [
             route for route in dict.fromkeys(options)
-            if known and route.startswith("https://") and same_site(known, host(route)) and product_url_allowed(route)
+            if known and route.startswith("https://") and (same_site(known, host(route)) or route in aliases) and product_url_allowed(route)
         ]
         routes.sort(key=lambda u: (u not in aliases, not bool(candidate_route(u))))
         yield {"id": index, "land": row["land"], "domein": known, "winkel": row["winkel"], "url": routes[0] if routes else "", "fallback": routes[1:], "prioriteit": "P0" if row.get("fysieke_lgs_status") == "ja" else "verificatie", "fysieke_lgs_status": row.get("fysieke_lgs_status", "ongeverifieerd"), "webshop_id": row.get("webshop_id", ""), "verzendclassificatie": row.get("verzendclassificatie", ""), "championship_gehouden_datum": row.get("championship_gehouden_datum", ""), "play_hub_niveau": row.get("play_hub_niveau", "")}
