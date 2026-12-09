@@ -1009,3 +1009,31 @@ class HourlyMerchantRegressionTests(unittest.TestCase):
         self.assertEqual(leads[0]["url"], allowed)
         self.assertEqual(leads[0]["evidence_class"], "discovery_only")
         self.assertFalse(leads[0]["onafhankelijk_bevestigd"])
+
+
+class EmbeddedComparatorRegressionTests(unittest.TestCase):
+    def test_explicit_merchant_target_and_rejections(self):
+        from urllib.parse import urlencode
+        source = "https://restockhero.eu/product"
+        target = "https://example.com/products/into-the-inkdark-collector-booster-box"
+        known = {"example.com", "lantredepo.com"}
+        def link(value):
+            return source + "?" + urlencode({"url": value})
+        self.assertEqual(m.comparator_embedded_merchant(link(target), source, known), target)
+        for value in (target.replace("example.com", "evil.com"),
+                      target.replace("example.com", "lantredepo.com"),
+                      target.replace("example.com", "example.com.evil.com"),
+                      target.replace("https:", "http:"),
+                      target.replace("example.com", "user@example.com"),
+                      target.replace("example.com", "example.com:8443"),
+                      "https://example.com/cart"):
+            self.assertIsNone(m.comparator_embedded_merchant(link(value), source, known), value)
+        self.assertIsNone(m.comparator_embedded_merchant(link(target).replace("restockhero.eu", "evil.com"), source, known))
+
+    def test_ambiguous_embedded_targets_rejected(self):
+        from urllib.parse import urlencode
+        source = "https://restockhero.eu/product"
+        a = "https://example.com/products/into-the-inkdark-collector-booster-box"
+        b = a.replace("example.com", "other.com")
+        link = source + "?" + urlencode({"url": a, "target": b})
+        self.assertIsNone(m.comparator_embedded_merchant(link, source, {"example.com", "other.com"}))
