@@ -790,3 +790,12 @@ class ProtectedVercelDiscoveryTests(unittest.TestCase):
         row["candidates"] = [box, box + "?add-to-cart=1", box + "#details", box + "/feed/"]
         result = next(item for item in m.parse_vercel_discovery(payload, now)["sources"] if item["url"] == row["url"])
         self.assertEqual(result["kandidaat_urls"], [box])
+
+
+class MainMerchantExclusionTests(unittest.TestCase):
+    def test_lantre_shipping_exclusion_is_merchant_specific(self):
+        import monitor
+        for domain in ("lantredepo.fr", "lantredepo.com", "www.lantredepo.be"):
+            self.assertTrue(monitor.excluded_nl_merchant("https://" + domain + "/products/collector"))
+        for domain in ("restockhero.eu", "lantredepo.com.example.org", "example.org"):
+            self.assertFalse(monitor.excluded_nl_merchant("https://" + domain + "/products/collector"))
