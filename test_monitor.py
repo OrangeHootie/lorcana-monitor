@@ -799,3 +799,13 @@ class MainMerchantExclusionTests(unittest.TestCase):
             self.assertTrue(monitor.excluded_nl_merchant("https://" + domain + "/products/collector"))
         for domain in ("restockhero.eu", "lantredepo.com.example.org", "example.org"):
             self.assertFalse(monitor.excluded_nl_merchant("https://" + domain + "/products/collector"))
+
+
+class MainOutpostRouteTests(unittest.TestCase):
+    def test_outpost_preserves_original_domain_and_routes(self):
+        row = dict(winkel_id="273", winkel="Outpost Brussels", land="BE", domein="web.outpost.be", zoekroute_product="", productcontrole_url="", zoekroute_webshop="https://web.outpost.be/nl/lorcana/sealed", zoekroute_sitemap="")
+        with patch.object(m, "read_csv", side_effect=[[], [row]]), patch.object(m, "load_route_cache", return_value={}):
+            store = list(m.make_stores())[0]
+        self.assertEqual(store["domein"], "web.outpost.be")
+        self.assertEqual(store["url"], "https://outpostbrussels.be/products/lorcana-into-the-inkdark-collector-booster-display-12-packs-en")
+        self.assertIn(row["zoekroute_webshop"], store["fallback"])
