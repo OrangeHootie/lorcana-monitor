@@ -1385,7 +1385,7 @@ def follow_comparator_leads(stores, discovery, diagnostics=None, rendered_links=
                 if same_site(host(source), host(final)):
                     dynamic = [
                         link for link in rendered_links.get(final, ())
-                        if link.startswith("https://") and product_url_allowed(link)
+                        if link.startswith("https://") and (product_url_allowed(link) or same_site(host(source), host(link)))
                     ]
                     merged = list(dict.fromkeys(dynamic + links))
                     note(source, 'new_rendered_links', len(merged) - len(links))
