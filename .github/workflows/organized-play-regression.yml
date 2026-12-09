@@ -52,6 +52,7 @@ jobs:
         env:
           BEFORE: ${{ github.event.before }}
           EVENT_NAME: ${{ github.event_name }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -eu
           if [ "$EVENT_NAME" = "workflow_dispatch" ] || ! git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
@@ -66,7 +67,20 @@ jobs:
           fi
           if grep -Fxq 'optimization_backlog.json' <<< "$paths"; then
             echo 'metadata=true' >> "$GITHUB_OUTPUT"
-            echo 'regression=true' >> "$GITHUB_OUTPUT"
+            # Skip redundant regressions only when the exact parent has a
+            # successful full regression run (not a metadata-only run).
+            proven=false
+            if runs=$(GH_TOKEN="$GITHUB_TOKEN" gh api "repos/$GITHUB_REPOSITORY/actions/workflows/organized-play-regression.yml/runs?head_sha=$BEFORE&status=success&per_page=10" --jq '.workflow_runs[].id'); then
+              for run in $runs; do
+                if GH_TOKEN="$GITHUB_TOKEN" gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/jobs" --jq '[.jobs[] | select(.conclusion=="success") | .name] | contains(["offline-tests","p2-offline","p2-live-readonly","live-browser-readonly","comparator-live-readonly","comparator-browser-readonly"])' | grep -Fxq true; then
+                  proven=true
+                  break
+                fi
+              done
+            fi
+            if [ "$proven" != true ]; then
+              echo 'regression=true' >> "$GITHUB_OUTPUT"
+            fi
           fi
           if grep -Eq '^(\.github/workflows/(organized-play-regression|lorcana-preorder)\.yml|backup_monitor\.py|test_backup_startup\.py|monitor\.py|vercel-discovery/(api/discover\.js|sources\.json)|combine_report\.py|report_version\.py|test_report_version\.py|test_monitor\.py|test_tcggeek_placeholder\.py|test_feenturm_render\.py|test_cardcosmos_render_identity\.py|(test_)?fallback_claim\.py|vercel_fallback\.py|supabase/fallback_claim\.sql|p2-heartbeat\.json|organized_play[^/]*\.(py|json)|test_organized_play[^/]*\.py|lorcana_winkeldatabase\.csv|runs/operational-release\.json)$' <<< "$paths"; then
             echo 'regression=true' >> "$GITHUB_OUTPUT"
