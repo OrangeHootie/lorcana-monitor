@@ -1,5 +1,5 @@
 {
-  "version": 246,
+  "version": 247,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -471,13 +471,17 @@
       "priority": "P0",
       "title": "Safe embedded merchant URL extraction and measured comparator coverage",
       "status": "in_progress",
-      "execution_state": "ready_for_validation",
-      "progress": "Implementation and two regression methods committed and read back; CI running. Baseline 150 of 151 links rejected as unknown or indirect; not all are merchant links. Measure comparable live diagnostics before claiming coverage gain.",
+      "execution_state": "validated_pending_live",
+      "progress": "Two specific offline tests passed; 241 test executions passed. Live comparator job still running, logs returned BlobNotFound 404; coverage gain not established.",
       "evidence": {
         "implementation_commit": "923c2021f88b42afc9ff7343bcf8b6af81d83f27",
         "test_commit": "58957b3d76935b663d7526c5fc228d034d4c10a2",
         "run_id": 48369974925,
-        "baseline_job": 148537040820
+        "baseline_job": 148537040820,
+        "offline_job": 148539299217,
+        "offline_tests": 241,
+        "offline_result": "success",
+        "live_job": 148539299253
       }
     }
   ],
