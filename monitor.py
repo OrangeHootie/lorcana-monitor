@@ -147,6 +147,11 @@ def same_site(first, second):
     return bool(first and second) and (first == second or first.endswith("." + second) or second.endswith("." + first))
 
 
+def excluded_nl_merchant(url):
+    domain = host(url)
+    return any(same_site(domain, h) for h in ("lantredepo.fr", "lantredepo.com", "lantredepo.be"))
+
+
 def records(value):
     if isinstance(value, dict):
         yield value
@@ -1029,7 +1034,7 @@ def make_stores(snapshot=None, online_only=False):
         aliases = list(CARDCOSMOS_COLLECTOR_ROUTES) if known == "cardcosmos.de" else []
         if row["winkel"].casefold() == "outpost brussels" and known == "web.outpost.be":
             # Keep the physical store ID; use its dedicated Brussels storefront.
-            known = "outpostbrussels.be"
+            # Retain the original merchant domain for existing routes.
             aliases.append("https://outpostbrussels.be/products/lorcana-into-the-inkdark-collector-booster-display-12-packs-en")
         # Hiveworld's bare-domain homepage redirects to HTTP.
         homepage_host = "www.hiveworld.de" if known == "hiveworld.de" else known
@@ -1045,7 +1050,7 @@ def make_stores(snapshot=None, online_only=False):
         ]
         routes = [
             route for route in dict.fromkeys(options)
-            if known and route.startswith("https://") and same_site(known, host(route)) and product_url_allowed(route)
+            if known and route.startswith("https://") and (same_site(known, host(route)) or route in aliases) and product_url_allowed(route)
         ]
         routes.sort(key=lambda u: (u not in aliases, not bool(candidate_route(u))))
         yield {"id": index, "land": row["land"], "domein": known, "winkel": row["winkel"], "url": routes[0] if routes else "", "fallback": routes[1:], "prioriteit": "P2" if online_only else ("P0" if row.get("controleprioriteit") == "P0" else "verificatie"), "fysieke_lgs_status": row.get("fysieke_lgs_status", "ongeverifieerd"), "webshop_id": row.get("webshop_id", ""), "verzendclassificatie": row.get("verzendclassificatie", ""), "championship_gehouden_datum": row.get("championship_gehouden_datum", ""), "play_hub_niveau": row.get("play_hub_niveau", ""), "organized_play_evidence": row.get("organized_play_evidence", [])}
@@ -1332,7 +1337,7 @@ def store_priority(store, sale_routes=()):
 
 def follow_comparator_leads(stores, discovery, diagnostics=None, rendered_links=None):
     """Bounded read-only discovery; only known merchant domains, never stock proof."""
-    comparator_hosts = {"restockhero.eu", "tcgping.com", "lorcanacompare.com"}
+    comparator_hosts = {"restockhero.eu", "tcgping.com", "lorcanacompare.com", "tcgsniper.nl"}
     rendered_links = rendered_links or {}
     known = {s["domein"] for s in stores if s.get("domein")}
     seen = set()
@@ -1373,6 +1378,9 @@ def follow_comparator_leads(stores, discovery, diagnostics=None, rendered_links=
                     if not any(same_site(h, host(link)) for h in known):
                         note(source, 'unknown_or_indirect_domain')
                         continue
+                    if excluded_nl_merchant(link):
+                        note(source, "nl_shipping_excluded")
+                        continue
                     if not candidate_route(link):
                         note(source, 'not_product_route')
                         continue
@@ -1382,7 +1390,7 @@ def follow_comparator_leads(stores, discovery, diagnostics=None, rendered_links=
                     try:
                         target, product = read(link)
                         visible = " ".join(product.visible)
-                        if not any(same_site(h, host(target)) for h in known) or not same_site(host(link), host(target)):
+                        if excluded_nl_merchant(target) or not any(same_site(h, host(target)) for h in known) or not same_site(host(link), host(target)):
                             continue
                         if not target_identity(preferred_product_title(product.title, product.heading), visible):
                             note(source, 'identity_rejected')
@@ -1625,7 +1633,7 @@ def main():
         summary["vercel_discovery_dekking"] = {
             key: value for key, value in vercel_discovery.items() if key != "sources"
         }
-    summary["kansen_nader_verifieren"].extend({"url": r["url"], "winkel": host(r["url"]), "status": "kans_onvolledig", "bron": "productontdekking", "evidence_class": "discovery_only", "onafhankelijk_bevestigd": False, "voorraadsignalen": r["voorraadsignalen"]} for r in summary["onafhankelijke_productbronnen"] if r.get("nader_verifieren"))
+    summary["kansen_nader_verifieren"].extend({"url": r["url"], "winkel": host(r["url"]), "status": "kans_onvolledig", "bron": "productontdekking", "evidence_class": "discovery_only", "onafhankelijk_bevestigd": False, "voorraadsignalen": r["voorraadsignalen"]} for r in summary["onafhankelijke_productbronnen"] if r.get("nader_verifieren") and not excluded_nl_merchant(r["url"]))
     assert len({row["id"] for row in results}) == len(stores), "Dubbele winkel-ID"
     stamp = started.strftime("%Y-%m-%dT%H%M%SZ")
     with (LATEST.parent / (stamp + "-uurlijkse-preordercheck.csv")).open("w", encoding="utf-8", newline="") as handle:
