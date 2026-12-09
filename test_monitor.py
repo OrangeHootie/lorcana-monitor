@@ -968,3 +968,44 @@ class NotificationStateTests(unittest.TestCase):
                 report = self.scan("kans_onvolledig", **overrides)
                 self.assertEqual(report["notification_candidates"], [])
                 self.assertEqual(report["notification_state"], {})
+
+
+class HourlyMerchantRegressionTests(unittest.TestCase):
+    def test_outpost_preserves_original_domain_and_routes(self):
+        old = "https://web.outpost.be/nl/lorcana/sets/into-the-inkdark"
+        exact = "https://outpostbrussels.be/products/lorcana-into-the-inkdark-collector-booster-display-12-packs-en"
+        row = dict(land="BE", domein="web.outpost.be", zoekroute_product=old,
+                   productcontrole_url="", zoekroute_webshop="", zoekroute_sitemap="",
+                   winkel_id="273", winkel="Outpost Brussels", fysieke_lgs_status="ja")
+        with patch.object(m, "read_csv", side_effect=[[], [row]]), patch.object(m.Path, "read_text", side_effect=OSError):
+            store, = m.make_stores()
+        self.assertEqual(store["id"], 273)
+        self.assertEqual(store["domein"], "web.outpost.be")
+        self.assertEqual(store["url"], exact)
+        self.assertIn(old, store["fallback"])
+
+    def test_lantre_shipping_exclusion_is_merchant_specific(self):
+        for domain in ("lantredepo.com", "www.lantredepo.com", "shop.lantredepo.com"):
+            self.assertTrue(m.excluded_nl_merchant("https://" + domain + "/product"))
+        for domain in ("restockhero.eu", "tcgsniper.nl", "lantredepo.com.example.org", "example.com"):
+            self.assertFalse(m.excluded_nl_merchant("https://" + domain + "/product"))
+
+    def test_tcgsniper_followup_preserves_unconfirmed_merchant_lead(self):
+        source = "https://www.tcgsniper.nl/product/357543-disney-lorcana-into-the-inkdark-collector-booster-display"
+        excluded = "https://lantredepo.com/products/into-the-inkdark-collector-booster-box"
+        allowed = "https://example.com/products/into-the-inkdark-collector-booster-box"
+        comparator = m.ShopPage()
+        comparator.feed('<a href="' + excluded + '">Offer</a><a href="' + allowed + '">Offer</a>')
+        product = m.ShopPage()
+        product.feed('<title>Into the Inkdark Collector Booster Box</title><h1>Into the Inkdark Collector Booster Box</h1><p>12 Collector Boosters English</p>')
+        diagnostics = {}
+        with patch.object(m, "safe_read_url", side_effect=lambda url: url), patch.object(m, "read_page", side_effect=[(source, comparator), (allowed, product)]) as read:
+            leads = m.follow_comparator_leads(
+                [{"domein": "lantredepo.com"}, {"domein": "example.com"}],
+                [{"source_url": source, "kandidaat_urls": [source]}], diagnostics)
+        self.assertEqual([x.args[0] for x in read.call_args_list], [source, allowed])
+        self.assertEqual(diagnostics[source]["nl_shipping_excluded"], 1)
+        self.assertEqual(len(leads), 1)
+        self.assertEqual(leads[0]["url"], allowed)
+        self.assertEqual(leads[0]["evidence_class"], "discovery_only")
+        self.assertFalse(leads[0]["onafhankelijk_bevestigd"])
