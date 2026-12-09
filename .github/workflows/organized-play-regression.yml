@@ -62,11 +62,23 @@ jobs:
             exit 0
           fi
           paths=$(git diff --name-only "$BEFORE" HEAD)
-          # A successful metadata-only run is not proof of scanner validation.
-          # Find an ancestor with a successful offline regression job.
+          # Metadata-only success does not establish scanner validation.
           validated=""
           if runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/organized-play-regression.yml/runs?branch=intelligence-3-public-signals&status=completed&per_page=30" --jq '.workflow_runs[] | [.id,.head_sha] | @tsv'); then
-            while IFS=
+            while read -r run sha; do
+              [ -n "$sha" ] || continue
+              git merge-base --is-ancestor "$sha" HEAD || continue
+              if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/jobs" --jq '.jobs[] | select(.name=="offline-tests" and .conclusion=="success") | .id' | grep -q .; then
+                validated="$sha"
+                break
+              fi
+            done <<< "$runs"
+          fi
+          if [ -n "$validated" ]; then
+            paths=$(printf '%s\n%s\n' "$paths" "$(git diff --name-only "$validated" HEAD)" | sort -u)
+          else
+            echo 'regression=true' >> "$GITHUB_OUTPUT"
+          fi
           if grep -Eq '^(\.github/workflows/organized-play-regression\.yml|supabase/(fallback_claim\.sql|check_fallback_claim\.py))$' <<< "$paths"; then
             echo 'fallback_sql=true' >> "$GITHUB_OUTPUT"
           fi
