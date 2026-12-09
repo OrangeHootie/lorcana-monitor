@@ -1,5 +1,5 @@
 {
-  "version": 251,
+  "version": 252,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -406,7 +406,7 @@
       "title": "TCGSniper comparator follow-up without stock promotion",
       "status": "in_progress",
       "execution_state": "validated_pending_release",
-      "progress": "Offline regressions passed twice; first full development CI completed all applicable jobs successfully. Release candidate only, no production approval.",
+      "progress": "Individual release evidence recorded; isolated main integration and validation still required before approval.",
       "evidence": {
         "implementation_commit": "6e1ff814d4350c85489624e06629e882c97b33ab",
         "test_commit": "62a3dff7457593991c0e165888bd2c39739e7453",
@@ -419,7 +419,14 @@
         "result": "ok",
         "offline_suite": "184 + 16 + 39 test executions passed",
         "full_ci_run": 48369336240,
-        "second_offline_job": 148537671436
+        "second_offline_job": 148537671436,
+        "release_preparation": {
+          "implementation_commit": "6e1ff814d4350c85489624e06629e882c97b33ab",
+          "test_commit": "62a3dff7457593991c0e165888bd2c39739e7453",
+          "validated_run": 48369336240,
+          "approval_required": true,
+          "production_verified": false
+        }
       }
     },
     {
@@ -428,7 +435,7 @@
       "title": "L'Antre de Po merchant-specific NL shipping exclusion",
       "status": "in_progress",
       "execution_state": "validated_pending_release",
-      "progress": "Offline regressions passed twice; first full development CI completed all applicable jobs successfully. Release candidate only, no production approval.",
+      "progress": "Individual release evidence recorded; isolated main integration and validation still required before approval.",
       "evidence": {
         "implementation_commit": "6e1ff814d4350c85489624e06629e882c97b33ab",
         "test_commit": "62a3dff7457593991c0e165888bd2c39739e7453",
@@ -441,7 +448,14 @@
         "result": "ok",
         "offline_suite": "184 + 16 + 39 test executions passed",
         "full_ci_run": 48369336240,
-        "second_offline_job": 148537671436
+        "second_offline_job": 148537671436,
+        "release_preparation": {
+          "implementation_commit": "6e1ff814d4350c85489624e06629e882c97b33ab",
+          "test_commit": "62a3dff7457593991c0e165888bd2c39739e7453",
+          "validated_run": 48369336240,
+          "approval_required": true,
+          "production_verified": false
+        }
       }
     },
     {
@@ -450,7 +464,7 @@
       "title": "Outpost Brussels preserve original routes and exact alias",
       "status": "in_progress",
       "execution_state": "validated_pending_release",
-      "progress": "Offline regressions passed twice; first full development CI completed all applicable jobs successfully. Release candidate only, no production approval.",
+      "progress": "Individual release evidence recorded; isolated main integration and validation still required before approval.",
       "evidence": {
         "implementation_commit": "6e1ff814d4350c85489624e06629e882c97b33ab",
         "test_commit": "62a3dff7457593991c0e165888bd2c39739e7453",
@@ -463,7 +477,14 @@
         "result": "ok",
         "offline_suite": "184 + 16 + 39 test executions passed",
         "full_ci_run": 48369336240,
-        "second_offline_job": 148537671436
+        "second_offline_job": 148537671436,
+        "release_preparation": {
+          "implementation_commit": "6e1ff814d4350c85489624e06629e882c97b33ab",
+          "test_commit": "62a3dff7457593991c0e165888bd2c39739e7453",
+          "validated_run": 48369336240,
+          "approval_required": true,
+          "production_verified": false
+        }
       }
     },
     {
@@ -510,22 +531,6 @@
         "resolver_attempts": 3,
         "resolver_leads": 0
       }
-    },
-    {
-      "id": "CI-METADATA-PROOF",
-      "priority": "P1",
-      "title": "Skip redundant metadata regressions only with exact parent CI proof",
-      "status": "in_progress",
-      "execution_state": "ready_for_validation",
-      "evidence": {
-        "commit": "d0e8f0282d0009cee3be52484c3318c7c6201ee1",
-        "test_commit": "2cc3c62801dc52cfc452e93bab56cd5d6af9e472",
-        "integration_commit": "1a521ef4328417057b9ded4bf393a0ed253d859d",
-        "permanent_test_run": 48371394611,
-        "permanent_test_job": 148544396941,
-        "scenarios_passed": 4
-      },
-      "progress": "Permanent four-scenario test passed in CI; this metadata-only commit is the live skip acceptance check against fully successful parent run 48372167266."
     }
   ],
   "completed": [
@@ -1826,6 +1831,26 @@
       "status": "completed",
       "evidence_path": "runs/2026-12-04-batch-200-vercel-discovery-production.json",
       "progress": "Released the validated 13-source discovery route on Vercel and the authenticated consumer on main. Production run 47322468439 recorded all 13 configured source results, 7 reached and 6 HTTP 403, while the independent legacy fallback still returned 2 entries with status ok."
+    },
+    {
+      "id": "CI-METADATA-PROOF",
+      "priority": "P1",
+      "title": "Skip redundant metadata regressions only with exact parent CI proof",
+      "status": "completed",
+      "execution_state": "validated",
+      "evidence": {
+        "commit": "d0e8f0282d0009cee3be52484c3318c7c6201ee1",
+        "test_commit": "2cc3c62801dc52cfc452e93bab56cd5d6af9e472",
+        "integration_commit": "1a521ef4328417057b9ded4bf393a0ed253d859d",
+        "permanent_test_run": 48371394611,
+        "permanent_test_job": 148544396941,
+        "scenarios_passed": 4,
+        "acceptance_run": 48376262746,
+        "changes_job": 148561697682,
+        "sync_job": 148561788895,
+        "regression_jobs_skipped": 6
+      },
+      "progress": "Four mocked scenarios passed in permanent CI; real metadata-only run succeeded with changes and sync-report only, six regression jobs skipped. Development branch only."
     }
   ],
   "next_batch": [],
