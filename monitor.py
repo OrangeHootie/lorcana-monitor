@@ -153,6 +153,10 @@ def same_site(first, second):
     return bool(first and second) and (first == second or first.endswith("." + second) or second.endswith("." + first))
 
 
+def excluded_nl_merchant(url):
+    return any(same_site(host(url), h) for h in ("lantredepo.fr", "lantredepo.com", "lantredepo.be"))
+
+
 def records(value):
     if isinstance(value, dict):
         yield value
@@ -810,6 +814,8 @@ def make_stores():
         observed = cached.get(index, {})
         observed_url = observed.get("url", "") if observed.get("winkel") == row["winkel"] and observed.get("land") == row["land"] else ""
         aliases = ["https://cardcosmos.de/en-eu/products/disney-lorcana-into-the-inklands-collector-booster-box-english"] if known == "cardcosmos.de" else []
+        if known == "web.outpost.be":
+            aliases.append("https://outpostbrussels.be/products/lorcana-into-the-inkdark-collector-booster-display-12-packs-en")
         # Hiveworld's bare-domain homepage redirects to HTTP.
         homepage_host = "www.hiveworld.de" if known == "hiveworld.de" else known
         options = [
@@ -824,7 +830,7 @@ def make_stores():
         ]
         routes = [
             route for route in dict.fromkeys(options)
-            if known and route.startswith("https://") and same_site(known, host(route)) and product_url_allowed(route)
+            if known and route.startswith("https://") and (same_site(known, host(route)) or route in aliases) and product_url_allowed(route)
         ]
         routes.sort(key=lambda u: (u not in aliases, not bool(candidate_route(u))))
         yield {"id": index, "land": row["land"], "domein": known, "winkel": row["winkel"], "url": routes[0] if routes else "", "fallback": routes[1:], "prioriteit": "P0" if row.get("fysieke_lgs_status") == "ja" else "verificatie", "fysieke_lgs_status": row.get("fysieke_lgs_status", "ongeverifieerd"), "webshop_id": row.get("webshop_id", ""), "verzendclassificatie": row.get("verzendclassificatie", ""), "championship_gehouden_datum": row.get("championship_gehouden_datum", ""), "play_hub_niveau": row.get("play_hub_niveau", "")}
@@ -931,6 +937,11 @@ def scan_discovery_sources():
             result["productidentiteit"] = bool(EXACT.search(page.title) and COLLECTOR.search(page.title))
             result["voorraadsignalen"] = [str(o.get("availability")) for o in offers_for(page)]
             result["nader_verifieren"] = any(s.rsplit("/",1)[-1].lower() in OPEN for s in result["voorraadsignalen"])
+            if same_site(host(url), "tcgsniper.nl"):
+                result["reference_only"] = True
+                result["evidence_class"] = "discovery_only"
+                result["merchant_confirmation"] = False
+                result["kandidaat_urls"] = [u for u in result["kandidaat_urls"] if not excluded_nl_merchant(u)]
         except Exception as error:
             result.update(status="technische_fout", error=type(error).__name__)
         return result
@@ -1204,7 +1215,7 @@ def main():
         summary["vercel_discovery_dekking"] = {
             key: value for key, value in vercel_discovery.items() if key != "sources"
         }
-    summary["kansen_nader_verifieren"].extend({"url": r["url"], "winkel": host(r["url"]), "status": "kans_onvolledig", "bron": "onafhankelijke_productbron", "voorraadsignalen": r["voorraadsignalen"]} for r in summary["onafhankelijke_productbronnen"] if r.get("nader_verifieren"))
+    summary["kansen_nader_verifieren"].extend({"url": r["url"], "winkel": host(r["url"]), "status": "kans_onvolledig", "bron": "onafhankelijke_productbron", "voorraadsignalen": r["voorraadsignalen"]} for r in summary["onafhankelijke_productbronnen"] if r.get("nader_verifieren") and not excluded_nl_merchant(r["url"]))
     assert len({row["id"] for row in results}) == len(stores), "Dubbele winkel-ID"
     stamp = started.strftime("%Y-%m-%dT%H%M%SZ")
     with (LATEST.parent / (stamp + "-uurlijkse-preordercheck.csv")).open("w", encoding="utf-8", newline="") as handle:
