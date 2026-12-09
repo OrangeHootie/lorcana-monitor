@@ -52,6 +52,7 @@ jobs:
         env:
           BEFORE: ${{ github.event.before }}
           EVENT_NAME: ${{ github.event_name }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
           if [ "$EVENT_NAME" = "workflow_dispatch" ] || ! git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
@@ -61,6 +62,321 @@ jobs:
             exit 0
           fi
           paths=$(git diff --name-only "$BEFORE" HEAD)
+          # A successful metadata-only run is not proof of scanner validation.
+          # Find an ancestor with a successful offline regression job.
+          validated=""
+          if runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/organized-play-regression.yml/runs?branch=intelligence-3-public-signals&status=completed&per_page=30" --jq '.workflow_runs[] | [.id,.head_sha] | @tsv'); then
+            while IFS=
+          if grep -Eq '^(\.github/workflows/organized-play-regression\.yml|supabase/(fallback_claim\.sql|check_fallback_claim\.py))$' <<< "$paths"; then
+            echo 'fallback_sql=true' >> "$GITHUB_OUTPUT"
+          fi
+          if grep -Fxq 'optimization_backlog.json' <<< "$paths"; then
+            echo 'metadata=true' >> "$GITHUB_OUTPUT"
+          fi
+          if grep -Eq '^(\.github/workflows/(organized-play-regression|lorcana-preorder)\.yml|backup_monitor\.py|test_backup_startup\.py|monitor\.py|vercel-discovery/(api/discover\.js|sources\.json)|combine_report\.py|report_version\.py|test_report_version\.py|test_monitor\.py|test_tcggeek_placeholder\.py|test_feenturm_render\.py|test_cardcosmos_render_identity\.py|(test_)?fallback_claim\.py|vercel_fallback\.py|supabase/fallback_claim\.sql|p2-heartbeat\.json|organized_play[^/]*\.(py|json)|test_organized_play[^/]*\.py|lorcana_winkeldatabase\.csv|runs/operational-release\.json)$' <<< "$paths"; then
+            echo 'regression=true' >> "$GITHUB_OUTPUT"
+          fi
+  fallback-postgres:
+    needs: changes
+    if: needs.changes.outputs.fallback_sql == 'true' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: local-test-only
+          POSTGRES_DB: claims_test
+        options: >-
+          --health-cmd "pg_isready -U postgres -d claims_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify claim and permissions in disposable PostgreSQL
+        env:
+          TEST_POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          python3 supabase/check_fallback_claim.py docker exec -i "$TEST_POSTGRES_CONTAINER" psql -U postgres -d claims_test
+  sync-report:
+    needs: changes
+    if: needs.changes.outputs.metadata == 'true' && github.ref == 'refs/heads/intelligence-3-public-signals'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Sync version metadata on the development branch
+        run: |
+          set -eu
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch --no-tags origin main intelligence-3-public-signals
+            git reset --hard refs/remotes/origin/intelligence-3-public-signals
+            python3 report_version.py
+            git add runs/latest-report.json
+            git diff --cached --quiet && exit 0
+            git commit -m 'Sync preorder report version metadata'
+            if git push origin HEAD:refs/heads/intelligence-3-public-signals; then exit 0; fi
+          done
+          exit 1
+  offline-tests:
+    needs: changes
+    if: needs.changes.outputs.regression == 'true' && github.event.repository.private == false && github.ref == 'refs/heads/intelligence-3-public-signals' && !startsWith(github.event.head_commit.message, 'P2 heartbeat:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify revision and run offline regression
+        run: |
+          set -eu
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -m py_compile monitor.py organized_play.py
+          python3 -m unittest discover -v
+          python3 -m unittest -v test_organized_play test_organized_play_integration
+          python3 -m unittest -v test_organized_play_sources test_organized_play_coverage
+      - name: Locate previous successful development snapshot
+        id: previous
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          id=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/organized-play-regression.yml/runs?branch=intelligence-3-public-signals&status=success&per_page=20" --jq '.workflow_runs[].id' | while read -r run; do
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts" --jq '.artifacts[] | select(.name=="scanner-snapshot" and .expired==false) | .id' | grep -q .; then echo "$run"; break; fi
+          done)
+          echo "run=$id" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: steps.previous.outputs.run != ''
+        with:
+          name: scanner-snapshot
+          run-id: ${{ steps.previous.outputs.run }}
+          github-token: ${{ github.token }}
+          path: recovered-snapshot
+      - name: Verify recovered fixture and save next snapshot
+        run: |
+          python3 -c 'import json,pathlib; p=pathlib.Path("recovered-snapshot/organized-play-unresolved.json"); assert not p.exists() or isinstance(json.loads(p.read_text())["records"],list); print("SCANNER_ARTIFACT_RECOVERY",p.exists())'
+          if test -f recovered-snapshot/organized-play-unresolved.json; then cp recovered-snapshot/organized-play-unresolved.json runs/organized-play-unresolved.json; fi
+          python3 -c 'import monitor; from pathlib import Path; baseline = [store["id"] for store in monitor.make_stores()]; recovered = [store["id"] for store in monitor.make_stores(snapshot=Path("runs/organized-play-unresolved.json"))]; assert baseline and recovered == baseline'
+          test -f runs/organized-play-unresolved.json
+      - name: Verify nonempty cross-run integrity fixture
+        run: |
+          set -eu
+          mkdir -p runs
+          if test -f recovered-snapshot/integrity.json; then
+            (cd recovered-snapshot && sha256sum -c integrity.sha256)
+            python3 -c 'import json; assert json.load(open("recovered-snapshot/integrity.json")) == {"records":[{"fixture":"cross-run-integrity","id":11}]}'
+            echo NONEMPTY_RECOVERY_VERIFIED
+          fi
+          python3 -c 'from organized_play import write_unresolved; write_unresolved("runs/integrity.json",[{"fixture":"cross-run-integrity","id":11}])'
+          (cd runs && sha256sum integrity.json > integrity.sha256)
+          if test -f recovered-snapshot/integrity.json; then cmp runs/integrity.json recovered-snapshot/integrity.json; echo BYTE_COMPARISON_OK; fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: scanner-snapshot
+          path: |
+            runs/organized-play-unresolved.json
+            runs/integrity.json
+            runs/integrity.sha256
+          if-no-files-found: error
+          retention-days: 1
+  p2-offline:
+    needs: changes
+    if: needs.changes.outputs.regression == 'true' && github.event.repository.private == false && github.ref == 'refs/heads/intelligence-3-public-signals' && !startsWith(github.event.head_commit.message, 'P2 heartbeat:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run isolated P2 HTTP regression
+        run: python3 -m unittest -v test_organized_play_coverage.CoverageTests.test_p2_http_fixture test_organized_play_coverage.CoverageTests.test_p2_isolation
+  p2-live-readonly:
+    needs: changes
+    if: needs.changes.outputs.regression == 'true' && github.event.repository.private == false && github.ref == 'refs/heads/intelligence-3-public-signals'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      ENABLE_PRIORITY_TINYFISH: "0"
+      ENABLE_PAID_FALLBACK: "0"
+      TINYFISH_API_KEY: ""
+      FIRECRAWL_API_KEY: ""
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Read public P2 shop pages without notifications
+        run: |
+          python3 -c 'import monitor; rows=monitor.scan_online_only(); assert [r["id"] for r in rows]==[11]; print("P2_LIVE",[(r["id"],r["status"],r.get("eigen_site")) for r in rows])'
+
+  live-browser-readonly:
+    needs: changes
+    if: needs.changes.outputs.regression == 'true' && github.event.repository.private == false && github.ref == 'refs/heads/intelligence-3-public-signals' && !startsWith(github.event.head_commit.message, 'P2 heartbeat:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      ENABLE_BROWSER: "1"
+      ENABLE_PRIORITY_TINYFISH: "0"
+      ENABLE_PAID_FALLBACK: "0"
+      TINYFISH_API_KEY: ""
+      FIRECRAWL_API_KEY: ""
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install open source browser
+        run: |
+          python3 -m pip install playwright
+          python3 -m playwright install chromium
+      - name: Observe public product pages without cart or checkout changes
+        run: |
+          python3 - <<'PY'
+          import json
+          import monitor
+
+          stores = {s["id"]: s for s in monitor.make_stores()}
+          product_urls = {
+              7: stores[7]["url"],
+              55: monitor.FEENTURM_COLLECTOR_ROUTE,
+              8: stores[8]["url"],
+              9: "https://cardcosmos.de/products/disney-lorcana-into-the-inkdark-collector-booster-box-englisch",
+              168: stores[168]["url"],
+              173: stores[173]["url"],
+              243: monitor.TOYSPLANETS_COLLECTOR_ROUTE,
+          }
+          for store_id, url in product_urls.items():
+              store = dict(stores[store_id], url=url, fallback=[], read_only_p2=True)
+              row = monitor.inspect_store(store)
+              http_status = row["status"]
+              row = monitor.finalize_scan_evidence(monitor.browser_candidate(store, row), store)
+              print("LIVE_PRODUCT", json.dumps({
+                  "id": store_id,
+                  "requested_url": url,
+                  "url": row["url"],
+                  "http_status": http_status,
+                  "browser_observed": row.get("browser_poging") is True,
+                  "status": row["status"],
+                  "active_order_button": row.get("actieve_bestelknop"),
+              }))
+              if store_id == 9:
+                  assert row.get("browser_poging") is True, "No baseline browser observation"
+              assert row.get("onafhankelijk_bevestigd") is False
+          PY
+
+  comparator-live-readonly:
+    needs: changes
+    if: needs.changes.outputs.regression == 'true' && github.event.repository.private == false && github.ref == 'refs/heads/intelligence-3-public-signals' && !startsWith(github.event.head_commit.message, 'P2 heartbeat:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Observe comparator HTTP results
+        run: |
+          python3 - <<'PY'
+          import monitor, json
+          from unittest.mock import patch
+          original = monitor.Path.read_text
+          def selected(self, *args, **kwargs):
+              raw = original(self, *args, **kwargs)
+              if self.name == "2026-11-28-product-discovery-sources.json":
+                  data = json.loads(raw)
+                  data["sources"] = [s for s in data["sources"] if any(x in s["url"] for x in ("restockhero.eu/en/", "tcgping.com/", "lorcanacompare.com/"))]
+                  data["sources"] *= 2
+                  return json.dumps(data)
+              return raw
+          with patch.object(monitor.Path, "read_text", selected):
+              rows = monitor.scan_discovery_sources()
+          print("COMPARATOR_LIVE", json.dumps(rows, ensure_ascii=False))
+          diagnostics = {}
+          leads = monitor.follow_comparator_leads(list(monitor.make_stores()), rows, diagnostics)
+          print('COMPARATOR_DIAGNOSTICS', json.dumps(diagnostics))
+          print("COMPARATOR_FOLLOWUP", json.dumps(leads, ensure_ascii=False))
+          assert len(rows) == 3
+          assert all(r["evidence_class"] == "discovery_only" and not r["onafhankelijk_bevestigd"] for r in rows)
+          assert all(len(r.get("kandidaat_urls", [])) == len(set(r.get("kandidaat_urls", []))) for r in rows)
+          assert all(r["status"] == "bereikt" for r in rows), "One or more sources unreachable"
+          PY
+
+  comparator-browser-readonly:
+    needs: changes
+    if: needs.changes.outputs.regression == 'true' && github.event.repository.private == false && github.ref == 'refs/heads/intelligence-3-public-signals' && !startsWith(github.event.head_commit.message, 'P2 heartbeat:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps chromium
+      - name: Compare static and rendered product links
+        run: |
+          python3 - <<'PY'
+          import monitor, json
+          from playwright.sync_api import sync_playwright
+          urls = ["https://restockhero.eu/preisvergleich/disney-lorcana/into-the-inkdark-collector-display-922981", "https://tcgping.com/product/lorcana-disney-lorcana-into-the-inkdark-collector-booster-display", "https://lorcanacompare.com/card/disney-lorcana-into-the-inkdark-collector-booster-display"]
+          discoveries = []
+          rendered_links = {}
+          with sync_playwright() as p:
+              browser = p.chromium.launch(headless=True)
+              for url in urls:
+                  try:
+                      final, static = monitor.read_page(url)
+                      before = set(monitor.urljoin(final, x) for x in static.links)
+                      page = browser.new_page(service_workers="block")
+                      def guard(route):
+                          try:
+                              monitor.safe_read_url(route.request.url)
+                              if route.request.method not in {"GET","HEAD"} or not monitor.same_site(monitor.host(url), monitor.host(route.request.url)):
+                                  raise ValueError("Blocked")
+                              route.continue_()
+                          except Exception:
+                              route.abort()
+                      page.route("**/*", guard)
+                      page.goto(url, wait_until="domcontentloaded", timeout=15000)
+                      page.wait_for_timeout(1500)
+                      after = set(page.locator("a[href]").evaluate_all("(els) => els.map(e => e.href)"))
+                      if monitor.same_site(monitor.host(final), monitor.host(page.url)):
+                          discoveries.append({"source_url": url, "kandidaat_urls": [url]})
+                          rendered_links[final] = sorted(after - before)
+                      print("COMPARATOR_BROWSER", json.dumps({"url":url,"static":len(before),"rendered":len(after),"new":len(after-before),"external_hosts":sorted({monitor.host(x) for x in after if not monitor.same_site(monitor.host(url),monitor.host(x))})}))
+                      page.close()
+                  except Exception as e:
+                      print("COMPARATOR_BROWSER_ERROR", url, type(e).__name__)
+              browser.close()
+          diagnostics = {}
+          leads = monitor.follow_comparator_leads(
+              list(monitor.make_stores()), discoveries, diagnostics, rendered_links=rendered_links
+          )
+          print("COMPARATOR_RENDERED_DIAGNOSTICS", json.dumps(diagnostics))
+          print("COMPARATOR_RENDERED_FOLLOWUP", json.dumps(leads))
+          assert len(discoveries) == len(urls)
+          assert all(row["evidence_class"] == "discovery_only" and not row["onafhankelijk_bevestigd"] for row in leads)
+          PY
+\t' read -r run sha; do
+              [ -n "$sha" ] || continue
+              git merge-base --is-ancestor "$sha" HEAD || continue
+              if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/jobs" --jq '.jobs[] | select(.name=="offline-tests" and .conclusion=="success") | .id' | grep -q .; then
+                validated="$sha"
+                break
+              fi
+            done <<< "$runs"
+          fi
+          if [ -n "$validated" ]; then
+            paths=$(printf '%s\n%s\n' "$paths" "$(git diff --name-only "$validated" HEAD)" | sort -u)
+          else
+            echo 'regression=true' >> "$GITHUB_OUTPUT"
+          fi
           if grep -Eq '^(\.github/workflows/organized-play-regression\.yml|supabase/(fallback_claim\.sql|check_fallback_claim\.py))$' <<< "$paths"; then
             echo 'fallback_sql=true' >> "$GITHUB_OUTPUT"
           fi
