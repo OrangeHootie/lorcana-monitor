@@ -16,6 +16,7 @@ on:
       - '.github/workflows/lorcana-preorder.yml'
       - 'optimization_backlog.json'
       - 'test_monitor.py'
+      - 'test_ci_metadata_proof.py'
       - 'test_tcggeek_placeholder.py'
       - 'test_feenturm_render.py'
       - 'test_cardcosmos_render_identity.py'
@@ -82,7 +83,7 @@ jobs:
               echo 'regression=true' >> "$GITHUB_OUTPUT"
             fi
           fi
-          if grep -Eq '^(\.github/workflows/(organized-play-regression|lorcana-preorder)\.yml|backup_monitor\.py|test_backup_startup\.py|monitor\.py|vercel-discovery/(api/discover\.js|sources\.json)|combine_report\.py|report_version\.py|test_report_version\.py|test_monitor\.py|test_tcggeek_placeholder\.py|test_feenturm_render\.py|test_cardcosmos_render_identity\.py|(test_)?fallback_claim\.py|vercel_fallback\.py|supabase/fallback_claim\.sql|p2-heartbeat\.json|organized_play[^/]*\.(py|json)|test_organized_play[^/]*\.py|lorcana_winkeldatabase\.csv|runs/operational-release\.json)$' <<< "$paths"; then
+          if grep -Eq '^(\.github/workflows/(organized-play-regression|lorcana-preorder)\.yml|backup_monitor\.py|test_backup_startup\.py|monitor\.py|vercel-discovery/(api/discover\.js|sources\.json)|combine_report\.py|report_version\.py|test_report_version\.py|test_monitor\.py|test_ci_metadata_proof\.py|test_tcggeek_placeholder\.py|test_feenturm_render\.py|test_cardcosmos_render_identity\.py|(test_)?fallback_claim\.py|vercel_fallback\.py|supabase/fallback_claim\.sql|p2-heartbeat\.json|organized_play[^/]*\.(py|json)|test_organized_play[^/]*\.py|lorcana_winkeldatabase\.csv|runs/operational-release\.json)$' <<< "$paths"; then
             echo 'regression=true' >> "$GITHUB_OUTPUT"
           fi
   fallback-postgres:
