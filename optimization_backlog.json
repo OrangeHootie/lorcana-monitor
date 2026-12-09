@@ -1,5 +1,5 @@
 {
-  "version": 253,
+  "version": 254,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -406,7 +406,7 @@
       "title": "TCGSniper comparator follow-up without stock promotion",
       "status": "in_progress",
       "execution_state": "validated_pending_release",
-      "progress": "Individual release evidence recorded; isolated main integration and validation still required before approval.",
+      "progress": "Main integration attempted; patch context differs, no write or integration tests performed.",
       "evidence": {
         "implementation_commit": "6e1ff814d4350c85489624e06629e882c97b33ab",
         "test_commit": "62a3dff7457593991c0e165888bd2c39739e7453",
@@ -426,6 +426,19 @@
           "validated_run": 48369336240,
           "approval_required": true,
           "production_verified": false
+        },
+        "integration_attempt": {
+          "base": "f557ccf6f3a589f9d33c65a1040bd2af53f6603f",
+          "patch_matches": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "result": "aborted before write; contextual comparison required"
         }
       }
     },
@@ -435,7 +448,7 @@
       "title": "L'Antre de Po merchant-specific NL shipping exclusion",
       "status": "in_progress",
       "execution_state": "validated_pending_release",
-      "progress": "Individual release evidence recorded; isolated main integration and validation still required before approval.",
+      "progress": "Main integration attempted; patch context differs, no write or integration tests performed.",
       "evidence": {
         "implementation_commit": "6e1ff814d4350c85489624e06629e882c97b33ab",
         "test_commit": "62a3dff7457593991c0e165888bd2c39739e7453",
@@ -455,6 +468,19 @@
           "validated_run": 48369336240,
           "approval_required": true,
           "production_verified": false
+        },
+        "integration_attempt": {
+          "base": "f557ccf6f3a589f9d33c65a1040bd2af53f6603f",
+          "patch_matches": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "result": "aborted before write; contextual comparison required"
         }
       }
     },
@@ -464,7 +490,7 @@
       "title": "Outpost Brussels preserve original routes and exact alias",
       "status": "in_progress",
       "execution_state": "validated_pending_release",
-      "progress": "Individual release evidence recorded; isolated main integration and validation still required before approval.",
+      "progress": "Main integration attempted; patch context differs, no write or integration tests performed.",
       "evidence": {
         "implementation_commit": "6e1ff814d4350c85489624e06629e882c97b33ab",
         "test_commit": "62a3dff7457593991c0e165888bd2c39739e7453",
@@ -484,6 +510,19 @@
           "validated_run": 48369336240,
           "approval_required": true,
           "production_verified": false
+        },
+        "integration_attempt": {
+          "base": "f557ccf6f3a589f9d33c65a1040bd2af53f6603f",
+          "patch_matches": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "result": "aborted before write; contextual comparison required"
         }
       }
     },
@@ -1854,7 +1893,7 @@
     }
   ],
   "next_batch": [],
-  "notes": "Migrated from chat master list; existing implementation statuses require verification.\n2026-12-09 Cardverse ID314 registered in development verification queue, NL shipping explicitly confirmed https://cardverse.it/en/policies/shipping-policy (policy dated 2026-09-25); exact product and physical status unknown. DB commit 6ebdc3fb151b7f70cab55fe36d144a37a4bb574c; no production release.",
+  "notes": "Migrated from chat master list; existing implementation statuses require verification.\n2026-12-09 Cardverse ID314 registered in development verification queue, NL shipping explicitly confirmed https://cardverse.it/en/policies/shipping-policy (policy dated 2026-09-25); exact product and physical status unknown. DB commit 6ebdc3fb151b7f70cab55fe36d144a37a4bb574c; no production release.\nCardverse ID314 structural CSV check at 1538a98be4ebc9e770f7102e2c82d76ab179873e: 38 columns, zero malformed column counts, zero duplicate IDs; scanner execution pending.",
   "batch_history": [
     {
       "batch": "001D",
