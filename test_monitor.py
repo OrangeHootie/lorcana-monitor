@@ -1037,3 +1037,24 @@ class EmbeddedComparatorRegressionTests(unittest.TestCase):
         b = a.replace("example.com", "other.com")
         link = source + "?" + urlencode({"url": a, "target": b})
         self.assertIsNone(m.comparator_embedded_merchant(link, source, {"example.com", "other.com"}))
+
+
+class RenderedEmbeddedComparatorRegressionTests(unittest.TestCase):
+    def test_rendered_tracking_link_reaches_known_merchant(self):
+        from urllib.parse import urlencode
+        source = "https://restockhero.eu/product"
+        target = "https://example.com/products/into-the-inkdark-collector-booster-box"
+        tracking = "https://restockhero.eu/go?" + urlencode({"url": target})
+        comparator = m.ShopPage()
+        product = m.ShopPage()
+        product.feed("<title>Into the Inkdark Collector Booster Box</title><h1>Into the Inkdark Collector Booster Box</h1><p>12 Collector Boosters English</p>")
+        diagnostics = {}
+        with patch.object(m, "safe_read_url", side_effect=lambda url: url), patch.object(m, "read_page", side_effect=[(source, comparator), (target, product)]) as read:
+            leads = m.follow_comparator_leads(
+                [{"domein": "example.com"}],
+                [{"source_url": source, "kandidaat_urls": [source]}],
+                diagnostics, rendered_links={source: [tracking]})
+        self.assertEqual([x.args[0] for x in read.call_args_list], [source, target])
+        self.assertEqual(diagnostics[source]["embedded_merchant_url"], 1)
+        self.assertEqual(leads[0]["evidence_class"], "discovery_only")
+        self.assertFalse(leads[0]["onafhankelijk_bevestigd"])
