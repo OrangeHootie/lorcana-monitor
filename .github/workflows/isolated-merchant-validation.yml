@@ -1,0 +1,19 @@
+name: Isolated merchant validation
+on:
+  push:
+    branches: [release-validation-merchant-254]
+    paths: ['monitor.py', 'test_monitor.py', 'public_signals.py', '.github/workflows/isolated-merchant-validation.yml']
+permissions:
+  contents: read
+jobs:
+  offline:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v test_monitor.MainMerchantExclusionTests test_monitor.MainOutpostRouteTests
+      - run: python -m unittest discover -v
