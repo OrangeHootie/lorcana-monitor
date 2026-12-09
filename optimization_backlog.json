@@ -1,5 +1,5 @@
 {
-  "version": 247,
+  "version": 248,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -471,8 +471,8 @@
       "priority": "P0",
       "title": "Safe embedded merchant URL extraction and measured comparator coverage",
       "status": "in_progress",
-      "execution_state": "validated_pending_live",
-      "progress": "Two specific offline tests passed; 241 test executions passed. Live comparator job still running, logs returned BlobNotFound 404; coverage gain not established.",
+      "execution_state": "in_progress",
+      "progress": "Full applicable CI passed; live comparator coverage unchanged (151 links, 150 unknown/indirect, zero leads). Rendered-link retention follow-up committed; validation pending.",
       "evidence": {
         "implementation_commit": "923c2021f88b42afc9ff7343bcf8b6af81d83f27",
         "test_commit": "58957b3d76935b663d7526c5fc228d034d4c10a2",
@@ -481,8 +481,26 @@
         "offline_job": 148539299217,
         "offline_tests": 241,
         "offline_result": "success",
-        "live_job": 148539299253
+        "live_job": 148539299253,
+        "live_result": "success",
+        "live_unique_links": 151,
+        "live_rejected": 150,
+        "live_leads": 0,
+        "rendered_commit": "93c2f34c3897856fc43dfe8c305c2918d6da17ed",
+        "rendered_test_commit": "40c17e793e479ddd07b7ac97976720e115c96108",
+        "rendered_run": 48370466928
       }
+    },
+    {
+      "id": "CI-METADATA-PROOF",
+      "priority": "P1",
+      "title": "Skip redundant metadata regressions only with exact parent CI proof",
+      "status": "in_progress",
+      "execution_state": "ready_for_validation",
+      "evidence": {
+        "commit": "d0e8f0282d0009cee3be52484c3318c7c6201ee1"
+      },
+      "progress": "Implemented and exact readback verified; functional CI selection pending."
     }
   ],
   "completed": [
