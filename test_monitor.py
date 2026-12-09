@@ -809,3 +809,17 @@ class MainOutpostRouteTests(unittest.TestCase):
         self.assertEqual(store["domein"], "web.outpost.be")
         self.assertEqual(store["url"], "https://outpostbrussels.be/products/lorcana-into-the-inkdark-collector-booster-display-12-packs-en")
         self.assertIn(row["zoekroute_webshop"], store["fallback"])
+
+
+class MainTCGSniperTests(unittest.TestCase):
+    def test_tcgsniper_signal_is_unconfirmed(self):
+        import json
+        from types import SimpleNamespace
+        source = "https://www.tcgsniper.nl/product/357543-disney-lorcana-into-the-inkdark-collector-booster-display"
+        page = SimpleNamespace(title="Into the Inkdark Collector Booster Display", links=[])
+        with patch.object(m.Path, "read_text", return_value=json.dumps({"sources":[{"url":source,"type":"independent_comparator"}]})), patch.object(m, "read_page", return_value=(source,page)), patch.object(m, "offers_for", return_value=[{"availability":"https://schema.org/InStock"}]):
+            result = m.scan_discovery_sources()[0]
+        self.assertTrue(result["nader_verifieren"])
+        self.assertTrue(result["reference_only"])
+        self.assertEqual(result["evidence_class"], "discovery_only")
+        self.assertFalse(result["merchant_confirmation"])
