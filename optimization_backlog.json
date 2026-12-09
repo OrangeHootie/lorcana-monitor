@@ -1,5 +1,5 @@
 {
-  "version": 257,
+  "version": 258,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -406,7 +406,7 @@
       "title": "TCGSniper comparator follow-up without stock promotion",
       "status": "in_progress",
       "execution_state": "validated_pending_release",
-      "progress": "Main integration attempted; patch context differs, no write or integration tests performed.",
+      "progress": "Main-based discovery-only classification passed; autonomous indirect merchant followup not implemented on isolated branch.",
       "evidence": {
         "implementation_commit": "6e1ff814d4350c85489624e06629e882c97b33ab",
         "test_commit": "62a3dff7457593991c0e165888bd2c39739e7453",
@@ -439,7 +439,17 @@
             0
           ],
           "result": "aborted before write; contextual comparison required"
-        }
+        },
+        "combined_validation": {
+          "branch": "release-validation-merchant-254",
+          "commit": "d2268b210069f633ad94abbc369f8ba52de224fa",
+          "run": 48379646533,
+          "job": 148573823900,
+          "unique_tests": 119,
+          "test_executions": 121,
+          "production_verified": false
+        },
+        "isolated_implementation": "2800f025f8373247fc866712430b59e4bed1a79a"
       }
     },
     {
@@ -448,7 +458,7 @@
       "title": "L'Antre de Po merchant-specific NL shipping exclusion",
       "status": "in_progress",
       "execution_state": "validated_pending_release",
-      "progress": "Main-based isolated full offline suite passed; both specific regressions passed twice. Production release and operational verification remain pending.",
+      "progress": "Combined isolated offline regression passed; approval and production verification pending.",
       "evidence": {
         "implementation_commit": "6e1ff814d4350c85489624e06629e882c97b33ab",
         "test_commit": "62a3dff7457593991c0e165888bd2c39739e7453",
@@ -497,7 +507,16 @@
         "isolated_ci_job": 148572697713,
         "isolated_ci_result": "success",
         "isolated_test_executions": 120,
-        "isolated_unique_suite_tests": 118
+        "isolated_unique_suite_tests": 118,
+        "combined_validation": {
+          "branch": "release-validation-merchant-254",
+          "commit": "d2268b210069f633ad94abbc369f8ba52de224fa",
+          "run": 48379646533,
+          "job": 148573823900,
+          "unique_tests": 119,
+          "test_executions": 121,
+          "production_verified": false
+        }
       }
     },
     {
@@ -506,7 +525,7 @@
       "title": "Outpost Brussels preserve original routes and exact alias",
       "status": "in_progress",
       "execution_state": "validated_pending_release",
-      "progress": "Main-based isolated full offline suite passed; both specific regressions passed twice. Production release and operational verification remain pending.",
+      "progress": "Combined isolated offline regression passed; approval and production verification pending.",
       "evidence": {
         "implementation_commit": "6e1ff814d4350c85489624e06629e882c97b33ab",
         "test_commit": "62a3dff7457593991c0e165888bd2c39739e7453",
@@ -545,7 +564,16 @@
         "isolated_ci_job": 148572697713,
         "isolated_ci_result": "success",
         "isolated_test_executions": 120,
-        "isolated_unique_suite_tests": 118
+        "isolated_unique_suite_tests": 118,
+        "combined_validation": {
+          "branch": "release-validation-merchant-254",
+          "commit": "d2268b210069f633ad94abbc369f8ba52de224fa",
+          "run": 48379646533,
+          "job": 148573823900,
+          "unique_tests": 119,
+          "test_executions": 121,
+          "production_verified": false
+        }
       }
     },
     {
@@ -1915,7 +1943,7 @@
     }
   ],
   "next_batch": [],
-  "notes": "Migrated from chat master list; existing implementation statuses require verification.\n2026-12-09 Cardverse ID314 registered in development verification queue, NL shipping explicitly confirmed https://cardverse.it/en/policies/shipping-policy (policy dated 2026-09-25); exact product and physical status unknown. DB commit 6ebdc3fb151b7f70cab55fe36d144a37a4bb574c; no production release.\nCardverse ID314 structural CSV check at 1538a98be4ebc9e770f7102e2c82d76ab179873e: 38 columns, zero malformed column counts, zero duplicate IDs; scanner execution pending.",
+  "notes": "Migrated from chat master list; existing implementation statuses require verification.\n2026-12-09 Cardverse ID314 registered in development verification queue, NL shipping explicitly confirmed https://cardverse.it/en/policies/shipping-policy (policy dated 2026-09-25); exact product and physical status unknown. DB commit 6ebdc3fb151b7f70cab55fe36d144a37a4bb574c; no production release.\nCardverse ID314 structural CSV check at 1538a98be4ebc9e770f7102e2c82d76ab179873e: 38 columns, zero malformed column counts, zero duplicate IDs; scanner execution pending.\nCardverse functional source review: development make_stores country allowlist NL DE BE LU excludes IT, so ID314 not scanned by this function; no functional execution performed. Existing verification route must be validated separately.",
   "batch_history": [
     {
       "batch": "001D",
