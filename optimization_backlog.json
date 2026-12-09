@@ -1,5 +1,5 @@
 {
-  "version": 249,
+  "version": 250,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -494,7 +494,14 @@
         "rendered_unique_links": 152,
         "rendered_rejected": 151,
         "rendered_leads": 0,
-        "diagnostic_commit": "87a167fc279b323b5da98c2b7a71c4be7644fbb6"
+        "diagnostic_commit": "87a167fc279b323b5da98c2b7a71c4be7644fbb6",
+        "diagnostic_run": 48370892706,
+        "diagnostic_result": "success",
+        "internal": 141,
+        "external": 9,
+        "non_https": 1,
+        "offer_route_pattern": "/api/go/offer/<uuid>?plain=1",
+        "offer_route_observation": "Three public offer links inspected; direct retrieval unavailable; no merchant destination verified."
       }
     },
     {
@@ -504,9 +511,11 @@
       "status": "in_progress",
       "execution_state": "ready_for_validation",
       "evidence": {
-        "commit": "d0e8f0282d0009cee3be52484c3318c7c6201ee1"
+        "commit": "d0e8f0282d0009cee3be52484c3318c7c6201ee1",
+        "test_commit": "2cc3c62801dc52cfc452e93bab56cd5d6af9e472",
+        "integration_commit": "1a521ef4328417057b9ded4bf393a0ed253d859d"
       },
-      "progress": "Implemented and exact readback verified; functional CI selection pending."
+      "progress": "Permanent four-scenario test and CI trigger integrated; execution pending."
     }
   ],
   "completed": [
