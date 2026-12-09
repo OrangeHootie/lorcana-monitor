@@ -790,3 +790,36 @@ class ProtectedVercelDiscoveryTests(unittest.TestCase):
         row["candidates"] = [box, box + "?add-to-cart=1", box + "#details", box + "/feed/"]
         result = next(item for item in m.parse_vercel_discovery(payload, now)["sources"] if item["url"] == row["url"])
         self.assertEqual(result["kandidaat_urls"], [box])
+
+
+class MainMerchantExclusionTests(unittest.TestCase):
+    def test_lantre_shipping_exclusion_is_merchant_specific(self):
+        import monitor
+        for domain in ("lantredepo.fr", "lantredepo.com", "www.lantredepo.be"):
+            self.assertTrue(monitor.excluded_nl_merchant("https://" + domain + "/products/collector"))
+        for domain in ("restockhero.eu", "lantredepo.com.example.org", "example.org"):
+            self.assertFalse(monitor.excluded_nl_merchant("https://" + domain + "/products/collector"))
+
+
+class MainOutpostRouteTests(unittest.TestCase):
+    def test_outpost_preserves_original_domain_and_routes(self):
+        row = dict(winkel_id="273", winkel="Outpost Brussels", land="BE", domein="web.outpost.be", zoekroute_product="", productcontrole_url="", zoekroute_webshop="https://web.outpost.be/nl/lorcana/sealed", zoekroute_sitemap="")
+        with patch.object(m, "read_csv", side_effect=[[], [row]]), patch.object(m, "load_route_cache", return_value={}):
+            store = list(m.make_stores())[0]
+        self.assertEqual(store["domein"], "web.outpost.be")
+        self.assertEqual(store["url"], "https://outpostbrussels.be/products/lorcana-into-the-inkdark-collector-booster-display-12-packs-en")
+        self.assertIn(row["zoekroute_webshop"], store["fallback"])
+
+
+class MainTCGSniperTests(unittest.TestCase):
+    def test_tcgsniper_signal_is_unconfirmed(self):
+        import json
+        from types import SimpleNamespace
+        source = "https://www.tcgsniper.nl/product/357543-disney-lorcana-into-the-inkdark-collector-booster-display"
+        page = SimpleNamespace(title="Into the Inkdark Collector Booster Display", links=[])
+        with patch.object(m.Path, "read_text", return_value=json.dumps({"sources":[{"url":source,"type":"independent_comparator"}]})), patch.object(m, "read_page", return_value=(source,page)), patch.object(m, "offers_for", return_value=[{"availability":"https://schema.org/InStock"}]):
+            result = m.scan_discovery_sources()[0]
+        self.assertTrue(result["nader_verifieren"])
+        self.assertTrue(result["reference_only"])
+        self.assertEqual(result["evidence_class"], "discovery_only")
+        self.assertFalse(result["merchant_confirmation"])
