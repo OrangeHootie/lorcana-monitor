@@ -1335,6 +1335,28 @@ def store_priority(store, sale_routes=()):
     return (store.get("prioriteit") != "P0", not due, -allocation_score(store))
 
 
+def comparator_embedded_merchant(link, source, known):
+    """Extract explicit merchant URLs without requesting tracking endpoints."""
+    parts = urlsplit(link)
+    if parts.scheme != "https" or not same_site(host(source), host(link)):
+        return None
+    targets = set()
+    for key, value in parse_qsl(parts.query, max_num_fields=40):
+        if key.casefold() not in {"url", "target", "redirect", "destination", "merchant_url", "product_url", "to", "u"}:
+            continue
+        try:
+            dest = urlsplit(value)
+            if dest.scheme != "https" or dest.username or dest.password or dest.port not in (None, 443):
+                continue
+            if excluded_nl_merchant(value) or not any(same_site(h, host(value)) for h in known):
+                continue
+            if candidate_route(value):
+                targets.add(value)
+        except ValueError:
+            continue
+    return next(iter(targets)) if len(targets) == 1 else None
+
+
 def follow_comparator_leads(stores, discovery, diagnostics=None, rendered_links=None):
     """Bounded read-only discovery; only known merchant domains, never stock proof."""
     comparator_hosts = {"restockhero.eu", "tcgping.com", "lorcanacompare.com", "tcgsniper.nl"}
@@ -1376,8 +1398,17 @@ def follow_comparator_leads(stores, discovery, diagnostics=None, rendered_links=
                         note(source, 'duplicate_or_budget')
                         continue
                     if not any(same_site(h, host(link)) for h in known):
-                        note(source, 'unknown_or_indirect_domain')
-                        continue
+                        try:
+                            resolved = comparator_embedded_merchant(link, source, known)
+                        except ValueError:
+                            resolved = None
+                        if not resolved:
+                            note(source, 'unknown_or_indirect_domain')
+                            continue
+                        link = resolved
+                        note(source, 'embedded_merchant_url')
+                        if link in seen:
+                            continue
                     if excluded_nl_merchant(link):
                         note(source, "nl_shipping_excluded")
                         continue
