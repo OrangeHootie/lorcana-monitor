@@ -1,5 +1,5 @@
 {
-  "version": 250,
+  "version": 251,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -472,7 +472,7 @@
       "title": "Safe embedded merchant URL extraction and measured comparator coverage",
       "status": "in_progress",
       "execution_state": "in_progress",
-      "progress": "Full rendered-link CI passed; no merchant lead gain. Added rejection categories; validation pending.",
+      "progress": "Full CI passed, resolver safety and budget tests passed, live three attempts yielded zero merchant leads; detection action remains open.",
       "evidence": {
         "implementation_commit": "923c2021f88b42afc9ff7343bcf8b6af81d83f27",
         "test_commit": "58957b3d76935b663d7526c5fc228d034d4c10a2",
@@ -501,7 +501,14 @@
         "external": 9,
         "non_https": 1,
         "offer_route_pattern": "/api/go/offer/<uuid>?plain=1",
-        "offer_route_observation": "Three public offer links inspected; direct retrieval unavailable; no merchant destination verified."
+        "offer_route_observation": "Three public offer links inspected; direct retrieval unavailable; no merchant destination verified.",
+        "resolver_commit": "7dbe1196d1f992d6f07db62119414d435c3a4f0e",
+        "resolver_test_commit": "57b486d2723d64709a852f7a7752dce83676ed4a",
+        "resolver_run": 48372167266,
+        "resolver_offline_job": 148547152276,
+        "resolver_test_executions": 245,
+        "resolver_attempts": 3,
+        "resolver_leads": 0
       }
     },
     {
@@ -513,9 +520,12 @@
       "evidence": {
         "commit": "d0e8f0282d0009cee3be52484c3318c7c6201ee1",
         "test_commit": "2cc3c62801dc52cfc452e93bab56cd5d6af9e472",
-        "integration_commit": "1a521ef4328417057b9ded4bf393a0ed253d859d"
+        "integration_commit": "1a521ef4328417057b9ded4bf393a0ed253d859d",
+        "permanent_test_run": 48371394611,
+        "permanent_test_job": 148544396941,
+        "scenarios_passed": 4
       },
-      "progress": "Permanent four-scenario test and CI trigger integrated; execution pending."
+      "progress": "Permanent four-scenario test passed in CI; this metadata-only commit is the live skip acceptance check against fully successful parent run 48372167266."
     }
   ],
   "completed": [
