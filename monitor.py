@@ -1357,6 +1357,45 @@ def comparator_embedded_merchant(link, source, known):
     return next(iter(targets)) if len(targets) == 1 else None
 
 
+class NoOfferRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def restockhero_offer_target(link, source, known):
+    """One read-only request to an exact offer endpoint; never follow its redirect."""
+    parts = urlsplit(link)
+    if host(source) not in {"restockhero.eu", "www.restockhero.eu"}:
+        return None
+    if parts.netloc not in {"restockhero.eu", "www.restockhero.eu"} or parts.scheme != "https":
+        return None
+    if not re.fullmatch(r"/api/go/offer/[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}", parts.path):
+        return None
+    if parts.query not in ("", "plain=1") or parts.fragment:
+        return None
+    try:
+        with build_opener(NoOfferRedirect()).open(Request(link, headers={"User-Agent": "LorcanaAvailabilityCheck/1.0"}), timeout=4):
+            return None
+    except HTTPError as error:
+        try:
+            if error.code not in (301, 302, 303, 307, 308):
+                return None
+            target = error.headers.get("Location", "")
+        finally:
+            error.close()
+    except Exception:
+        return None
+    try:
+        dest = urlsplit(target)
+        if dest.scheme != "https" or dest.username or dest.password or dest.port not in (None, 443):
+            return None
+        if excluded_nl_merchant(target) or not any(same_site(h, host(target)) for h in known):
+            return None
+        return target if candidate_route(target) else None
+    except ValueError:
+        return None
+
+
 def follow_comparator_leads(stores, discovery, diagnostics=None, rendered_links=None):
     """Bounded read-only discovery; only known merchant domains, never stock proof."""
     comparator_hosts = {"restockhero.eu", "tcgping.com", "lorcanacompare.com", "tcgsniper.nl"}
@@ -1364,6 +1403,7 @@ def follow_comparator_leads(stores, discovery, diagnostics=None, rendered_links=
     known = {s["domein"] for s in stores if s.get("domein")}
     seen = set()
     leads = []
+    offer_attempts = 0
     def note(source, reason, count=1):
         if diagnostics is not None:
             bucket = diagnostics.setdefault(source, {})
@@ -1402,6 +1442,10 @@ def follow_comparator_leads(stores, discovery, diagnostics=None, rendered_links=
                             resolved = comparator_embedded_merchant(link, source, known)
                         except ValueError:
                             resolved = None
+                        if not resolved and offer_attempts < 3 and '/api/go/offer/' in link:
+                            offer_attempts += 1
+                            resolved = restockhero_offer_target(link, source, known)
+                            note(source, 'offer_resolution_attempt')
                         if not resolved:
                             note(source, 'unknown_or_indirect_domain')
                             parts = urlsplit(link)
