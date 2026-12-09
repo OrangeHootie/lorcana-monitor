@@ -1027,6 +1027,8 @@ def make_stores(snapshot=None, online_only=False):
         observed = cached.get(index, {})
         observed_url = observed.get("url", "") if observed.get("winkel") == row["winkel"] and observed.get("land") == row["land"] else ""
         aliases = list(CARDCOSMOS_COLLECTOR_ROUTES) if known == "cardcosmos.de" else []
+        if known == "outpostbrussels.be":
+            aliases.append("https://outpostbrussels.be/products/lorcana-into-the-inkdark-collector-booster-display-12-packs-en")
         # Hiveworld's bare-domain homepage redirects to HTTP.
         homepage_host = "www.hiveworld.de" if known == "hiveworld.de" else known
         options = [
