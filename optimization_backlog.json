@@ -1,5 +1,5 @@
 {
-  "version": 248,
+  "version": 249,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -472,7 +472,7 @@
       "title": "Safe embedded merchant URL extraction and measured comparator coverage",
       "status": "in_progress",
       "execution_state": "in_progress",
-      "progress": "Full applicable CI passed; live comparator coverage unchanged (151 links, 150 unknown/indirect, zero leads). Rendered-link retention follow-up committed; validation pending.",
+      "progress": "Full rendered-link CI passed; no merchant lead gain. Added rejection categories; validation pending.",
       "evidence": {
         "implementation_commit": "923c2021f88b42afc9ff7343bcf8b6af81d83f27",
         "test_commit": "58957b3d76935b663d7526c5fc228d034d4c10a2",
@@ -488,7 +488,13 @@
         "live_leads": 0,
         "rendered_commit": "93c2f34c3897856fc43dfe8c305c2918d6da17ed",
         "rendered_test_commit": "40c17e793e479ddd07b7ac97976720e115c96108",
-        "rendered_run": 48370466928
+        "rendered_run": 48370466928,
+        "rendered_result": "success",
+        "rendered_test_executions": 242,
+        "rendered_unique_links": 152,
+        "rendered_rejected": 151,
+        "rendered_leads": 0,
+        "diagnostic_commit": "87a167fc279b323b5da98c2b7a71c4be7644fbb6"
       }
     },
     {
