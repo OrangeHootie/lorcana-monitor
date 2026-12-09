@@ -1,5 +1,5 @@
 {
-  "version": 254,
+  "version": 255,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -448,7 +448,7 @@
       "title": "L'Antre de Po merchant-specific NL shipping exclusion",
       "status": "in_progress",
       "execution_state": "validated_pending_release",
-      "progress": "Main integration attempted; patch context differs, no write or integration tests performed.",
+      "progress": "Main-based isolated implementation and extracted function regression passed locally; full scanner integration test pending; no push workflow run found.",
       "evidence": {
         "implementation_commit": "6e1ff814d4350c85489624e06629e882c97b33ab",
         "test_commit": "62a3dff7457593991c0e165888bd2c39739e7453",
@@ -481,7 +481,17 @@
             0
           ],
           "result": "aborted before write; contextual comparison required"
-        }
+        },
+        "isolated_branch": "release-validation-merchant-254",
+        "isolated_implementation": "cc824775df10f904cd4b542948352e80b301bbb8",
+        "isolated_test": "d2c42c17706fd80e673d343fedfae8e6ab64d7cd",
+        "local_extracted_function_test": {
+          "methods": 1,
+          "assertions": 6,
+          "result": "passed",
+          "full_module": false
+        },
+        "push_workflow_runs": 0
       }
     },
     {
