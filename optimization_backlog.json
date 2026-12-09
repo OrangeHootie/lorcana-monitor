@@ -1,5 +1,5 @@
 {
-  "version": 256,
+  "version": 257,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -448,7 +448,7 @@
       "title": "L'Antre de Po merchant-specific NL shipping exclusion",
       "status": "in_progress",
       "execution_state": "validated_pending_release",
-      "progress": "Dedicated branch-only offline CI created and queued; full integration acceptance pending.",
+      "progress": "Main-based isolated full offline suite passed; both specific regressions passed twice. Production release and operational verification remain pending.",
       "evidence": {
         "implementation_commit": "6e1ff814d4350c85489624e06629e882c97b33ab",
         "test_commit": "62a3dff7457593991c0e165888bd2c39739e7453",
@@ -493,7 +493,11 @@
         },
         "push_workflow_runs": 0,
         "isolated_ci_commit": "f64a6ed7e4b22a0aff21356fa137a5dd23ceff27",
-        "isolated_ci_run": 48379330885
+        "isolated_ci_run": 48379330885,
+        "isolated_ci_job": 148572697713,
+        "isolated_ci_result": "success",
+        "isolated_test_executions": 120,
+        "isolated_unique_suite_tests": 118
       }
     },
     {
@@ -502,7 +506,7 @@
       "title": "Outpost Brussels preserve original routes and exact alias",
       "status": "in_progress",
       "execution_state": "validated_pending_release",
-      "progress": "Dedicated branch-only offline CI created and queued; full integration acceptance pending.",
+      "progress": "Main-based isolated full offline suite passed; both specific regressions passed twice. Production release and operational verification remain pending.",
       "evidence": {
         "implementation_commit": "6e1ff814d4350c85489624e06629e882c97b33ab",
         "test_commit": "62a3dff7457593991c0e165888bd2c39739e7453",
@@ -537,7 +541,11 @@
           "result": "aborted before write; contextual comparison required"
         },
         "isolated_ci_commit": "f64a6ed7e4b22a0aff21356fa137a5dd23ceff27",
-        "isolated_ci_run": 48379330885
+        "isolated_ci_run": 48379330885,
+        "isolated_ci_job": 148572697713,
+        "isolated_ci_result": "success",
+        "isolated_test_executions": 120,
+        "isolated_unique_suite_tests": 118
       }
     },
     {
