@@ -153,6 +153,10 @@ def same_site(first, second):
     return bool(first and second) and (first == second or first.endswith("." + second) or second.endswith("." + first))
 
 
+def excluded_nl_merchant(url):
+    return any(same_site(host(url), h) for h in ("lantredepo.fr", "lantredepo.com", "lantredepo.be"))
+
+
 def records(value):
     if isinstance(value, dict):
         yield value
@@ -1204,7 +1208,7 @@ def main():
         summary["vercel_discovery_dekking"] = {
             key: value for key, value in vercel_discovery.items() if key != "sources"
         }
-    summary["kansen_nader_verifieren"].extend({"url": r["url"], "winkel": host(r["url"]), "status": "kans_onvolledig", "bron": "onafhankelijke_productbron", "voorraadsignalen": r["voorraadsignalen"]} for r in summary["onafhankelijke_productbronnen"] if r.get("nader_verifieren"))
+    summary["kansen_nader_verifieren"].extend({"url": r["url"], "winkel": host(r["url"]), "status": "kans_onvolledig", "bron": "onafhankelijke_productbron", "voorraadsignalen": r["voorraadsignalen"]} for r in summary["onafhankelijke_productbronnen"] if r.get("nader_verifieren") and not excluded_nl_merchant(r["url"]))
     assert len({row["id"] for row in results}) == len(stores), "Dubbele winkel-ID"
     stamp = started.strftime("%Y-%m-%dT%H%M%SZ")
     with (LATEST.parent / (stamp + "-uurlijkse-preordercheck.csv")).open("w", encoding="utf-8", newline="") as handle:
