@@ -937,6 +937,11 @@ def scan_discovery_sources():
             result["productidentiteit"] = bool(EXACT.search(page.title) and COLLECTOR.search(page.title))
             result["voorraadsignalen"] = [str(o.get("availability")) for o in offers_for(page)]
             result["nader_verifieren"] = any(s.rsplit("/",1)[-1].lower() in OPEN for s in result["voorraadsignalen"])
+            if same_site(host(url), "tcgsniper.nl"):
+                result["reference_only"] = True
+                result["evidence_class"] = "discovery_only"
+                result["merchant_confirmation"] = False
+                result["kandidaat_urls"] = [u for u in result["kandidaat_urls"] if not excluded_nl_merchant(u)]
         except Exception as error:
             result.update(status="technische_fout", error=type(error).__name__)
         return result
