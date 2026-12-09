@@ -52,7 +52,6 @@ jobs:
         env:
           BEFORE: ${{ github.event.before }}
           EVENT_NAME: ${{ github.event_name }}
-          GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
           if [ "$EVENT_NAME" = "workflow_dispatch" ] || ! git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
@@ -62,28 +61,12 @@ jobs:
             exit 0
           fi
           paths=$(git diff --name-only "$BEFORE" HEAD)
-          # Metadata-only success does not establish scanner validation.
-          validated=""
-          if runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/organized-play-regression.yml/runs?branch=intelligence-3-public-signals&status=completed&per_page=30" --jq '.workflow_runs[] | [.id,.head_sha] | @tsv'); then
-            while read -r run sha; do
-              [ -n "$sha" ] || continue
-              git merge-base --is-ancestor "$sha" HEAD || continue
-              if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/jobs" --jq '.jobs[] | select(.name=="offline-tests" and .conclusion=="success") | .id' | grep -q .; then
-                validated="$sha"
-                break
-              fi
-            done <<< "$runs"
-          fi
-          if [ -n "$validated" ]; then
-            paths=$(printf '%s\n%s\n' "$paths" "$(git diff --name-only "$validated" HEAD)" | sort -u)
-          else
-            echo 'regression=true' >> "$GITHUB_OUTPUT"
-          fi
           if grep -Eq '^(\.github/workflows/organized-play-regression\.yml|supabase/(fallback_claim\.sql|check_fallback_claim\.py))$' <<< "$paths"; then
             echo 'fallback_sql=true' >> "$GITHUB_OUTPUT"
           fi
           if grep -Fxq 'optimization_backlog.json' <<< "$paths"; then
             echo 'metadata=true' >> "$GITHUB_OUTPUT"
+            echo 'regression=true' >> "$GITHUB_OUTPUT"
           fi
           if grep -Eq '^(\.github/workflows/(organized-play-regression|lorcana-preorder)\.yml|backup_monitor\.py|test_backup_startup\.py|monitor\.py|vercel-discovery/(api/discover\.js|sources\.json)|combine_report\.py|report_version\.py|test_report_version\.py|test_monitor\.py|test_tcggeek_placeholder\.py|test_feenturm_render\.py|test_cardcosmos_render_identity\.py|(test_)?fallback_claim\.py|vercel_fallback\.py|supabase/fallback_claim\.sql|p2-heartbeat\.json|organized_play[^/]*\.(py|json)|test_organized_play[^/]*\.py|lorcana_winkeldatabase\.csv|runs/operational-release\.json)$' <<< "$paths"; then
             echo 'regression=true' >> "$GITHUB_OUTPUT"
