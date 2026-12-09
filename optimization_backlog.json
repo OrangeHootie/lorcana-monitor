@@ -1,5 +1,5 @@
 {
-  "version": 258,
+  "version": 259,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -449,7 +449,19 @@
           "test_executions": 121,
           "production_verified": false
         },
-        "isolated_implementation": "2800f025f8373247fc866712430b59e4bed1a79a"
+        "isolated_implementation": "2800f025f8373247fc866712430b59e4bed1a79a",
+        "release_diff": {
+          "main": "730f663345d9896cb7f8b2a957e2b453cb42960a",
+          "validated_head": "d2268b210069f633ad94abbc369f8ba52de224fa",
+          "main_code_and_tests_unchanged": true,
+          "main_changes": "five runs artifacts only",
+          "release_files": [
+            "monitor.py",
+            "test_monitor.py"
+          ],
+          "exclude": ".github/workflows/isolated-merchant-validation.yml",
+          "approval_required": true
+        }
       }
     },
     {
@@ -516,6 +528,18 @@
           "unique_tests": 119,
           "test_executions": 121,
           "production_verified": false
+        },
+        "release_diff": {
+          "main": "730f663345d9896cb7f8b2a957e2b453cb42960a",
+          "validated_head": "d2268b210069f633ad94abbc369f8ba52de224fa",
+          "main_code_and_tests_unchanged": true,
+          "main_changes": "five runs artifacts only",
+          "release_files": [
+            "monitor.py",
+            "test_monitor.py"
+          ],
+          "exclude": ".github/workflows/isolated-merchant-validation.yml",
+          "approval_required": true
         }
       }
     },
@@ -573,6 +597,18 @@
           "unique_tests": 119,
           "test_executions": 121,
           "production_verified": false
+        },
+        "release_diff": {
+          "main": "730f663345d9896cb7f8b2a957e2b453cb42960a",
+          "validated_head": "d2268b210069f633ad94abbc369f8ba52de224fa",
+          "main_code_and_tests_unchanged": true,
+          "main_changes": "five runs artifacts only",
+          "release_files": [
+            "monitor.py",
+            "test_monitor.py"
+          ],
+          "exclude": ".github/workflows/isolated-merchant-validation.yml",
+          "approval_required": true
         }
       }
     },
