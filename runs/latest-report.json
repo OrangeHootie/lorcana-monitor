@@ -3,7 +3,7 @@
     {
       "url": "https://cardcosmos.de/blogs/news.atom",
       "source_url": "https://cardcosmos.de/blogs/news.atom",
-      "checked_at": "2026-12-09T13:09:25.728955+00:00",
+      "checked_at": "2026-12-09T15:28:26.356303+00:00",
       "status": "bereikt",
       "aankondigingen": [],
       "kandidaat_urls": []
@@ -11,7 +11,7 @@
     {
       "url": "https://cardcosmos.de/blogs/news",
       "source_url": "https://cardcosmos.de/blogs/news",
-      "checked_at": "2026-12-09T13:09:25.729278+00:00",
+      "checked_at": "2026-12-09T15:28:26.356701+00:00",
       "status": "bereikt",
       "aankondigingen": [],
       "kandidaat_urls": []
@@ -19,7 +19,7 @@
     {
       "url": "https://feenturm.de/blogs/news.atom",
       "source_url": "https://feenturm.de/blogs/news.atom",
-      "checked_at": "2026-12-09T13:09:25.729693+00:00",
+      "checked_at": "2026-12-09T15:28:26.357167+00:00",
       "status": "bereikt",
       "aankondigingen": [],
       "kandidaat_urls": []
@@ -27,20 +27,22 @@
     {
       "url": "https://www.tcgsniper.nl/product/357543-disney-lorcana-into-the-inkdark-collector-booster-display",
       "source_url": "https://www.tcgsniper.nl/product/357543-disney-lorcana-into-the-inkdark-collector-booster-display",
-      "checked_at": "2026-12-09T13:09:25.730040+00:00",
+      "checked_at": "2026-12-09T15:28:26.357592+00:00",
       "status": "bereikt",
       "title": "Disney Lorcana: Into the Inkdark Collector Booster Display kopen: prijzen vergelijken in NL en BE | TCGSniper",
       "kandidaat_urls": [],
       "productidentiteit": true,
-      "voorraadsignalen": [],
-      "nader_verifieren": false
+      "voorraadsignalen": [
+        "https://schema.org/InStock"
+      ],
+      "nader_verifieren": true
     },
     {
       "url": "https://restockhero.eu/en/price-comparison/disney-lorcana/into-the-inkdark-collector-booster-box-922981",
       "source_url": "https://restockhero.eu/en/price-comparison/disney-lorcana/into-the-inkdark-collector-booster-box-922981",
-      "checked_at": "2026-12-09T13:09:25.730474+00:00",
+      "checked_at": "2026-12-09T15:28:26.358165+00:00",
       "status": "bereikt",
-      "title": "Into the Inkdark Collector Booster Box Price: from $368.74 at 4 Shops & Cardmarket | RestockHero",
+      "title": "Into the Inkdark Collector Booster Box Price: from $368.74 at 5 Shops & Cardmarket | RestockHero",
       "kandidaat_urls": [
         "https://restockhero.eu/preisvergleich/disney-lorcana/into-the-inkdark-collector-display-922981",
         "https://restockhero.eu/en/price-comparison/disney-lorcana/into-the-inkdark-collector-booster-box-922981"
@@ -54,7 +56,7 @@
     {
       "url": "https://cardcosmos.de/en-eu/collections/disney-lorcana-set-15-into-the-inklands",
       "source_url": "https://cardcosmos.de/en-eu/collections/disney-lorcana-set-15-into-the-inklands",
-      "checked_at": "2026-12-09T13:09:25.733343+00:00",
+      "checked_at": "2026-12-09T15:28:26.361209+00:00",
       "status": "bereikt",
       "title": "\n      Pre-order Disney Lorcana Set 15: Into the Inkdark for the Prerelease\n    American ExpressApple PayGoogle PayiDEAL WeroKlarnaMaestroMastercardMobilePayPayPalShop PayUnion PayVisa",
       "kandidaat_urls": [],
@@ -65,7 +67,7 @@
     {
       "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
       "source_url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
-      "checked_at": "2026-12-09T13:09:25.871644+00:00",
+      "checked_at": "2026-12-09T15:28:26.645966+00:00",
       "status": "bereikt",
       "title": "Into the Inkdark Collector Booster Display Englisch | Lorcana",
       "kandidaat_urls": [
@@ -80,7 +82,7 @@
     {
       "url": "https://card-pulse.org/en/blog/into-the-inkdark-preorder-prices-collector-booster/",
       "source_url": "https://card-pulse.org/en/blog/into-the-inkdark-preorder-prices-collector-booster/",
-      "checked_at": "2026-12-09T13:09:26.074838+00:00",
+      "checked_at": "2026-12-09T15:28:26.673287+00:00",
       "status": "bereikt",
       "title": "Into the Inkdark: Preorder Prices in PL, DE and the US",
       "kandidaat_urls": [],
@@ -91,9 +93,9 @@
     {
       "url": "https://restockhero.eu/preisvergleich/disney-lorcana/into-the-inkdark-collector-display-922981",
       "source_url": "https://restockhero.eu/preisvergleich/disney-lorcana/into-the-inkdark-collector-display-922981",
-      "checked_at": "2026-12-09T13:09:26.094250+00:00",
+      "checked_at": "2026-12-09T15:28:26.716879+00:00",
       "status": "bereikt",
-      "title": "Into the Inkdark Collector Display kaufen: ab 339,98 € bei 3 Shops & Cardmarket | RestockHero",
+      "title": "Into the Inkdark Collector Display kaufen: ab 339,98 € bei 4 Shops & Cardmarket | RestockHero",
       "kandidaat_urls": [
         "https://restockhero.eu/en/price-comparison/disney-lorcana/into-the-inkdark-collector-booster-box-922981",
         "https://restockhero.eu/preisvergleich/disney-lorcana/into-the-inkdark-collector-display-922981"
@@ -107,14 +109,14 @@
     {
       "url": "https://keepseven.de/product-category/pre-order/",
       "source_url": "https://keepseven.de/product-category/pre-order/",
-      "checked_at": "2026-12-09T13:09:26.188158+00:00",
+      "checked_at": "2026-12-09T15:28:27.032731+00:00",
       "status": "technische_fout",
       "error": "HTTPError"
     },
     {
       "url": "https://cardcosmos.nl/collections/disney-lorcana-set-15-in-de-donkere-inkt",
       "source_url": "https://cardcosmos.nl/collections/disney-lorcana-set-15-in-de-donkere-inkt",
-      "checked_at": "2026-12-09T13:09:26.191545+00:00",
+      "checked_at": "2026-12-09T15:28:27.101990+00:00",
       "status": "bereikt",
       "title": "\n      Preorder Disney Lorcana Set 15: Into the Inkdark voor de Prerelease\n    American ExpressApple PayGoogle PayiDEAL WeroKlarnaMaestroMastercardMobilePayPayPalShop PayUnion PayVisa",
       "kandidaat_urls": [],
@@ -125,21 +127,21 @@
     {
       "url": "https://lorcanaplayer.com/product/into-the-inkdark-collector-booster-box/",
       "source_url": "https://lorcanaplayer.com/product/into-the-inkdark-collector-booster-box/",
-      "checked_at": "2026-12-09T13:09:26.247389+00:00",
+      "checked_at": "2026-12-09T15:28:27.255004+00:00",
       "status": "technische_fout",
       "error": "HTTPError"
     },
     {
       "url": "https://mtcg.app/en/blog/into-the-inkdark-illustrious-cards",
       "source_url": "https://mtcg.app/en/blog/into-the-inkdark-illustrious-cards",
-      "checked_at": "2026-12-09T13:09:26.346188+00:00",
+      "checked_at": "2026-12-09T15:28:27.307875+00:00",
       "status": "technische_fout",
       "error": "HTTPError"
     },
     {
       "url": "https://cardcosmos.nl/products/disney-lorcana-into-the-inklands-collector-booster-box-engels",
       "source_url": "https://cardcosmos.nl/products/disney-lorcana-into-the-inklands-collector-booster-box-engels",
-      "checked_at": "2026-12-09T13:09:26.498620+00:00",
+      "checked_at": "2026-12-09T15:28:27.372294+00:00",
       "status": "bereikt",
       "title": "\n      Lorcana Into the Inkdark Collector booster display Engels kopen\n    American ExpressApple PayGoogle PayPayPalMastercardMaestroKlarnaVisaAmerican ExpressApple PayGoogle PayiDEAL WeroKlarnaMaestroMastercardMobilePayPayPalShop PayUnion PayVisa",
       "kandidaat_urls": [],
@@ -152,14 +154,14 @@
     {
       "url": "https://keepseven.de/product-category/expansions-disney-lorcana/in-die-dunkeltinte-into-the-inkdark/",
       "source_url": "https://keepseven.de/product-category/expansions-disney-lorcana/in-die-dunkeltinte-into-the-inkdark/",
-      "checked_at": "2026-12-09T13:09:26.554464+00:00",
+      "checked_at": "2026-12-09T15:28:27.396919+00:00",
       "status": "technische_fout",
       "error": "HTTPError"
     },
     {
       "url": "https://business.cardsandtoys.de/Ravensburger__Display",
       "source_url": "https://business.cardsandtoys.de/Ravensburger__Display",
-      "checked_at": "2026-12-09T13:09:26.610403+00:00",
+      "checked_at": "2026-12-09T15:28:27.495295+00:00",
       "status": "bereikt",
       "title": "Ravensburger Display",
       "kandidaat_urls": [],
@@ -178,7 +180,7 @@
         "https://www.tcgsniper.nl/de/product/357543-disney-lorcana-into-the-inkdark-collector-booster-display",
         "https://www.tcgsniper.nl/fr/product/357543-disney-lorcana-into-the-inkdark-collector-booster-display"
       ],
-      "checked_at": "2026-12-09T13:09:30.001Z",
+      "checked_at": "2026-12-09T15:28:31.332Z",
       "status": "reached"
     },
     {
@@ -187,7 +189,7 @@
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
       "kandidaat_urls": [],
-      "checked_at": "2026-12-09T13:09:30.074Z",
+      "checked_at": "2026-12-09T15:28:31.411Z",
       "status": "reached"
     },
     {
@@ -196,7 +198,7 @@
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
       "kandidaat_urls": [],
-      "checked_at": "2026-12-09T13:09:30.076Z",
+      "checked_at": "2026-12-09T15:28:31.413Z",
       "status": "reached"
     },
     {
@@ -205,7 +207,7 @@
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
       "kandidaat_urls": [],
-      "checked_at": "2026-12-09T13:09:30.077Z",
+      "checked_at": "2026-12-09T15:28:31.415Z",
       "status": "http_error",
       "http": 403
     },
@@ -215,7 +217,7 @@
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
       "kandidaat_urls": [],
-      "checked_at": "2026-12-09T13:09:30.080Z",
+      "checked_at": "2026-12-09T15:28:31.418Z",
       "status": "http_error",
       "http": 403
     },
@@ -225,7 +227,7 @@
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
       "kandidaat_urls": [],
-      "checked_at": "2026-12-09T13:09:30.081Z",
+      "checked_at": "2026-12-09T15:28:31.420Z",
       "status": "reached"
     },
     {
@@ -234,7 +236,7 @@
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
       "kandidaat_urls": [],
-      "checked_at": "2026-12-09T13:09:30.082Z",
+      "checked_at": "2026-12-09T15:28:31.420Z",
       "status": "http_error",
       "http": 403
     },
@@ -244,7 +246,7 @@
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
       "kandidaat_urls": [],
-      "checked_at": "2026-12-09T13:09:30.082Z",
+      "checked_at": "2026-12-09T15:28:31.421Z",
       "status": "reached"
     },
     {
@@ -253,7 +255,7 @@
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
       "kandidaat_urls": [],
-      "checked_at": "2026-12-09T13:09:30.083Z",
+      "checked_at": "2026-12-09T15:28:31.422Z",
       "status": "http_error",
       "http": 403
     },
@@ -263,7 +265,7 @@
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
       "kandidaat_urls": [],
-      "checked_at": "2026-12-09T13:09:30.085Z",
+      "checked_at": "2026-12-09T15:28:31.428Z",
       "status": "http_error",
       "http": 403
     },
@@ -273,7 +275,7 @@
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
       "kandidaat_urls": [],
-      "checked_at": "2026-12-09T13:09:30.086Z",
+      "checked_at": "2026-12-09T15:28:31.429Z",
       "status": "reached"
     },
     {
@@ -282,7 +284,7 @@
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
       "kandidaat_urls": [],
-      "checked_at": "2026-12-09T13:09:30.086Z",
+      "checked_at": "2026-12-09T15:28:31.429Z",
       "status": "http_error",
       "http": 403
     },
@@ -292,7 +294,7 @@
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
       "kandidaat_urls": [],
-      "checked_at": "2026-12-09T13:09:30.086Z",
+      "checked_at": "2026-12-09T15:28:31.430Z",
       "status": "reached"
     }
   ],
@@ -305,7 +307,7 @@
         "detail_errors": 0
       },
       "prerelease": {
-        "eligible": 34,
+        "eligible": 36,
         "detail_attempts": 4,
         "verified": 2,
         "detail_errors": 0
@@ -1834,12 +1836,22 @@
   },
   "productstatus_bekend": 7,
   "onbeslist": 206,
-  "start_utc": "2026-12-09T13:09:17.745829+00:00",
-  "einde_utc": "2026-12-09T13:11:29.371263+00:00",
+  "start_utc": "2026-12-09T15:28:22.080742+00:00",
+  "einde_utc": "2026-12-09T15:30:19.982164+00:00",
   "totaal": 213,
   "direct_geprobeerd": 213,
   "eigen_sites": 146,
   "kansen_nader_verifieren": [
+    {
+      "url": "https://www.tcgsniper.nl/product/357543-disney-lorcana-into-the-inkdark-collector-booster-display",
+      "winkel": "tcgsniper.nl",
+      "status": "kans_onvolledig",
+      "bron": "onafhankelijke_productbron",
+      "voorraadsignalen": [
+        "https://schema.org/InStock"
+      ],
+      "verzendclassificatie": "NL_te_verifieren"
+    },
     {
       "url": "https://restockhero.eu/en/price-comparison/disney-lorcana/into-the-inkdark-collector-booster-box-922981",
       "winkel": "restockhero.eu",
@@ -1878,7 +1890,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 0,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:09:41.320972+00:00"
+      "checked_at": "2026-12-09T15:28:44.316461+00:00"
     },
     {
       "id": 1,
@@ -1900,7 +1912,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 1,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:09:33.719419+00:00"
+      "checked_at": "2026-12-09T15:28:38.823114+00:00"
     },
     {
       "id": 2,
@@ -1918,7 +1930,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 2,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:09:50.651430+00:00"
+      "checked_at": "2026-12-09T15:28:57.706913+00:00"
     },
     {
       "id": 3,
@@ -1940,7 +1952,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 3,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:07.082431+00:00"
+      "checked_at": "2026-12-09T15:29:09.987004+00:00"
     },
     {
       "id": 4,
@@ -1958,7 +1970,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 4,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:09:39.664271+00:00"
+      "checked_at": "2026-12-09T15:28:42.228137+00:00"
     },
     {
       "id": 5,
@@ -1976,7 +1988,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 5,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:09:45.585321+00:00"
+      "checked_at": "2026-12-09T15:28:48.322117+00:00"
     },
     {
       "id": 6,
@@ -1994,7 +2006,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 6,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:14.979020+00:00"
+      "checked_at": "2026-12-09T15:29:15.649407+00:00"
     },
     {
       "id": 7,
@@ -2013,7 +2025,7 @@
       "betrouwbaarheid": 2,
       "gedeeld_webshop_bewijs_van": 7,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:09:57.098858+00:00",
+      "checked_at": "2026-12-09T15:28:59.426493+00:00",
       "render_bewijs": {
         "id": 7,
         "winkel": "Keepseven",
@@ -2043,7 +2055,7 @@
       "betrouwbaarheid": 2,
       "gedeeld_webshop_bewijs_van": 8,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:09:58.860508+00:00",
+      "checked_at": "2026-12-09T15:29:01.315543+00:00",
       "render_bewijs": {
         "id": 8,
         "winkel": "TBHstore",
@@ -2075,7 +2087,7 @@
       "betrouwbaarheid": 2,
       "gedeeld_webshop_bewijs_van": 9,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:09:32.607926+00:00",
+      "checked_at": "2026-12-09T15:28:37.161230+00:00",
       "render_bewijs": {
         "id": 9,
         "winkel": "CardCosmos",
@@ -2108,7 +2120,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 12,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:10:02.057328+00:00"
+      "checked_at": "2026-12-09T15:29:05.123769+00:00"
     },
     {
       "id": 13,
@@ -2126,7 +2138,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 13,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:10.566381+00:00"
+      "checked_at": "2026-12-09T15:29:14.827821+00:00"
     },
     {
       "id": 14,
@@ -2148,7 +2160,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 14,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:09:43.828403+00:00"
+      "checked_at": "2026-12-09T15:28:45.761403+00:00"
     },
     {
       "id": 15,
@@ -2166,7 +2178,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 15,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:17.038786+00:00"
+      "checked_at": "2026-12-09T15:29:16.918055+00:00"
     },
     {
       "id": 16,
@@ -2184,7 +2196,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 16,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:09:34.537882+00:00"
+      "checked_at": "2026-12-09T15:28:41.400793+00:00"
     },
     {
       "id": 17,
@@ -2206,7 +2218,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 17,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:09:50.957808+00:00"
+      "checked_at": "2026-12-09T15:28:52.635179+00:00"
     },
     {
       "id": 18,
@@ -2228,7 +2240,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 18,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:09:59.266040+00:00"
+      "checked_at": "2026-12-09T15:29:01.743315+00:00"
     },
     {
       "id": 19,
@@ -2246,7 +2258,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 19,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:09:55.608958+00:00"
+      "checked_at": "2026-12-09T15:28:59.465477+00:00"
     },
     {
       "id": 20,
@@ -2264,7 +2276,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 20,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:09:44.494688+00:00"
+      "checked_at": "2026-12-09T15:28:44.958682+00:00"
     },
     {
       "id": 21,
@@ -2282,7 +2294,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 21,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:09:43.433167+00:00"
+      "checked_at": "2026-12-09T15:28:47.847786+00:00"
     },
     {
       "id": 22,
@@ -2300,7 +2312,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 22,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:27.535983+00:00"
+      "checked_at": "2026-12-09T15:29:27.524079+00:00"
     },
     {
       "id": 23,
@@ -2323,7 +2335,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 23,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:09:35.503354+00:00"
+      "checked_at": "2026-12-09T15:28:39.799252+00:00"
     },
     {
       "id": 24,
@@ -2341,7 +2353,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 24,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:10.697895+00:00"
+      "checked_at": "2026-12-09T15:29:15.040000+00:00"
     },
     {
       "id": 25,
@@ -2359,7 +2371,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 25,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:09:36.243000+00:00"
+      "checked_at": "2026-12-09T15:28:39.450851+00:00"
     },
     {
       "id": 26,
@@ -2377,7 +2389,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 26,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:09:56.275423+00:00"
+      "checked_at": "2026-12-09T15:28:58.811891+00:00"
     },
     {
       "id": 27,
@@ -2395,7 +2407,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 27,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:09:38.007564+00:00"
+      "checked_at": "2026-12-09T15:28:44.883701+00:00"
     },
     {
       "id": 28,
@@ -2413,7 +2425,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 28,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:25.400938+00:00"
+      "checked_at": "2026-12-09T15:29:25.715553+00:00"
     },
     {
       "id": 29,
@@ -2431,7 +2443,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 29,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:09:49.110005+00:00"
+      "checked_at": "2026-12-09T15:28:51.633931+00:00"
     },
     {
       "id": 30,
@@ -2449,7 +2461,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 30,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:34.754039+00:00"
+      "checked_at": "2026-12-09T15:29:34.539174+00:00"
     },
     {
       "id": 31,
@@ -2467,7 +2479,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 31,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:12.839815+00:00"
+      "checked_at": "2026-12-09T15:29:15.170636+00:00"
     },
     {
       "id": 32,
@@ -2485,7 +2497,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 32,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:09:47.508397+00:00"
+      "checked_at": "2026-12-09T15:28:50.779509+00:00"
     },
     {
       "id": 33,
@@ -2503,7 +2515,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 33,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:09:53.460800+00:00"
+      "checked_at": "2026-12-09T15:29:01.874603+00:00"
     },
     {
       "id": 34,
@@ -2524,7 +2536,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 34,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:12.237102+00:00"
+      "checked_at": "2026-12-09T15:29:15.279862+00:00"
     },
     {
       "id": 35,
@@ -2542,7 +2554,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 35,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:17.140099+00:00"
+      "checked_at": "2026-12-09T15:29:17.755655+00:00"
     },
     {
       "id": 36,
@@ -2561,7 +2573,7 @@
       "gedeeld_webshop_bewijs_van": 36,
       "verzendclassificatie": "NL_geen_verzending",
       "verzending_nederland_bevestigd": false,
-      "checked_at": "2026-12-09T13:09:56.955804+00:00"
+      "checked_at": "2026-12-09T15:29:01.616318+00:00"
     },
     {
       "id": 37,
@@ -2579,7 +2591,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 37,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:09:53.735733+00:00"
+      "checked_at": "2026-12-09T15:28:56.165778+00:00"
     },
     {
       "id": 38,
@@ -2597,7 +2609,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 38,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:22.782702+00:00"
+      "checked_at": "2026-12-09T15:29:25.935385+00:00"
     },
     {
       "id": 39,
@@ -2615,7 +2627,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 39,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:09:51.865159+00:00"
+      "checked_at": "2026-12-09T15:28:52.972037+00:00"
     },
     {
       "id": 40,
@@ -2633,7 +2645,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 40,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:09:46.400886+00:00"
+      "checked_at": "2026-12-09T15:28:49.634302+00:00"
     },
     {
       "id": 41,
@@ -2651,7 +2663,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 41,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:15.701040+00:00"
+      "checked_at": "2026-12-09T15:29:17.534816+00:00"
     },
     {
       "id": 42,
@@ -2672,7 +2684,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 42,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:09:54.549874+00:00"
+      "checked_at": "2026-12-09T15:28:57.140131+00:00"
     },
     {
       "id": 43,
@@ -2690,7 +2702,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 43,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:09:39.193891+00:00"
+      "checked_at": "2026-12-09T15:28:43.854742+00:00"
     },
     {
       "id": 44,
@@ -2708,7 +2720,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 44,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:30.048394+00:00"
+      "checked_at": "2026-12-09T15:29:26.997866+00:00"
     },
     {
       "id": 45,
@@ -2726,7 +2738,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 45,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:21.613447+00:00"
+      "checked_at": "2026-12-09T15:29:19.052827+00:00"
     },
     {
       "id": 46,
@@ -2744,7 +2756,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 46,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:24.778730+00:00"
+      "checked_at": "2026-12-09T15:29:22.219397+00:00"
     },
     {
       "id": 47,
@@ -2762,7 +2774,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 47,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:28.330725+00:00"
+      "checked_at": "2026-12-09T15:29:25.861206+00:00"
     },
     {
       "id": 48,
@@ -2780,7 +2792,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 48,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:34.814749+00:00"
+      "checked_at": "2026-12-09T15:29:27.865905+00:00"
     },
     {
       "id": 49,
@@ -2798,7 +2810,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 49,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:24.118525+00:00"
+      "checked_at": "2026-12-09T15:29:22.951737+00:00"
     },
     {
       "id": 50,
@@ -2816,7 +2828,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 50,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:10:01.276919+00:00"
+      "checked_at": "2026-12-09T15:29:03.732375+00:00"
     },
     {
       "id": 51,
@@ -2834,7 +2846,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 51,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:21.534214+00:00"
+      "checked_at": "2026-12-09T15:29:19.121631+00:00"
     },
     {
       "id": 52,
@@ -2852,7 +2864,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 52,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:09:52.196170+00:00"
+      "checked_at": "2026-12-09T15:28:54.000756+00:00"
     },
     {
       "id": 53,
@@ -2873,7 +2885,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 53,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:24.259287+00:00"
+      "checked_at": "2026-12-09T15:29:21.215550+00:00"
     },
     {
       "id": 54,
@@ -2891,7 +2903,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 54,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:10:02.323101+00:00"
+      "checked_at": "2026-12-09T15:29:04.659941+00:00"
     },
     {
       "id": 55,
@@ -2909,7 +2921,7 @@
       "betrouwbaarheid": 2,
       "gedeeld_webshop_bewijs_van": 55,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:09:56.370170+00:00",
+      "checked_at": "2026-12-09T15:28:59.030597+00:00",
       "render_bewijs": {
         "id": 55,
         "winkel": "Feenturm",
@@ -2941,7 +2953,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 56,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:25.469186+00:00"
+      "checked_at": "2026-12-09T15:29:24.313527+00:00"
     },
     {
       "id": 57,
@@ -2959,7 +2971,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 57,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:25.597101+00:00"
+      "checked_at": "2026-12-09T15:29:23.694024+00:00"
     },
     {
       "id": 58,
@@ -2977,7 +2989,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 58,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:26.092448+00:00"
+      "checked_at": "2026-12-09T15:29:24.456700+00:00"
     },
     {
       "id": 59,
@@ -3000,7 +3012,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 59,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:30.472136+00:00"
+      "checked_at": "2026-12-09T15:29:27.636190+00:00"
     },
     {
       "id": 60,
@@ -3018,7 +3030,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 60,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:24.330116+00:00"
+      "checked_at": "2026-12-09T15:29:23.779421+00:00"
     },
     {
       "id": 61,
@@ -3039,7 +3051,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 61,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:29.846388+00:00"
+      "checked_at": "2026-12-09T15:29:27.935527+00:00"
     },
     {
       "id": 62,
@@ -3057,7 +3069,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 62,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:34.967639+00:00"
+      "checked_at": "2026-12-09T15:29:31.178721+00:00"
     },
     {
       "id": 63,
@@ -3075,7 +3087,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 63,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:25.531650+00:00"
+      "checked_at": "2026-12-09T15:29:24.380041+00:00"
     },
     {
       "id": 64,
@@ -3093,7 +3105,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 64,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:29.663222+00:00"
+      "checked_at": "2026-12-09T15:29:26.833741+00:00"
     },
     {
       "id": 65,
@@ -3111,7 +3123,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 65,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:30.950653+00:00"
+      "checked_at": "2026-12-09T15:29:29.840743+00:00"
     },
     {
       "id": 66,
@@ -3129,7 +3141,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 66,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:28.489775+00:00"
+      "checked_at": "2026-12-09T15:29:28.378391+00:00"
     },
     {
       "id": 67,
@@ -3147,7 +3159,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 67,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:35.798894+00:00"
+      "checked_at": "2026-12-09T15:29:32.888735+00:00"
     },
     {
       "id": 68,
@@ -3168,7 +3180,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 68,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:09:51.120959+00:00"
+      "checked_at": "2026-12-09T15:28:53.157025+00:00"
     },
     {
       "id": 69,
@@ -3186,7 +3198,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 69,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:09:57.334461+00:00"
+      "checked_at": "2026-12-09T15:28:58.106315+00:00"
     },
     {
       "id": 70,
@@ -3204,7 +3216,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 70,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:27.594726+00:00"
+      "checked_at": "2026-12-09T15:29:26.008005+00:00"
     },
     {
       "id": 71,
@@ -3222,7 +3234,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 71,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:39.957171+00:00"
+      "checked_at": "2026-12-09T15:29:36.798408+00:00"
     },
     {
       "id": 72,
@@ -3243,7 +3255,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 72,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:09:39.440381+00:00"
+      "checked_at": "2026-12-09T15:28:43.538043+00:00"
     },
     {
       "id": 73,
@@ -3261,7 +3273,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 73,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:09:56.126268+00:00"
+      "checked_at": "2026-12-09T15:28:56.946292+00:00"
     },
     {
       "id": 74,
@@ -3282,7 +3294,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 74,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:09:41.834078+00:00"
+      "checked_at": "2026-12-09T15:28:45.364512+00:00"
     },
     {
       "id": 75,
@@ -3300,7 +3312,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 75,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:28.399226+00:00"
+      "checked_at": "2026-12-09T15:29:26.897647+00:00"
     },
     {
       "id": 76,
@@ -3318,7 +3330,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 76,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:35.859041+00:00"
+      "checked_at": "2026-12-09T15:29:31.672124+00:00"
     },
     {
       "id": 77,
@@ -3339,7 +3351,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 77,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:09:39.598223+00:00"
+      "checked_at": "2026-12-09T15:28:43.919116+00:00"
     },
     {
       "id": 82,
@@ -3360,7 +3372,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 82,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:10:00.944868+00:00"
+      "checked_at": "2026-12-09T15:29:06.114163+00:00"
     },
     {
       "id": 83,
@@ -3378,7 +3390,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 83,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:10:02.473544+00:00"
+      "checked_at": "2026-12-09T15:29:05.006982+00:00"
     },
     {
       "id": 84,
@@ -3396,7 +3408,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 84,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:10:09.166726+00:00"
+      "checked_at": "2026-12-09T15:29:09.466177+00:00"
     },
     {
       "id": 85,
@@ -3414,7 +3426,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 85,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:38.279452+00:00"
+      "checked_at": "2026-12-09T15:29:34.350952+00:00"
     },
     {
       "id": 86,
@@ -3435,7 +3447,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 86,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:36.108997+00:00"
+      "checked_at": "2026-12-09T15:29:32.148586+00:00"
     },
     {
       "id": 87,
@@ -3453,7 +3465,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 87,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:10:03.282811+00:00"
+      "checked_at": "2026-12-09T15:29:06.916304+00:00"
     },
     {
       "id": 88,
@@ -3474,7 +3486,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 88,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:30.302502+00:00"
+      "checked_at": "2026-12-09T15:29:28.007058+00:00"
     },
     {
       "id": 89,
@@ -3492,7 +3504,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 89,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:33.121699+00:00"
+      "checked_at": "2026-12-09T15:29:31.393736+00:00"
     },
     {
       "id": 90,
@@ -3510,7 +3522,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 90,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:10:04.002592+00:00"
+      "checked_at": "2026-12-09T15:29:07.577714+00:00"
     },
     {
       "id": 91,
@@ -3531,7 +3543,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 91,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:10:03.757453+00:00"
+      "checked_at": "2026-12-09T15:29:06.321833+00:00"
     },
     {
       "id": 92,
@@ -3549,7 +3561,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 92,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:40.166603+00:00"
+      "checked_at": "2026-12-09T15:29:34.840309+00:00"
     },
     {
       "id": 93,
@@ -3567,7 +3579,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 93,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:09:45.732626+00:00"
+      "checked_at": "2026-12-09T15:28:48.239834+00:00"
     },
     {
       "id": 94,
@@ -3585,7 +3597,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 94,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:30.533801+00:00"
+      "checked_at": "2026-12-09T15:29:28.079492+00:00"
     },
     {
       "id": 95,
@@ -3603,7 +3615,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 95,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:30.598265+00:00"
+      "checked_at": "2026-12-09T15:29:28.151687+00:00"
     },
     {
       "id": 96,
@@ -3621,7 +3633,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 96,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:30.661884+00:00"
+      "checked_at": "2026-12-09T15:29:28.217472+00:00"
     },
     {
       "id": 97,
@@ -3639,7 +3651,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 97,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:10:04.097572+00:00"
+      "checked_at": "2026-12-09T15:29:07.944988+00:00"
     },
     {
       "id": 98,
@@ -3657,7 +3669,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 98,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:10:04.610506+00:00"
+      "checked_at": "2026-12-09T15:29:09.052074+00:00"
     },
     {
       "id": 99,
@@ -3675,7 +3687,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 99,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:10:04.672869+00:00"
+      "checked_at": "2026-12-09T15:29:08.147192+00:00"
     },
     {
       "id": 100,
@@ -3693,7 +3705,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 100,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:33.383361+00:00"
+      "checked_at": "2026-12-09T15:29:31.458508+00:00"
     },
     {
       "id": 101,
@@ -3711,7 +3723,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 101,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:10:10.104531+00:00"
+      "checked_at": "2026-12-09T15:29:14.651824+00:00"
     },
     {
       "id": 102,
@@ -3729,7 +3741,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 102,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:10:17.203265+00:00"
+      "checked_at": "2026-12-09T15:29:13.637851+00:00"
     },
     {
       "id": 103,
@@ -3747,7 +3759,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 103,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:33.694022+00:00"
+      "checked_at": "2026-12-09T15:29:32.301240+00:00"
     },
     {
       "id": 104,
@@ -3765,7 +3777,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 104,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:39.110767+00:00"
+      "checked_at": "2026-12-09T15:29:34.679380+00:00"
     },
     {
       "id": 106,
@@ -3783,7 +3795,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 106,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:10:12.305331+00:00"
+      "checked_at": "2026-12-09T15:29:14.486005+00:00"
     },
     {
       "id": 107,
@@ -3801,7 +3813,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 107,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:10:06.482356+00:00"
+      "checked_at": "2026-12-09T15:29:09.907751+00:00"
     },
     {
       "id": 108,
@@ -3819,7 +3831,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 108,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:10:07.647354+00:00"
+      "checked_at": "2026-12-09T15:29:11.895679+00:00"
     },
     {
       "id": 109,
@@ -3832,14 +3844,14 @@
       "prijs": null,
       "fouten": [
         "Webshop tawagold.store: <urlopen error timed out>",
-        "Google: HTTP Error 429: Too Many Requests"
+        "Google: backoff active"
       ],
       "zoekroute": "https://www.google.com/search?q=site%3Atawagold.store+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 109,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:00.127851+00:00"
+      "checked_at": "2026-12-09T15:29:57.692442+00:00"
     },
     {
       "id": 110,
@@ -3857,7 +3869,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 110,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:10:06.553042+00:00"
+      "checked_at": "2026-12-09T15:29:09.387048+00:00"
     },
     {
       "id": 111,
@@ -3875,7 +3887,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 111,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:10:17.505273+00:00"
+      "checked_at": "2026-12-09T15:29:23.858858+00:00"
     },
     {
       "id": 112,
@@ -3893,7 +3905,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 112,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:10:09.099444+00:00"
+      "checked_at": "2026-12-09T15:29:13.761508+00:00"
     },
     {
       "id": 113,
@@ -3911,7 +3923,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 113,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:45.053672+00:00"
+      "checked_at": "2026-12-09T15:29:43.281793+00:00"
     },
     {
       "id": 114,
@@ -3929,7 +3941,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 114,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:40.091790+00:00"
+      "checked_at": "2026-12-09T15:29:34.600527+00:00"
     },
     {
       "id": 115,
@@ -3950,7 +3962,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 115,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:40.257642+00:00"
+      "checked_at": "2026-12-09T15:29:35.042275+00:00"
     },
     {
       "id": 118,
@@ -3968,7 +3980,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 118,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:36.705158+00:00"
+      "checked_at": "2026-12-09T15:29:33.743931+00:00"
     },
     {
       "id": 119,
@@ -3980,14 +3992,13 @@
       "status": "onbekend",
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=site%3Aspeelgoedbezorgd.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
-      "fouten": [
-        "Google: backoff active"
-      ],
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
       "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 119,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:07.568719+00:00"
+      "checked_at": "2026-12-09T15:29:52.267474+00:00"
     },
     {
       "id": 120,
@@ -4008,7 +4019,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 120,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:40.894392+00:00"
+      "checked_at": "2026-12-09T15:29:36.885527+00:00"
     },
     {
       "id": 121,
@@ -4026,7 +4037,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 121,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:09:40.834230+00:00"
+      "checked_at": "2026-12-09T15:28:45.174871+00:00"
     },
     {
       "id": 122,
@@ -4044,7 +4055,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 122,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:41.103582+00:00"
+      "checked_at": "2026-12-09T15:29:37.951655+00:00"
     },
     {
       "id": 123,
@@ -4065,7 +4076,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 123,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:39.048334+00:00"
+      "checked_at": "2026-12-09T15:29:36.123638+00:00"
     },
     {
       "id": 124,
@@ -4086,7 +4097,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 124,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:38.933050+00:00"
+      "checked_at": "2026-12-09T15:29:35.159412+00:00"
     },
     {
       "id": 126,
@@ -4097,10 +4108,6 @@
       "eigen_site": true,
       "status": "onbekend",
       "prijs": null,
-      "fouten": [
-        "Webshop massamarkt.nl: HTTP Error 525: <none>",
-        "Webshop massamarkt.nl: HTTP Error 525: <none>"
-      ],
       "zoekroute": "https://www.google.com/search?q=site%3Amassamarkt.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
@@ -4108,7 +4115,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 126,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:47.610428+00:00"
+      "checked_at": "2026-12-09T15:29:38.768502+00:00"
     },
     {
       "id": 127,
@@ -4126,7 +4133,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 127,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:40.789881+00:00"
+      "checked_at": "2026-12-09T15:29:35.962308+00:00"
     },
     {
       "id": 128,
@@ -4144,7 +4151,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 128,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:49.091231+00:00"
+      "checked_at": "2026-12-09T15:29:42.974785+00:00"
     },
     {
       "id": 129,
@@ -4162,7 +4169,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 129,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:46.706723+00:00"
+      "checked_at": "2026-12-09T15:29:39.302912+00:00"
     },
     {
       "id": 130,
@@ -4183,7 +4190,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 130,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:40.553758+00:00"
+      "checked_at": "2026-12-09T15:29:35.610434+00:00"
     },
     {
       "id": 131,
@@ -4201,7 +4208,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 131,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:46.810194+00:00"
+      "checked_at": "2026-12-09T15:29:41.334848+00:00"
     },
     {
       "id": 134,
@@ -4223,7 +4230,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 134,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:42.753594+00:00"
+      "checked_at": "2026-12-09T15:29:38.673756+00:00"
     },
     {
       "id": 135,
@@ -4241,7 +4248,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 135,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:44.522584+00:00"
+      "checked_at": "2026-12-09T15:29:39.404134+00:00"
     },
     {
       "id": 136,
@@ -4262,7 +4269,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 136,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:48.774156+00:00"
+      "checked_at": "2026-12-09T15:29:43.432264+00:00"
     },
     {
       "id": 137,
@@ -4284,7 +4291,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 137,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:41.702186+00:00"
+      "checked_at": "2026-12-09T15:29:37.572175+00:00"
     },
     {
       "id": 138,
@@ -4302,7 +4309,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 138,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:43.358566+00:00"
+      "checked_at": "2026-12-09T15:29:39.060578+00:00"
     },
     {
       "id": 139,
@@ -4320,7 +4327,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 139,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:54.221160+00:00"
+      "checked_at": "2026-12-09T15:29:47.951916+00:00"
     },
     {
       "id": 140,
@@ -4338,7 +4345,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 140,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:56.317712+00:00"
+      "checked_at": "2026-12-09T15:29:50.369249+00:00"
     },
     {
       "id": 141,
@@ -4356,7 +4363,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 141,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:09:47.080751+00:00"
+      "checked_at": "2026-12-09T15:28:50.647294+00:00"
     },
     {
       "id": 142,
@@ -4374,7 +4381,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 142,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:43.417571+00:00"
+      "checked_at": "2026-12-09T15:29:38.842644+00:00"
     },
     {
       "id": 143,
@@ -4392,7 +4399,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 143,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:50.970234+00:00"
+      "checked_at": "2026-12-09T15:29:44.275693+00:00"
     },
     {
       "id": 144,
@@ -4410,7 +4417,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 144,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:44.591266+00:00"
+      "checked_at": "2026-12-09T15:29:39.134041+00:00"
     },
     {
       "id": 145,
@@ -4429,7 +4436,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 145,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:14.365231+00:00"
+      "checked_at": "2026-12-09T15:29:52.537054+00:00"
     },
     {
       "id": 146,
@@ -4447,7 +4454,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 146,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:54.161955+00:00"
+      "checked_at": "2026-12-09T15:29:46.515979+00:00"
     },
     {
       "id": 147,
@@ -4465,7 +4472,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 147,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:48.352001+00:00"
+      "checked_at": "2026-12-09T15:29:42.755123+00:00"
     },
     {
       "id": 148,
@@ -4487,7 +4494,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 148,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:09:41.418580+00:00"
+      "checked_at": "2026-12-09T15:28:45.302328+00:00"
     },
     {
       "id": 149,
@@ -4499,13 +4506,14 @@
       "status": "onbekend",
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=site%3Apoke-maat.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
-      "zoekresultaat_bereikt": true,
-      "zoeksignaal": false,
+      "fouten": [
+        "Google: backoff active"
+      ],
       "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 149,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:59.081877+00:00"
+      "checked_at": "2026-12-09T15:29:52.537024+00:00"
     },
     {
       "id": 150,
@@ -4523,7 +4531,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 150,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:50.881451+00:00"
+      "checked_at": "2026-12-09T15:29:45.184045+00:00"
     },
     {
       "id": 151,
@@ -4542,7 +4550,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 151,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:10.270852+00:00"
+      "checked_at": "2026-12-09T15:29:53.475104+00:00"
     },
     {
       "id": 152,
@@ -4560,7 +4568,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 152,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:58.869935+00:00"
+      "checked_at": "2026-12-09T15:29:50.957407+00:00"
     },
     {
       "id": 153,
@@ -4578,7 +4586,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 153,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:10:23.351801+00:00"
+      "checked_at": "2026-12-09T15:28:59.101032+00:00"
     },
     {
       "id": 154,
@@ -4596,7 +4604,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 154,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:09:36.178158+00:00"
+      "checked_at": "2026-12-09T15:28:40.884684+00:00"
     },
     {
       "id": 155,
@@ -4615,7 +4623,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 155,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:03.563980+00:00"
+      "checked_at": "2026-12-09T15:29:55.110512+00:00"
     },
     {
       "id": 156,
@@ -4634,7 +4642,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 156,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:01.352995+00:00"
+      "checked_at": "2026-12-09T15:29:52.825147+00:00"
     },
     {
       "id": 157,
@@ -4652,7 +4660,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 157,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:21.463795+00:00"
+      "checked_at": "2026-12-09T15:29:20.674972+00:00"
     },
     {
       "id": 158,
@@ -4670,7 +4678,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 158,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:09:58.502046+00:00"
+      "checked_at": "2026-12-09T15:28:59.853205+00:00"
     },
     {
       "id": 159,
@@ -4688,7 +4696,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 159,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:53.155535+00:00"
+      "checked_at": "2026-12-09T15:29:47.133359+00:00"
     },
     {
       "id": 160,
@@ -4710,7 +4718,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 160,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:53.566705+00:00"
+      "checked_at": "2026-12-09T15:29:46.889514+00:00"
     },
     {
       "id": 161,
@@ -4729,7 +4737,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 161,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:01.255040+00:00"
+      "checked_at": "2026-12-09T15:29:53.603865+00:00"
     },
     {
       "id": 162,
@@ -4747,7 +4755,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 162,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:55.209912+00:00"
+      "checked_at": "2026-12-09T15:29:48.594816+00:00"
     },
     {
       "id": 163,
@@ -4766,7 +4774,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 163,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:03.154497+00:00"
+      "checked_at": "2026-12-09T15:29:55.222724+00:00"
     },
     {
       "id": 164,
@@ -4785,7 +4793,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 164,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:00.127834+00:00"
+      "checked_at": "2026-12-09T15:29:52.742450+00:00"
     },
     {
       "id": 165,
@@ -4803,7 +4811,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 165,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:10.763654+00:00"
+      "checked_at": "2026-12-09T15:29:12.174956+00:00"
     },
     {
       "id": 166,
@@ -4822,12 +4830,12 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 166,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:01.030394+00:00"
+      "checked_at": "2026-12-09T15:29:53.694385+00:00"
     },
     {
       "id": 168,
       "winkel": "Cardknights",
-      "url": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng",
+      "url": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng?_pos=4&_psq=Into+the+Inkdark&_psid=4049a19d8&_ss=e",
       "land": "DE",
       "poging": true,
       "eigen_site": true,
@@ -4840,7 +4848,7 @@
       "gedeeld_webshop_bewijs_van": 168,
       "verzendclassificatie": "NL_geen_verzending",
       "verzending_nederland_bevestigd": false,
-      "checked_at": "2026-12-09T13:09:57.968861+00:00",
+      "checked_at": "2026-12-09T15:29:07.682904+00:00",
       "render_bewijs": {
         "id": 168,
         "winkel": "Cardknights",
@@ -4867,14 +4875,14 @@
       "prijs": null,
       "fouten": [
         "Webshop goosegames.de: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'goosegames.de'. (_ssl.c:1081)>",
-        "Google: backoff active"
+        "Google: HTTP Error 429: Too Many Requests"
       ],
       "zoekroute": "https://www.google.com/search?q=site%3Agoosegames.de+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 170,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:00.645465+00:00"
+      "checked_at": "2026-12-09T15:29:52.537046+00:00"
     },
     {
       "id": 171,
@@ -4883,19 +4891,18 @@
       "land": "DE",
       "poging": true,
       "eigen_site": false,
-      "status": "onbekend",
+      "status": "technische_fout",
       "prijs": null,
       "fouten": [
-        "Webshop holotablehub.de: <urlopen error [Errno -2] Name or service not known>"
+        "Webshop holotablehub.de: <urlopen error [Errno -2] Name or service not known>",
+        "Google: backoff active"
       ],
       "zoekroute": "https://www.google.com/search?q=site%3Aholotablehub.de+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
-      "zoekresultaat_bereikt": true,
-      "zoeksignaal": false,
       "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 171,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:59.773109+00:00"
+      "checked_at": "2026-12-09T15:29:52.662458+00:00"
     },
     {
       "id": 172,
@@ -4917,7 +4924,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 172,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:10:06.891565+00:00"
+      "checked_at": "2026-12-09T15:29:09.842173+00:00"
     },
     {
       "id": 173,
@@ -4935,7 +4942,7 @@
       "betrouwbaarheid": 2,
       "gedeeld_webshop_bewijs_van": 173,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:09:58.935606+00:00",
+      "checked_at": "2026-12-09T15:29:01.297170+00:00",
       "vercel_bewijs": {
         "url": "https://tcggeek.nl/product/disney-lorcana-into-the-inkdark-collector-booster-box/",
         "http": 200,
@@ -4974,7 +4981,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 174,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:29.368502+00:00"
+      "checked_at": "2026-12-09T15:30:19.979385+00:00"
     },
     {
       "id": 175,
@@ -4993,7 +5000,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 175,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:02.683876+00:00"
+      "checked_at": "2026-12-09T15:29:55.719120+00:00"
     },
     {
       "id": 176,
@@ -5012,7 +5019,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 176,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:07.806889+00:00"
+      "checked_at": "2026-12-09T15:29:59.294316+00:00"
     },
     {
       "id": 177,
@@ -5032,7 +5039,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 177,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:03.964218+00:00"
+      "checked_at": "2026-12-09T15:29:57.351401+00:00"
     },
     {
       "id": 178,
@@ -5051,7 +5058,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 178,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:02.711022+00:00"
+      "checked_at": "2026-12-09T15:29:53.459904+00:00"
     },
     {
       "id": 179,
@@ -5070,7 +5077,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 179,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:02.417218+00:00"
+      "checked_at": "2026-12-09T15:29:55.052747+00:00"
     },
     {
       "id": 180,
@@ -5088,7 +5095,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 180,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:09:54.842784+00:00"
+      "checked_at": "2026-12-09T15:28:56.513646+00:00"
     },
     {
       "id": 181,
@@ -5106,7 +5113,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 180,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:09:54.842802+00:00"
+      "checked_at": "2026-12-09T15:28:56.513667+00:00"
     },
     {
       "id": 182,
@@ -5125,7 +5132,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 182,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:06.122402+00:00"
+      "checked_at": "2026-12-09T15:29:57.530916+00:00"
     },
     {
       "id": 183,
@@ -5144,7 +5151,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 183,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:02.417235+00:00"
+      "checked_at": "2026-12-09T15:29:53.475124+00:00"
     },
     {
       "id": 184,
@@ -5164,7 +5171,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 184,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:02.669118+00:00"
+      "checked_at": "2026-12-09T15:29:53.632067+00:00"
     },
     {
       "id": 200,
@@ -5183,7 +5190,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 200,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:02.669140+00:00"
+      "checked_at": "2026-12-09T15:29:53.603886+00:00"
     },
     {
       "id": 201,
@@ -5202,7 +5209,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 201,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:02.669176+00:00"
+      "checked_at": "2026-12-09T15:29:53.603893+00:00"
     },
     {
       "id": 202,
@@ -5221,7 +5228,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 202,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:02.669182+00:00"
+      "checked_at": "2026-12-09T15:29:53.603898+00:00"
     },
     {
       "id": 203,
@@ -5240,7 +5247,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 203,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:02.669187+00:00"
+      "checked_at": "2026-12-09T15:29:53.603903+00:00"
     },
     {
       "id": 204,
@@ -5259,7 +5266,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 204,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:02.669193+00:00"
+      "checked_at": "2026-12-09T15:29:53.603907+00:00"
     },
     {
       "id": 205,
@@ -5278,7 +5285,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 205,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:02.669199+00:00"
+      "checked_at": "2026-12-09T15:29:53.603912+00:00"
     },
     {
       "id": 206,
@@ -5297,7 +5304,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 206,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:02.669204+00:00"
+      "checked_at": "2026-12-09T15:29:53.603916+00:00"
     },
     {
       "id": 207,
@@ -5316,7 +5323,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 207,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:10.383916+00:00"
+      "checked_at": "2026-12-09T15:29:59.174761+00:00"
     },
     {
       "id": 208,
@@ -5335,7 +5342,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 208,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:02.683892+00:00"
+      "checked_at": "2026-12-09T15:29:53.632087+00:00"
     },
     {
       "id": 209,
@@ -5354,7 +5361,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 209,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:02.683897+00:00"
+      "checked_at": "2026-12-09T15:29:53.632093+00:00"
     },
     {
       "id": 210,
@@ -5373,7 +5380,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 210,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:02.683901+00:00"
+      "checked_at": "2026-12-09T15:29:53.632097+00:00"
     },
     {
       "id": 211,
@@ -5393,7 +5400,7 @@
       "gedeeld_webshop_bewijs_van": 211,
       "verzendclassificatie": "NL_geen_verzending",
       "verzending_nederland_bevestigd": false,
-      "checked_at": "2026-12-09T13:11:07.859530+00:00"
+      "checked_at": "2026-12-09T15:29:56.983009+00:00"
     },
     {
       "id": 212,
@@ -5412,7 +5419,7 @@
       "gedeeld_webshop_bewijs_van": 212,
       "verzendclassificatie": "NL_geen_verzending",
       "verzending_nederland_bevestigd": false,
-      "checked_at": "2026-12-09T13:09:59.773910+00:00"
+      "checked_at": "2026-12-09T15:29:00.866111+00:00"
     },
     {
       "id": 213,
@@ -5432,7 +5439,7 @@
       "gedeeld_webshop_bewijs_van": 211,
       "verzendclassificatie": "NL_geen_verzending",
       "verzending_nederland_bevestigd": false,
-      "checked_at": "2026-12-09T13:11:07.859548+00:00"
+      "checked_at": "2026-12-09T15:29:56.983032+00:00"
     },
     {
       "id": 214,
@@ -5451,7 +5458,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 214,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:02.711037+00:00"
+      "checked_at": "2026-12-09T15:29:53.694406+00:00"
     },
     {
       "id": 215,
@@ -5470,7 +5477,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 215,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:02.711042+00:00"
+      "checked_at": "2026-12-09T15:29:53.694411+00:00"
     },
     {
       "id": 216,
@@ -5488,7 +5495,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 216,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:09:53.808634+00:00"
+      "checked_at": "2026-12-09T15:28:56.591023+00:00"
     },
     {
       "id": 217,
@@ -5507,7 +5514,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 217,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:02.711046+00:00"
+      "checked_at": "2026-12-09T15:29:53.694416+00:00"
     },
     {
       "id": 218,
@@ -5526,7 +5533,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 218,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:02.711049+00:00"
+      "checked_at": "2026-12-09T15:29:53.694420+00:00"
     },
     {
       "id": 219,
@@ -5545,7 +5552,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 219,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:02.711052+00:00"
+      "checked_at": "2026-12-09T15:29:53.694424+00:00"
     },
     {
       "id": 220,
@@ -5564,7 +5571,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 220,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:02.711056+00:00"
+      "checked_at": "2026-12-09T15:29:53.694428+00:00"
     },
     {
       "id": 221,
@@ -5583,7 +5590,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 221,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:02.711059+00:00"
+      "checked_at": "2026-12-09T15:29:53.694433+00:00"
     },
     {
       "id": 222,
@@ -5602,7 +5609,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 222,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:02.711062+00:00"
+      "checked_at": "2026-12-09T15:29:53.694437+00:00"
     },
     {
       "id": 223,
@@ -5621,7 +5628,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 223,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:02.711066+00:00"
+      "checked_at": "2026-12-09T15:29:53.694441+00:00"
     },
     {
       "id": 224,
@@ -5640,7 +5647,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 224,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:02.711069+00:00"
+      "checked_at": "2026-12-09T15:29:53.694444+00:00"
     },
     {
       "id": 225,
@@ -5659,7 +5666,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 225,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:02.711072+00:00"
+      "checked_at": "2026-12-09T15:29:53.694448+00:00"
     },
     {
       "id": 226,
@@ -5678,7 +5685,7 @@
       "gedeeld_webshop_bewijs_van": 226,
       "verzendclassificatie": "NL_geen_verzending",
       "verzending_nederland_bevestigd": false,
-      "checked_at": "2026-12-09T13:10:05.171397+00:00"
+      "checked_at": "2026-12-09T15:29:07.649774+00:00"
     },
     {
       "id": 227,
@@ -5696,7 +5703,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 227,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:06.059678+00:00"
+      "checked_at": "2026-12-09T15:29:09.661831+00:00"
     },
     {
       "id": 228,
@@ -5715,7 +5722,7 @@
       "gedeeld_webshop_bewijs_van": 226,
       "verzendclassificatie": "NL_geen_verzending",
       "verzending_nederland_bevestigd": false,
-      "checked_at": "2026-12-09T13:10:05.171413+00:00"
+      "checked_at": "2026-12-09T15:29:07.649794+00:00"
     },
     {
       "id": 229,
@@ -5734,7 +5741,7 @@
       "gedeeld_webshop_bewijs_van": 229,
       "verzendclassificatie": "NL_geen_verzending",
       "verzending_nederland_bevestigd": false,
-      "checked_at": "2026-12-09T13:10:06.305455+00:00"
+      "checked_at": "2026-12-09T15:29:08.020780+00:00"
     },
     {
       "id": 230,
@@ -5752,7 +5759,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 227,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:06.059707+00:00"
+      "checked_at": "2026-12-09T15:29:09.661851+00:00"
     },
     {
       "id": 231,
@@ -5771,7 +5778,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 231,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:02.711076+00:00"
+      "checked_at": "2026-12-09T15:29:53.694452+00:00"
     },
     {
       "id": 232,
@@ -5790,7 +5797,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 232,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:02.711079+00:00"
+      "checked_at": "2026-12-09T15:29:53.694457+00:00"
     },
     {
       "id": 233,
@@ -5809,7 +5816,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 233,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:02.711083+00:00"
+      "checked_at": "2026-12-09T15:29:53.694460+00:00"
     },
     {
       "id": 234,
@@ -5827,7 +5834,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 234,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:09:58.904890+00:00"
+      "checked_at": "2026-12-09T15:29:01.128542+00:00"
     },
     {
       "id": 235,
@@ -5846,7 +5853,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 235,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:02.711086+00:00"
+      "checked_at": "2026-12-09T15:29:53.694464+00:00"
     },
     {
       "id": 236,
@@ -5864,7 +5871,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 236,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:10:01.590666+00:00"
+      "checked_at": "2026-12-09T15:29:04.734491+00:00"
     },
     {
       "id": 237,
@@ -5884,7 +5891,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 237,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:06.679413+00:00"
+      "checked_at": "2026-12-09T15:29:58.181690+00:00"
     },
     {
       "id": 238,
@@ -5902,7 +5909,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 238,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:09:50.258801+00:00"
+      "checked_at": "2026-12-09T15:28:52.522975+00:00"
     },
     {
       "id": 239,
@@ -5920,7 +5927,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 239,
       "verzendclassificatie": "NL_bevestigd",
-      "checked_at": "2026-12-09T13:09:54.476234+00:00"
+      "checked_at": "2026-12-09T15:28:54.837719+00:00"
     },
     {
       "id": 240,
@@ -5939,7 +5946,7 @@
       "betrouwbaarheid": 0,
       "gedeeld_webshop_bewijs_van": 240,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:11:04.127436+00:00"
+      "checked_at": "2026-12-09T15:29:56.475723+00:00"
     },
     {
       "id": 243,
@@ -5957,7 +5964,7 @@
       "betrouwbaarheid": 2,
       "gedeeld_webshop_bewijs_van": 243,
       "verzendclassificatie": "NL_te_verifieren",
-      "checked_at": "2026-12-09T13:09:32.303728+00:00"
+      "checked_at": "2026-12-09T15:28:36.872278+00:00"
     }
   ],
   "vercel_discovery_dekking": {
@@ -5981,9 +5988,26 @@
       "status": "kans_onvolledig",
       "closed": false,
       "accepted": false
+    },
+    "https://www.tcgsniper.nl/product/357543-disney-lorcana-into-the-inkdark-collector-booster-display": {
+      "episode": 1,
+      "status": "kans_onvolledig",
+      "closed": false,
+      "accepted": false
     }
   },
   "notification_candidates": [
+    {
+      "url": "https://www.tcgsniper.nl/product/357543-disney-lorcana-into-the-inkdark-collector-booster-display",
+      "winkel": "tcgsniper.nl",
+      "status": "kans_onvolledig",
+      "bron": "onafhankelijke_productbron",
+      "voorraadsignalen": [
+        "https://schema.org/InStock"
+      ],
+      "verzendclassificatie": "NL_te_verifieren",
+      "notification_id": "c084e8c0d46c2cb965e4c642bc5412d28ed31a897a7f6feebd6bc80d737902d5"
+    },
     {
       "url": "https://restockhero.eu/en/price-comparison/disney-lorcana/into-the-inkdark-collector-booster-box-922981",
       "winkel": "restockhero.eu",
@@ -6980,10 +7004,10 @@
     {
       "id": 109,
       "winkel": "Tawa Gold",
-      "classification": "http_429",
+      "classification": "other",
       "errors": [
         "Webshop tawagold.store: <urlopen error timed out>",
-        "Google: HTTP Error 429: Too Many Requests"
+        "Google: backoff active"
       ],
       "manual_url": "https://tawagold.store/",
       "status": "technische_fout",
@@ -7058,9 +7082,7 @@
       "id": 119,
       "winkel": "SpeelgoedBezorgd",
       "classification": "reached",
-      "errors": [
-        "Google: backoff active"
-      ],
+      "errors": [],
       "manual_url": "https://www.speelgoedbezorgd.nl/",
       "status": "onbekend",
       "successful_route": "https://www.speelgoedbezorgd.nl/"
@@ -7120,10 +7142,7 @@
       "id": 126,
       "winkel": "Massamarkt",
       "classification": "reached",
-      "errors": [
-        "Webshop massamarkt.nl: HTTP Error 525: <none>",
-        "Webshop massamarkt.nl: HTTP Error 525: <none>"
-      ],
+      "errors": [],
       "manual_url": "https://www.massamarkt.nl/",
       "status": "onbekend",
       "successful_route": "https://www.massamarkt.nl/"
@@ -7327,7 +7346,9 @@
       "id": 149,
       "winkel": "Poke-Maat",
       "classification": "reached",
-      "errors": [],
+      "errors": [
+        "Google: backoff active"
+      ],
       "manual_url": "https://poke-maat.nl/",
       "status": "onbekend",
       "successful_route": "https://poke-maat.nl/"
@@ -7507,17 +7528,17 @@
       "winkel": "Cardknights",
       "classification": "reached",
       "errors": [],
-      "manual_url": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng",
+      "manual_url": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng?_pos=4&_psq=Into+the+Inkdark&_psid=4049a19d8&_ss=e",
       "status": "uitverkocht",
-      "successful_route": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng"
+      "successful_route": "https://www.card-knights.de/products/disney-lorcana-into-the-inkdark-collector-booster-display-eng?_pos=4&_psq=Into+the+Inkdark&_psid=4049a19d8&_ss=e"
     },
     {
       "id": 170,
       "winkel": "Goose Games",
-      "classification": "other",
+      "classification": "http_429",
       "errors": [
         "Webshop goosegames.de: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'goosegames.de'. (_ssl.c:1081)>",
-        "Google: backoff active"
+        "Google: HTTP Error 429: Too Many Requests"
       ],
       "manual_url": "https://goosegames.de/",
       "status": "technische_fout",
@@ -7528,10 +7549,11 @@
       "winkel": "HoloTableHub",
       "classification": "other",
       "errors": [
-        "Webshop holotablehub.de: <urlopen error [Errno -2] Name or service not known>"
+        "Webshop holotablehub.de: <urlopen error [Errno -2] Name or service not known>",
+        "Google: backoff active"
       ],
       "manual_url": "https://holotablehub.de/",
-      "status": "onbekend",
+      "status": "technische_fout",
       "successful_route": null
     },
     {
@@ -8114,16 +8136,16 @@
       "successful_route": "https://www.toysplanets.be/disney-lorcana-tcg-chapitre-15-entrez-en-encresombre-booster-display-25.html"
     }
   ],
-  "github_run_id": "48309055332",
+  "github_run_id": "48336082397",
   "github_run_attempt": "1",
   "vercel_status": "ok",
-  "rapport_utc": "2026-12-09T13:12:05.052779+00:00",
-  "code_commit": "257934ba527494b36e9e23e46c17703e4bf4928c",
+  "rapport_utc": "2026-12-09T15:30:50.543192+00:00",
+  "code_commit": "596e3554e946522cd772f0393f9b2446b8439059",
   "productstatusdekking": 0.0329,
   "bereikdekking": 0.6854,
   "version_sync": {
     "schema_version": 1,
-    "production_report_scanner_commit": "257934ba527494b36e9e23e46c17703e4bf4928c",
+    "production_report_scanner_commit": "596e3554e946522cd772f0393f9b2446b8439059",
     "release_ledger_status": "available",
     "latest_approved_release": {
       "batch": "202",
@@ -8133,9 +8155,9 @@
     "latest_completed_batch": "207",
     "latest_validated_batch": "207",
     "latest_released_batch": "202",
-    "scanner_commit": "257934ba527494b36e9e23e46c17703e4bf4928c",
+    "scanner_commit": "596e3554e946522cd772f0393f9b2446b8439059",
     "database_sha256": "7e383ecd08307d035b28acd971942be12276272ad20a0f9d628e9e0e77a4c8d3",
-    "configuration_version": "bb8b3bafa993adaa07c712322127d635cc37a9be78a11058543cdc610793172c",
+    "configuration_version": "462dcdb0f21e868d617c7223ab9ff1db7a974b21c4a7a72bec9dea10b179b48b",
     "ci": {
       "latest_batch_status": "unknown",
       "last_successful_batch": "202",
