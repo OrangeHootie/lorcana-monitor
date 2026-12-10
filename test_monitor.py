@@ -1091,3 +1091,20 @@ class RestockHeroOfferTests(unittest.TestCase):
         with patch.object(m, "safe_read_url", side_effect=lambda url: url), patch.object(m, "read_page", return_value=(source, page)), patch.object(m, "restockhero_offer_target", return_value=None) as resolve:
             m.follow_comparator_leads([{"domein":"example.com"}], [{"source_url":source,"kandidaat_urls":[source]}])
             self.assertEqual(resolve.call_count, 3)
+
+
+class PublicMerchantHintTests(unittest.TestCase):
+    def test_public_name_routes_to_known_merchant_without_stock_promotion(self):
+        source = "https://www.tcgsniper.nl/product/inkdark-collector-booster-display"
+        route = "https://dracoon.nl/product/disney-lorcana-into-the-inkdark-collector-booster-display-engels/"
+        comparator = m.ShopPage()
+        comparator.feed("<p>Historical price: Dracoon</p>")
+        product = m.ShopPage()
+        product.feed("<h1>Into the Inkdark Collector Booster Box English</h1><p>12 Collector Boosters English</p>")
+        stores = [{"winkel":"Dracoon","domein":"dracoon.nl","url":route,"fallback":[]}]
+        with patch.object(m, "read_page", side_effect=[(source, comparator),(route, product)]) as read:
+            leads = m.follow_comparator_leads(stores,[{"url":source,"kandidaat_urls":[source]}])
+        self.assertEqual([x.args[0] for x in read.call_args_list],[source,route])
+        self.assertEqual(leads[0]["kandidaat_urls"],[route])
+        self.assertFalse(leads[0]["merchant_confirmation"])
+        self.assertTrue(leads[0]["reference_only"])
