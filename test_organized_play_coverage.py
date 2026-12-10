@@ -8,7 +8,7 @@ class CoverageTests(unittest.TestCase):
     def test_exact_baseline_and_offline_score(self):
         with open("lorcana_winkeldatabase.csv", encoding="utf-8", newline="") as f:
             rows = list(csv.DictReader(f))
-        ids = [0,1,2,3,4,5,6,7,8,9,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,106,107,108,109,110,111,112,113,114,115,118,119,120,121,122,123,124,126,127,128,129,130,131,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,168,170,171,172,173,174,175,176,177,178,179,180,181,182,183,184,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,230,231,232,233,234,235,236,237,238,239,240,241,242,243,244,245,246,247,248,249,250,251,252,253,254,255,256,257,258,259,260,261,262,263,264,265,266,267,268,269,270,271,272,273,274,275,276,277,278,279,280,281,282,283,284,285,286,287,288,289,290,291,292,293,294,295,296,297,298,299,300,301,302,303,304,305,306,307,308,309,310,311,312,313]
+        ids = [0,1,2,3,4,5,6,7,8,9,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,106,107,108,109,110,111,112,113,114,115,118,119,120,121,122,123,124,126,127,128,129,130,131,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,168,170,171,172,173,174,175,176,177,178,179,180,181,182,183,184,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,230,231,232,233,234,235,236,237,238,239,240,241,242,243,244,245,246,247,248,249,250,251,252,253,254,255,256,257,258,259,260,261,262,263,264,265,266,267,268,269,270,271,272,273,274,275,276,277,278,279,280,281,282,283,284,285,286,287,288,289,290,291,292,293,294,295,296,297,298,299,300,301,302,303,304,305,306,307,308,309,310,311,312,313,314,315]
         p0 = [0,1,2,4,5,9,14,16,17,19,20,21,23,25,26,27,29,32,33,36,37,39,40,42,43,52,68,69,72,73,74,77,93,121,141,148,153,154,158,180,181,212,216,226,227,228,229,230,234,236,238,239,241,242,243,244,245,246,247]
         evidence = json.loads(Path("organized_play_evidence.json").read_text())["stores"]
         linked, unresolved = link_evidence(rows, evidence)
@@ -61,7 +61,7 @@ class CoverageTests(unittest.TestCase):
         self.assertTrue(all(group[0]["prioriteit"] != "P0" for group in groups[p0_group_count:]))
         by_id = {store["id"]: store for store in new}
         for store_id, domain in [(248, "retrogamecollector.be"), (249, "shop.magicvortex.be")]:
-            self.assertEqual(by_id[store_id]["prioriteit"], "verificatie")
+            self.assertEqual(by_id[store_id]["prioriteit"], "P0" if by_id[store_id]["fysieke_lgs_status"] == "ja" else "verificatie")
             self.assertEqual(by_id[store_id]["domein"], domain)
             self.assertTrue(by_id[store_id]["url"])
         print("ORDER_METRIC", len(new), p0, "changed_positions", sum(a["id"] != b["id"] for a,b in zip(old,new)))
@@ -94,12 +94,12 @@ class CoverageTests(unittest.TestCase):
         rows = monitor.read_csv(monitor.DATABASE)
         stores = list(monitor.make_stores())
         missing = {int(r["winkel_id"]): r for r in rows if int(r["winkel_id"]) not in {s["id"] for s in stores}}
-        self.assertEqual(set(missing), {11, 313})
+        self.assertEqual(set(missing), {11, 313, 314})
         self.assertEqual(missing[313]["land"], "LU")
         self.assertFalse(missing[313]["domein"])
         self.assertEqual(missing[11]["winkel"], "Brothers in Cards")
         self.assertEqual(missing[11]["controleprioriteit"], "uitgesloten")
-        self.assertEqual(sum(s["prioriteit"] == "P0" for s in stores), 59)
+        self.assertTrue(all(s["prioriteit"] == "P0" for s in stores if s["fysieke_lgs_status"] == "ja"))
 
     def test_hard_process_crash_restart(self):
         import subprocess
@@ -220,9 +220,9 @@ class CoverageTests(unittest.TestCase):
         import monitor
         primary=list(monitor.make_stores())
         secondary=list(monitor.make_stores(online_only=True))
-        self.assertEqual(len(primary),284)
+        self.assertEqual(len(primary),285)
         self.assertEqual({s["id"] for s in primary if s["land"] == "LU"}, {311, 312})
-        self.assertEqual(sum(s["prioriteit"]=="P0" for s in primary),59)
+        self.assertEqual(sum(s["prioriteit"]=="P0" for s in primary),134)
         self.assertEqual([s["id"] for s in secondary],[11])
         self.assertTrue(all(s["prioriteit"]=="P2" for s in secondary))
         self.assertFalse({s["id"] for s in primary}&{s["id"] for s in secondary})
@@ -283,13 +283,13 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(result[0]["status"],"binnenkort",result[0])
         self.assertTrue(result[0]["wachtlijst"])
         self.assertEqual(before,list(monitor.make_stores()))
-        self.assertEqual(sum(s["prioriteit"]=="P0" for s in before),59)
+        self.assertEqual(sum(s["prioriteit"]=="P0" for s in before),134)
 
     def test_real_scanner_snapshot(self):
         import monitor
         path=Path("runs/organized-play-unresolved.json")
         stores=list(monitor.make_stores(snapshot=path))
-        self.assertEqual(len(stores),284)
+        self.assertEqual(len(stores),285)
         self.assertTrue(isinstance(json.loads(path.read_text())["records"],list))
 
     def test_recovered_candidate_and_corrupt_source(self):
@@ -479,15 +479,16 @@ class CoverageTests(unittest.TestCase):
         internal = "https://tcgping.com/product/into-the-inkdark-collector-booster-box"
         merchant = "https://example.org/products/into-the-inkdark-collector-booster-box"
         bad = merchant+"?add-to-cart=1"
-        pages = {internal: SimpleNamespace(links=[bad, "https://unknown.org/products/into-the-inkdark-collector-booster-box"]), merchant: SimpleNamespace(title="Into the Inkdark Collector Booster Box", heading="", visible=["English 12 Collector Boosters"])}
+        pages = {internal: SimpleNamespace(visible=[], links=[bad, "https://unknown.org/products/into-the-inkdark-collector-booster-box"]), merchant: SimpleNamespace(title="Into the Inkdark Collector Booster Box", heading="", visible=["English 12 Collector Boosters"])}
         with patch.object(monitor,"read_page",side_effect=lambda u:(u,pages[u])) as read:
             diagnostics = {}
             rows=monitor.follow_comparator_leads([{"domein":"example.org"}],[{"source_url":source,"kandidaat_urls":[internal,internal]}], diagnostics, rendered_links={internal:[merchant, merchant, "mailto:shop@example.org"]})
         self.assertEqual(diagnostics[source]["new_rendered_links"],1)
         self.assertEqual(diagnostics[source]["unique_links"],3)
         self.assertEqual(diagnostics[source]["unknown_or_indirect_domain"],1)
-        self.assertEqual(len(rows),1)
+        self.assertEqual(len(rows),2)
         self.assertEqual(rows[0]["url"],merchant)
+        self.assertTrue(rows[1]["merchant_candidate"])
         self.assertFalse(rows[0]["onafhankelijk_bevestigd"])
         self.assertEqual(rows[0]["evidence_class"],"discovery_only")
         self.assertEqual(read.call_count,2)

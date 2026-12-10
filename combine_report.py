@@ -9,24 +9,29 @@ from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import build_opener, Request, HTTPRedirectHandler
 from report_version import add_version_overview, write_report
-from monitor import CARDCOSMOS_COLLECTOR_ROUTES, TOYSPLANETS_COLLECTOR_ROUTE, product_url_allowed, candidate_route, same_site, host, EXACT, COLLECTOR, PACKS, ENGLISH, apply_shipping, merchant_status_scope, ordering_blocked
+from monitor import CARDCOSMOS_COLLECTOR_ROUTES, TOYSPLANETS_COLLECTOR_ROUTE, product_url_allowed, candidate_route, same_site, host, EXACT, COLLECTOR, PACKS, ENGLISH, apply_shipping, excluded_nl_merchant, merchant_status_scope, ordering_blocked
 
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs): return None
 
 def fetch_render():
     deadline = monotonic() + 45
-    retry_delay = 10
-    opener = build_opener(NoRedirect())
+    retry_delay = 15
     request = Request(
         "https://lorcana-monitor-backup.onrender.com/health",
         headers={"Accept": "application/json"},
     )
+    result = {"status": "error", "error": "TimeoutError"}
     for attempt in range(2):
+        remaining = deadline - monotonic()
+        if remaining <= 0:
+            return result
         try:
-            with opener.open(request, timeout=deadline - monotonic()) as response:
+            with build_opener(NoRedirect()).open(request, timeout=remaining) as response:
                 result = json.loads(response.read(200000))
-            retryable = isinstance(result, dict) and result.get("status") == "starting"
+            if not isinstance(result, dict):
+                return {"status": "error", "error": "InvalidPayload"}
+            retryable = result.get("status") == "starting"
         except Exception as exc:
             result = {"status": "error", "error": type(exc).__name__}
             retryable = isinstance(exc, HTTPError) and exc.code == 503
@@ -124,7 +129,7 @@ def update_notification_state(previous, shops, candidates):
     for row in candidates:
         url = row.get("url", "").rstrip("/")
         status = row.get("status")
-        if (not product_url_allowed(url) or status not in {"kans_open", "kans_onvolledig"}
+        if (not product_url_allowed(url) or excluded_nl_merchant(url) or status not in {"kans_open", "kans_onvolledig"}
                 or ordering_blocked(row) or row.get("verzendbeperking")
                 or row.get("verzendclassificatie") == "NL_geen_verzending"):
             continue
@@ -198,6 +203,8 @@ def primary_coverage(shops, planned):
             "in_rapport": len(rows),
             "pogingen": sum(row.get("poging") is True for row in rows),
             "bereikt": sum(row.get("eigen_site") is True for row in rows),
+            "niet_bereikt": sum(row.get("poging") is True and row.get("eigen_site") is not True for row in rows),
+            "niet_geprobeerd": sum(row.get("poging") is not True for row in rows),
             "productstatus_bekend": sum(
                 row.get("status") in {"uitverkocht", "binnenkort", "kans_open"}
                 for row in rows
@@ -250,7 +257,7 @@ def merge(direct, vercel, run_id, render=None, previous_notification_state=None)
     for shop in shops:
         if shop.get("url"):
             by_url[shop["url"].rstrip("/")].append(shop)
-    candidates = list(direct.get("kansen_nader_verifieren", []))
+    candidates = [row for row in direct.get("kansen_nader_verifieren", []) if not excluded_nl_merchant(row.get("url", ""))]
     direct_candidate_count = len(candidates)
     render=render or {"status":"not_checked"}
     render_count=0
@@ -296,6 +303,7 @@ def merge(direct, vercel, run_id, render=None, previous_notification_state=None)
         apply_shipping(candidate, shop.get("verzendclassificatie"))
     vercel_candidates, shared_vercel_evidence = merge_vercel(by_url, vercel, now, direct.get("einde_utc"))
     candidates[direct_candidate_count:direct_candidate_count] = vercel_candidates
+    candidates = [row for row in candidates if not excluded_nl_merchant(row.get("url", ""))]
     notification_state, notification_candidates = update_notification_state(
         previous_notification_state or {}, shops, candidates
     )
@@ -312,10 +320,33 @@ if __name__=="__main__":
     p=Path("runs")
     latest = p / "latest-report.json"
     previous = json.loads(latest.read_text()) if latest.exists() else {}
-    result = merge(json.loads((p / "latest-direct.json").read_text()),
-                   json.loads((p / "latest-vercel.json").read_text()),
-                   os.environ["GITHUB_RUN_ID"], fetch_render(),
-                   previous.get("notification_state"))
+    direct = json.loads((p / "latest-direct.json").read_text())
+    vercel = json.loads((p / "latest-vercel.json").read_text())
+    is_recovery = os.getenv("SCAN_MODE") == "render_recovery"
+    if is_recovery and direct.get("einde_utc") != previous.get("einde_utc"):
+        print("Direct sweep does not match the previous combined report")
+        raise SystemExit(0)
+    render = fetch_render()
+    now = datetime.now(timezone.utc)
+    if is_recovery:
+        # Keep the original sweep if the backup has no newer snapshot.
+        if (not fresh_render(render, now)
+                or datetime.fromisoformat(render["einde_utc"]) <= datetime.fromisoformat(previous["rapport_utc"])):
+            print("No newer Render snapshot for the current direct sweep")
+            raise SystemExit(0)
+        direct["kansen_nader_verifieren"] = [
+            row for row in direct.get("kansen_nader_verifieren", [])
+            if evidence_age(row.get("checked_at"), now) is not None
+        ]
+    result = merge(direct, vercel, os.environ["GITHUB_RUN_ID"], render, previous.get("notification_state"))
+    if is_recovery:
+        if not result["render_bewijzen"]:
+            print("Newer Render snapshot contained no usable product evidence")
+            raise SystemExit(0)
+        result.update(scan_mode="render_recovery", direct_github_run_id=previous["github_run_id"],
+                      code_commit=previous.get("code_commit"),
+                      recovery_code_commit=result["code_commit"],
+                      render_recovery_previous_report_utc=previous["rapport_utc"])
     add_version_overview(result, hourly=True)
-    write_report(p/"latest-report.json", result)
+    write_report(p / "latest-report.json", result)
     print("Combined report:",result["github_run_id"],result["totaal"],"candidates",len(result["kansen_nader_verifieren"]))

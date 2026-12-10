@@ -76,6 +76,26 @@
     {
       "url": "https://lorcanacompare.com/sealed",
       "type": "discovery_only"
+    },
+    {
+      "url": "https://www.disneystore.eu/uniquely-disney/lorcana",
+      "type": "category"
+    },
+    {
+      "url": "https://disneylorcana.com/en/news/2026/08/d23-announcements/",
+      "type": "shop_news"
+    },
+    {
+      "url": "https://www.boekhandelbroekhuis.nl/onze-winkels/hengelo",
+      "type": "shop_news"
+    },
+    {
+      "url": "https://www.boekhandelbroekhuis.nl/onze-winkels/oldenzaal",
+      "type": "shop_news"
+    },
+    {
+      "url": "https://disneylorcana.com/en/product/into-the-inkdark/",
+      "type": "reference_only"
     }
   ]
 }

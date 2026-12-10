@@ -10,6 +10,7 @@ PREORDER_BLOCKED = re.compile(
     r"\b(?:pre[- ]?orders?\s+(?:unavailable|not\s+(?:available|open)|niet\s+beschikbaar)|"
     r"(?:not\s+(?:available|open)\s+for|unavailable\s+for)\s+pre[- ]?orders?|"
     r"voorbestell\w*\s+(?:nog\s+)?niet\s+(?:beschikbaar|mogelijk|geopend)|"
+    r"nog\s+niet\s+te\s+(?:voor)?bestellen|"
     r"(?:noch\s+)?nicht\s+vorbestellbar|vorbestellungen?\s+(?:noch\s+)?nicht\s+(?:möglich|verfügbar)|"
     r"pr[ée]commandes?\s+(?:indisponibles?|non\s+disponibles?)|pas\s+de\s+pr[ée]commandes?)\b", re.I,
 )

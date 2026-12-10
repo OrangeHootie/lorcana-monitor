@@ -1108,3 +1108,49 @@ class PublicMerchantHintTests(unittest.TestCase):
         self.assertEqual(leads[0]["kandidaat_urls"],[route])
         self.assertFalse(leads[0]["merchant_confirmation"])
         self.assertTrue(leads[0]["reference_only"])
+
+    def test_positive_tcg_sniper_report_with_no_links_checks_dracoon_waitlist(self):
+        source = "https://www.tcgsniper.nl/product/inkdark-collector-booster-display"
+        route = "https://dracoon.nl/product/disney-lorcana-into-the-inkdark-collector-booster-display-engels/"
+        comparator = m.ShopPage()
+        comparator.feed("<title>Into the Inkdark Collector Booster Display</title>"
+                        "<p>Bij 1 winkel op voorraad. Laagste in 90 dagen bij Dracoon.</p>")
+        product = m.ShopPage()
+        product.feed("<h1>Into the Inkdark Collector Booster Display Engels</h1>"
+                     "<p>12 Collector Boosters English. Dit product is aangekondigd en nog niet te bestellen.</p>")
+        store = {"id": 34, "land": "NL", "winkel": "Dracoon", "domein": "dracoon.nl", "url": route, "fallback": []}
+        with patch.object(m.Path, "read_text", return_value=m.json.dumps({"sources": [{"url": source}]})):
+            with patch.object(m, "read_page", side_effect=lambda url: (url, {source: comparator, route: product}[url])) as read:
+                discovery = m.scan_discovery_sources()
+                leads = m.follow_comparator_leads([store], discovery)
+                result = m.inspect_store(store)
+        self.assertEqual([call.args[0] for call in read.call_args_list], [source, route, route])
+        self.assertEqual(discovery[0]["kandidaat_urls"], [])
+        self.assertEqual(leads[0]["source_url"], source)
+        self.assertEqual(result["status"], "binnenkort")
+        self.assertFalse(result["actieve_bestelknop"])
+        self.assertFalse(leads[0]["merchant_confirmation"])
+
+    def test_restockhero_offer_is_excluded_before_merchant_read(self):
+        source = "https://restockhero.eu/en/price-comparison/disney-lorcana/into-the-inkdark-collector-booster-box-922981"
+        link = "https://restockhero.eu/api/go/offer/12345678-1234-1234-1234-123456789abc?plain=1"
+        target = "https://lantredepo.com/into-the-inkdark-collector-booster-box"
+        row = {"url": source, "productidentiteit": True, "nader_verifieren": True,
+               "openbare_winkelverwijzingen": [link], "openbare_winkeltekst": "L'Antre de Po in stock"}
+        diagnostics = {}
+        with patch.object(m, "restockhero_offer_target", return_value=target), patch.object(m, "read_page") as read:
+            leads = m.follow_comparator_leads([], [row], diagnostics)
+        self.assertEqual(leads, [])
+        read.assert_not_called()
+        self.assertEqual(diagnostics[source]["nl_shipping_excluded"], 1)
+
+    def test_outpost_tries_original_route_if_exact_alias_fails(self):
+        original = "https://web.outpost.be/nl/lorcana/sets/into-the-inkdark"
+        exact = m.OUTPOST_BRUSSELS_COLLECTOR_ROUTE
+        store = {"id": 273, "land": "BE", "winkel": "Outpost Brussels", "domein": "web.outpost.be",
+                 "url": exact, "fallback": [original], "platform_checked": True}
+        with patch.object(m, "read_page", side_effect=[OSError("unavailable"), (original, m.ShopPage())]) as read:
+            with patch.object(m, "search_fallback", side_effect=lambda store, row: row):
+                result = m.inspect_store(store)
+        self.assertEqual([call.args[0] for call in read.call_args_list], [exact, original])
+        self.assertTrue(result["eigen_site"])

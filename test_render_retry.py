@@ -25,7 +25,7 @@ class RenderRetryTests(unittest.TestCase):
             io.BytesIO(json.dumps(ready).encode()),
         ])
         self.assertEqual(result, ready)
-        pause.assert_called_once_with(10)
+        pause.assert_called_once_with(15)
         self.assertEqual(opener.open.call_args.kwargs["timeout"], 35)
 
     def test_repeated_503_stops_after_one_retry(self):

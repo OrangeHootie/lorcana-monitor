@@ -13,6 +13,7 @@ CONFIG_FILES = (
     ".github/workflows/lorcana-preorder.yml",
     "organized_play_evidence.json",
     "runs/2026-11-28-product-discovery-sources.json",
+    "vercel-discovery/sources.json",
     "runs/2026-11-27-eenmalige-preorderproef.csv",
     "runs/product-route-cache.json",
 )
@@ -30,7 +31,13 @@ def git_blob(revision, path):
 
 def git_json(revision, path):
     raw = git_blob(revision, path)
-    return json.loads(raw) if raw is not None else None
+    if raw is None:
+        return None
+    try:
+        value = json.loads(raw)
+    except (ValueError, UnicodeError):
+        return None
+    return value if isinstance(value, dict) else None
 
 
 def ancestor(commit, revision):
@@ -53,25 +60,38 @@ def scan_versions(report):
     config = {path: sha256(git_blob(commit, path)) for path in CONFIG_FILES}
     return {
         "scanner_commit": commit,
+        "scanner_source_sha256": sha256(git_blob(commit, "monitor.py")),
         "database_sha256": sha256(git_blob(commit, DATABASE)),
         "configuration_version": sha256(json.dumps(config, sort_keys=True).encode()) if any(config.values()) else None,
     }
 
 
+def release_entries(release_ledger):
+    releases = (release_ledger or {}).get("releases", [])
+    if not isinstance(releases, list):
+        return []
+    return [
+        entry for entry in releases
+        if isinstance(entry, dict)
+        and isinstance(entry.get("batch"), str)
+        and isinstance(entry.get("implementation_commit"), str)
+        and SHA.fullmatch(entry["implementation_commit"])
+    ]
+
+
 def latest_approved_release(release_ledger, production_commit):
-    for entry in reversed((release_ledger or {}).get("releases", [])):
-        commit = entry.get("implementation_commit")
-        batch = entry.get("batch")
-        if isinstance(batch, str) and isinstance(commit, str) and SHA.fullmatch(commit):
-            return {
-                "batch": batch,
-                "implementation_commit": commit,
-                "observed_in_production_report": (
-                    ancestor(commit, production_commit)
-                    if isinstance(production_commit, str) and SHA.fullmatch(production_commit)
-                    else None
-                ),
-            }
+    for entry in reversed(release_entries(release_ledger)):
+        commit = entry["implementation_commit"]
+        batch = entry["batch"]
+        return {
+            "batch": batch,
+            "implementation_commit": commit,
+            "observed_in_production_report": (
+                ancestor(commit, production_commit)
+                if isinstance(production_commit, str) and SHA.fullmatch(production_commit)
+                else None
+            ),
+        }
     return None
 
 
@@ -94,7 +114,7 @@ def version_overview(report, backlog, release_ledger, production_report, *, hour
     # Only the release ledger read from main can authorize a production batch.
     production_commit = (report if hourly else production_report).get("code_commit")
     approved = {(release["batch"], release["implementation_commit"])
-                for release in (release_ledger or {}).get("releases", [])}
+                for release in release_entries(release_ledger)}
     live, pending = [], []
     ancestry_cache = {}
     for action, (entry, commit, ci_passed) in implemented.items():
@@ -131,7 +151,12 @@ def version_overview(report, backlog, release_ledger, production_report, *, hour
 
 def add_version_overview(report, *, hourly=False):
     revision = "HEAD" if hourly else PRODUCTION
-    backlog = git_json(DEVELOPMENT if hourly else "HEAD", BACKLOG)
+    backlog_ref = subprocess.run(
+        ["git", "rev-parse", "--verify", DEVELOPMENT if hourly else "HEAD"],
+        capture_output=True, text=True, check=False,
+    )
+    backlog_commit = backlog_ref.stdout.strip() if backlog_ref.returncode == 0 else None
+    backlog = git_json(backlog_commit, BACKLOG) if backlog_commit else None
     if backlog is None and not hourly:
         raise RuntimeError("Optimization backlog unavailable from the development ref")
     production_report = {} if hourly else git_json(PRODUCTION, "runs/latest-report.json") or {}
@@ -140,6 +165,8 @@ def add_version_overview(report, *, hourly=False):
         report, backlog or {}, ledger, production_report, hourly=hourly,
     )
     report["version_sync"]["sync_status"] = "current" if backlog is not None else "backlog_unavailable"
+    report["version_sync"]["backlog_source_commit"] = backlog_commit
+    report["version_sync"]["backlog_version"] = backlog.get("version") if backlog is not None else None
 
 
 def write_report(path, report):
