@@ -406,7 +406,7 @@
       "title": "TCGSniper comparator follow-up without stock promotion",
       "status": "in_progress",
       "execution_state": "in_progress",
-      "progress": "Partial implementation: Vercel comparator sources now enter existing merchant followup before route attachment; full autonomous acceptance not proven.",
+      "progress": "Development commits add public known-merchant name hints, direct route attachment, unverified unknown-domain candidates and comparator route priority. Regression fixture added; live and CI acceptance pending.",
       "evidence": {
         "implementation_commit": "6e1ff814d4350c85489624e06629e882c97b33ab",
         "test_commit": "62a3dff7457593991c0e165888bd2c39739e7453",
@@ -467,6 +467,13 @@
           "blob": "2f9e34f7e600ed87a17ab215903f191a47f965ef",
           "readback": true,
           "ci": "not verified",
+          "production_verified": false
+        },
+        "development_followup": {
+          "implementation": "34a017640594540bd00b873959b6babfab3b64c8",
+          "test": "b38cc539b619165f953dcb88acfd727b8f90a9f3",
+          "readback": true,
+          "ci": "pending",
           "production_verified": false
         }
       }
