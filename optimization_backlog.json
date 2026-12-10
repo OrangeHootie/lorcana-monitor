@@ -1,5 +1,5 @@
 {
-  "version": 259,
+  "version": 260,
   "policy": "One bounded batch per run. Read current SHA and backlog; implement, test, read back commit; archive verified completed items, append discoveries with stable IDs; no costs, purchases, Gmail or Telegram; preserve P0 and production jobs. Do not mark untested work complete.",
   "active": [
     {
@@ -390,7 +390,13 @@
       "progress": "No post-release scheduled workflow was present in the GitHub schedule history at the batch 197 cutoff. The latest published result remains release run 47318756588, with 145/213 reached and zero unreached merchant 429 rows. Recovery-specific run remains unverified.",
       "evidence_path": "runs/2026-12-04-batch-197-recovery-and-vercel-compatibility.json",
       "resume_when": "A regular :47 workflow following a same-hour scan with unreached merchant 429 for at least 10% of planned stores.",
-      "execution_state": "parked_pending_trigger"
+      "execution_state": "parked_pending_trigger",
+      "recovery_2026_12_10": {
+        "observation": "Production job published 213 rows. Delayed :17 job in the same UTC hour was a skip, not another scan. Local extra scan published to an isolated file. No production recovery was dispatched.",
+        "production_run_id": 48614008272,
+        "skip_run_id": 48618513390,
+        "production_verified": false
+      }
     },
     {
       "id": "KPI-208",
@@ -398,7 +404,16 @@
       "title": "Evidence-backed effective coverage and autonomous detection benchmark",
       "status": "in_progress",
       "progress": "B/C classification guards and catalogue/alternate observations committed; B scope_verified not emitted pending multilingual scope validation; regression tests added, execution and independent live benchmark pending.",
-      "execution_state": "in_progress"
+      "execution_state": "in_progress",
+      "recovery_2026_12_10": {
+        "observation": "CSV and combined report verified against 285 unique IDs. Operational P0 and confirmed physical shops are reported separately. Catalogue and alternative-signal coverage and live detection latency remain unproven.",
+        "extra_attempted": 285,
+        "extra_reached": 211,
+        "class_a": 10,
+        "class_b": 0,
+        "class_c": 0,
+        "production_verified": false
+      }
     },
     {
       "id": "SCAN-TCGSNIPER-REG",
@@ -474,6 +489,14 @@
           "test": "b38cc539b619165f953dcb88acfd727b8f90a9f3",
           "readback": true,
           "ci": "pending",
+          "production_verified": false
+        },
+        "recovery_2026_12_10": {
+          "observation": "Live CI followed a positive hint to the exact Dracoon page, which returned HTTP 403. Replayed merchant response proved the waitlist classification. Public first-party page confirmed the closed state.",
+          "github_job_id": 149463125791,
+          "merchant_http": 403,
+          "fixture": "test_positive_tcg_sniper_report_with_no_links_checks_dracoon_waitlist",
+          "merchant_url": "https://dracoon.nl/product/disney-lorcana-into-the-inkdark-collector-booster-display-engels/",
           "production_verified": false
         }
       }
@@ -554,6 +577,15 @@
           ],
           "exclude": ".github/workflows/isolated-merchant-validation.yml",
           "approval_required": true
+        },
+        "recovery_2026_12_10": {
+          "observation": "First-party product and shipping policy verified. Live RestockHero CI resolved the merchant offer and excluded it from NL availability.",
+          "github_job_id": 149463125791,
+          "rendered_github_job_id": 149463125770,
+          "excluded_offer_rows": 1,
+          "shipping_policy": "https://lantredepo.com/conditions-generales-de-vente/",
+          "product_url": "https://lantredepo.com/precommande-disney-lorcana-display-de-12-boosters-collector-into-the-inkdark-en/",
+          "production_verified": false
         }
       }
     },
@@ -623,6 +655,14 @@
           ],
           "exclude": ".github/workflows/isolated-merchant-validation.yml",
           "approval_required": true
+        },
+        "recovery_2026_12_10": {
+          "observation": "Isolated scan reached the exact sold-out listing as ID 273. A route regression verified the original domain fallback. Historical production result attributed the Brussels page to GHENT ID 238.",
+          "store_id": 273,
+          "main_attribution_id": 238,
+          "product_url": "https://outpostbrussels.be/products/lorcana-into-the-inkdark-collector-booster-display-12-packs-en",
+          "fallback_url": "https://web.outpost.be/nl/lorcana/sealed",
+          "production_verified": false
         }
       }
     },
@@ -668,7 +708,14 @@
         "resolver_offline_job": 148547152276,
         "resolver_test_executions": 245,
         "resolver_attempts": 3,
-        "resolver_leads": 0
+        "resolver_leads": 0,
+        "recovery_2026_12_10": {
+          "observation": "Live RestockHero links produced one independently read merchant route and one unverified merchant candidate. Source URL and deduplicated route retained.",
+          "github_job_id": 149463125791,
+          "raw_browser_job_id": 149463125770,
+          "merchant_site": "shop.holotablehub.com",
+          "production_verified": false
+        }
       }
     }
   ],
@@ -1837,7 +1884,13 @@
       "title": "Synchronize batch versions with the hourly preorder report",
       "progress": "Initial acceptance verified: both automatic sync paths observed, batch completion and validation metadata on development, approved release and matching scanner/database/config hashes in production. Permanent sync remains maintained. The report produced during release reflects the backlog before this archive.",
       "evidence_path": "runs/2026-12-03-batch-172-notification-state-production.json",
-      "batch": "172"
+      "batch": "172",
+      "recovery_2026_12_10": {
+        "observation": "Production database SHA verified against the exact report commit. Main release ledger still ends at 202. Development records scanner-content SHA and backlog commit/version. Release acceptance remains open.",
+        "production_run_id": 48614008272,
+        "development_commit": "493bc6a5e4ba535fb6283d804e9b55d4db405df0",
+        "production_verified": false
+      }
     },
     {
       "id": "OP-21",
@@ -13449,7 +13502,234 @@
           "CI not confirmed"
         ]
       },
-      "checkpoint_commit": "da0f1494a6ece965351e06fad79c0ce5626c3243"
+      "checkpoint_commit": "da0f1494a6ece965351e06fad79c0ce5626c3243",
+      "recovery_2026_12_10": {
+        "production": {
+          "run_id": 48614008272,
+          "scanner_commit": "1d1db41b2e649e00804271909326d24dab71d950",
+          "published_at": "2026-12-10T18:18:38.308723+00:00",
+          "attempted": 213,
+          "reached": 147,
+          "known_product_status": 8,
+          "scan_seconds": 131.712078,
+          "physical_verified_attempted": 53,
+          "physical_verified_reached": 43,
+          "database_sha256": "7e383ecd08307d035b28acd971942be12276272ad20a0f9d628e9e0e77a4c8d3",
+          "skip_run_id": 48618513390,
+          "skip_run_confirmed": true,
+          "latest_batch_in_release_ledger": "202",
+          "merchant_fix_ancestor": "6a781af6fa45b8db79144d4e633efcafea13cd6b",
+          "release_acceptance": "open"
+        },
+        "development": {
+          "commit": "493bc6a5e4ba535fb6283d804e9b55d4db405df0",
+          "github_run_id": 48633383948,
+          "ci": "success",
+          "local_tests": 208,
+          "released": false
+        },
+        "isolated_extra_scan": {
+          "scanner_commit": "4b0dc5d5adc9dec5fa7a50ebf3aaa40793820f61",
+          "began_utc": "2026-12-10T19:47:48.343686+00:00",
+          "ended_utc": "2026-12-10T19:52:43.609981+00:00",
+          "attempted": 285,
+          "reached": 211,
+          "known_product_status": 10,
+          "product_kpi": {
+            "planned": 285,
+            "counts": {
+              "A": 10,
+              "B": 0,
+              "C": 0,
+              "D": 201,
+              "E": 74,
+              "U": 0
+            },
+            "effective_lower_bound": 0.03508771929824561,
+            "complete_measurement": false,
+            "catalogue_and_alternative_evidence_supported": true
+          },
+          "csv_sha256": "30bb799e3a72e7b87323b5cfccce3d51e561b9459ae1666f8762249896ff628b",
+          "combined_report_readback": true,
+          "p0": {
+            "in_rapport": 59,
+            "pogingen": 59,
+            "bereikt": 52,
+            "niet_bereikt": 7,
+            "niet_geprobeerd": 0,
+            "productstatus_bekend": 2,
+            "per_land": {
+              "NL": {
+                "in_rapport": 33,
+                "pogingen": 33,
+                "bereikt": 32,
+                "niet_bereikt": 1,
+                "niet_geprobeerd": 0,
+                "productstatus_bekend": 0
+              },
+              "BE": {
+                "in_rapport": 20,
+                "pogingen": 20,
+                "bereikt": 16,
+                "niet_bereikt": 4,
+                "niet_geprobeerd": 0,
+                "productstatus_bekend": 1
+              },
+              "DE": {
+                "in_rapport": 6,
+                "pogingen": 6,
+                "bereikt": 4,
+                "niet_bereikt": 2,
+                "niet_geprobeerd": 0,
+                "productstatus_bekend": 1
+              },
+              "LU": {
+                "in_rapport": 0,
+                "pogingen": 0,
+                "bereikt": 0,
+                "niet_bereikt": 0,
+                "niet_geprobeerd": 0,
+                "productstatus_bekend": 0
+              }
+            }
+          },
+          "physical": {
+            "in_rapport": 95,
+            "pogingen": 95,
+            "bereikt": 66,
+            "niet_bereikt": 29,
+            "niet_geprobeerd": 0,
+            "productstatus_bekend": 3,
+            "per_land": {
+              "NL": {
+                "in_rapport": 18,
+                "pogingen": 18,
+                "bereikt": 16,
+                "niet_bereikt": 2,
+                "niet_geprobeerd": 0,
+                "productstatus_bekend": 0
+              },
+              "BE": {
+                "in_rapport": 26,
+                "pogingen": 26,
+                "bereikt": 14,
+                "niet_bereikt": 12,
+                "niet_geprobeerd": 0,
+                "productstatus_bekend": 2
+              },
+              "DE": {
+                "in_rapport": 49,
+                "pogingen": 49,
+                "bereikt": 34,
+                "niet_bereikt": 15,
+                "niet_geprobeerd": 0,
+                "productstatus_bekend": 1
+              },
+              "LU": {
+                "in_rapport": 2,
+                "pogingen": 2,
+                "bereikt": 2,
+                "niet_bereikt": 0,
+                "niet_geprobeerd": 0,
+                "productstatus_bekend": 0
+              }
+            }
+          },
+          "browser_enabled": false,
+          "workers": 24,
+          "p1": [
+            {
+              "id": 148,
+              "winkel": "PlayOurGames",
+              "land": "NL",
+              "fysieke_lgs_adres": "Mondriaanplein 12A, Uden",
+              "source_url": "https://www.playourgames.nl/merchandise/trading-cards/ops-tickets/26548-event-tcg-lorcana-illumineers-league?category=ops-tickets",
+              "checked_at": "2026-12-10T19:52:43.610770+00:00",
+              "status": "onbereikbaar",
+              "error": 403
+            },
+            {
+              "id": 153,
+              "winkel": "ShibeTCG",
+              "land": "NL",
+              "fysieke_lgs_adres": "Operetteweg 21E, 1323 VK Almere",
+              "source_url": "https://shibetcg.com/",
+              "checked_at": "2026-12-10T19:52:43.611191+00:00",
+              "url": "https://shibetcg.com/",
+              "status": "adres_en_openingstijden",
+              "adres_aangetroffen": true,
+              "openingstijden_aangetroffen": true
+            },
+            {
+              "id": 158,
+              "winkel": "Spelkwartier",
+              "land": "NL",
+              "fysieke_lgs_adres": "Steenstraat 4, 6824 CJ Arnhem",
+              "source_url": "https://spelkwartier.nl/",
+              "checked_at": "2026-12-10T19:52:43.611648+00:00",
+              "url": "https://spelkwartier.nl/",
+              "status": "adres_en_openingstijden",
+              "adres_aangetroffen": true,
+              "openingstijden_aangetroffen": true
+            },
+            {
+              "id": 183,
+              "winkel": "MP Trade - Maximus",
+              "land": "BE",
+              "fysieke_lgs_adres": "Kasteelstraat 10, 9660 Brakel",
+              "source_url": "https://maximus.be/over-ons/",
+              "checked_at": "2026-12-10T19:52:43.612178+00:00",
+              "url": "https://maximus.be/over-ons/",
+              "status": "onbeslist",
+              "adres_aangetroffen": true,
+              "openingstijden_aangetroffen": false
+            },
+            {
+              "id": 203,
+              "winkel": "Case Depart",
+              "land": "BE",
+              "fysieke_lgs_adres": "Rue des Wallons 31, 1348 Ottignies-Louvain-la-Neuve",
+              "source_url": "https://casedepart.be/fr/contact.chtml",
+              "checked_at": "2026-12-10T19:52:43.614092+00:00",
+              "url": "https://casedepart.be/fr/contact.chtml",
+              "status": "onbeslist",
+              "adres_aangetroffen": true,
+              "openingstijden_aangetroffen": false
+            }
+          ]
+        },
+        "p1_manually_verified_ids": [
+          26,
+          27,
+          29,
+          39,
+          40
+        ],
+        "broekhuis": {
+          "locations": [
+            137,
+            315
+          ],
+          "oldenzaal_prerelease_announcement": "https://tcg.ravensburgerplay.com/events/675082",
+          "sources": [
+            "https://www.boekhandelbroekhuis.nl/onze-winkels/hengelo",
+            "https://www.boekhandelbroekhuis.nl/onze-winkels/oldenzaal"
+          ],
+          "scan_http_status": 403,
+          "social_search": "No first-party attributable public account with the exact product verified"
+        },
+        "official_channels": {
+          "publisher": "https://disneylorcana.com/en/product/into-the-inkdark/",
+          "ravensburger": "https://www.ravensburger.nl/nl-NL/ravensburger/products/disney-lorcana",
+          "disney_store_eu": "https://www.disneystore.eu/uniquely-disney/lorcana",
+          "confirmed_order_route": false
+        },
+        "automation": {
+          "existing_chat": true,
+          "run_reference_matches_origin": true,
+          "delivery_display": "unknown"
+        }
+      }
     }
   ],
   "execution_policy": {
