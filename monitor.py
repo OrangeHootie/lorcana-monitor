@@ -1430,6 +1430,18 @@ def follow_comparator_leads(stores, discovery, diagnostics=None, rendered_links=
                     merged = list(dict.fromkeys(dynamic + links))
                     note(source, 'new_rendered_links', len(merged) - len(links))
                     links = merged
+                # Public merchant names are hints, not current offer attribution.
+                visible = " ".join(page.visible)
+                for store in stores:
+                    name = store.get("winkel", "").strip()
+                    domain = store.get("domein", "")
+                    if len(name) < 4 or not domain or not re.search(r"(?<!\w)" + re.escape(name) + r"(?!\w)", visible, re.I):
+                        continue
+                    for route in [store.get("url", ""), *store.get("fallback", [])]:
+                        if candidate_route(route) and same_site(domain, host(route)):
+                            links.append(route)
+                            break
+                links = list(dict.fromkeys(links))
                 note(source, 'unique_links', len(links))
                 for link in links[:100]:
                     if len(leads) >= 12:
@@ -1455,6 +1467,8 @@ def follow_comparator_leads(stores, discovery, diagnostics=None, rendered_links=
                                 note(source, 'rejected_non_https')
                             else:
                                 note(source, 'rejected_external_domain')
+                                if candidate_route(link) and not excluded_nl_merchant(link):
+                                    leads.append({"url": link, "source_url": source, "reference_only": True, "merchant_candidate": True, "evidence_class": "discovery_only", "onafhankelijk_bevestigd": False, "merchant_confirmation": False})
                             continue
                         link = resolved
                         note(source, 'embedded_merchant_url')
@@ -1477,9 +1491,11 @@ def follow_comparator_leads(stores, discovery, diagnostics=None, rendered_links=
                         if not target_identity(preferred_product_title(product.title, product.heading), visible):
                             note(source, 'identity_rejected')
                             continue
-                        if any(x["url"] == target for x in leads):
+                        existing = next((x for x in leads if x["url"] == target), None)
+                        if existing:
+                            existing.setdefault("source_urls", [existing["source_url"]]).append(source)
                             continue
-                        leads.append({"url": target, "source_url": source, "comparator_url": final, "checked_at": datetime.now(timezone.utc).isoformat(), "productidentiteit": True, "evidence_class": "discovery_only", "onafhankelijk_bevestigd": False})
+                        leads.append({"url": target, "source_url": source, "comparator_url": final, "checked_at": datetime.now(timezone.utc).isoformat(), "productidentiteit": True, "reference_only": True, "merchant_confirmation": False, "kandidaat_urls": [target], "evidence_class": "discovery_only", "onafhankelijk_bevestigd": False})
                     except Exception as error:
                         note(source, 'merchant_error_' + type(error).__name__)
                         continue
@@ -1637,7 +1653,8 @@ def main():
     discovery.extend(follow_comparator_leads(stores, discovery))
     linked = attach_discovered_routes(stores, discovery)
     sale_routes = sale_time_routes(discovery, started)
-    stores.sort(key=lambda store: store_priority(store, sale_routes))
+    comparator_routes = {r["url"] for r in discovery if r.get("productidentiteit") and r.get("merchant_confirmation") is False}
+    stores.sort(key=lambda store: (not any(u in comparator_routes for u in [store["url"], *store["fallback"]]), store_priority(store, sale_routes)))
     def safe_inspect(store):
         try:
             result=inspect_store(store)
