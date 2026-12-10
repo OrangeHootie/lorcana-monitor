@@ -29,7 +29,7 @@ LANTRE_SHIPPING_POLICY = "https://lantredepo.com/conditions-generales-de-vente/"
 EXACT = re.compile(r"inkdark|donkere[\s_-]+inkt|dunkeltinte|encre[\s_-]*sombre", re.I)
 OPEN = {"instock", "preorder", "limitedavailability", "onlineonly"}
 CLOSED = {"outofstock", "soldout", "discontinued"}
-COLLECTOR = re.compile(r"collector[\s_-]+(?:boosters?[\s_-]+)?(?:box|display)|(?:display|présentoir|bo[iî]te)[\s_-]+(?:de[\s_-]+)?(?:boosters?[\s_-]+)?collector", re.I)
+COLLECTOR = re.compile(r"collector[\s_-]+(?:boosters?[\s_-]+)?(?:box|display)|(?:display|présentoir|bo[iî]te)[\s_-]+(?:de[\s_-]+)?(?:12[\s_-]+)?(?:boosters?[\s_-]+)?collector", re.I)
 PACKS = re.compile(r"\b12\s*(?:x\s*)?(?:collector[\s-]+boosters?|boosters?[\s-]+collector|sammler[\s-]*boosters?)\b", re.I)
 ENGLISH = re.compile(r"\b(?:(?i:engels(?:talig)?|english|englisch(?:e[nsrm]?)?|anglaise?)|EN|ENG)\b")
 OTHER_LANGUAGE = re.compile(
@@ -1461,12 +1461,23 @@ def restockhero_offer_target(link, source, known, *, discovery_only=False):
         return None
 
 
+def comparator_product_url(url):
+    """Keep variant queries while removing comparator referral parameters."""
+    parts = urlsplit(url)
+    if not parts.query:
+        return url
+    fields = parse_qsl(parts.query, keep_blank_values=True, max_num_fields=40)
+    filters = [(key, value) for key, value in fields if not key.casefold().startswith("utm_")]
+    return parts._replace(query=urlencode(filters)).geturl() if len(fields) != len(filters) else url
+
+
 def follow_comparator_leads(stores, discovery, diagnostics=None, rendered_links=None):
     """Bounded read-only discovery; only known merchant domains, never stock proof."""
     rendered_links = rendered_links or {}
     known = {s["domein"] for s in stores if s.get("domein")}
     seen = set()
     leads = []
+    leads_by_route = {}
     offer_attempts = 0
     def note(source, reason, count=1):
         if diagnostics is not None:
@@ -1522,7 +1533,12 @@ def follow_comparator_leads(stores, discovery, diagnostics=None, rendered_links=
                     if excluded_nl_merchant(link):
                         note(source, "nl_shipping_excluded")
                         continue
-                    existing = next((x for x in leads if x["url"] == link), None)
+                    if announcement_product_route(link) and host(link) not in COMPARATOR_DOMAINS:
+                        try:
+                            link = comparator_product_url(link)
+                        except ValueError:
+                            continue
+                    existing = leads_by_route.get(link.rstrip("/"))
                     if existing:
                         sources = existing.setdefault("source_urls", [existing["source_url"]])
                         if source not in sources:
@@ -1550,10 +1566,18 @@ def follow_comparator_leads(stores, discovery, diagnostics=None, rendered_links=
                             else:
                                 note(source, 'rejected_external_domain')
                                 if announcement_product_route(link) and host(link) not in COMPARATOR_DOMAINS:
-                                    leads.append({"url": link, "source_url": source, "reference_only": True, "merchant_candidate": True, "evidence_class": "discovery_only", "onafhankelijk_bevestigd": False, "merchant_confirmation": False})
+                                    candidate = {"url": link, "source_url": source, "reference_only": True, "merchant_candidate": True, "evidence_class": "discovery_only", "onafhankelijk_bevestigd": False, "merchant_confirmation": False}
+                                    leads.append(candidate)
+                                    leads_by_route[link.rstrip("/")] = candidate
                             continue
-                        link = resolved
+                        link = comparator_product_url(resolved)
                         note(source, 'embedded_merchant_url')
+                        existing = leads_by_route.get(link.rstrip("/"))
+                        if existing:
+                            sources = existing.setdefault("source_urls", [existing["source_url"]])
+                            if source not in sources:
+                                sources.append(source)
+                            continue
                         if link in seen:
                             continue
                     if excluded_nl_merchant(link):
@@ -1566,7 +1590,9 @@ def follow_comparator_leads(stores, discovery, diagnostics=None, rendered_links=
                         continue
                     if not any(same_site(h, host(link)) for h in known):
                         if announcement_product_route(link):
-                            leads.append({"url": link, "source_url": source, "reference_only": True, "merchant_candidate": True, "evidence_class": "discovery_only", "onafhankelijk_bevestigd": False, "merchant_confirmation": False})
+                            candidate = {"url": link, "source_url": source, "reference_only": True, "merchant_candidate": True, "evidence_class": "discovery_only", "onafhankelijk_bevestigd": False, "merchant_confirmation": False}
+                            leads.append(candidate)
+                            leads_by_route[link.rstrip("/")] = candidate
                         continue
                     seen.add(link)
                     try:
@@ -1577,11 +1603,16 @@ def follow_comparator_leads(stores, discovery, diagnostics=None, rendered_links=
                         if not target_identity(preferred_product_title(product.title, product.heading), visible):
                             note(source, 'identity_rejected')
                             continue
-                        existing = next((x for x in leads if x["url"] == target), None)
+                        existing = leads_by_route.get(target.rstrip("/"))
                         if existing:
                             existing.setdefault("source_urls", [existing["source_url"]]).append(source)
                             continue
-                        leads.append({"url": target, "source_url": source, "comparator_url": final, "checked_at": datetime.now(timezone.utc).isoformat(), "productidentiteit": True, "reference_only": True, "merchant_confirmation": False, "kandidaat_urls": [target], "evidence_class": "discovery_only", "onafhankelijk_bevestigd": False})
+                        lead = {"url": target, "source_url": source, "comparator_url": final, "checked_at": datetime.now(timezone.utc).isoformat(), "productidentiteit": True, "reference_only": True, "merchant_confirmation": False, "kandidaat_urls": [target], "evidence_class": "discovery_only", "onafhankelijk_bevestigd": False}
+                        leads.append(lead)
+                        leads_by_route[target.rstrip("/")] = lead
+                        leads_by_route[link.rstrip("/")] = lead
+                    except HTTPError as error:
+                        note(source, "merchant_http_" + str(error.code))
                     except Exception as error:
                         note(source, 'merchant_error_' + type(error).__name__)
                         continue

@@ -1154,7 +1154,8 @@ class PublicMerchantHintTests(unittest.TestCase):
     def test_restockhero_offer_is_excluded_before_merchant_read(self):
         source = "https://restockhero.eu/en/price-comparison/disney-lorcana/into-the-inkdark-collector-booster-box-922981"
         link = "https://restockhero.eu/api/go/offer/12345678-1234-1234-1234-123456789abc?plain=1"
-        target = "https://lantredepo.com/into-the-inkdark-collector-booster-box"
+        target = "https://lantredepo.com/precommande-disney-lorcana-display-de-12-boosters-collector-into-the-inkdark-en/"
+        self.assertTrue(m.candidate_route(target))
         row = {"url": source, "productidentiteit": True, "nader_verifieren": True,
                "openbare_winkelverwijzingen": [link], "openbare_winkeltekst": "L'Antre de Po in stock"}
         diagnostics = {}
@@ -1163,6 +1164,25 @@ class PublicMerchantHintTests(unittest.TestCase):
         self.assertEqual(leads, [])
         read.assert_not_called()
         self.assertEqual(diagnostics[source]["nl_shipping_excluded"], 1)
+
+    def test_comparator_sources_share_variant_route_without_referral_duplicates(self):
+        source = "https://restockhero.eu/product"
+        other = "https://tcgsniper.nl/product"
+        route = "https://shop.example.com/into-the-inkdark-collector-booster-box?variant=12"
+        store = {"winkel": "Fixture", "domein": "shop.example.com", "url": route}
+        product = m.ShopPage()
+        product.feed("<h1>Into the Inkdark Collector Booster Box English</h1><p>12 Collector Boosters</p>")
+        discovery = [
+            {"url": url, "productidentiteit": True, "nader_verifieren": True,
+             "openbare_winkelverwijzingen": [route + "&utm_source=" + m.host(url)],
+             "openbare_winkeltekst": ""}
+            for url in (source, other)
+        ]
+        with patch.object(m, "read_page", return_value=(route, product)) as read:
+            leads = m.follow_comparator_leads([store], discovery)
+        read.assert_called_once_with(route)
+        self.assertEqual(len(leads), 1)
+        self.assertEqual(leads[0]["source_urls"], [source, other])
 
     def test_outpost_tries_original_route_if_exact_alias_fails(self):
         original = "https://web.outpost.be/nl/lorcana/sets/into-the-inkdark"
