@@ -1412,7 +1412,7 @@ def follow_comparator_leads(stores, discovery, diagnostics=None, rendered_links=
         safe_read_url(url)
         return read_page(url)
     for row in discovery:
-        source = row.get("source_url", "")
+        source = row.get("source_url") or row.get("url", "")
         if not any(same_site(h, host(source)) for h in comparator_hosts):
             continue
         for url in row.get("kandidaat_urls", [])[:3]:
@@ -1631,10 +1631,10 @@ def main():
         from organized_play_discovery import discover_events
         event_discovery = discover_events(stores, started.date())
     discovery = scan_discovery_sources()
-    discovery.extend(follow_comparator_leads(stores, discovery))
     vercel_discovery = configured_vercel_discovery(started)
     if vercel_discovery is not None:
         discovery.extend(vercel_discovery["sources"])
+    discovery.extend(follow_comparator_leads(stores, discovery))
     linked = attach_discovered_routes(stores, discovery)
     sale_routes = sale_time_routes(discovery, started)
     stores.sort(key=lambda store: store_priority(store, sale_routes))
