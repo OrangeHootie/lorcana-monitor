@@ -6361,7 +6361,7 @@
   "bereikdekking": 0.4953,
   "version_sync": {
     "schema_version": 1,
-    "production_report_scanner_commit": "6d1467ae5c5c247abc13a80a296f2f2704379d0c",
+    "production_report_scanner_commit": "1d1db41b2e649e00804271909326d24dab71d950",
     "release_ledger_status": "available",
     "latest_approved_release": {
       "batch": "202",
@@ -6372,8 +6372,9 @@
     "latest_validated_batch": "207",
     "latest_released_batch": "202",
     "scanner_commit": "5d923982d46409eaa262e2b2519e9f31fb8e84d5",
+    "scanner_source_sha256": "a8b935d95ddd9b319731d778ce053355d9ccd454dc3978cc0893af0dd8c885c9",
     "database_sha256": "4fb078325ced004414374c468c25bb5da8a54bead5a9a850ff9d937b0df05853",
-    "configuration_version": "8ac0ee3fd91f21a5fdee3a60b099b05c30b58c517c0441a3038cd8462d40cd78",
+    "configuration_version": "601cb32a92a31e7445844f8cfba98abb362093ef7b39429bf04281eba700e324",
     "ci": {
       "latest_batch_status": "unknown",
       "last_successful_batch": "202",
@@ -6427,6 +6428,8 @@
       "ST-04",
       "VERSION-01"
     ],
-    "sync_status": "current"
+    "sync_status": "current",
+    "backlog_source_commit": "9fbc1331c1bd35e32d757473fcfd8890f1fa87fb",
+    "backlog_version": 260
   }
 }
