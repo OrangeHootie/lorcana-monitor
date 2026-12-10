@@ -1061,6 +1061,26 @@ class RenderedEmbeddedComparatorRegressionTests(unittest.TestCase):
 
 
 class RestockHeroOfferTests(unittest.TestCase):
+    def test_public_offer_tracking_query_is_stripped_and_plain_target_is_validated(self):
+        from email.message import Message
+        from io import BytesIO
+
+        source = "https://restockhero.eu/product"
+        endpoint = "https://restockhero.eu/api/go/offer/12345678-1234-1234-1234-123456789abc"
+        target = "https://example.com/products/into-the-inkdark-collector-booster-box"
+        headers = Message()
+        headers["Content-Type"] = "text/plain; charset=utf-8"
+        response = BytesIO(target.encode())
+        response.headers = headers
+        with patch.object(m, "build_opener") as opener:
+            opener.return_value.open.return_value = response
+            result = m.restockhero_offer_target(endpoint + "?utm_source=seo&plain=1", source, {"example.com"})
+            self.assertEqual(result, target)
+            self.assertEqual(opener.return_value.open.call_args.args[0].full_url, endpoint + "?plain=1")
+        with patch.object(m, "build_opener") as opener:
+            self.assertIsNone(m.restockhero_offer_target(endpoint + "?plain=1&target=invalid", source, {"example.com"}))
+            opener.assert_not_called()
+
     def test_redirect_allowlist_and_no_follow(self):
         from urllib.error import HTTPError
         from email.message import Message

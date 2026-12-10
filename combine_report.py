@@ -224,11 +224,19 @@ def primary_coverage(shops, planned):
         for land in ("NL", "BE", "DE", "LU")
     }
     result["p0"] = None
+    result["p0_physical"] = None
     if result["unieke_ids_gevalideerd"] and all(row.get("prioriteit") for row in rows):
         p0 = [row for row in rows if row["prioriteit"] == "P0"]
         result["p0"] = counts(p0)
         result["p0"]["per_land"] = {
             land: counts([row for row in p0 if row.get("land") == land])
+            for land in ("NL", "BE", "DE", "LU")
+        }
+    if result["unieke_ids_gevalideerd"] and all(row.get("fysieke_lgs_status") for row in rows):
+        physical = [row for row in rows if row["fysieke_lgs_status"] == "ja"]
+        result["p0_physical"] = counts(physical)
+        result["p0_physical"]["per_land"] = {
+            land: counts([row for row in physical if row.get("land") == land])
             for land in ("NL", "BE", "DE", "LU")
         }
     return result

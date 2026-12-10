@@ -1064,7 +1064,7 @@ def make_stores(snapshot=None, online_only=False):
         ]
         routes.sort(key=lambda u: (u not in aliases, not bool(candidate_route(u))))
         physical = row.get("fysieke_lgs_status", "ongeverifieerd")
-        priority = "P2" if online_only else "P0" if physical == "ja" or row.get("controleprioriteit") == "P0" else "verificatie"
+        priority = "P2" if online_only else "P0" if row.get("controleprioriteit") == "P0" else "verificatie"
         yield {"id": index, "land": row["land"], "domein": known, "winkel": row["winkel"], "url": routes[0] if routes else "", "fallback": routes[1:], "prioriteit": priority, "fysieke_lgs_status": physical, "fysieke_lgs_adres": row.get("fysieke_lgs_adres", ""), "fysieke_lgs_bewijs_url": row.get("fysieke_lgs_bewijs_url", ""), "webshop_id": row.get("webshop_id", ""), "verzendclassificatie": row.get("verzendclassificatie", ""), "championship_gehouden_datum": row.get("championship_gehouden_datum", ""), "play_hub_niveau": row.get("play_hub_niveau", ""), "organized_play_evidence": row.get("organized_play_evidence", [])}
 
 
@@ -1425,11 +1425,22 @@ def restockhero_offer_target(link, source, known, *, discovery_only=False):
         return None
     if not re.fullmatch(r"/api/go/offer/[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}", parts.path):
         return None
-    if parts.query not in ("", "plain=1") or parts.fragment:
+    if parts.fragment:
         return None
     try:
-        with build_opener(NoOfferRedirect()).open(Request(link, headers={"User-Agent": "LorcanaAvailabilityCheck/1.0"}), timeout=4):
-            return None
+        params = parse_qsl(parts.query, strict_parsing=True, max_num_fields=2)
+    except ValueError:
+        return None
+    if len(dict(params)) != len(params) or any(pair not in {("plain", "1"), ("utm_source", "seo")} for pair in params):
+        return None
+    endpoint = parts._replace(query="plain=1" if ("plain", "1") in params else "").geturl()
+    try:
+        with build_opener(NoOfferRedirect()).open(Request(endpoint, headers={"User-Agent": "LorcanaAvailabilityCheck/1.0"}), timeout=4) as response:
+            if response.headers.get_content_type() != "text/plain":
+                return None
+            target = response.read(2049).decode("utf-8").strip()
+            if len(target) > 2048 or any(character.isspace() for character in target):
+                return None
     except HTTPError as error:
         try:
             if error.code not in (301, 302, 303, 307, 308):
@@ -1437,7 +1448,7 @@ def restockhero_offer_target(link, source, known, *, discovery_only=False):
             target = error.headers.get("Location", "")
         finally:
             error.close()
-    except Exception:
+    except (OSError, ValueError):
         return None
     try:
         dest = urlsplit(target)

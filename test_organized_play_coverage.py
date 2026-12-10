@@ -61,7 +61,7 @@ class CoverageTests(unittest.TestCase):
         self.assertTrue(all(group[0]["prioriteit"] != "P0" for group in groups[p0_group_count:]))
         by_id = {store["id"]: store for store in new}
         for store_id, domain in [(248, "retrogamecollector.be"), (249, "shop.magicvortex.be")]:
-            self.assertEqual(by_id[store_id]["prioriteit"], "P0" if by_id[store_id]["fysieke_lgs_status"] == "ja" else "verificatie")
+            self.assertEqual(by_id[store_id]["prioriteit"], "verificatie")
             self.assertEqual(by_id[store_id]["domein"], domain)
             self.assertTrue(by_id[store_id]["url"])
         print("ORDER_METRIC", len(new), p0, "changed_positions", sum(a["id"] != b["id"] for a,b in zip(old,new)))
@@ -99,7 +99,7 @@ class CoverageTests(unittest.TestCase):
         self.assertFalse(missing[313]["domein"])
         self.assertEqual(missing[11]["winkel"], "Brothers in Cards")
         self.assertEqual(missing[11]["controleprioriteit"], "uitgesloten")
-        self.assertTrue(all(s["prioriteit"] == "P0" for s in stores if s["fysieke_lgs_status"] == "ja"))
+        self.assertEqual(sum(s["prioriteit"] == "P0" for s in stores), 59)
 
     def test_hard_process_crash_restart(self):
         import subprocess
@@ -222,7 +222,7 @@ class CoverageTests(unittest.TestCase):
         secondary=list(monitor.make_stores(online_only=True))
         self.assertEqual(len(primary),285)
         self.assertEqual({s["id"] for s in primary if s["land"] == "LU"}, {311, 312})
-        self.assertEqual(sum(s["prioriteit"]=="P0" for s in primary),134)
+        self.assertEqual(sum(s["prioriteit"]=="P0" for s in primary),59)
         self.assertEqual([s["id"] for s in secondary],[11])
         self.assertTrue(all(s["prioriteit"]=="P2" for s in secondary))
         self.assertFalse({s["id"] for s in primary}&{s["id"] for s in secondary})
@@ -283,7 +283,7 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(result[0]["status"],"binnenkort",result[0])
         self.assertTrue(result[0]["wachtlijst"])
         self.assertEqual(before,list(monitor.make_stores()))
-        self.assertEqual(sum(s["prioriteit"]=="P0" for s in before),134)
+        self.assertEqual(sum(s["prioriteit"]=="P0" for s in before),59)
 
     def test_real_scanner_snapshot(self):
         import monitor
