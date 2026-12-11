@@ -60,6 +60,7 @@ def scan_versions(report):
     config = {path: sha256(git_blob(commit, path)) for path in CONFIG_FILES}
     return {
         "scanner_commit": commit,
+        "scanner_source_sha256": sha256(git_blob(commit, "monitor.py")),
         "database_sha256": sha256(git_blob(commit, DATABASE)),
         "configuration_version": sha256(json.dumps(config, sort_keys=True).encode()) if any(config.values()) else None,
     }
@@ -150,7 +151,12 @@ def version_overview(report, backlog, release_ledger, production_report, *, hour
 
 def add_version_overview(report, *, hourly=False):
     revision = "HEAD" if hourly else PRODUCTION
-    backlog = git_json(DEVELOPMENT if hourly else "HEAD", BACKLOG)
+    backlog_ref = subprocess.run(
+        ["git", "rev-parse", "--verify", DEVELOPMENT if hourly else "HEAD"],
+        capture_output=True, text=True, check=False,
+    )
+    backlog_commit = backlog_ref.stdout.strip() if backlog_ref.returncode == 0 else None
+    backlog = git_json(backlog_commit, BACKLOG) if backlog_commit else None
     if backlog is None and not hourly:
         raise RuntimeError("Optimization backlog unavailable from the development ref")
     production_report = {} if hourly else git_json(PRODUCTION, "runs/latest-report.json") or {}
@@ -159,6 +165,8 @@ def add_version_overview(report, *, hourly=False):
         report, backlog or {}, ledger, production_report, hourly=hourly,
     )
     report["version_sync"]["sync_status"] = "current" if backlog is not None else "backlog_unavailable"
+    report["version_sync"]["backlog_source_commit"] = backlog_commit
+    report["version_sync"]["backlog_version"] = backlog.get("version") if backlog is not None else None
 
 
 def write_report(path, report):

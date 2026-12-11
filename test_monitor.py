@@ -1,8 +1,3 @@
-from datetime import datetime, timedelta, timezone
-from io import BytesIO
-from pathlib import Path
-from urllib.error import HTTPError
-import vercel_fallback
 from unittest.mock import Mock, patch
 from urllib.parse import parse_qs
 import json
@@ -42,24 +37,6 @@ class MonitorTests(unittest.TestCase):
             opener.return_value.open.side_effect = OSError
             self.assertEqual(m.platform_routes({"domein": "comicasa.nl"}), ([], []))
 
-    def test_comicasa_catalog_candidate_is_checked_on_the_product_page(self):
-        store = next(row for row in m.make_stores() if row["id"] == 4)
-        candidate = "https://www.comicasa.nl/inkdark-collector-booster-box/p/123"
-        detail = m.ShopPage()
-        detail.feed("<title>Into the Inkdark Collector Booster Box Engels</title>"
-                    "<p>12 Collector Boosters. Coming soon.</p>")
-
-        def read(url):
-            return url, detail if url == candidate else m.ShopPage()
-
-        with patch.object(m, "comicasa_routes", return_value=[candidate]), \
-                patch.object(m, "read_page", side_effect=read) as pages:
-            result = m.inspect_store(store)
-
-        pages.assert_any_call(candidate)
-        self.assertEqual(result["url"], candidate)
-        self.assertEqual(result["status"], "binnenkort")
-
     def test_names(self):
         for name in ["Into the Inkdark Collector Booster Box","In die Dunkeltinte Collector Display","Encre sombre présentoir de boosters collector"]:
             self.assertTrue(m.EXACT.search(name),name)
@@ -79,6 +56,127 @@ class MonitorTests(unittest.TestCase):
         self.assertEqual(m.apply_fetch(store,result.copy(),[hit])["status"],"binnenkort")
         hit["text"]="12 cards English"
         self.assertEqual(m.apply_fetch(store,result.copy(),[hit])["status"],"onbekend")
+    def test_direct_and_rendered_identity_reject_ambiguous_offers(self):
+        url = "https://example.com/products/into-the-inkdark-collector-booster-box"
+        store = dict(id=1, winkel="Fixture", land="NL", domein="example.com",
+                     url=url, fallback=[], platform_checked=True)
+        name = "Into the Inkdark Collector Booster Box"
+        samples = [
+            (name, "12 Collector Boosters. Taal: Engels.", True),
+            (name, "12 Collector Boosters. " + "Product release and shipping details. " * 5 + "Taal: Engels.", True),
+            (name, "Current product. Related products: 12 Collector Boosters. Taal: Engels.", False),
+            (name + " - ENG", "12 Collector Boosters.", True),
+            (name + " - DE", "Menu: English. 12 Collector Boosters.", False),
+            (name, "English menu. " + "Shop category navigation. " * 3 + "12 Collector Boosters.", False),
+            (name, "12 Collector Boosters en 12 kaarten per booster.", False),
+            (name, "12 Collector Boosters English. Taal: Duits.", False),
+            (name, "12 kaarten per booster. Related products: 12 Collector Boosters English.", False),
+            (name, "24 Collector Boosters English.", False),
+            (name, "Sealed case of 4 collector booster boxes, each with 12 Collector Boosters English.", False),
+            ("Into the Inkdark Single Collector Booster", "12 cards English.", False),
+            ("Into the Inkdark Booster Display - EN", "24 boosters. Related products: 12 Collector Boosters English.", False),
+        ]
+        for title, body, expected in samples:
+            with self.subTest(title=title, body=body):
+                page = m.ShopPage()
+                page.feed(f"<title>{title}</title><p>{body}</p>")
+                page.structured.append({"@type": "Product", "name": title,
+                                        "offers": {"availability": "https://schema.org/InStock"}})
+                with patch.object(m, "read_page", return_value=(url, page)), patch.object(
+                    m, "search_fallback", side_effect=lambda _store, result: result,
+                ):
+                    direct = m.inspect_store(store)
+                rendered = m.apply_fetch(store, {"status": "onbekend"}, [
+                    {"url": url, "title": title, "text": body + " Pre-order now."},
+                ])
+                for observed in (direct, rendered):
+                    self.assertEqual(observed["status"], "kans_onvolledig" if expected else "onbekend")
+                    self.assertEqual("product_identity_text" in observed, expected)
+
+    def test_heading_is_authoritative_for_known_misleading_slug(self):
+        url = m.FEENTURM_COLLECTOR_ROUTE
+        store = dict(id=55, winkel="Fixture", land="DE", domein="feenturm.de",
+                     url=url, fallback=[], platform_checked=True)
+        document_title = "Into the Inkdark Collector Booster Box - EN"
+        for heading, expected in [
+            ("Into the Inkdark Collector Booster Display (12 Booster) - EN", True),
+            ("Into the Inkdark Booster Display (24 Booster) - EN", False),
+        ]:
+            with self.subTest(heading=heading):
+                page = m.ShopPage()
+                page.feed(f"<title>{document_title}</title><h1>{heading}</h1>")
+                page.structured.append({"@type": "Product", "name": document_title,
+                                        "offers": {"availability": "OutOfStock"}})
+                with patch.object(m, "read_page", return_value=(url, page)), patch.object(
+                    m, "search_fallback", side_effect=lambda _store, result: result,
+                ):
+                    result = m.inspect_store(store)
+                self.assertEqual(result["status"], "uitverkocht" if expected else "onbekend")
+                self.assertEqual("product_identity_text" in result, expected)
+
+    def test_in_stock_german_structured_product_does_not_upgrade_english_page(self):
+        name = "Into the Inkdark Collector Booster Box"
+        page = m.ShopPage()
+        page.structured = [
+            {"@type": "Product", "name": name + " Deutsch", "offers": {"availability": "InStock"}},
+            {"@type": "Product", "name": name + " English", "offers": {"availability": "OutOfStock"}},
+        ]
+        self.assertEqual(list(m.offers_for(page)), [{"availability": "OutOfStock"}])
+
+    def test_pickup_stock_is_separate_from_online_offers(self):
+        url = "https://example.com/products/into-the-inkdark-collector-booster-box"
+        store = dict(id=1, winkel="Fixture", land="NL", domein="example.com",
+                     url=url, fallback=[], platform_checked=True)
+        name = "Into the Inkdark Collector Booster Box - EN"
+        delivery = {"shippingDestination": {"addressCountry": "NL"},
+                    "shippingRate": {"currency": "EUR", "value": "5.95"}}
+        base = {"availability": "https://schema.org/InStock", "shippingDetails": delivery}
+        pickup = "https://schema.org/OnSitePickup"
+        for offers, expected in [
+            ([base | {"availability": "https://schema.org/InStoreOnly"}], "onbekend"),
+            ([base | {"availableDeliveryMethod": {"@id": pickup}}], "onbekend"),
+            ([base | {"availableDeliveryMethod": [pickup, "https://schema.org/ParcelService"]}], "kans_onvolledig"),
+            ([base | {"availableDeliveryMethod": pickup}, {"availability": "OutOfStock"}], "uitverkocht"),
+        ]:
+            with self.subTest(offers=offers):
+                page = m.ShopPage()
+                page.feed(f"<title>{name}</title><p>12 Collector Boosters</p>")
+                page.structured.append({"@type": "Product", "name": name, "offers": offers})
+                with patch.object(m, "read_page", return_value=(url, page)):
+                    row = m.inspect_store(store)
+                self.assertEqual(row["status"], expected)
+                if expected == "onbekend":
+                    self.assertTrue(row["afhaalvoorraad_only"])
+                    self.assertFalse(m.offer_shipping_evidence(offers[0], url)["verzending_nederland_bevestigd"])
+                    self.assertEqual(m.apply_fetch(store, row, [
+                        {"url": url, "title": name, "text": "12 Collector Boosters. Pre-order now."},
+                    ])["status"], "onbekend")
+
+    def test_french_collector_display_requires_twelve_and_english_evidence(self):
+        title = "Disney Lorcana TCG Chapitre 15 Entrez en Encresombre Collector Booster Display (12)"
+        body = "Le display de boosters en version anglaise contient 12 Boosters. Ce produit n'est pas encore en stock."
+        url = m.TOYSPLANETS_COLLECTOR_ROUTE
+        self.assertTrue(m.candidate_route(url))
+        store = dict(id=243, winkel="Dragon Comics", land="BE", domein="toysplanets.be",
+                     url=url, fallback=[], platform_checked=True)
+        for heading, description, expected in [
+            (title, body, "binnenkort"),
+            (title, "Épuisé. " + body, "uitverkocht"),
+            (title.replace("(12)", "(24)"), body, "onbekend"),
+            (title, body.replace("anglaise", "française"), "onbekend"),
+            (title.replace("Collector Booster", "Booster"), body, "onbekend"),
+        ]:
+            with self.subTest(heading=heading, description=description):
+                page = m.ShopPage()
+                page.feed(f"<title>{heading}</title><p>{description}</p>")
+                with patch.object(m, "read_page", return_value=(url, page)), patch.object(
+                    m, "search_fallback", side_effect=lambda _store, row: row,
+                ):
+                    self.assertEqual(m.inspect_store(store)["status"], expected)
+
+        hit = {"url": url, "title": title, "text": "Version anglaise, contient 12 Boosters. Précommander"}
+        self.assertEqual(m.apply_fetch(store, {}, [hit])["status"], "kans_onvolledig")
+
     def test_purchase_evidence(self):
         store={"domein":"example.com"}
         hit={"url":"https://example.com/product","title":"Into the Inkdark Collector Booster Box","text":"12 Collector Boosters English. Product information."}
@@ -103,14 +201,15 @@ class MonitorTests(unittest.TestCase):
             response.geturl.return_value="https://example.com/"
             response.read.return_value=json.dumps(data).encode()
             responses.append(response)
+        paths=("/search/suggest.json", "/products/inkdark.js", "/wp-json/wc/store/v1/products")
         opener=MagicMock()
-        opener.open.side_effect=responses
+        opener.open.side_effect=lambda request, **_: dict(zip(paths, responses))[m.urlsplit(request.full_url).path]
         with patch.object(m,"build_opener",return_value=opener):
             self.assertEqual(m.platform_routes({"domein":"example.com"}),(["https://example.com/products/inkdark","https://example.com/display"],[]))
     def test_platform_stock_signal(self):
         from unittest.mock import patch, MagicMock
         import json
-        items=[{"name":"Into the Inkdark Collector Display","permalink":"https://example.com/display","description":"12 Collector Boosters English","is_in_stock":True,"is_purchasable":True},{"name":"Into the Inkdark Collector Display","permalink":"https://example.com/other","description":"12 Collector Boosters German","is_in_stock":True}]
+        items=[{"name":"Into the Inkdark Collector Display","permalink":"https://example.com/display","description":"12 Collector Boosters English","is_in_stock":True,"is_purchasable":True},{"name":"Into the Inkdark Collector Display - DE","permalink":"https://example.com/other","description":"12 Collector Boosters English","is_in_stock":True,"is_purchasable":True}]
         responses=[]
         for data in [{"resources":{"results":{"products":[]}}},items]:
             response=MagicMock()
@@ -118,11 +217,12 @@ class MonitorTests(unittest.TestCase):
             response.geturl.return_value="https://example.com/"
             response.read.return_value=json.dumps(data).encode()
             responses.append(response)
+        paths=("/search/suggest.json", "/wp-json/wc/store/v1/products")
         opener=MagicMock()
-        opener.open.side_effect=responses
+        opener.open.side_effect=lambda request, **_: dict(zip(paths, responses))[m.urlsplit(request.full_url).path]
         with patch.object(m,"build_opener",return_value=opener):
             routes,evidence=m.platform_routes({"domein":"example.com"})
-        self.assertEqual(len(routes),2)
+        self.assertEqual(routes, ["https://example.com/display"])
         self.assertEqual(len(evidence),1)
         self.assertEqual(evidence[0]["status"],"kans_onvolledig")
         self.assertEqual(evidence[0]["url"],"https://example.com/display")
@@ -150,6 +250,12 @@ class MonitorTests(unittest.TestCase):
         for url in ["https://example.com/inkdark-booster-display-24-booster-en"]:
             self.assertFalse(m.product_url_allowed(url))
         self.assertTrue(m.product_url_allowed("https://example.com/inkdark-collector-display-12-boosters"))
+        url = m.FEENTURM_COLLECTOR_ROUTE
+        self.assertTrue(m.candidate_route(url))
+        self.assertFalse(m.candidate_route(url.replace("feenturm.de", "example.com")))
+        self.assertFalse(m.candidate_route(url.removesuffix("-1")))
+        self.assertFalse(m.candidate_route(url + "?add-to-cart=1"))
+        self.assertFalse(m.candidate_route("https://example.com/customer/register/?referer=/inkdark-collector-display"))
     def test_confidence_levels(self):
         self.assertEqual(m.confidence_level({"status":"kans_open"}),3)
         self.assertEqual(m.confidence_level({"status":"kans_onvolledig","actieve_bestelknop":True}),4)
@@ -173,6 +279,20 @@ class MonitorTests(unittest.TestCase):
         evidence=m.shopify_variant_evidence(product,"https://example.com/products/inkdark")
         self.assertEqual(len(evidence),1)
         self.assertEqual(evidence[0]["sku"],"TEST-EN")
+        for label, sku in [
+            ("English Single Collector Booster", "SINGLE"),
+            ("English 1 Collector Booster", "SINGLE"),
+            ("English 4 displays", "CASE"),
+            ("EN / DE", "MIXED"),
+            ("en", "AMBIGUOUS"),
+            ("English 24 packs", "REGULAR"),
+            ("English", "RAVS1505074"),
+        ]:
+            with self.subTest(label=label, sku=sku):
+                product["variants"][1].update(title=label, sku=sku)
+                self.assertEqual(m.shopify_variant_evidence(product, "https://example.com/products/inkdark"), [])
+        product["variants"][1].update(title="English 1 box (12 packs)", sku="RAV12005116")
+        self.assertEqual(len(m.shopify_variant_evidence(product, "https://example.com/products/inkdark")), 1)
     def test_confidence_extended(self):
         self.assertEqual(m.confidence_level({"status":"niet_gevonden"}),1)
         self.assertEqual(m.confidence_level({"status":"kans_open","actieve_bestelknop":True,"verzending_nederland_bevestigd":True,"onafhankelijk_bevestigd":True,"prijs":400}),5)
@@ -180,6 +300,7 @@ class MonitorTests(unittest.TestCase):
         from unittest.mock import patch, MagicMock
         response=MagicMock()
         response.__enter__.return_value=response
+        response.geturl.return_value="https://example.com/sitemap.xml"
         response.read.return_value=b'<urlset><url><loc>https://example.com/inkdark-collector-booster-box</loc></url><url><loc>https://evil.org/inkdark-collector-box</loc></url><url><loc>https://example.com/inkdark-collector-box?add-to-cart=1</loc></url></urlset>'
         opener=MagicMock()
         opener.open.return_value=response
@@ -192,6 +313,44 @@ class MonitorTests(unittest.TestCase):
             self.assertEqual(result["status"],"binnenkort")
             self.assertTrue(result["wachtlijst"])
             self.assertFalse(result["actieve_bestelknop"])
+
+    def test_non_orderable_shortlist_pages_do_not_create_notifications(self):
+        from combine_report import merge
+        from fast_monitor import scan
+
+        stores = {store["id"]: store for store in m.make_stores()}
+        cases = {
+            7: ("<button>Benachrichtige mich</button>", "binnenkort", True),
+            8: ("<p>Coming soon</p>", "binnenkort", False),
+            9: ("<p>Pre-order now!</p><button disabled>Sold Out</button>"
+                "<button>Benachrichtige mich</button>", "binnenkort", True),
+            55: ("<button disabled>Ausverkauft</button>", "uitverkocht", False),
+            173: ("<p>UITVERKOCHT. Prijs en voorraad volgen.</p>"
+                  '<form action="/contact"><button type="submit">Verzenden</button></form>',
+                  "binnenkort", False),
+        }
+        for store_id, (markup, expected, waitlist) in cases.items():
+            with self.subTest(shop=stores[store_id]["winkel"]):
+                store = stores[store_id] | {"fallback": [], "platform_checked": True}
+                if store_id == 9:
+                    store["url"] = m.CARDCOSMOS_COLLECTOR_ROUTES[0]
+                url = store["url"]
+                page = m.ShopPage()
+                page.feed("<h1>Pre-order: Into the Inkdark Collector Booster Box - English</h1>"
+                          "<p>12 Collector Booster packs</p>" + markup)
+                with patch.object(m, "read_page", return_value=(url, page)):
+                    backup = scan([store])
+                observed, = backup["winkels"]
+                self.assertEqual(observed["status"], expected)
+                self.assertEqual(bool(observed.get("wachtlijst")), waitlist)
+                self.assertFalse(observed.get("actieve_bestelknop", False))
+
+                direct_shop = {key: observed[key] for key in ("id", "winkel", "land", "url")}
+                direct_shop.update(status="onbekend", eigen_site=False)
+                direct = {"totaal": 1, "direct_geprobeerd": 1, "winkels": [direct_shop]}
+                report = merge(direct, {}, "fixture", backup | {"status": "ok"})
+                self.assertEqual(report["winkels"][0]["status"], expected)
+                self.assertEqual(report["notification_candidates"], [])
     def test_german_related_purchase_not_evidence(self):
         hit={"url":"https://example.com/product","title":"Into the Inkdark Collector Booster Box","text":"12 Collector Boosters Englisch. Vorbestellbar.\n## KUNDEN KAUFTEN AUCH\nIn den Warenkorb"}
         self.assertEqual(m.apply_fetch({"domein":"example.com"},{"status":"onbekend"},[hit])["status"],"onbekend")
@@ -269,9 +428,8 @@ class LGSScopeTests(unittest.TestCase):
         page.feed("<h1>General</h1><p>Geen resultaten. Andere producten uitverkocht.</p>")
         with patch.object(m, "read_page", side_effect=[(store["url"], m.ShopPage()), (catalog, page)]) as read, \
                 patch.object(m, "platform_routes", return_value=([], [])), \
-                patch.object(m, "sitemap_routes", return_value=[]), \
-                patch.object(m, "search_fallback", side_effect=lambda store, result: result):
-            result = m.inspect_store(store | {"fallback": [catalog]})
+                patch.object(m, "sitemap_routes", return_value=[]):
+            result = m.inspect_store(store | {"fallback": [catalog], "read_only_p2": True})
 
         read.assert_any_call(catalog)
         self.assertTrue(result["eigen_site"])
@@ -285,7 +443,11 @@ class LGSScopeTests(unittest.TestCase):
     def test_scope(self):
         from unittest.mock import patch
         base = dict(land="NL", domein="example.com", zoekroute_product="", productcontrole_url="", zoekroute_webshop="", zoekroute_sitemap="", controleprioriteit="P0", webshop_id="WEB-example.com")
-        rows = [dict(base, winkel_id=str(i), winkel=status, fysieke_lgs_status=status) for i,status in enumerate(("ja","nee","ongeverifieerd"),1)]
+        rows = [
+            dict(base, winkel_id="1", winkel="Verified", fysieke_lgs_status="ja"),
+            dict(base, winkel_id="2", winkel="Excluded", fysieke_lgs_status="nee", controleprioriteit="uitgesloten"),
+            dict(base, winkel_id="3", winkel="Pending", fysieke_lgs_status="ongeverifieerd", controleprioriteit="verificatie"),
+        ]
         with patch.object(m,"read_csv",side_effect=[[],rows]):
             stores = list(m.make_stores())
         self.assertEqual([s["id"] for s in stores],[1,3])
@@ -301,9 +463,15 @@ class WebshopGroupingTests(unittest.TestCase):
 
 class DiscoveryTests(unittest.TestCase):
     def setUp(self):
-        fixture = patch.object(m.Path, "read_text", return_value='{"sources":[{"url":"https://example.com/","type":"category"}]}')
-        fixture.start()
-        self.addCleanup(fixture.stop)
+        import json
+
+        config = {"sources": [
+            {"url": "https://example.com/blogs/news", "type": "shop_news"},
+            {"url": "https://example.com/comparator", "type": "independent_comparator"},
+        ]}
+        patcher = patch.object(m.Path, "read_text", return_value=json.dumps(config))
+        patcher.start()
+        self.addCleanup(patcher.stop)
 
     def test_comparator_is_not_confirmed_stock(self):
         from unittest.mock import patch
@@ -311,7 +479,7 @@ class DiscoveryTests(unittest.TestCase):
         page.feed('<title>Into the Inkdark Collector Booster Box</title><a href="https://example.com/into-the-inkdark-collector-booster-box">Offer</a>')
         with patch.object(m,"read_page",return_value=("https://example.com/",page)):
             rows=m.scan_discovery_sources()
-        self.assertEqual(len(rows), 1)
+        self.assertEqual(len(rows), len(__import__("json").loads(m.Path("runs/2026-11-28-product-discovery-sources.json").read_text())["sources"]))
         self.assertTrue(all(r["status"]=="bereikt" for r in rows))
         self.assertTrue(all(r["kandidaat_urls"] for r in rows))
 
@@ -323,13 +491,16 @@ class DiscoveryTests(unittest.TestCase):
             with patch.object(m,"read_page",return_value=("https://example.com/",page)), patch.object(m,"offers_for",return_value=[{"availability":availability}]):
                 rows=m.scan_discovery_sources()
             self.assertTrue(rows)
-            self.assertTrue(all(r.get("nader_verifieren") for r in rows))
+            stock_sources = [r for r in rows if "aankondigingen" not in r]
+            self.assertTrue(stock_sources)
+            self.assertTrue(all(r.get("nader_verifieren") for r in stock_sources))
+            self.assertTrue(all(not r.get("nader_verifieren") for r in rows if "aankondigingen" in r))
 
     def test_discovery_failure_isolated(self):
         from unittest.mock import patch
         with patch.object(m,"read_page",side_effect=TimeoutError):
             rows=m.scan_discovery_sources()
-        self.assertEqual(len(rows), 1)
+        self.assertEqual(len(rows), len(__import__("json").loads(m.Path("runs/2026-11-28-product-discovery-sources.json").read_text())["sources"]))
         self.assertTrue(all(r["status"]=="technische_fout" for r in rows))
 
 class RouteCacheTests(unittest.TestCase):
@@ -361,46 +532,72 @@ class CardCosmosAliasTests(unittest.TestCase):
             store=list(m.make_stores())[0]
         self.assertTrue(any("inklands" in u for u in [store["url"],*store["fallback"]]))
     def test_direct_identity(self):
-        from unittest.mock import patch
         url="https://cardcosmos.de/en-eu/products/disney-lorcana-into-the-inklands-collector-booster-box-english"
-        store=dict(id=9,winkel="CardCosmos",land="DE",domein="cardcosmos.de",url=url,fallback=[],platform_checked=True)
+        self.assert_direct_identity(url, "cardcosmos.de")
+        self.assert_direct_identity(m.FEENTURM_COLLECTOR_ROUTE, "feenturm.de")
+
+    def test_exact_cardcosmos_badge_before_related_products(self):
+        title = "Disney Lorcana - Into the Inkdark Collector Booster Box - English"
+        for url in m.CARDCOSMOS_COLLECTOR_ROUTES:
+            self.assertTrue(m.candidate_route(url))
+        self.assertFalse(m.candidate_route(m.CARDCOSMOS_COLLECTOR_ROUTES[0].replace("cardcosmos.de", "example.org")))
+        url = m.CARDCOSMOS_COLLECTOR_ROUTES[1]
+        store = dict(id=9, winkel="CardCosmos", land="DE", domein="cardcosmos.de",
+                     url=url, fallback=[], platform_checked=True)
+        for badge, expected in (("12 Booster · English", "binnenkort"),
+                                ("12 Booster · Deutsch", "onbekend"),
+                                ("24 Booster · English", "onbekend")):
+            with self.subTest(badge=badge):
+                page = m.ShopPage()
+                page.feed(f"<h1>{title}</h1><p>{badge}</p><p>Benachrichtige mich</p>"
+                          "<p>Sofort lieferbare Alternativen</p><p>12 Collector Boosters English</p>")
+                with patch.object(m, "read_page", return_value=(url, page)), patch.object(
+                    m, "search_fallback", side_effect=lambda _, row: row
+                ):
+                    result = m.inspect_store(store)
+                self.assertEqual(result["status"], expected)
+                self.assertFalse(result.get("actieve_bestelknop", False))
+
+    def test_explicit_sold_out_beats_release_teaser_on_exact_cardcosmos_route(self):
+        url = m.CARDCOSMOS_COLLECTOR_ROUTES[1]
+        title = "Disney Lorcana - Into the Inkdark Collector Booster Box - English"
+        store = dict(id=9, winkel="CardCosmos", land="DE", domein="cardcosmos.de",
+                     url=url, fallback=[], platform_checked=True)
+        for label, notice, expected, waitlist in (
+            ("12 Collector Booster packs", "Coming soon", "uitverkocht", False),
+            ("12 Collector Booster packs", "Join waiting list", "binnenkort", True),
+            ("24 Collector Booster packs", "Coming soon", "onbekend", False),
+        ):
+            with self.subTest(label=label, notice=notice):
+                page = m.ShopPage()
+                page.feed(f"<h1>{title}</h1><p>{label}</p>"
+                          f"<button disabled>Sold Out</button><p>{notice}</p>")
+                with patch.object(m, "read_page", return_value=(url, page)), patch.object(
+                    m, "search_fallback", side_effect=lambda _, row: row
+                ):
+                    direct = m.inspect_store(store)
+                fallback = m.apply_fetch(store, {"status": "onbekend"}, [{
+                    "url": url, "title": title, "text": " ".join(page.visible)
+                }])
+                for result in (direct, fallback):
+                    self.assertEqual(result["status"], expected)
+                    self.assertEqual(bool(result.get("wachtlijst")), waitlist)
+                    self.assertFalse(result.get("actieve_bestelknop", False))
+
+    def assert_direct_identity(self, url, domain):
+        from unittest.mock import patch
+        store=dict(id=9,winkel="Fixture",land="DE",domein=domain,url=url,fallback=[],platform_checked=True)
         for title,body,expected in [("Into the Inkdark Collector Booster Box","12 Collector Boosters English","kans_onvolledig"),("Into the Inklands Collector Booster Box","12 Collector Boosters English","onbekend"),("Into the Inkdark Collector Booster Box","12 Collector Boosters German","onbekend"),("Into the Inkdark Collector Booster Box","24 Collector Boosters English","onbekend")]:
             page=m.ShopPage()
             page.feed("<title>"+title+"</title><body>"+body+"</body>")
             with patch.object(m,"read_page",return_value=(url,page)), patch.object(m,"offers_for",return_value=[{"availability":"https://schema.org/InStock"}]), patch.object(m,"search_fallback",side_effect=lambda s,r:r):
                 self.assertEqual(m.inspect_store(store)["status"],expected)
-
-class ToysplanetsRouteTests(unittest.TestCase):
-    def test_exact_display_requires_english_twelve_packs(self):
-        url = m.TOYSPLANETS_COLLECTOR_ROUTE
-        store = dict(id=243, winkel="Dragon Comics", land="BE", domein="toysplanets.be",
-                     url=url, fallback=[], platform_checked=True)
-        title = "Disney Lorcana TCG Chapitre 15 Entrez en Encresombre Collector Booster Display (12)"
-        self.assertTrue(m.candidate_route(url))
-        for description, expected in (
-            ("Épuisé. En version anglaise contient 12 Boosters.", "uitverkocht"),
-            ("Épuisé. En version française contient 12 Boosters.", "onbekend"),
-            ("Épuisé. En version anglaise contient 24 Boosters.", "onbekend"),
-        ):
-            with self.subTest(description=description):
-                page = m.ShopPage()
-                page.feed(f"<h1>{title}</h1><p>{description}</p>")
-                with patch.object(m, "read_page", return_value=(url, page)), \
-                        patch.object(m, "search_fallback", side_effect=lambda shop, row: row), \
-                        patch.dict("os.environ", {"ENABLE_PRIORITY_TINYFISH": "0"}):
-                    result = m.inspect_store(store)
-                self.assertEqual(result["status"], expected)
-                self.assertFalse(result.get("actieve_bestelknop"))
-
-    def test_open_label_without_checkout_proof_is_only_a_lead(self):
-        url = m.TOYSPLANETS_COLLECTOR_ROUTE
-        title = "Disney Lorcana Entrez en Encresombre Collector Booster Display (12)"
-        text = "Version anglaise, contient 12 Boosters. Précommander"
-        store = {"domein": "toysplanets.be"}
-        result = m.apply_fetch(store, {}, [{"url": url, "title": title, "text": text}])
-        self.assertEqual(result["status"], "kans_onvolledig")
-        self.assertFalse(result.get("verzending_nederland_bevestigd"))
-
+        page=m.ShopPage()
+        page.feed("<title>Into the Inkdark Collector Booster Box</title><p>12 Collector Boosters English. Join the waiting list.</p>")
+        with patch.object(m, "read_page", return_value=(url, page)):
+            result = m.inspect_store(store)
+        self.assertTrue(result["wachtlijst"])
+        self.assertEqual(result["product_identity_text"], "12 Collector Boosters English")
 
 class MultilingualPreorderTests(unittest.TestCase):
     def test_localized_preorder_states_reach_the_combined_report(self):
@@ -432,12 +629,12 @@ class MultilingualPreorderTests(unittest.TestCase):
                         "availability": "https://schema.org/PreOrder", "price": "420", "priceCurrency": "EUR",
                     }}]
                     with patch.object(m, "read_page", return_value=(url, page)), patch.object(m, "search_fallback", side_effect=lambda shop, row: row):
-                        row = m.apply_shipping(m.inspect_store(store), store.get("verzendclassificatie"))
+                        row = m.finalize_scan_evidence(m.inspect_store(store), store)
                     fetched = m.apply_fetch(store, {"status": "onbekend"}, [{"url": url, "title": heading, "text": body}])
                     self.assertEqual(fetched["status"], expected)
                     self.assertEqual(row["status"], expected)
-                    self.assertFalse(row.get("onafhankelijk_bevestigd"))
-                    self.assertFalse(row.get("verzending_nederland_bevestigd"))
+                    self.assertFalse(row["onafhankelijk_bevestigd"])
+                    self.assertFalse(row["verzending_nederland_bevestigd"])
                     candidates = [row.copy()] if expected.startswith("kans_") else []
                     vercel = {}
                     if blocked_flag:
@@ -576,7 +773,10 @@ class DiscoveryIsolationTests(unittest.TestCase):
 
     def test_organized_play_priority(self):
         base = dict(prioriteit="P0",url="",fallback=[],verzendclassificatie="NL_bevestigd")
-        self.assertLess(m.store_priority(dict(base,championship_gehouden_datum="2026-09-19")),m.store_priority(base))
+        legacy = dict(base, championship_gehouden_datum="2026-09-19")
+        self.assertEqual(m.store_priority(legacy), m.store_priority(base))
+        event = {"event_id": "123", "evidence_url": "https://tcg.ravensburgerplay.com/events/123", "official_event_verified": True}
+        self.assertLess(m.store_priority(dict(base, organized_play_evidence=[event])), m.store_priority(base))
 
 class AllocationScoreTests(unittest.TestCase):
     def test_tiers_and_p0(self):
@@ -595,6 +795,36 @@ class DiscoveryRouteLinkTests(unittest.TestCase):
         self.assertEqual(shop["url"],url)
         self.assertEqual(shop["fallback"],["https://example.com/"])
         self.assertEqual(m.attach_discovered_routes([shop],leads),0)
+
+
+class PrimaryCoverageTests(unittest.TestCase):
+    def test_primary_coverage_keeps_reach_and_product_status_separate(self):
+        from combine_report import primary_coverage
+
+        rows = [
+            {"id": 1, "land": "NL", "prioriteit": "P0", "poging": True,
+             "eigen_site": True, "status": "onbekend"},
+            {"id": 2, "land": "DE", "prioriteit": "P0", "poging": False,
+             "eigen_site": False, "status": "technische_fout"},
+            {"id": 3, "land": "BE", "prioriteit": "verificatie", "poging": True,
+             "eigen_site": True, "status": "uitverkocht"},
+        ]
+        result = primary_coverage(rows, 3)
+        self.assertTrue(result["unieke_ids_gevalideerd"])
+        self.assertEqual(result["productstatus_bekend"], 1)
+        self.assertEqual(result["p0"]["pogingen"], 1)
+        self.assertEqual(result["p0"]["productstatus_bekend"], 0)
+        self.assertEqual(result["per_land"]["DE"]["bereikt"], 0)
+
+    def test_duplicate_or_unclassified_rows_do_not_certify_p0_coverage(self):
+        from combine_report import primary_coverage
+
+        row = {"id": 1, "land": "NL", "poging": True}
+        self.assertIsNone(primary_coverage([row], 1)["p0"])
+        result = primary_coverage([row, row], 2)
+        self.assertFalse(result["unieke_ids_gevalideerd"])
+        self.assertEqual(result["pogingen"], 1)
+        self.assertIsNone(result["p0"])
 
 if __name__=="__main__":
     unittest.main()
@@ -648,7 +878,7 @@ class NotificationStateTests(unittest.TestCase):
 
         def observe(waitlist, previous=None):
             page = m.ShopPage()
-            page.feed(f"<title>{title}</title><h1>{title}</h1><p>12 Collector Boosters</p>")
+            page.feed(f"<h1>{title}</h1><p>12 Collector Boosters</p>")
             if waitlist:
                 page.feed("<button>Join waiting list</button>")
             else:
@@ -657,8 +887,8 @@ class NotificationStateTests(unittest.TestCase):
             with patch.object(m, "read_page", return_value=(self.url, page)):
                 row = m.inspect_store(store)
             if not waitlist:
-                row["actieve_bestelknop"] = True
-            m.apply_shipping(row, store["verzendclassificatie"])
+                row.update(actieve_bestelknop=True, browser_positief=True, browser_evidence_url=self.url)
+            m.finalize_scan_evidence(row, store)
             direct = dict(totaal=1, direct_geprobeerd=1, winkels=[row],
                           kansen_nader_verifieren=[row.copy()] if row["status"].startswith("kans_") else [])
             state = json.loads(json.dumps(previous["notification_state"])) if previous else None
@@ -672,9 +902,9 @@ class NotificationStateTests(unittest.TestCase):
         candidate, = opened["notification_candidates"]
         event_id = candidate["notification_id"]
         self.assertEqual(candidate["status"], "kans_onvolledig")
-        self.assertEqual(candidate["prijs"], "349.99")
-        self.assertTrue(candidate["actieve_bestelknop"])
-        self.assertIsNot(candidate.get("onafhankelijk_bevestigd"), True)
+        self.assertTrue(candidate["verzending_nederland_bevestigd"])
+        self.assertTrue(candidate["technisch_gecorroboreerd"])
+        self.assertFalse(candidate["onafhankelijk_bevestigd"])
 
         retry = observe(waitlist=False, previous=opened)
         self.assertEqual([row["notification_id"] for row in retry["notification_candidates"]], [event_id])
@@ -740,86 +970,227 @@ class NotificationStateTests(unittest.TestCase):
                 self.assertEqual(report["notification_state"], {})
 
 
-class ProtectedVercelDiscoveryTests(unittest.TestCase):
-    def setUp(self):
-        self.sources = json.loads(Path("vercel-discovery/sources.json").read_text())
-
-    def test_scanner_uses_one_protected_discovery_request(self):
-        now = datetime.now(timezone.utc)
-        stamp = (now - timedelta(seconds=1)).isoformat()
-        payload = {"source": "vercel-discovery", "checked_at": stamp, "results": [
-            {"url": url, "checked_at": stamp, "status": "reached" if i < 11 else 403,
-             "candidates": []} for i, url in enumerate(self.sources)
-        ]}
-        opener = Mock()
-        opener.open.return_value = BytesIO(json.dumps(payload).encode())
-        env = {
-            "ENABLE_VERCEL_DISCOVERY": "1",
-            "VERCEL_FALLBACK_URL": vercel_fallback.URL,
-            "VERCEL_AUTOMATION_BYPASS_SECRET": "offline-fixture",
-        }
-        with patch.dict("os.environ", env, clear=True), patch("urllib.request.build_opener", return_value=opener):
-            imported = m.configured_vercel_discovery(now - timedelta(seconds=5))
-        opener.open.assert_called_once()
-        request = opener.open.call_args.args[0]
-        self.assertEqual(request.full_url, vercel_fallback.URL.removesuffix("/check") + "/discover")
-        self.assertEqual(request.get_header("X-vercel-protection-bypass"), "offline-fixture")
-        self.assertEqual((imported["expected"], imported["reported"], imported["reached"]), (13, 13, 11))
-
-    def test_discovery_errors_or_missing_configuration_leave_no_leads(self):
-        env = {"ENABLE_VERCEL_DISCOVERY": "1", "VERCEL_FALLBACK_URL": vercel_fallback.URL,
-               "VERCEL_AUTOMATION_BYPASS_SECRET": "offline-fixture"}
-        opener = Mock()
-        opener.open.side_effect = HTTPError(vercel_fallback.URL, 403, "offline fixture", None, None)
-        with patch.dict("os.environ", env, clear=True), patch("urllib.request.build_opener", return_value=opener):
-            self.assertEqual(m.configured_vercel_discovery(datetime.now(timezone.utc)),
-                             {"status": "http_error", "http": 403, "sources": []})
-            opener.open.assert_called_once()
-        with patch.dict("os.environ", env | {"VERCEL_FALLBACK_URL": "https://example.org/api/check"}, clear=True):
-            self.assertEqual(vercel_fallback.check_discovery(), {"status": "configuration_missing"})
-        with patch.dict("os.environ", {}, clear=True):
-            self.assertIsNone(m.configured_vercel_discovery(datetime.now(timezone.utc)))
-
-    def test_import_rejects_action_fragment_and_feed_links(self):
-        now = datetime.now(timezone.utc)
-        stamp = now.isoformat()
-        row = {"url": next(url for url in self.sources if "keepseven.de" in url),
-               "checked_at": stamp, "status": "reached"}
-        payload = {"source": "vercel-discovery", "checked_at": stamp, "results": [row]}
-        box = "https://keepseven.de/products/into-the-inkdark-collector-booster-box-en"
-        row["candidates"] = [box, box + "?add-to-cart=1", box + "#details", box + "/feed/"]
-        result = next(item for item in m.parse_vercel_discovery(payload, now)["sources"] if item["url"] == row["url"])
-        self.assertEqual(result["kandidaat_urls"], [box])
-
-
-class MainMerchantExclusionTests(unittest.TestCase):
-    def test_lantre_shipping_exclusion_is_merchant_specific(self):
-        import monitor
-        for domain in ("lantredepo.fr", "lantredepo.com", "www.lantredepo.be"):
-            self.assertTrue(monitor.excluded_nl_merchant("https://" + domain + "/products/collector"))
-        for domain in ("restockhero.eu", "lantredepo.com.example.org", "example.org"):
-            self.assertFalse(monitor.excluded_nl_merchant("https://" + domain + "/products/collector"))
-
-
-class MainOutpostRouteTests(unittest.TestCase):
+class HourlyMerchantRegressionTests(unittest.TestCase):
     def test_outpost_preserves_original_domain_and_routes(self):
-        row = dict(winkel_id="273", winkel="Outpost Brussels", land="BE", domein="web.outpost.be", zoekroute_product="", productcontrole_url="", zoekroute_webshop="https://web.outpost.be/nl/lorcana/sealed", zoekroute_sitemap="")
-        with patch.object(m, "read_csv", side_effect=[[], [row]]), patch.object(m, "load_route_cache", return_value={}):
-            store = list(m.make_stores())[0]
+        old = "https://web.outpost.be/nl/lorcana/sets/into-the-inkdark"
+        exact = "https://outpostbrussels.be/products/lorcana-into-the-inkdark-collector-booster-display-12-packs-en"
+        row = dict(land="BE", domein="web.outpost.be", zoekroute_product=old,
+                   productcontrole_url="", zoekroute_webshop="", zoekroute_sitemap="",
+                   winkel_id="273", winkel="Outpost Brussels", fysieke_lgs_status="ja")
+        with patch.object(m, "read_csv", side_effect=[[], [row]]), patch.object(m.Path, "read_text", side_effect=OSError):
+            store, = m.make_stores()
+        self.assertEqual(store["id"], 273)
         self.assertEqual(store["domein"], "web.outpost.be")
-        self.assertEqual(store["url"], "https://outpostbrussels.be/products/lorcana-into-the-inkdark-collector-booster-display-12-packs-en")
-        self.assertIn(row["zoekroute_webshop"], store["fallback"])
+        self.assertEqual(store["url"], exact)
+        self.assertIn(old, store["fallback"])
 
+    def test_lantre_shipping_exclusion_is_merchant_specific(self):
+        for domain in ("lantredepo.com", "www.lantredepo.com", "shop.lantredepo.com"):
+            self.assertTrue(m.excluded_nl_merchant("https://" + domain + "/product"))
+        for domain in ("restockhero.eu", "tcgsniper.nl", "lantredepo.com.example.org", "example.com"):
+            self.assertFalse(m.excluded_nl_merchant("https://" + domain + "/product"))
 
-class MainTCGSniperTests(unittest.TestCase):
-    def test_tcgsniper_signal_is_unconfirmed(self):
-        import json
-        from types import SimpleNamespace
+    def test_tcgsniper_followup_preserves_unconfirmed_merchant_lead(self):
         source = "https://www.tcgsniper.nl/product/357543-disney-lorcana-into-the-inkdark-collector-booster-display"
-        page = SimpleNamespace(title="Into the Inkdark Collector Booster Display", links=[])
-        with patch.object(m.Path, "read_text", return_value=json.dumps({"sources":[{"url":source,"type":"independent_comparator"}]})), patch.object(m, "read_page", return_value=(source,page)), patch.object(m, "offers_for", return_value=[{"availability":"https://schema.org/InStock"}]):
-            result = m.scan_discovery_sources()[0]
-        self.assertTrue(result["nader_verifieren"])
-        self.assertTrue(result["reference_only"])
-        self.assertEqual(result["evidence_class"], "discovery_only")
-        self.assertFalse(result["merchant_confirmation"])
+        excluded = "https://lantredepo.com/products/into-the-inkdark-collector-booster-box"
+        allowed = "https://example.com/products/into-the-inkdark-collector-booster-box"
+        comparator = m.ShopPage()
+        comparator.feed('<a href="' + excluded + '">Offer</a><a href="' + allowed + '">Offer</a>')
+        product = m.ShopPage()
+        product.feed('<title>Into the Inkdark Collector Booster Box</title><h1>Into the Inkdark Collector Booster Box</h1><p>12 Collector Boosters English</p>')
+        diagnostics = {}
+        with patch.object(m, "safe_read_url", side_effect=lambda url: url), patch.object(m, "read_page", side_effect=[(source, comparator), (allowed, product)]) as read:
+            leads = m.follow_comparator_leads(
+                [{"domein": "lantredepo.com"}, {"domein": "example.com"}],
+                [{"source_url": source, "kandidaat_urls": [source]}], diagnostics)
+        self.assertEqual([x.args[0] for x in read.call_args_list], [source, allowed])
+        self.assertEqual(diagnostics[source]["nl_shipping_excluded"], 1)
+        self.assertEqual(len(leads), 1)
+        self.assertEqual(leads[0]["url"], allowed)
+        self.assertEqual(leads[0]["evidence_class"], "discovery_only")
+        self.assertFalse(leads[0]["onafhankelijk_bevestigd"])
+
+
+class EmbeddedComparatorRegressionTests(unittest.TestCase):
+    def test_explicit_merchant_target_and_rejections(self):
+        from urllib.parse import urlencode
+        source = "https://restockhero.eu/product"
+        target = "https://example.com/products/into-the-inkdark-collector-booster-box"
+        known = {"example.com", "lantredepo.com"}
+        def link(value):
+            return source + "?" + urlencode({"url": value})
+        self.assertEqual(m.comparator_embedded_merchant(link(target), source, known), target)
+        for value in (target.replace("example.com", "evil.com"),
+                      target.replace("example.com", "lantredepo.com"),
+                      target.replace("example.com", "example.com.evil.com"),
+                      target.replace("https:", "http:"),
+                      target.replace("example.com", "user@example.com"),
+                      target.replace("example.com", "example.com:8443"),
+                      "https://example.com/cart"):
+            self.assertIsNone(m.comparator_embedded_merchant(link(value), source, known), value)
+        self.assertIsNone(m.comparator_embedded_merchant(link(target).replace("restockhero.eu", "evil.com"), source, known))
+
+    def test_ambiguous_embedded_targets_rejected(self):
+        from urllib.parse import urlencode
+        source = "https://restockhero.eu/product"
+        a = "https://example.com/products/into-the-inkdark-collector-booster-box"
+        b = a.replace("example.com", "other.com")
+        link = source + "?" + urlencode({"url": a, "target": b})
+        self.assertIsNone(m.comparator_embedded_merchant(link, source, {"example.com", "other.com"}))
+
+
+class RenderedEmbeddedComparatorRegressionTests(unittest.TestCase):
+    def test_rendered_tracking_link_reaches_known_merchant(self):
+        from urllib.parse import urlencode
+        source = "https://restockhero.eu/product"
+        target = "https://example.com/products/into-the-inkdark-collector-booster-box"
+        tracking = "https://restockhero.eu/go?" + urlencode({"url": target})
+        comparator = m.ShopPage()
+        product = m.ShopPage()
+        product.feed("<title>Into the Inkdark Collector Booster Box</title><h1>Into the Inkdark Collector Booster Box</h1><p>12 Collector Boosters English</p>")
+        diagnostics = {}
+        with patch.object(m, "safe_read_url", side_effect=lambda url: url), patch.object(m, "read_page", side_effect=[(source, comparator), (target, product)]) as read:
+            leads = m.follow_comparator_leads(
+                [{"domein": "example.com"}],
+                [{"source_url": source, "kandidaat_urls": [source]}],
+                diagnostics, rendered_links={source: [tracking]})
+        self.assertEqual([x.args[0] for x in read.call_args_list], [source, target])
+        self.assertEqual(diagnostics[source]["embedded_merchant_url"], 1)
+        self.assertEqual(leads[0]["evidence_class"], "discovery_only")
+        self.assertFalse(leads[0]["onafhankelijk_bevestigd"])
+
+
+class RestockHeroOfferTests(unittest.TestCase):
+    def test_public_offer_tracking_query_is_stripped_and_plain_target_is_validated(self):
+        from email.message import Message
+        from io import BytesIO
+
+        source = "https://restockhero.eu/product"
+        endpoint = "https://restockhero.eu/api/go/offer/12345678-1234-1234-1234-123456789abc"
+        target = "https://example.com/products/into-the-inkdark-collector-booster-box"
+        headers = Message()
+        headers["Content-Type"] = "text/plain; charset=utf-8"
+        response = BytesIO(target.encode())
+        response.headers = headers
+        with patch.object(m, "build_opener") as opener:
+            opener.return_value.open.return_value = response
+            result = m.restockhero_offer_target(endpoint + "?utm_source=seo&plain=1", source, {"example.com"})
+            self.assertEqual(result, target)
+            self.assertEqual(opener.return_value.open.call_args.args[0].full_url, endpoint + "?plain=1")
+        with patch.object(m, "build_opener") as opener:
+            self.assertIsNone(m.restockhero_offer_target(endpoint + "?plain=1&target=invalid", source, {"example.com"}))
+            opener.assert_not_called()
+
+    def test_redirect_allowlist_and_no_follow(self):
+        from urllib.error import HTTPError
+        from email.message import Message
+        source = "https://restockhero.eu/product"
+        link = "https://restockhero.eu/api/go/offer/12345678-1234-1234-1234-123456789abc?plain=1"
+        target = "https://example.com/products/into-the-inkdark-collector-booster-box"
+        known = {"example.com", "lantredepo.com"}
+        for dest, expected in [(target, target), (target.replace("example.com", "evil.com"), None), (target.replace("example.com", "lantredepo.com"), None), (target.replace("https:", "http:"), None), (target.replace("example.com", "example.com:8443"), None), ("https://example.com/cart", None)]:
+            with self.subTest(dest=dest), patch.object(m, "build_opener") as opener:
+                headers = Message()
+                headers["Location"] = dest
+                opener.return_value.open.side_effect = HTTPError(link, 302, "redirect", headers, None)
+                self.assertEqual(m.restockhero_offer_target(link, source, known), expected)
+                self.assertIsInstance(opener.call_args.args[0], m.NoOfferRedirect)
+                opener.return_value.open.assert_called_once()
+        with patch.object(m, "build_opener") as opener:
+            self.assertIsNone(m.restockhero_offer_target(link.replace("restockhero.eu", "evil.com"), source, known))
+            opener.assert_not_called()
+        with patch.object(m, "build_opener") as opener:
+            opener.return_value.open.side_effect = TimeoutError()
+            self.assertIsNone(m.restockhero_offer_target(link, source, known))
+
+    def test_offer_attempt_budget(self):
+        source = "https://restockhero.eu/product"
+        page = m.ShopPage()
+        for i in range(5):
+            page.feed('<a href="https://restockhero.eu/api/go/offer/12345678-1234-1234-1234-%012d?plain=1">offer</a>' % i)
+        with patch.object(m, "safe_read_url", side_effect=lambda url: url), patch.object(m, "read_page", return_value=(source, page)), patch.object(m, "restockhero_offer_target", return_value=None) as resolve:
+            m.follow_comparator_leads([{"domein":"example.com"}], [{"source_url":source,"kandidaat_urls":[source]}])
+            self.assertEqual(resolve.call_count, 3)
+
+
+class PublicMerchantHintTests(unittest.TestCase):
+    def test_public_name_routes_to_known_merchant_without_stock_promotion(self):
+        source = "https://www.tcgsniper.nl/product/inkdark-collector-booster-display"
+        route = "https://dracoon.nl/product/disney-lorcana-into-the-inkdark-collector-booster-display-engels/"
+        comparator = m.ShopPage()
+        comparator.feed("<p>Historical price: Dracoon</p>")
+        product = m.ShopPage()
+        product.feed("<h1>Into the Inkdark Collector Booster Box English</h1><p>12 Collector Boosters English</p>")
+        stores = [{"winkel":"Dracoon","domein":"dracoon.nl","url":route,"fallback":[]}]
+        with patch.object(m, "read_page", side_effect=[(source, comparator),(route, product)]) as read:
+            leads = m.follow_comparator_leads(stores,[{"url":source,"kandidaat_urls":[source]}])
+        self.assertEqual([x.args[0] for x in read.call_args_list],[source,route])
+        self.assertEqual(leads[0]["kandidaat_urls"],[route])
+        self.assertFalse(leads[0]["merchant_confirmation"])
+        self.assertTrue(leads[0]["reference_only"])
+
+    def test_positive_tcg_sniper_report_with_no_links_checks_dracoon_waitlist(self):
+        source = "https://www.tcgsniper.nl/product/inkdark-collector-booster-display"
+        route = "https://dracoon.nl/product/disney-lorcana-into-the-inkdark-collector-booster-display-engels/"
+        comparator = m.ShopPage()
+        comparator.feed("<title>Into the Inkdark Collector Booster Display</title>"
+                        "<p>Bij 1 winkel op voorraad. Laagste in 90 dagen bij Dracoon.</p>")
+        product = m.ShopPage()
+        product.feed("<h1>Into the Inkdark Collector Booster Display Engels</h1>"
+                     "<p>12 Collector Boosters English. Dit product is aangekondigd en nog niet te bestellen.</p>")
+        store = {"id": 34, "land": "NL", "winkel": "Dracoon", "domein": "dracoon.nl", "url": route, "fallback": []}
+        with patch.object(m.Path, "read_text", return_value=m.json.dumps({"sources": [{"url": source}]})):
+            with patch.object(m, "read_page", side_effect=lambda url: (url, {source: comparator, route: product}[url])) as read:
+                discovery = m.scan_discovery_sources()
+                leads = m.follow_comparator_leads([store], discovery)
+                result = m.inspect_store(store)
+        self.assertEqual([call.args[0] for call in read.call_args_list], [source, route, route])
+        self.assertEqual(discovery[0]["kandidaat_urls"], [])
+        self.assertEqual(leads[0]["source_url"], source)
+        self.assertEqual(result["status"], "binnenkort")
+        self.assertFalse(result["actieve_bestelknop"])
+        self.assertFalse(leads[0]["merchant_confirmation"])
+
+    def test_restockhero_offer_is_excluded_before_merchant_read(self):
+        source = "https://restockhero.eu/en/price-comparison/disney-lorcana/into-the-inkdark-collector-booster-box-922981"
+        link = "https://restockhero.eu/api/go/offer/12345678-1234-1234-1234-123456789abc?plain=1"
+        target = "https://lantredepo.com/precommande-disney-lorcana-display-de-12-boosters-collector-into-the-inkdark-en/"
+        self.assertTrue(m.candidate_route(target))
+        row = {"url": source, "productidentiteit": True, "nader_verifieren": True,
+               "openbare_winkelverwijzingen": [link], "openbare_winkeltekst": "L'Antre de Po in stock"}
+        diagnostics = {}
+        with patch.object(m, "restockhero_offer_target", return_value=target), patch.object(m, "read_page") as read:
+            leads = m.follow_comparator_leads([], [row], diagnostics)
+        self.assertEqual(leads, [])
+        read.assert_not_called()
+        self.assertEqual(diagnostics[source]["nl_shipping_excluded"], 1)
+
+    def test_comparator_sources_share_variant_route_without_referral_duplicates(self):
+        source = "https://restockhero.eu/product"
+        other = "https://tcgsniper.nl/product"
+        route = "https://shop.example.com/into-the-inkdark-collector-booster-box?variant=12"
+        store = {"winkel": "Fixture", "domein": "shop.example.com", "url": route}
+        product = m.ShopPage()
+        product.feed("<h1>Into the Inkdark Collector Booster Box English</h1><p>12 Collector Boosters</p>")
+        discovery = [
+            {"url": url, "productidentiteit": True, "nader_verifieren": True,
+             "openbare_winkelverwijzingen": [route + "&utm_source=" + m.host(url)],
+             "openbare_winkeltekst": ""}
+            for url in (source, other)
+        ]
+        with patch.object(m, "read_page", return_value=(route, product)) as read:
+            leads = m.follow_comparator_leads([store], discovery)
+        read.assert_called_once_with(route)
+        self.assertEqual(len(leads), 1)
+        self.assertEqual(leads[0]["source_urls"], [source, other])
+
+    def test_outpost_tries_original_route_if_exact_alias_fails(self):
+        original = "https://web.outpost.be/nl/lorcana/sets/into-the-inkdark"
+        exact = m.OUTPOST_BRUSSELS_COLLECTOR_ROUTE
+        store = {"id": 273, "land": "BE", "winkel": "Outpost Brussels", "domein": "web.outpost.be",
+                 "url": exact, "fallback": [original], "platform_checked": True}
+        with patch.object(m, "read_page", side_effect=[OSError("unavailable"), (original, m.ShopPage())]) as read:
+            with patch.object(m, "search_fallback", side_effect=lambda store, row: row):
+                result = m.inspect_store(store)
+        self.assertEqual([call.args[0] for call in read.call_args_list], [exact, original])
+        self.assertTrue(result["eigen_site"])

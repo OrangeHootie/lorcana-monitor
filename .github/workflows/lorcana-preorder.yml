@@ -23,6 +23,7 @@ concurrency:
 
 jobs:
   shop-check:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -75,6 +76,7 @@ jobs:
           FIRECRAWL_MAX_CALLS: '0'
           ENABLE_BROWSER: '1'
           ENABLE_VERCEL_DISCOVERY: '1'
+          ENABLE_P1_VERIFICATION: '1'
           VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
           VERCEL_FALLBACK_URL: ${{ vars.VERCEL_FALLBACK_URL }}
           ENABLE_POSTHOG: ${{ vars.ENABLE_POSTHOG }}
@@ -96,9 +98,15 @@ jobs:
         if: steps.cadence.outputs.skip_scan != 'true'
         env:
           SCAN_MODE: ${{ steps.cadence.outputs.scan_mode }}
-        run: python3 combine_report.py
+        run: |
+          if ! git fetch --no-tags origin +refs/heads/intelligence-3-public-signals:refs/remotes/origin/intelligence-3-public-signals; then
+            echo '::warning::Using the checkout version of the development ref for version metadata'
+          fi
+          python3 combine_report.py
       - name: Publiceer gecombineerde kwaliteitsmeting
         if: steps.cadence.outputs.skip_scan != 'true' && steps.cadence.outputs.scan_mode != 'render_recovery'
+        continue-on-error: true
+        timeout-minutes: 1
         env:
           ENABLE_POSTHOG: ${{ vars.ENABLE_POSTHOG }}
           POSTHOG_PROJECT_API_KEY: ${{ secrets.POSTHOG_PROJECT_API_KEY }}
