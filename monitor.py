@@ -1868,7 +1868,10 @@ def main():
     for store in stores:
         if "dondersteen_observations" not in store:
             continue
-        row = inspect_store(store)
+        try:
+            row = inspect_store(store)
+        except Exception as error:
+            row = {k:store[k] for k in ("id","winkel","land","url")} | {"poging":True,"eigen_site":False,"status":"technische_fout","fouten":[type(error).__name__],"dondersteen_observations":store["dondersteen_observations"]}
         priority_results[store["id"]] = row
         try:
             record_signal(row, started)
