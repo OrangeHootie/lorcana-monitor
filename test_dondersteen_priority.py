@@ -32,5 +32,16 @@ class DondersteenTests(unittest.TestCase):
                 self.assertEqual(opener.return_value.open.call_count,1)
                 self.assertEqual(evidence[0]["code"],code)
 
+    def test_persistent_product_ids(self):
+        url = "https://de-dondersteen.nl/products/into-the-inkdark-collector-booster-box-english"
+        observations = [{"status":"product_discovered","product_id":"123","url":url}]
+        products, new_ids = monitor.merge_dondersteen_products({}, observations)
+        self.assertEqual(new_ids, ["123"])
+        self.assertEqual(products, {"123":url})
+        products, new_ids = monitor.merge_dondersteen_products(products, observations)
+        self.assertEqual(new_ids, [])
+        self.assertEqual(products, {"123":url})
+        self.assertEqual(monitor.merge_dondersteen_products(products, [])[0], products)
+
 if __name__ == "__main__":
     unittest.main()
