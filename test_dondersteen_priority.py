@@ -43,5 +43,21 @@ class DondersteenTests(unittest.TestCase):
         self.assertEqual(products, {"123":url})
         self.assertEqual(monitor.merge_dondersteen_products(products, [])[0], products)
 
+    def test_route_cache_two_rounds(self):
+        import tempfile
+        from pathlib import Path
+        url = "https://de-dondersteen.nl/products/into-the-inkdark-collector-booster-box-english"
+        row = {"id":1,"winkel":"Dondersteen","land":"NL","url":url,
+               "eigen_site":False,"status":"onbekend",
+               "dondersteen_observations":[{"status":"product_discovered","product_id":"123","url":url}]}
+        with tempfile.TemporaryDirectory() as tmp, patch.object(monitor,"ROUTE_CACHE",Path(tmp)/"cache.json"):
+            monitor.update_route_cache([row])
+            self.assertEqual(row["dondersteen_new_product_ids"],["123"])
+            self.assertEqual(monitor.load_route_cache()[1]["dondersteen_products"],{"123":url})
+            second = dict(row, dondersteen_observations=[])
+            monitor.update_route_cache([second])
+            self.assertEqual(second["dondersteen_new_product_ids"],[])
+            self.assertEqual(monitor.load_route_cache()[1]["dondersteen_products"],{"123":url})
+
 if __name__ == "__main__":
     unittest.main()
