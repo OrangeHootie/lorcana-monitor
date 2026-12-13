@@ -1849,6 +1849,10 @@ def configured_vercel_discovery(started):
     return parse_vercel_discovery(result["data"], datetime.now(timezone.utc))
 
 
+def dondersteen_priority_enabled():
+    return True
+
+
 def main():
     started = datetime.now(timezone.utc)
     stores = list(make_stores(snapshot=Path("runs/organized-play-unresolved.json")))
@@ -1857,7 +1861,7 @@ def main():
         from organized_play_discovery import discover_events
         event_discovery = discover_events(stores, started.date())
     for store in stores:
-        if 'dondersteen' in str(store.get('winkel','')).lower():
+        if dondersteen_priority_enabled() and 'dondersteen' in str(store.get('winkel','')).lower():
             routes, observations, blocked = dondersteen_public_routes()
             store['dondersteen_observations'] = observations
             store['dondersteen_blocked'] = blocked
