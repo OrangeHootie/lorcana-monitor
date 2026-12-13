@@ -6361,7 +6361,7 @@
   "bereikdekking": 0.4953,
   "version_sync": {
     "schema_version": 1,
-    "production_report_scanner_commit": "1d1db41b2e649e00804271909326d24dab71d950",
+    "production_report_scanner_commit": "8754ffbbc87e6173a315d260292aa8d9723b78de",
     "release_ledger_status": "available",
     "latest_approved_release": {
       "batch": "202",
@@ -6429,7 +6429,7 @@
       "VERSION-01"
     ],
     "sync_status": "current",
-    "backlog_source_commit": "9fbc1331c1bd35e32d757473fcfd8890f1fa87fb",
-    "backlog_version": 260
+    "backlog_source_commit": "a759a84f3b1ad24e7c3e3098a67b77878663bba6",
+    "backlog_version": 261
   }
 }
