@@ -661,8 +661,7 @@ class CoverageTests(unittest.TestCase):
         concurrent_jobs = Barrier(2)
 
         def inspect(store):
-            if "dondersteen_observations" not in store:
-                concurrent_jobs.wait(timeout=3)
+            concurrent_jobs.wait(timeout=3)
             if store["id"] == 1:
                 raise OSError("fixture failure")
             return {"url": store["url"], "status": "uitverkocht",
@@ -682,6 +681,7 @@ class CoverageTests(unittest.TestCase):
                 patch.object(monitor, "scan_discovery_sources", return_value=[]),
                 patch.object(monitor, "follow_comparator_leads", return_value=[]),
                 patch.object(monitor, "dondersteen_public_routes", return_value=([], [], False)),
+                patch.object(monitor, "dondersteen_priority_enabled", return_value=False),
                 patch.object(monitor, "inspect_store", side_effect=inspect) as inspections,
                 patch.object(monitor, "record_signal"),
                 patch.object(monitor, "update_route_cache"),
