@@ -498,7 +498,10 @@ def dondersteen_public_routes():
                 for p in products:
                     label=" ".join(str(p.get(k,"")) for k in ("title","handle","body_html"))
                     if EXACT.search(label) and COLLECTOR.search(label):
-                        candidates.append(p.get("url") or "/products/"+p.get("handle",""))
+                        target = urljoin(base, p.get("url") or "/products/"+p.get("handle",""))
+                        candidates.append(target)
+                        if p.get("id") is not None and same_site(host(base), host(target)) and product_url_allowed(target):
+                            evidence.append({"status":"product_discovered","product_id":str(p["id"]),"url":target})
                 if len(products)==250 and "page=" in url:
                     pending.append(url.rsplit("page=",1)[0]+"page="+str(int(url.rsplit("page=",1)[1])+1))
             elif "sitemap" in url:
@@ -1027,14 +1030,37 @@ def load_route_cache():
         return {}
 
 
+def merge_dondersteen_products(previous, observations):
+    products = dict(previous or {})
+    new_ids = []
+    for item in observations:
+        if item.get("status") != "product_discovered":
+            continue
+        key = str(item["product_id"])
+        url = item["url"]
+        if not same_site("de-dondersteen.nl", host(url)) or not product_url_allowed(url):
+            continue
+        if key not in products:
+            new_ids.append(key)
+        products[key] = url
+    return products, new_ids
+
+
 def update_route_cache(results):
     cache = load_route_cache()
     for row in results:
+        if "dondersteen_observations" in row:
+            key = int(row["id"])
+            entry = cache.get(key, {k: row[k] for k in ("id", "winkel", "land", "url")})
+            products, new_ids = merge_dondersteen_products(entry.get("dondersteen_products"), row["dondersteen_observations"])
+            entry["dondersteen_products"] = products
+            row["dondersteen_new_product_ids"] = new_ids
+            cache[key] = entry
         if not row.get("eigen_site") or row.get("status") not in {"uitverkocht", "binnenkort", "kans_open", "kans_onvolledig"}:
             continue
         if not candidate_route(row.get("url", "")):
             continue
-        cache[int(row["id"])] = {k: row[k] for k in ("id", "winkel", "land", "url")} | {"status": row["status"], "verified_utc": datetime.now(timezone.utc).isoformat()}
+        cache[int(row["id"])] = cache.get(int(row["id"]), {}) | {k: row[k] for k in ("id", "winkel", "land", "url")} | {"status": row["status"], "verified_utc": datetime.now(timezone.utc).isoformat()}
     tmp = ROUTE_CACHE.with_suffix(".tmp")
     tmp.write_text(json.dumps(cache, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     tmp.replace(ROUTE_CACHE)
@@ -1835,7 +1861,9 @@ def main():
             routes, observations, blocked = dondersteen_public_routes()
             store['dondersteen_observations'] = observations
             store['dondersteen_blocked'] = blocked
-            store['fallback'] = list(dict.fromkeys(routes + store['fallback']))
+            previous = load_route_cache().get(int(store['id']), {}).get('dondersteen_products', {})
+            known = [url for url in previous.values() if same_site('de-dondersteen.nl', host(url)) and product_url_allowed(url)]
+            store['fallback'] = list(dict.fromkeys(routes + known + store['fallback']))
     priority_results = {}
     for store in stores:
         if "dondersteen_observations" not in store:
