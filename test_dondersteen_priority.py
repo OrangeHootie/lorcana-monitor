@@ -59,5 +59,20 @@ class DondersteenTests(unittest.TestCase):
             self.assertEqual(second["dondersteen_new_product_ids"],[])
             self.assertEqual(monitor.load_route_cache()[1]["dondersteen_products"],{"123":url})
 
+    def test_signal_journal_without_real_delivery(self):
+        from datetime import datetime, timezone
+        started = datetime.now(timezone.utc)
+        row = {"id":1,"url":"https://de-dondersteen.nl/products/example","status":"kans_open"}
+        with patch.object(monitor,"append_signal_event") as journal, patch("supabase_storage.persist") as persist:
+            monitor.record_signal(row, started)
+            journal.assert_called_once()
+            persist.assert_called_once()
+            event = journal.call_args.args[0]
+            self.assertEqual(event["id"],1)
+            self.assertIn("detected_utc",event)
+            monitor.record_signal(dict(row,status="binnenkort"), started)
+            journal.assert_called_once()
+            persist.assert_called_once()
+
 if __name__ == "__main__":
     unittest.main()
