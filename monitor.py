@@ -469,6 +469,69 @@ def offer_shipping_evidence(offer, url):
             "shipping_conflict": conflict}
 
 
+
+def dondersteen_public_routes():
+    base = "https://de-dondersteen.nl"
+    queries = ("Into the Inkdark", "donkere inkt", "4005555051169", "RAV12005116", "collector")
+    pending = [base+"/products.json?limit=250&page=1", base+"/collections/disney-lorcana/products.json?limit=250&page=1", base+"/collections/disney-lorcana?sort_by=created-descending", base+"/sitemap.xml", base]
+    pending += [base+"/search/suggest.json?"+urlencode({"q":q,"resources[type]":"product","resources[limit]":10}) for q in queries]
+    pending += [base+"/search?"+urlencode({"q":q,"type":"product"}) for q in queries]
+    seen, routes, evidence = set(), [], []
+    from xml.etree import ElementTree as ET
+    while pending and len(seen)<40:
+        url=pending.pop(0)
+        if url in seen or not same_site(host(base),host(url)):
+            continue
+        seen.add(url)
+        try:
+            with build_opener(SafeRedirect()).open(Request(url,headers={"User-Agent":"LorcanaAvailabilityCheck/1.0","Cache-Control":"no-cache"}),timeout=5) as response:
+                raw=response.read(2000001)
+                age=response.headers.get("Age")
+            if len(raw)>2000000:
+                evidence.append({"url":url,"status":"truncated"})
+                continue
+            evidence.append({"url":url,"status":"reached","cache_age":age})
+            candidates=[]
+            if ".json" in url:
+                data=json.loads(raw)
+                products=data.get("products",data.get("resources",{}).get("results",{}).get("products",[]))
+                for p in products:
+                    label=" ".join(str(p.get(k,"")) for k in ("title","handle","body_html"))
+                    if EXACT.search(label) and COLLECTOR.search(label):
+                        target = urljoin(base, p.get("url") or "/products/"+p.get("handle",""))
+                        candidates.append(target)
+                        if p.get("id") is not None and same_site(host(base), host(target)) and product_url_allowed(target):
+                            evidence.append({"status":"product_discovered","product_id":str(p["id"]),"url":target})
+                if len(products)==250 and "page=" in url:
+                    pending.append(url.rsplit("page=",1)[0]+"page="+str(int(url.rsplit("page=",1)[1])+1))
+            elif "sitemap" in url:
+                if b"<!DOCTYPE" in raw.upper():
+                    continue
+                for loc in ET.fromstring(raw).iter():
+                    if loc.tag.split("}")[-1]=="loc" and loc.text:
+                        target=loc.text.strip()
+                        if "sitemap" in target and "product" in target and same_site(host(base),host(target)):
+                            pending.append(target)
+                        else:
+                            candidates.append(target)
+            else:
+                page=ShopPage()
+                page.feed(raw.decode("utf-8",errors="replace"))
+                candidates.extend(page.links)
+            for href in candidates:
+                target=urljoin(base,href)
+                if same_site(host(base),host(target)) and product_url_allowed(target) and EXACT.search(target) and COLLECTOR.search(target):
+                    routes.append(target)
+        except HTTPError as error:
+            evidence.append({"url":url,"status":"http_error","code":error.code})
+            if error.code in (403,429):
+                return list(dict.fromkeys(routes)),evidence,True
+        except (OSError,ValueError,LookupError,ET.ParseError) as error:
+            evidence.append({"url":url,"status":type(error).__name__})
+    if pending:
+        evidence.append({"status":"route_budget_exhausted","remaining":len(pending)})
+    return list(dict.fromkeys(routes)),evidence,False
+
 def inspect_store(store):
     result = {key: store[key] for key in ("id", "winkel", "url", "land")}
     result |= {"poging": False, "eigen_site": False, "status": "geen_route", "prijs": None}
@@ -478,6 +541,10 @@ def inspect_store(store):
         return search_fallback(store, result)
 
     result["poging"] = True
+    if "dondersteen_observations" in store:
+        result["dondersteen_observations"] = store["dondersteen_observations"]
+        if store.get("dondersteen_blocked"):
+            return result | {"status":"technische_fout","dondersteen_blocked":True}
     # Prioritize known exact product routes with one independent read when configured.
     if not store.get("platform_checked") and candidate_route(store["url"]) and os.environ.get("ENABLE_PRIORITY_TINYFISH") == "1" and os.environ.get("TINYFISH_API_KEY","").strip():
         try:
@@ -490,7 +557,7 @@ def inspect_store(store):
                 result["priority_evidence"] = independent
         except Exception as error:
             result.setdefault("fouten", []).append("TinyFetch priority: "+str(error))
-    queue = list(dict.fromkeys([store["url"], *store["fallback"]]))
+    queue = list(dict.fromkeys([*store["fallback"], store["url"]] if "dondersteen_observations" in store else [store["url"], *store["fallback"]]))
     seen = set()
     forbidden_hosts = set()
     errors = []
@@ -963,14 +1030,37 @@ def load_route_cache():
         return {}
 
 
+def merge_dondersteen_products(previous, observations):
+    products = dict(previous or {})
+    new_ids = []
+    for item in observations:
+        if item.get("status") != "product_discovered":
+            continue
+        key = str(item["product_id"])
+        url = item["url"]
+        if not same_site("de-dondersteen.nl", host(url)) or not product_url_allowed(url):
+            continue
+        if key not in products:
+            new_ids.append(key)
+        products[key] = url
+    return products, new_ids
+
+
 def update_route_cache(results):
     cache = load_route_cache()
     for row in results:
+        if "dondersteen_observations" in row:
+            key = int(row["id"])
+            entry = cache.get(key, {k: row[k] for k in ("id", "winkel", "land", "url")})
+            products, new_ids = merge_dondersteen_products(entry.get("dondersteen_products"), row["dondersteen_observations"])
+            entry["dondersteen_products"] = products
+            row["dondersteen_new_product_ids"] = new_ids
+            cache[key] = entry
         if not row.get("eigen_site") or row.get("status") not in {"uitverkocht", "binnenkort", "kans_open", "kans_onvolledig"}:
             continue
         if not candidate_route(row.get("url", "")):
             continue
-        cache[int(row["id"])] = {k: row[k] for k in ("id", "winkel", "land", "url")} | {"status": row["status"], "verified_utc": datetime.now(timezone.utc).isoformat()}
+        cache[int(row["id"])] = cache.get(int(row["id"]), {}) | {k: row[k] for k in ("id", "winkel", "land", "url")} | {"status": row["status"], "verified_utc": datetime.now(timezone.utc).isoformat()}
     tmp = ROUTE_CACHE.with_suffix(".tmp")
     tmp.write_text(json.dumps(cache, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     tmp.replace(ROUTE_CACHE)
@@ -1759,6 +1849,10 @@ def configured_vercel_discovery(started):
     return parse_vercel_discovery(result["data"], datetime.now(timezone.utc))
 
 
+def dondersteen_priority_enabled():
+    return True
+
+
 def main():
     started = datetime.now(timezone.utc)
     stores = list(make_stores(snapshot=Path("runs/organized-play-unresolved.json")))
@@ -1766,6 +1860,27 @@ def main():
     if os.getenv("ENABLE_PUBLIC_EVENT_DISCOVERY") == "1":
         from organized_play_discovery import discover_events
         event_discovery = discover_events(stores, started.date())
+    for store in stores:
+        if dondersteen_priority_enabled() and 'dondersteen' in str(store.get('winkel','')).lower():
+            routes, observations, blocked = dondersteen_public_routes()
+            store['dondersteen_observations'] = observations
+            store['dondersteen_blocked'] = blocked
+            previous = load_route_cache().get(int(store['id']), {}).get('dondersteen_products', {})
+            known = [url for url in previous.values() if same_site('de-dondersteen.nl', host(url)) and product_url_allowed(url)]
+            store['fallback'] = list(dict.fromkeys(routes + known + store['fallback']))
+    priority_results = {}
+    for store in stores:
+        if "dondersteen_observations" not in store:
+            continue
+        try:
+            row = inspect_store(store)
+        except Exception as error:
+            row = {k:store[k] for k in ("id","winkel","land","url")} | {"poging":True,"eigen_site":False,"status":"technische_fout","fouten":[type(error).__name__],"dondersteen_observations":store["dondersteen_observations"]}
+        priority_results[store["id"]] = row
+        try:
+            record_signal(row, started)
+        except OSError:
+            print("WARNING: Dondersteen signal journal unavailable")
     discovery = scan_discovery_sources()
     vercel_discovery = configured_vercel_discovery(started)
     if vercel_discovery is not None:
@@ -1785,8 +1900,12 @@ def main():
     stores.sort(key=lambda store: (not any(u.rstrip("/") in comparator_routes for u in [store["url"], *store["fallback"]]), store_priority(store, sale_routes)))
     def safe_inspect(store):
         try:
-            result=inspect_store(store)
-            if result["status"] in {"onbekend","technische_fout","kans_onvolledig","kans_open"}:
+            result=priority_results.get(store["id"])
+            if result is None:
+                result=inspect_store(store)
+            else:
+                result=result.copy()
+            if not result.get("dondersteen_blocked") and result["status"] in {"onbekend","technische_fout","kans_onvolledig","kans_open"}:
                 original=result.copy()
                 result=browser_candidate(store,result)
                 if original["status"].startswith("kans_") and not result["status"].startswith("kans_") and not ordering_blocked(result):
@@ -1825,7 +1944,8 @@ def main():
                     row["quality_alternative_observations"] = [{"kind": "alternate_exact_product", "provider": "firecrawl_scrape" if row.get("firecrawl_scrape") else "tinyfish_fetch", "url": row.get("url"), "identity": row["product_identity_text"], "verified": True, "checked_at": row["checked_at"]}]
                 results.append(row)
                 try:
-                    record_signal(row, started)
+                    if store["id"] not in priority_results or row.get("status") != priority_results[store["id"]].get("status"):
+                        record_signal(row, started)
                 except OSError:
                     print("WARNING: Signal journal unavailable; continuing scan")
     results.sort(key=lambda row: row["id"])
