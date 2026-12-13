@@ -1836,6 +1836,16 @@ def main():
             store['dondersteen_observations'] = observations
             store['dondersteen_blocked'] = blocked
             store['fallback'] = list(dict.fromkeys(routes + store['fallback']))
+    priority_results = {}
+    for store in stores:
+        if "dondersteen_observations" not in store:
+            continue
+        row = inspect_store(store)
+        priority_results[store["id"]] = row
+        try:
+            record_signal(row, started)
+        except OSError:
+            print("WARNING: Dondersteen signal journal unavailable")
     discovery = scan_discovery_sources()
     vercel_discovery = configured_vercel_discovery(started)
     if vercel_discovery is not None:
@@ -1855,8 +1865,12 @@ def main():
     stores.sort(key=lambda store: (not any(u.rstrip("/") in comparator_routes for u in [store["url"], *store["fallback"]]), store_priority(store, sale_routes)))
     def safe_inspect(store):
         try:
-            result=inspect_store(store)
-            if result["status"] in {"onbekend","technische_fout","kans_onvolledig","kans_open"}:
+            result=priority_results.get(store["id"])
+            if result is None:
+                result=inspect_store(store)
+            else:
+                result=result.copy()
+            if not result.get("dondersteen_blocked") and result["status"] in {"onbekend","technische_fout","kans_onvolledig","kans_open"}:
                 original=result.copy()
                 result=browser_candidate(store,result)
                 if original["status"].startswith("kans_") and not result["status"].startswith("kans_") and not ordering_blocked(result):
@@ -1895,7 +1909,8 @@ def main():
                     row["quality_alternative_observations"] = [{"kind": "alternate_exact_product", "provider": "firecrawl_scrape" if row.get("firecrawl_scrape") else "tinyfish_fetch", "url": row.get("url"), "identity": row["product_identity_text"], "verified": True, "checked_at": row["checked_at"]}]
                 results.append(row)
                 try:
-                    record_signal(row, started)
+                    if store["id"] not in priority_results or row.get("status") != priority_results[store["id"]].get("status"):
+                        record_signal(row, started)
                 except OSError:
                     print("WARNING: Signal journal unavailable; continuing scan")
     results.sort(key=lambda row: row["id"])
