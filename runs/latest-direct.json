@@ -5,16 +5,20 @@
       "source_url": "https://www.ravensburger.nl/nl-NL/ravensburger/products/disney-lorcana",
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
-      "checked_at": "2026-12-31T02:44:43.416588+00:00",
-      "status": "technische_fout",
-      "error": "TimeoutError"
+      "checked_at": "2026-12-31T07:28:35.565023+00:00",
+      "status": "bereikt",
+      "title": "Disney Lorcana Trading Card Game | Ravensburger",
+      "kandidaat_urls": [],
+      "productidentiteit": false,
+      "voorraadsignalen": [],
+      "nader_verifieren": false
     },
     {
       "url": "https://cardcosmos.de/blogs/news.atom",
       "source_url": "https://cardcosmos.de/blogs/news.atom",
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
-      "checked_at": "2026-12-31T02:44:43.417007+00:00",
+      "checked_at": "2026-12-31T07:28:35.565346+00:00",
       "status": "bereikt",
       "aankondigingen": [],
       "kandidaat_urls": []
@@ -24,7 +28,7 @@
       "source_url": "https://feenturm.de/blogs/news.atom",
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
-      "checked_at": "2026-12-31T02:44:43.417310+00:00",
+      "checked_at": "2026-12-31T07:28:35.565682+00:00",
       "status": "bereikt",
       "aankondigingen": [],
       "kandidaat_urls": []
@@ -34,7 +38,7 @@
       "source_url": "https://cardcosmos.de/blogs/news",
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
-      "checked_at": "2026-12-31T02:44:43.417601+00:00",
+      "checked_at": "2026-12-31T07:28:35.566091+00:00",
       "status": "bereikt",
       "aankondigingen": [],
       "kandidaat_urls": []
@@ -44,7 +48,7 @@
       "source_url": "https://www.tcgsniper.nl/product/357543-disney-lorcana-into-the-inkdark-collector-booster-display",
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
-      "checked_at": "2026-12-31T02:44:43.419995+00:00",
+      "checked_at": "2026-12-31T07:28:35.566513+00:00",
       "status": "bereikt",
       "title": "Disney Lorcana: Into the Inkdark Collector Booster Display kopen: prijzen vergelijken in NL en BE | TCGSniper",
       "kandidaat_urls": [],
@@ -61,7 +65,7 @@
       "source_url": "https://restockhero.eu/en/price-comparison/disney-lorcana/into-the-inkdark-collector-booster-box-922981",
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
-      "checked_at": "2026-12-31T02:44:43.420458+00:00",
+      "checked_at": "2026-12-31T07:28:35.566924+00:00",
       "status": "bereikt",
       "title": "Disney Lorcana Into the Inkdark Collector Booster Box – Price Comparison | RestockHero",
       "kandidaat_urls": [
@@ -81,7 +85,7 @@
       "source_url": "https://cardcosmos.de/en-eu/collections/disney-lorcana-set-15-into-the-inklands",
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
-      "checked_at": "2026-12-31T02:44:43.633151+00:00",
+      "checked_at": "2026-12-31T07:28:35.689348+00:00",
       "status": "bereikt",
       "title": "\n      Pre-order Disney Lorcana Set 15: Into the Inkdark for the Prerelease\n    ",
       "kandidaat_urls": [],
@@ -94,16 +98,24 @@
       "source_url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
-      "checked_at": "2026-12-31T02:44:43.682752+00:00",
-      "status": "technische_fout",
-      "error": "HTTPError"
+      "checked_at": "2026-12-31T07:28:35.880565+00:00",
+      "status": "bereikt",
+      "title": "Into the Inkdark Collector Booster Display Englisch | Lorcana",
+      "kandidaat_urls": [
+        "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/#"
+      ],
+      "productidentiteit": true,
+      "voorraadsignalen": [
+        "outofstock"
+      ],
+      "nader_verifieren": false
     },
     {
       "url": "https://card-pulse.org/en/blog/into-the-inkdark-preorder-prices-collector-booster/",
       "source_url": "https://card-pulse.org/en/blog/into-the-inkdark-preorder-prices-collector-booster/",
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
-      "checked_at": "2026-12-31T02:44:44.162143+00:00",
+      "checked_at": "2026-12-31T07:28:35.945084+00:00",
       "status": "bereikt",
       "title": "Into the Inkdark: Preorder Prices in PL, DE and the US",
       "kandidaat_urls": [],
@@ -115,7 +127,7 @@
       "source_url": "https://restockhero.eu/preisvergleich/disney-lorcana/into-the-inkdark-collector-display-922981",
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
-      "checked_at": "2026-12-31T02:44:44.302508+00:00",
+      "checked_at": "2026-12-31T07:28:36.007255+00:00",
       "status": "bereikt",
       "title": "Disney Lorcana Into the Inkdark Collector Display (Into the Inkdark Collector Booster Box) – Preisvergleich | RestockHero",
       "kandidaat_urls": [
@@ -135,7 +147,7 @@
       "source_url": "https://keepseven.de/product-category/pre-order/",
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
-      "checked_at": "2026-12-31T02:44:44.512873+00:00",
+      "checked_at": "2026-12-31T07:28:36.544165+00:00",
       "status": "technische_fout",
       "error": "HTTPError"
     },
@@ -144,7 +156,7 @@
       "source_url": "https://cardcosmos.nl/collections/disney-lorcana-set-15-in-de-donkere-inkt",
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
-      "checked_at": "2026-12-31T02:44:44.548537+00:00",
+      "checked_at": "2026-12-31T07:28:36.596572+00:00",
       "status": "bereikt",
       "title": "\n      Preorder Disney Lorcana Set 15: Into the Inkdark voor de Prerelease\n    ",
       "kandidaat_urls": [],
@@ -157,7 +169,7 @@
       "source_url": "https://lorcanaplayer.com/product/into-the-inkdark-collector-booster-box/",
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
-      "checked_at": "2026-12-31T02:44:44.648657+00:00",
+      "checked_at": "2026-12-31T07:28:36.632807+00:00",
       "status": "technische_fout",
       "error": "HTTPError"
     },
@@ -166,7 +178,7 @@
       "source_url": "https://mtcg.app/en/blog/into-the-inkdark-illustrious-cards",
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
-      "checked_at": "2026-12-31T02:44:44.708266+00:00",
+      "checked_at": "2026-12-31T07:28:36.633180+00:00",
       "status": "technische_fout",
       "error": "HTTPError"
     },
@@ -175,7 +187,7 @@
       "source_url": "https://cardcosmos.nl/products/disney-lorcana-into-the-inklands-collector-booster-box-engels",
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
-      "checked_at": "2026-12-31T02:44:44.795170+00:00",
+      "checked_at": "2026-12-31T07:28:36.730082+00:00",
       "status": "bereikt",
       "title": "\n      Lorcana Into the Inkdark Collector Booster Box (Engels) kopen\n    ",
       "kandidaat_urls": [],
@@ -188,7 +200,7 @@
       "source_url": "https://keepseven.de/product-category/expansions-disney-lorcana/in-die-dunkeltinte-into-the-inkdark/",
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
-      "checked_at": "2026-12-31T02:44:45.266304+00:00",
+      "checked_at": "2026-12-31T07:28:36.738905+00:00",
       "status": "technische_fout",
       "error": "HTTPError"
     },
@@ -197,19 +209,16 @@
       "source_url": "https://business.cardsandtoys.de/Ravensburger__Display",
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
-      "checked_at": "2026-12-31T02:44:45.309021+00:00",
-      "status": "bereikt",
-      "title": "Ravensburger Display",
-      "kandidaat_urls": [],
-      "productidentiteit": false,
-      "reference_only": true
+      "checked_at": "2026-12-31T07:28:36.796569+00:00",
+      "status": "technische_fout",
+      "error": "HTTPError"
     },
     {
       "url": "https://tcgping.com/game/lorcana",
       "source_url": "https://tcgping.com/game/lorcana",
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
-      "checked_at": "2026-12-31T02:44:45.442189+00:00",
+      "checked_at": "2026-12-31T07:28:37.495318+00:00",
       "status": "bereikt",
       "title": "Lorcana sealed prices & stock • TCGping",
       "kandidaat_urls": [
@@ -226,7 +235,7 @@
       "source_url": "https://lorcanacompare.com/sealed",
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
-      "checked_at": "2026-12-31T02:44:45.616315+00:00",
+      "checked_at": "2026-12-31T07:28:37.503000+00:00",
       "status": "bereikt",
       "title": "Lorcana booster box prices — cheapest sealed product | Lorcana Compare",
       "kandidaat_urls": [
@@ -243,7 +252,7 @@
       "source_url": "https://www.disneystore.eu/uniquely-disney/lorcana",
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
-      "checked_at": "2026-12-31T02:44:45.624755+00:00",
+      "checked_at": "2026-12-31T07:28:37.536328+00:00",
       "status": "bereikt",
       "title": "Disney Lorcana | Trading Card Game | TCG | Disney Store",
       "kandidaat_urls": [],
@@ -256,7 +265,7 @@
       "source_url": "https://disneylorcana.com/en/news/2026/08/d23-announcements/",
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
-      "checked_at": "2026-12-31T02:44:45.972412+00:00",
+      "checked_at": "2026-12-31T07:28:37.850489+00:00",
       "status": "bereikt",
       "aankondigingen": [],
       "kandidaat_urls": []
@@ -266,7 +275,7 @@
       "source_url": "https://www.boekhandelbroekhuis.nl/onze-winkels/hengelo",
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
-      "checked_at": "2026-12-31T02:44:46.339329+00:00",
+      "checked_at": "2026-12-31T07:28:38.077833+00:00",
       "status": "bereikt",
       "aankondigingen": [],
       "kandidaat_urls": []
@@ -276,7 +285,7 @@
       "source_url": "https://www.boekhandelbroekhuis.nl/onze-winkels/oldenzaal",
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
-      "checked_at": "2026-12-31T02:44:46.683149+00:00",
+      "checked_at": "2026-12-31T07:28:38.410157+00:00",
       "status": "bereikt",
       "aankondigingen": [],
       "kandidaat_urls": []
@@ -286,7 +295,7 @@
       "source_url": "https://disneylorcana.com/en/product/into-the-inkdark/",
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
-      "checked_at": "2026-12-31T02:44:46.774694+00:00",
+      "checked_at": "2026-12-31T07:28:38.802981+00:00",
       "status": "bereikt",
       "title": "Into the Inkdark – Disney Lorcana",
       "kandidaat_urls": [],
@@ -304,7 +313,7 @@
         "https://www.tcgsniper.nl/de/product/357543-disney-lorcana-into-the-inkdark-collector-booster-display",
         "https://www.tcgsniper.nl/fr/product/357543-disney-lorcana-into-the-inkdark-collector-booster-display"
       ],
-      "checked_at": "2026-12-31T02:44:52.043Z",
+      "checked_at": "2026-12-31T07:28:40.524Z",
       "status": "reached"
     },
     {
@@ -313,7 +322,7 @@
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
       "kandidaat_urls": [],
-      "checked_at": "2026-12-31T02:44:52.135Z",
+      "checked_at": "2026-12-31T07:28:40.614Z",
       "status": "reached"
     },
     {
@@ -322,7 +331,7 @@
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
       "kandidaat_urls": [],
-      "checked_at": "2026-12-31T02:44:52.136Z",
+      "checked_at": "2026-12-31T07:28:40.616Z",
       "status": "reached"
     },
     {
@@ -331,7 +340,7 @@
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
       "kandidaat_urls": [],
-      "checked_at": "2026-12-31T02:44:52.138Z",
+      "checked_at": "2026-12-31T07:28:40.618Z",
       "status": "http_error",
       "http": 403
     },
@@ -341,7 +350,7 @@
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
       "kandidaat_urls": [],
-      "checked_at": "2026-12-31T02:44:52.140Z",
+      "checked_at": "2026-12-31T07:28:40.619Z",
       "status": "http_error",
       "http": 403
     },
@@ -351,7 +360,7 @@
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
       "kandidaat_urls": [],
-      "checked_at": "2026-12-31T02:44:52.141Z",
+      "checked_at": "2026-12-31T07:28:40.620Z",
       "status": "reached"
     },
     {
@@ -360,7 +369,7 @@
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
       "kandidaat_urls": [],
-      "checked_at": "2026-12-31T02:44:52.142Z",
+      "checked_at": "2026-12-31T07:28:40.621Z",
       "status": "http_error",
       "http": 403
     },
@@ -370,7 +379,7 @@
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
       "kandidaat_urls": [],
-      "checked_at": "2026-12-31T02:44:52.142Z",
+      "checked_at": "2026-12-31T07:28:40.621Z",
       "status": "reached"
     },
     {
@@ -379,7 +388,7 @@
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
       "kandidaat_urls": [],
-      "checked_at": "2026-12-31T02:44:52.152Z",
+      "checked_at": "2026-12-31T07:28:40.631Z",
       "status": "http_error",
       "http": 403
     },
@@ -389,7 +398,7 @@
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
       "kandidaat_urls": [],
-      "checked_at": "2026-12-31T02:44:52.153Z",
+      "checked_at": "2026-12-31T07:28:40.633Z",
       "status": "http_error",
       "http": 403
     },
@@ -399,7 +408,7 @@
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
       "kandidaat_urls": [],
-      "checked_at": "2026-12-31T02:44:52.155Z",
+      "checked_at": "2026-12-31T07:28:40.634Z",
       "status": "reached"
     },
     {
@@ -408,7 +417,7 @@
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
       "kandidaat_urls": [],
-      "checked_at": "2026-12-31T02:44:52.155Z",
+      "checked_at": "2026-12-31T07:28:40.634Z",
       "status": "http_error",
       "http": 403
     },
@@ -418,14 +427,15 @@
       "evidence_class": "discovery_only",
       "onafhankelijk_bevestigd": false,
       "kandidaat_urls": [],
-      "checked_at": "2026-12-31T02:44:52.155Z",
-      "status": "reached"
+      "checked_at": "2026-12-31T07:28:40.634Z",
+      "status": "source_error",
+      "error": "TypeError"
     },
     {
       "url": "https://shop.holotablehub.com/product/vorbestellung-lorcana-into-the-inkdark-collector-display-en/",
       "source_url": "https://restockhero.eu/en/price-comparison/disney-lorcana/into-the-inkdark-collector-booster-box-922981",
       "comparator_url": "https://restockhero.eu/preisvergleich/disney-lorcana/into-the-inkdark-collector-display-922981",
-      "checked_at": "2026-12-31T02:44:57.204239+00:00",
+      "checked_at": "2026-12-31T07:28:43.921947+00:00",
       "productidentiteit": true,
       "reference_only": true,
       "merchant_confirmation": false,
@@ -439,18 +449,18 @@
       ]
     }
   ],
-  "winkels_met_nieuwe_zoekroute": 0,
+  "winkels_met_nieuwe_zoekroute": 1,
   "supabase_storage": {
     "status": "disabled"
   },
-  "productstatus_bekend": 9,
-  "onbeslist": 276,
-  "start_utc": "2026-12-31T02:44:28.656630+00:00",
-  "einde_utc": "2026-12-31T02:46:50.627918+00:00",
+  "productstatus_bekend": 10,
+  "onbeslist": 275,
+  "start_utc": "2026-12-31T07:28:19.482683+00:00",
+  "einde_utc": "2026-12-31T07:30:43.350659+00:00",
   "totaal": 285,
   "direct_geprobeerd": 285,
-  "productidentiteit_geverifieerd": 9,
-  "eigen_sites": 204,
+  "productidentiteit_geverifieerd": 10,
+  "eigen_sites": 216,
   "kansen_nader_verifieren": [],
   "winkels": [
     {
@@ -495,7 +505,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:07.644104+00:00",
+      "checked_at": "2026-12-31T07:28:52.473266+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "shopfriendsfoes.nl",
       "quality_kpi_class": "D"
@@ -721,7 +731,7 @@
           "provider": "shopify",
           "url": "https://de-dondersteen.nl/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:44:42.816256+00:00",
+          "checked_at": "2026-12-31T07:28:34.999672+00:00",
           "items": 2,
           "limit": 10,
           "match": false
@@ -760,7 +770,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:00.288648+00:00",
+      "checked_at": "2026-12-31T07:28:46.178210+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "de-dondersteen.nl",
       "quality_kpi_class": "D",
@@ -781,7 +791,7 @@
           "provider": "woo",
           "url": "https://gameforce.nl/wp-json/wc/store/v1/products?search=Into+the+Inkdark&per_page=20",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:45:23.186791+00:00",
+          "checked_at": "2026-12-31T07:29:10.455213+00:00",
           "items": 0,
           "limit": 20,
           "match": false
@@ -819,7 +829,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:27.160785+00:00",
+      "checked_at": "2026-12-31T07:29:13.961876+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "gameforce.nl",
       "quality_kpi_class": "D"
@@ -848,7 +858,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:34.178230+00:00",
+      "checked_at": "2026-12-31T07:29:25.110838+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "spellenrijk.nl",
       "quality_kpi_class": "E"
@@ -895,7 +905,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:07.501794+00:00",
+      "checked_at": "2026-12-31T07:28:52.885212+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "comicasa.nl",
       "quality_kpi_class": "D"
@@ -934,7 +944,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:04.198854+00:00",
+      "checked_at": "2026-12-31T07:28:50.454239+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "tabletopkingdom.nl",
       "quality_kpi_class": "D"
@@ -969,7 +979,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:38.101652+00:00",
+      "checked_at": "2026-12-31T07:29:29.291567+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "spellenhuis.nl",
       "quality_kpi_class": "E"
@@ -980,21 +990,15 @@
       "url": "https://keepseven.de/product/disney-lorcana-into-the-inkdark-collector-display-12-boosters-englisch/",
       "land": "DE",
       "poging": true,
-      "eigen_site": false,
-      "status": "onbekend",
+      "eigen_site": true,
+      "status": "binnenkort",
       "prijs": null,
-      "fouten": [
-        "Webshop keepseven.de: HTTP Error 520: <none>",
-        "Webshop keepseven.de: HTTP Error 520: <none>"
-      ],
-      "quality_catalogue_observations": [],
-      "zoekroute": "https://www.google.com/search?q=site%3Akeepseven.de+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
-      "zoekresultaat_bereikt": true,
-      "zoeksignaal": false,
-      "browser_poging": true,
+      "product_title": "\n\tDisney Lorcana Into the Inkdark Collector Display (12 Boosters) Englisch",
+      "product_identity_text": "12 Collector Boosters English",
+      "wachtlijst": true,
       "actieve_bestelknop": false,
       "fysieke_lgs_status": "ongeverifieerd",
-      "betrouwbaarheid": 0,
+      "betrouwbaarheid": 2,
       "webshop_id": "WEB-keepseven.de",
       "prioriteit": "verificatie",
       "gedeeld_webshop_bewijs_van": 7,
@@ -1012,11 +1016,11 @@
       "technisch_gecorroboreerd": false,
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
-      "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:20.794018+00:00",
+      "productstatus_bereik": "webshop",
+      "checked_at": "2026-12-31T07:29:06.029677+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "keepseven.de",
-      "quality_kpi_class": "E"
+      "quality_kpi_class": "A"
     },
     {
       "id": 8,
@@ -1040,7 +1044,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": "webshop",
-      "checked_at": "2026-12-31T02:45:20.959595+00:00",
+      "checked_at": "2026-12-31T07:29:08.784453+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "tbhstore.eu",
       "quality_kpi_class": "A"
@@ -1069,7 +1073,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": "webshop",
-      "checked_at": "2026-12-31T02:45:00.830658+00:00",
+      "checked_at": "2026-12-31T07:28:47.102983+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "cardcosmos.de",
       "quality_kpi_class": "A"
@@ -1102,7 +1106,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:03.347694+00:00",
+      "checked_at": "2026-12-31T07:29:54.759579+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "thegreatilluminary.nl",
       "quality_kpi_class": "E"
@@ -1122,7 +1126,7 @@
           "provider": "woo",
           "url": "https://amsterdam-toys.com/wp-json/wc/store/v1/products?search=Into+the+Inkdark&per_page=20",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:46:10.240748+00:00",
+          "checked_at": "2026-12-31T07:30:02.646168+00:00",
           "items": 0,
           "limit": 20,
           "match": false
@@ -1143,7 +1147,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:10.453720+00:00",
+      "checked_at": "2026-12-31T07:30:03.007195+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "amsterdam-toys.com",
       "quality_kpi_class": "D"
@@ -1181,7 +1185,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:12.025873+00:00",
+      "checked_at": "2026-12-31T07:28:57.430734+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "4yourgames.nl",
       "quality_kpi_class": "E"
@@ -1197,8 +1201,9 @@
       "prijs": null,
       "quality_catalogue_observations": [],
       "zoekroute": "https://www.google.com/search?q=site%3Aakumacgc.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
-      "zoekresultaat_bereikt": true,
-      "zoeksignaal": false,
+      "fouten": [
+        "Google: backoff active"
+      ],
       "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0,
       "webshop_id": "WEB-akumacgc.nl",
@@ -1210,7 +1215,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:09.427501+00:00",
+      "checked_at": "2026-12-31T07:30:00.782274+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "akumacgc.nl",
       "quality_kpi_class": "D"
@@ -1230,7 +1235,7 @@
           "provider": "shopify",
           "url": "https://animerch.nl/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:45:03.131068+00:00",
+          "checked_at": "2026-12-31T07:28:48.777082+00:00",
           "items": 0,
           "limit": 10,
           "match": false
@@ -1259,7 +1264,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:04.895236+00:00",
+      "checked_at": "2026-12-31T07:28:49.381923+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "animerch.nl",
       "quality_kpi_class": "D"
@@ -1288,7 +1293,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:08.478000+00:00",
+      "checked_at": "2026-12-31T07:28:55.010499+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "arlytrading.nl",
       "quality_kpi_class": "E"
@@ -1317,7 +1322,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:03.451680+00:00",
+      "checked_at": "2026-12-31T07:29:54.164969+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "boardgameshop.nl",
       "quality_kpi_class": "E"
@@ -1340,7 +1345,7 @@
           "provider": "shopify",
           "url": "https://bonfirecollectibles.com/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:45:18.051989+00:00",
+          "checked_at": "2026-12-31T07:29:04.919018+00:00",
           "items": 0,
           "limit": 10,
           "match": false
@@ -1360,7 +1365,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:18.541133+00:00",
+      "checked_at": "2026-12-31T07:29:05.475802+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "bonfirecollectibles.com",
       "quality_kpi_class": "D"
@@ -1389,7 +1394,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:17.886742+00:00",
+      "checked_at": "2026-12-31T07:29:04.472689+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "magicers.nl",
       "quality_kpi_class": "D"
@@ -1409,7 +1414,7 @@
           "provider": "woo",
           "url": "https://bumblebeez.nl/wp-json/wc/store/v1/products?search=Into+the+Inkdark&per_page=20",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:45:08.967233+00:00",
+          "checked_at": "2026-12-31T07:28:53.780159+00:00",
           "items": 6,
           "limit": 20,
           "match": false
@@ -1447,7 +1452,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:10.468039+00:00",
+      "checked_at": "2026-12-31T07:28:55.643460+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "bumblebeez.nl",
       "quality_kpi_class": "D"
@@ -1467,7 +1472,7 @@
           "provider": "woo",
           "url": "https://card-invest.nl/wp-json/wc/store/v1/products?search=Into+the+Inkdark&per_page=20",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:46:08.497603+00:00",
+          "checked_at": "2026-12-31T07:30:02.265266+00:00",
           "items": 0,
           "limit": 20,
           "match": false
@@ -1488,7 +1493,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:13.521747+00:00",
+      "checked_at": "2026-12-31T07:30:10.596126+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "card-invest.nl",
       "quality_kpi_class": "D"
@@ -1517,7 +1522,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:09.254271+00:00",
+      "checked_at": "2026-12-31T07:28:55.238563+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "collectorstore.nl",
       "quality_kpi_class": "E"
@@ -1537,7 +1542,7 @@
           "provider": "shopify",
           "url": "https://daansshop.com/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:45:37.132921+00:00",
+          "checked_at": "2026-12-31T07:29:27.664272+00:00",
           "items": 4,
           "limit": 10,
           "match": false
@@ -1566,7 +1571,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:37.997582+00:00",
+      "checked_at": "2026-12-31T07:29:28.777446+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "daansshop.com",
       "quality_kpi_class": "D"
@@ -1586,7 +1591,7 @@
           "provider": "shopify",
           "url": "https://cardculture.com/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:45:01.317632+00:00",
+          "checked_at": "2026-12-31T07:28:47.311406+00:00",
           "items": 0,
           "limit": 10,
           "match": false
@@ -1616,7 +1621,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:01.852517+00:00",
+      "checked_at": "2026-12-31T07:28:48.042343+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "cardculture.com",
       "quality_kpi_class": "D"
@@ -1636,7 +1641,7 @@
           "provider": "woo",
           "url": "https://dedobbelsteen.com/wp-json/wc/store/v1/products?search=Into+the+Inkdark&per_page=20",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:45:14.337105+00:00",
+          "checked_at": "2026-12-31T07:28:58.639233+00:00",
           "items": 0,
           "limit": 20,
           "match": false
@@ -1665,7 +1670,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:24.438947+00:00",
+      "checked_at": "2026-12-31T07:29:16.266459+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "dedobbelsteen.com",
       "quality_kpi_class": "D"
@@ -1685,7 +1690,7 @@
           "provider": "shopify",
           "url": "https://dedwalendedwerg.nl/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:45:09.829246+00:00",
+          "checked_at": "2026-12-31T07:28:56.124886+00:00",
           "items": 0,
           "limit": 10,
           "match": false
@@ -1705,7 +1710,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:10.377202+00:00",
+      "checked_at": "2026-12-31T07:28:58.358133+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "dedwalendedwerg.nl",
       "quality_kpi_class": "D"
@@ -1713,17 +1718,24 @@
     {
       "id": 28,
       "winkel": "De Fantasievaarder",
-      "url": "https://defantasievaarder.nl/disney-lorcana/",
+      "url": "https://defantasievaarder.nl/",
       "land": "NL",
       "poging": true,
-      "eigen_site": false,
+      "eigen_site": true,
       "status": "onbekend",
       "prijs": null,
-      "fouten": [
-        "Webshop defantasievaarder.nl: Remote end closed connection without response",
-        "Webshop defantasievaarder.nl: Remote end closed connection without response"
+      "quality_catalogue_observations": [
+        {
+          "kind": "catalogue_query",
+          "provider": "woo",
+          "url": "https://defantasievaarder.nl/wp-json/wc/store/v1/products?search=Into+the+Inkdark&per_page=20",
+          "query": "Into the Inkdark",
+          "checked_at": "2026-12-31T07:29:31.084350+00:00",
+          "items": 1,
+          "limit": 20,
+          "match": false
+        }
       ],
-      "quality_catalogue_observations": [],
       "zoekroute": "https://www.google.com/search?q=site%3Adefantasievaarder.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
@@ -1747,10 +1759,10 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:39.597777+00:00",
+      "checked_at": "2026-12-31T07:29:38.575476+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "defantasievaarder.nl",
-      "quality_kpi_class": "E"
+      "quality_kpi_class": "D"
     },
     {
       "id": 29,
@@ -1794,7 +1806,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:05.485930+00:00",
+      "checked_at": "2026-12-31T07:28:51.804209+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "deschildknaap.nl",
       "quality_kpi_class": "D"
@@ -1841,7 +1853,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:36.274376+00:00",
+      "checked_at": "2026-12-31T07:29:26.703629+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "despellenhoorn.nl",
       "quality_kpi_class": "D"
@@ -1879,7 +1891,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:39.002167+00:00",
+      "checked_at": "2026-12-31T07:29:28.712770+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "despellentoren.nl",
       "quality_kpi_class": "D"
@@ -1917,7 +1929,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:13.521478+00:00",
+      "checked_at": "2026-12-31T07:28:58.998245+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "dezilverenvos.nl",
       "quality_kpi_class": "D"
@@ -1949,7 +1961,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:29.146834+00:00",
+      "checked_at": "2026-12-31T07:29:15.287925+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "dobbelendwars.nl",
       "quality_kpi_class": "E"
@@ -1996,7 +2008,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:18.655443+00:00",
+      "checked_at": "2026-12-31T07:29:05.802931+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "dracoon.nl",
       "quality_kpi_class": "E"
@@ -2016,7 +2028,7 @@
           "provider": "shopify",
           "url": "https://gamerzparadize.nl/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:45:38.604245+00:00",
+          "checked_at": "2026-12-31T07:29:29.401236+00:00",
           "items": 0,
           "limit": 10,
           "match": false
@@ -2045,7 +2057,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:39.174249+00:00",
+      "checked_at": "2026-12-31T07:29:32.198306+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "gamerzparadize.nl",
       "quality_kpi_class": "D"
@@ -2053,17 +2065,24 @@
     {
       "id": 36,
       "winkel": "Games & Greetings",
-      "url": "https://games-greetings.nl/product-categorie/disney-lorcana/into-the-inkdark/",
+      "url": "https://games-greetings.nl/",
       "land": "NL",
       "poging": true,
-      "eigen_site": false,
+      "eigen_site": true,
       "status": "onbekend",
       "prijs": null,
-      "fouten": [
-        "Webshop games-greetings.nl: Remote end closed connection without response",
-        "Webshop games-greetings.nl: Remote end closed connection without response"
+      "quality_catalogue_observations": [
+        {
+          "kind": "catalogue_query",
+          "provider": "woo",
+          "url": "https://games-greetings.nl/wp-json/wc/store/v1/products?search=Into+the+Inkdark&per_page=20",
+          "query": "Into the Inkdark",
+          "checked_at": "2026-12-31T07:29:01.305135+00:00",
+          "items": 4,
+          "limit": 20,
+          "match": false
+        }
       ],
-      "quality_catalogue_observations": [],
       "zoekroute": "https://www.google.com/search?q=site%3Agames-greetings.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
@@ -2087,10 +2106,10 @@
       "technisch_gecorroboreerd": false,
       "onafhankelijk_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:15.123264+00:00",
+      "checked_at": "2026-12-31T07:29:04.531857+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "games-greetings.nl",
-      "quality_kpi_class": "E"
+      "quality_kpi_class": "D"
     },
     {
       "id": 37,
@@ -2107,7 +2126,7 @@
           "provider": "woo",
           "url": "https://halte13.nl/wp-json/wc/store/v1/products?search=Into+the+Inkdark&per_page=20",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:45:15.199531+00:00",
+          "checked_at": "2026-12-31T07:29:00.403997+00:00",
           "items": 0,
           "limit": 20,
           "match": false
@@ -2136,7 +2155,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:18.077082+00:00",
+      "checked_at": "2026-12-31T07:29:02.904358+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "halte13.nl",
       "quality_kpi_class": "D"
@@ -2156,7 +2175,7 @@
           "provider": "woo",
           "url": "https://hetbeeldverhaal.nl/wp-json/wc/store/v1/products?search=Into+the+Inkdark&per_page=20",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:45:43.732402+00:00",
+          "checked_at": "2026-12-31T07:29:32.162203+00:00",
           "items": 5,
           "limit": 20,
           "match": false
@@ -2185,7 +2204,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:53.318000+00:00",
+      "checked_at": "2026-12-31T07:29:36.061977+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "hetbeeldverhaal.nl",
       "quality_kpi_class": "D"
@@ -2214,7 +2233,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:21.107550+00:00",
+      "checked_at": "2026-12-31T07:29:07.252239+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "hogeogen-alphen.nl",
       "quality_kpi_class": "D"
@@ -2270,7 +2289,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:13.716523+00:00",
+      "checked_at": "2026-12-31T07:28:54.094503+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "itsallfunandgames.nl",
       "quality_kpi_class": "D"
@@ -2293,7 +2312,7 @@
           "provider": "shopify",
           "url": "https://kaiofcards.com/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:45:39.054228+00:00",
+          "checked_at": "2026-12-31T07:29:29.822852+00:00",
           "items": 2,
           "limit": 10,
           "match": false
@@ -2322,7 +2341,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:39.774572+00:00",
+      "checked_at": "2026-12-31T07:29:31.150456+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "kaiofcards.com",
       "quality_kpi_class": "D"
@@ -2351,7 +2370,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:22.087452+00:00",
+      "checked_at": "2026-12-31T07:29:07.870748+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "labyrinth.shop",
       "quality_kpi_class": "D"
@@ -2371,7 +2390,7 @@
           "provider": "shopify",
           "url": "https://spellcast.nl/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:45:06.308250+00:00",
+          "checked_at": "2026-12-31T07:28:52.263149+00:00",
           "items": 0,
           "limit": 10,
           "match": false
@@ -2400,7 +2419,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:06.813182+00:00",
+      "checked_at": "2026-12-31T07:28:52.986662+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "spellcast.nl",
       "quality_kpi_class": "D"
@@ -2438,7 +2457,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:51.829373+00:00",
+      "checked_at": "2026-12-31T07:29:39.662476+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "spellekijn.nl",
       "quality_kpi_class": "D"
@@ -2449,15 +2468,13 @@
       "url": "https://spellenpoort.com/",
       "land": "NL",
       "poging": true,
-      "eigen_site": false,
-      "status": "technische_fout",
+      "eigen_site": true,
+      "status": "onbekend",
       "prijs": null,
-      "fouten": [
-        "Webshop spellenpoort.com: <urlopen error timed out>",
-        "Google: backoff active"
-      ],
       "quality_catalogue_observations": [],
       "zoekroute": "https://www.google.com/search?q=site%3Aspellenpoort.com+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
       "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0,
       "webshop_id": "WEB-spellenpoort.com",
@@ -2469,10 +2486,10 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:21.224761+00:00",
+      "checked_at": "2026-12-31T07:29:59.214687+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "spellenpoort.com",
-      "quality_kpi_class": "E"
+      "quality_kpi_class": "D"
     },
     {
       "id": 46,
@@ -2516,7 +2533,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:25.025872+00:00",
+      "checked_at": "2026-12-31T07:29:11.960795+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "spellenwinkel.nl",
       "quality_kpi_class": "D"
@@ -2554,7 +2571,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:48.808419+00:00",
+      "checked_at": "2026-12-31T07:29:39.263650+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "spelspul.nl",
       "quality_kpi_class": "D"
@@ -2574,7 +2591,7 @@
           "provider": "woo",
           "url": "https://tcgfanz.nl/wp-json/wc/store/v1/products?search=Into+the+Inkdark&per_page=20",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:46:07.197164+00:00",
+          "checked_at": "2026-12-31T07:29:57.909632+00:00",
           "items": 0,
           "limit": 20,
           "match": false
@@ -2595,7 +2612,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:10.160244+00:00",
+      "checked_at": "2026-12-31T07:30:00.631439+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "tcgfanz.nl",
       "quality_kpi_class": "D"
@@ -2606,15 +2623,14 @@
       "url": "https://tcg-ground.com/",
       "land": "NL",
       "poging": true,
-      "eigen_site": false,
-      "status": "technische_fout",
+      "eigen_site": true,
+      "status": "onbekend",
       "prijs": null,
-      "fouten": [
-        "Webshop tcg-ground.com: The read operation timed out",
-        "Google: backoff active"
-      ],
       "quality_catalogue_observations": [],
       "zoekroute": "https://www.google.com/search?q=site%3Atcg-ground.com+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "fouten": [
+        "Google: backoff active"
+      ],
       "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0,
       "webshop_id": "WEB-tcg-ground.com",
@@ -2626,10 +2642,10 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:20.406930+00:00",
+      "checked_at": "2026-12-31T07:30:00.529267+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "tcg-ground.com",
-      "quality_kpi_class": "E"
+      "quality_kpi_class": "D"
     },
     {
       "id": 50,
@@ -2646,7 +2662,7 @@
           "provider": "shopify",
           "url": "https://tcgfamily.nl/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:45:40.237734+00:00",
+          "checked_at": "2026-12-31T07:29:30.627414+00:00",
           "items": 10,
           "limit": 10,
           "match": false
@@ -2675,7 +2691,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:40.732337+00:00",
+      "checked_at": "2026-12-31T07:29:31.207456+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "tcgfamily.nl",
       "quality_kpi_class": "D"
@@ -2703,7 +2719,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:07.520550+00:00",
+      "checked_at": "2026-12-31T07:29:57.697471+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "",
       "quality_kpi_class": "E"
@@ -2723,7 +2739,7 @@
           "provider": "shopify",
           "url": "https://thehappyhalfling.com/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:45:13.495637+00:00",
+          "checked_at": "2026-12-31T07:28:59.076295+00:00",
           "items": 0,
           "limit": 10,
           "match": false
@@ -2752,7 +2768,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:13.853311+00:00",
+      "checked_at": "2026-12-31T07:28:59.821452+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "thehappyhalfling.com",
       "quality_kpi_class": "D"
@@ -2802,7 +2818,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:41.675892+00:00",
+      "checked_at": "2026-12-31T07:29:31.333526+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "spelmagazijn.nl",
       "quality_kpi_class": "D"
@@ -2822,15 +2838,16 @@
           "provider": "shopify",
           "url": "https://pbcards.nl/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:46:08.931274+00:00",
+          "checked_at": "2026-12-31T07:29:59.196522+00:00",
           "items": 2,
           "limit": 10,
           "match": false
         }
       ],
       "zoekroute": "https://www.google.com/search?q=site%3Apbcards.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
-      "zoekresultaat_bereikt": true,
-      "zoeksignaal": false,
+      "fouten": [
+        "Google: backoff active"
+      ],
       "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0,
       "webshop_id": "WEB-pbcards.nl",
@@ -2842,7 +2859,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:09.512656+00:00",
+      "checked_at": "2026-12-31T07:29:59.890135+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "pbcards.nl",
       "quality_kpi_class": "D"
@@ -2879,7 +2896,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": "webshop",
-      "checked_at": "2026-12-31T02:45:18.924083+00:00",
+      "checked_at": "2026-12-31T07:29:05.924752+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "feenturm.de",
       "quality_kpi_class": "A"
@@ -2899,7 +2916,7 @@
           "provider": "shopify",
           "url": "https://battle-bear.de/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:45:40.954224+00:00",
+          "checked_at": "2026-12-31T07:29:32.696267+00:00",
           "items": 8,
           "limit": 10,
           "match": false
@@ -2928,7 +2945,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:41.587590+00:00",
+      "checked_at": "2026-12-31T07:29:33.635168+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "battle-bear.de",
       "quality_kpi_class": "D"
@@ -2967,7 +2984,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:23.721047+00:00",
+      "checked_at": "2026-12-31T07:29:11.804491+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "whiterabbit-cgs.de",
       "quality_kpi_class": "D"
@@ -2987,7 +3004,7 @@
           "provider": "shopify",
           "url": "https://tspeelkot.be/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:46:09.771278+00:00",
+          "checked_at": "2026-12-31T07:29:59.472570+00:00",
           "items": 0,
           "limit": 10,
           "match": false
@@ -3008,7 +3025,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:10.567100+00:00",
+      "checked_at": "2026-12-31T07:30:00.339834+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "tspeelkot.be",
       "quality_kpi_class": "D"
@@ -3022,10 +3039,12 @@
       "eigen_site": true,
       "status": "onbekend",
       "prijs": null,
+      "fouten": [
+        "Webshop tspelgeweld.be: The read operation timed out",
+        "Google: backoff active"
+      ],
       "quality_catalogue_observations": [],
       "zoekroute": "https://www.google.com/search?q=site%3Atspelgeweld.be+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
-      "zoekresultaat_bereikt": true,
-      "zoeksignaal": false,
       "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0,
       "webshop_id": "WEB-tspelgeweld.be",
@@ -3046,7 +3065,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:57.661201+00:00",
+      "checked_at": "2026-12-31T07:30:01.720750+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "tspelgeweld.be",
       "quality_kpi_class": "D"
@@ -3083,7 +3102,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:39.863310+00:00",
+      "checked_at": "2026-12-31T07:29:30.953800+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "",
       "quality_kpi_class": "E"
@@ -3121,7 +3140,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:51.176448+00:00",
+      "checked_at": "2026-12-31T07:29:43.661238+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "albiongames.com",
       "quality_kpi_class": "D"
@@ -3176,7 +3195,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:29.754124+00:00",
+      "checked_at": "2026-12-31T07:29:17.886263+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "cardandcrunch.be",
       "quality_kpi_class": "D"
@@ -3188,12 +3207,11 @@
       "land": "BE",
       "poging": true,
       "eigen_site": false,
-      "status": "technische_fout",
+      "status": "onbekend",
       "prijs": null,
       "zoekroute": "https://www.google.com/search?q=%22Conflux%22+Belgi%C3%AB+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
-      "fouten": [
-        "Google: HTTP Error 429: Too Many Requests"
-      ],
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
       "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0,
       "webshop_id": "",
@@ -3205,7 +3223,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:09.822826+00:00",
+      "checked_at": "2026-12-31T07:29:59.025097+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "",
       "quality_kpi_class": "E"
@@ -3243,7 +3261,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:43.319698+00:00",
+      "checked_at": "2026-12-31T07:29:34.841633+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "dekolonisten.be",
       "quality_kpi_class": "D"
@@ -3281,7 +3299,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:42.464054+00:00",
+      "checked_at": "2026-12-31T07:29:34.694284+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "despelarena.be",
       "quality_kpi_class": "D"
@@ -3328,7 +3346,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:25.327412+00:00",
+      "checked_at": "2026-12-31T07:29:14.547679+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "spelfanaat.be",
       "quality_kpi_class": "D"
@@ -3358,7 +3376,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:15.693005+00:00",
+      "checked_at": "2026-12-31T07:30:07.173045+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "demo-spel.be",
       "quality_kpi_class": "D"
@@ -3405,7 +3423,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:05.550863+00:00",
+      "checked_at": "2026-12-31T07:28:52.062971+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "flash-cards.be",
       "quality_kpi_class": "E"
@@ -3443,7 +3461,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:17.990846+00:00",
+      "checked_at": "2026-12-31T07:29:03.528736+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "webshop.gamevault.be",
       "quality_kpi_class": "D"
@@ -3472,7 +3490,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:07.155419+00:00",
+      "checked_at": "2026-12-31T07:28:55.145793+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "web.outpost.be",
       "quality_kpi_class": "D"
@@ -3502,7 +3520,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:19.095150+00:00",
+      "checked_at": "2026-12-31T07:30:09.825331+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "neverland.be",
       "quality_kpi_class": "D"
@@ -3510,15 +3528,14 @@
     {
       "id": 72,
       "winkel": "Spelshop.be",
-      "url": "https://spelshop.be/",
+      "url": "https://www.spelshop.be/nl/lorcana",
       "land": "BE",
       "poging": true,
-      "eigen_site": false,
+      "eigen_site": true,
       "status": "onbekend",
       "prijs": null,
       "fouten": [
-        "Webshop spelshop.be: HTTP Error 502: Bad Gateway",
-        "Webshop spelshop.be: HTTP Error 502: Bad Gateway"
+        "Webshop spelshop.be: Unsafe redirect blocked before request"
       ],
       "quality_catalogue_observations": [],
       "zoekroute": "https://www.google.com/search?q=site%3Aspelshop.be+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
@@ -3553,10 +3570,10 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:03.192101+00:00",
+      "checked_at": "2026-12-31T07:28:50.526374+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "spelshop.be",
-      "quality_kpi_class": "E"
+      "quality_kpi_class": "D"
     },
     {
       "id": 73,
@@ -3582,7 +3599,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:21.748631+00:00",
+      "checked_at": "2026-12-31T07:29:07.811675+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "games.stacks.be",
       "quality_kpi_class": "D"
@@ -3615,7 +3632,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:12.854199+00:00",
+      "checked_at": "2026-12-31T07:28:58.193028+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "startspeler.com",
       "quality_kpi_class": "E"
@@ -3645,7 +3662,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:13.200072+00:00",
+      "checked_at": "2026-12-31T07:30:02.964776+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "supertcg.be",
       "quality_kpi_class": "D"
@@ -3683,7 +3700,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:41.501410+00:00",
+      "checked_at": "2026-12-31T07:29:34.265498+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "tcgshop.eu",
       "quality_kpi_class": "D"
@@ -3740,7 +3757,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:00.372028+00:00",
+      "checked_at": "2026-12-31T07:28:46.348180+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "tradingcardgamestore.com",
       "quality_kpi_class": "E"
@@ -3771,7 +3788,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:11.677081+00:00",
+      "checked_at": "2026-12-31T07:30:00.924029+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "lorcards.nl",
       "quality_kpi_class": "E"
@@ -3791,7 +3808,7 @@
           "provider": "shopify",
           "url": "https://magictraders.nl/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:46:11.293774+00:00",
+          "checked_at": "2026-12-31T07:30:01.299969+00:00",
           "items": 5,
           "limit": 10,
           "match": false
@@ -3812,7 +3829,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:11.835666+00:00",
+      "checked_at": "2026-12-31T07:30:02.425866+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "magictraders.nl",
       "quality_kpi_class": "D"
@@ -3842,7 +3859,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:17.003799+00:00",
+      "checked_at": "2026-12-31T07:30:06.977892+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "lotana.be",
       "quality_kpi_class": "D"
@@ -3857,8 +3874,8 @@
       "status": "technische_fout",
       "prijs": null,
       "fouten": [
-        "Webshop cardgameshop.be: HTTP Error 520: <none>",
-        "Webshop cardgameshop.be: HTTP Error 520: <none>",
+        "Webshop cardgameshop.be: The read operation timed out",
+        "Webshop cardgameshop.be: The read operation timed out",
         "Google: backoff active"
       ],
       "quality_catalogue_observations": [],
@@ -3874,7 +3891,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:12.742168+00:00",
+      "checked_at": "2026-12-31T07:30:31.733214+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "cardgameshop.be",
       "quality_kpi_class": "E"
@@ -3905,7 +3922,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:15.517588+00:00",
+      "checked_at": "2026-12-31T07:30:04.959792+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "gate-to-the-games.de",
       "quality_kpi_class": "D"
@@ -3925,7 +3942,7 @@
           "provider": "shopify",
           "url": "https://elbenwald.de/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:46:12.438207+00:00",
+          "checked_at": "2026-12-31T07:30:01.752034+00:00",
           "items": 4,
           "limit": 10,
           "match": false
@@ -3946,7 +3963,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:12.864386+00:00",
+      "checked_at": "2026-12-31T07:30:02.272419+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "elbenwald.de",
       "quality_kpi_class": "D"
@@ -3975,7 +3992,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:12.815767+00:00",
+      "checked_at": "2026-12-31T07:30:01.168204+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "fantasywelt.de",
       "quality_kpi_class": "E"
@@ -3995,7 +4012,7 @@
           "provider": "shopify",
           "url": "https://pokeca.nl/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:46:13.723955+00:00",
+          "checked_at": "2026-12-31T07:30:02.799945+00:00",
           "items": 0,
           "limit": 10,
           "match": false
@@ -4016,7 +4033,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:14.200869+00:00",
+      "checked_at": "2026-12-31T07:30:04.001219+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "pokeca.nl",
       "quality_kpi_class": "D"
@@ -4036,7 +4053,7 @@
           "provider": "shopify",
           "url": "https://speldorado.com/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:45:42.141751+00:00",
+          "checked_at": "2026-12-31T07:29:33.021128+00:00",
           "items": 10,
           "limit": 10,
           "match": false
@@ -4074,7 +4091,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:43.236239+00:00",
+      "checked_at": "2026-12-31T07:29:34.166808+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "speldorado.com",
       "quality_kpi_class": "D"
@@ -4105,7 +4122,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:13.277091+00:00",
+      "checked_at": "2026-12-31T07:30:03.366330+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "tote-mo.nl",
       "quality_kpi_class": "E"
@@ -4113,17 +4130,12 @@
     {
       "id": 92,
       "winkel": "Mandruas Magic Corner",
-      "url": "https://mandruasmagiccorner.eu/store/Disney-Lorcana-D100-Mass-giftable-p713630249/",
+      "url": "https://mandruasmagiccorner.eu/",
       "land": "BE",
       "poging": true,
-      "eigen_site": false,
+      "eigen_site": true,
       "status": "onbekend",
       "prijs": null,
-      "fouten": [
-        "Webshop mandruasmagiccorner.eu: Remote end closed connection without response",
-        "Webshop mandruasmagiccorner.eu: Remote end closed connection without response",
-        "Webshop mandruasmagiccorner.eu: Remote end closed connection without response"
-      ],
       "quality_catalogue_observations": [],
       "zoekroute": "https://www.google.com/search?q=site%3Amandruasmagiccorner.eu+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
@@ -4148,10 +4160,10 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:44.537381+00:00",
+      "checked_at": "2026-12-31T07:29:40.694273+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "mandruasmagiccorner.eu",
-      "quality_kpi_class": "E"
+      "quality_kpi_class": "D"
     },
     {
       "id": 93,
@@ -4177,7 +4189,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:15.466123+00:00",
+      "checked_at": "2026-12-31T07:29:02.050145+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "hiveworld.de",
       "quality_kpi_class": "D"
@@ -4206,7 +4218,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:12.891890+00:00",
+      "checked_at": "2026-12-31T07:30:02.272438+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "",
       "quality_kpi_class": "E"
@@ -4235,7 +4247,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:13.882822+00:00",
+      "checked_at": "2026-12-31T07:30:04.336408+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "nanis-kinderparadies.de",
       "quality_kpi_class": "E"
@@ -4262,7 +4274,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": "webshop",
-      "checked_at": "2026-12-31T02:45:20.302428+00:00",
+      "checked_at": "2026-12-31T07:29:07.398063+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "carl-otto.com",
       "quality_kpi_class": "A"
@@ -4282,7 +4294,7 @@
           "provider": "shopify",
           "url": "https://shoguntcg.nl/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:46:14.148697+00:00",
+          "checked_at": "2026-12-31T07:30:03.403814+00:00",
           "items": 0,
           "limit": 10,
           "match": false
@@ -4303,7 +4315,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:14.441331+00:00",
+      "checked_at": "2026-12-31T07:30:03.867664+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "shoguntcg.nl",
       "quality_kpi_class": "D"
@@ -4323,7 +4335,7 @@
           "provider": "shopify",
           "url": "https://y3cardpulls.nl/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:46:14.083727+00:00",
+          "checked_at": "2026-12-31T07:30:04.534115+00:00",
           "items": 0,
           "limit": 10,
           "match": false
@@ -4344,7 +4356,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:14.452498+00:00",
+      "checked_at": "2026-12-31T07:30:05.062153+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "y3cardpulls.nl",
       "quality_kpi_class": "D"
@@ -4364,7 +4376,7 @@
           "provider": "shopify",
           "url": "https://tcgworld.nl/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:46:14.084378+00:00",
+          "checked_at": "2026-12-31T07:30:03.670336+00:00",
           "items": 2,
           "limit": 10,
           "match": false
@@ -4385,7 +4397,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:14.949221+00:00",
+      "checked_at": "2026-12-31T07:30:04.638875+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "tcgworld.nl",
       "quality_kpi_class": "D"
@@ -4405,7 +4417,7 @@
           "provider": "shopify",
           "url": "https://cishop.nl/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:46:15.381707+00:00",
+          "checked_at": "2026-12-31T07:30:04.888231+00:00",
           "items": 0,
           "limit": 10,
           "match": false
@@ -4426,7 +4438,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:15.702514+00:00",
+      "checked_at": "2026-12-31T07:30:05.447530+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "cishop.nl",
       "quality_kpi_class": "D"
@@ -4446,7 +4458,7 @@
           "provider": "woo",
           "url": "https://figure-itout.nl/wp-json/wc/store/v1/products?search=Into+the+Inkdark&per_page=20",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:46:15.046300+00:00",
+          "checked_at": "2026-12-31T07:30:04.799897+00:00",
           "items": 0,
           "limit": 20,
           "match": false
@@ -4467,7 +4479,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:18.816380+00:00",
+      "checked_at": "2026-12-31T07:30:10.161256+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "figure-itout.nl",
       "quality_kpi_class": "D"
@@ -4497,7 +4509,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:19.835375+00:00",
+      "checked_at": "2026-12-31T07:30:10.800715+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "geeksheaven.nl",
       "quality_kpi_class": "D"
@@ -4517,7 +4529,7 @@
           "provider": "shopify",
           "url": "https://deichcards.de/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:46:15.155330+00:00",
+          "checked_at": "2026-12-31T07:30:06.709645+00:00",
           "items": 4,
           "limit": 10,
           "match": false
@@ -4538,7 +4550,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:16.551680+00:00",
+      "checked_at": "2026-12-31T07:30:07.690738+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "deichcards.de",
       "quality_kpi_class": "D"
@@ -4568,7 +4580,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:19.532352+00:00",
+      "checked_at": "2026-12-31T07:30:09.718803+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "cardport.de",
       "quality_kpi_class": "D"
@@ -4598,7 +4610,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:21.422128+00:00",
+      "checked_at": "2026-12-31T07:30:11.596987+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "spellenvariant.nl",
       "quality_kpi_class": "D"
@@ -4618,7 +4630,7 @@
           "provider": "shopify",
           "url": "https://tcgshoppers.nl/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:46:16.462671+00:00",
+          "checked_at": "2026-12-31T07:30:06.327550+00:00",
           "items": 0,
           "limit": 10,
           "match": false
@@ -4639,7 +4651,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:16.776707+00:00",
+      "checked_at": "2026-12-31T07:30:06.778599+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "tcgshoppers.nl",
       "quality_kpi_class": "D"
@@ -4659,7 +4671,7 @@
           "provider": "shopify",
           "url": "https://rarecards.nl/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:46:16.984329+00:00",
+          "checked_at": "2026-12-31T07:30:06.735476+00:00",
           "items": 0,
           "limit": 10,
           "match": false
@@ -4680,7 +4692,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:17.491771+00:00",
+      "checked_at": "2026-12-31T07:30:07.389939+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "rarecards.nl",
       "quality_kpi_class": "D"
@@ -4711,7 +4723,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:33.637315+00:00",
+      "checked_at": "2026-12-31T07:30:24.092199+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "tawagold.store",
       "quality_kpi_class": "E"
@@ -4731,7 +4743,7 @@
           "provider": "shopify",
           "url": "https://tcglegends.nl/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:46:17.728622+00:00",
+          "checked_at": "2026-12-31T07:30:07.793363+00:00",
           "items": 0,
           "limit": 10,
           "match": false
@@ -4752,7 +4764,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:17.943214+00:00",
+      "checked_at": "2026-12-31T07:30:08.158254+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "tcglegends.nl",
       "quality_kpi_class": "D"
@@ -4782,7 +4794,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:26.344056+00:00",
+      "checked_at": "2026-12-31T07:30:14.136902+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "speelkaartenwinkel.nl",
       "quality_kpi_class": "D"
@@ -4802,7 +4814,7 @@
           "provider": "shopify",
           "url": "https://vividnerd.nl/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:46:17.850696+00:00",
+          "checked_at": "2026-12-31T07:30:08.805116+00:00",
           "items": 10,
           "limit": 10,
           "match": false
@@ -4823,7 +4835,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:19.192003+00:00",
+      "checked_at": "2026-12-31T07:30:10.972620+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "vividnerd.nl",
       "quality_kpi_class": "D"
@@ -4853,7 +4865,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:24.133870+00:00",
+      "checked_at": "2026-12-31T07:30:14.345680+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "playingcardshop.eu",
       "quality_kpi_class": "D"
@@ -4891,7 +4903,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:44.220689+00:00",
+      "checked_at": "2026-12-31T07:29:37.545725+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "junksplayground.de",
       "quality_kpi_class": "D"
@@ -4920,7 +4932,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:18.739735+00:00",
+      "checked_at": "2026-12-31T07:30:09.326443+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "spiele-riese.de",
       "quality_kpi_class": "E"
@@ -4940,7 +4952,7 @@
           "provider": "shopify",
           "url": "https://ntradingcards.com/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:46:19.211661+00:00",
+          "checked_at": "2026-12-31T07:30:10.195288+00:00",
           "items": 0,
           "limit": 10,
           "match": false
@@ -4961,7 +4973,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:19.418241+00:00",
+      "checked_at": "2026-12-31T07:30:10.597005+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "ntradingcards.com",
       "quality_kpi_class": "D"
@@ -4981,7 +4993,7 @@
           "provider": "woo",
           "url": "https://www.speelgoedbezorgd.nl/wp-json/wc/store/v1/products?search=Into+the+Inkdark&per_page=20",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:46:23.776727+00:00",
+          "checked_at": "2026-12-31T07:30:14.921901+00:00",
           "items": 0,
           "limit": 20,
           "match": false
@@ -5002,7 +5014,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:29.091813+00:00",
+      "checked_at": "2026-12-31T07:30:29.024508+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "speelgoedbezorgd.nl",
       "quality_kpi_class": "D"
@@ -5010,17 +5022,30 @@
     {
       "id": 120,
       "winkel": "Fusion Force",
-      "url": "https://fusionforce.nl/lorcana-producten-kopen/",
+      "url": "https://fusionforce.nl/",
       "land": "NL",
       "poging": true,
-      "eigen_site": true,
-      "status": "onbekend",
+      "eigen_site": false,
+      "status": "technische_fout",
       "prijs": null,
-      "quality_catalogue_observations": [],
-      "zoekroute": "https://www.google.com/search?q=site%3Afusionforce.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "fouten": [
+        "Webshop fusionforce.nl: Remote end closed connection without response",
+        "Webshop fusionforce.nl: Remote end closed connection without response",
         "Google: backoff active"
       ],
+      "quality_catalogue_observations": [
+        {
+          "kind": "catalogue_query",
+          "provider": "woo",
+          "url": "https://fusionforce.nl/wp-json/wc/store/v1/products?search=Into+the+Inkdark&per_page=20",
+          "query": "Into the Inkdark",
+          "checked_at": "2026-12-31T07:30:12.398951+00:00",
+          "items": 0,
+          "limit": 20,
+          "match": false
+        }
+      ],
+      "zoekroute": "https://www.google.com/search?q=site%3Afusionforce.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0,
       "webshop_id": "WEB-fusionforce.nl",
@@ -5032,10 +5057,10 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:20.908704+00:00",
+      "checked_at": "2026-12-31T07:30:14.533584+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "fusionforce.nl",
-      "quality_kpi_class": "D"
+      "quality_kpi_class": "E"
     },
     {
       "id": 121,
@@ -5052,7 +5077,7 @@
           "provider": "shopify",
           "url": "https://mojocards.nl/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:45:11.106019+00:00",
+          "checked_at": "2026-12-31T07:28:57.184987+00:00",
           "items": 0,
           "limit": 10,
           "match": false
@@ -5072,7 +5097,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:11.402503+00:00",
+      "checked_at": "2026-12-31T07:28:57.864207+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "mojocards.nl",
       "quality_kpi_class": "D"
@@ -5083,13 +5108,14 @@
       "url": "https://www.intertoys.nl/",
       "land": "NL",
       "poging": true,
-      "eigen_site": false,
-      "status": "technische_fout",
+      "eigen_site": true,
+      "status": "onbekend",
       "prijs": null,
+      "quality_catalogue_observations": [],
+      "zoekroute": "https://www.google.com/search?q=site%3Aintertoys.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "fouten": [
-        "Webshop intertoys.nl: HTTP Error 403: Forbidden"
+        "Google: backoff active"
       ],
-      "http_forbidden": true,
       "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0,
       "webshop_id": "WEB-intertoys.nl",
@@ -5101,10 +5127,10 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:19.572560+00:00",
+      "checked_at": "2026-12-31T07:30:14.630401+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "intertoys.nl",
-      "quality_kpi_class": "E"
+      "quality_kpi_class": "D"
     },
     {
       "id": 123,
@@ -5132,7 +5158,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:21.357255+00:00",
+      "checked_at": "2026-12-31T07:30:12.023972+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "toychamp.nl",
       "quality_kpi_class": "E"
@@ -5161,7 +5187,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:19.835329+00:00",
+      "checked_at": "2026-12-31T07:30:11.001725+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "dreamland.be",
       "quality_kpi_class": "E"
@@ -5191,7 +5217,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:24.251027+00:00",
+      "checked_at": "2026-12-31T07:30:16.027927+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "massamarkt.nl",
       "quality_kpi_class": "D"
@@ -5221,7 +5247,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:20.615203+00:00",
+      "checked_at": "2026-12-31T07:30:13.126485+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "smythstoys.com",
       "quality_kpi_class": "D"
@@ -5232,16 +5258,14 @@
       "url": "https://www.top1toys.nl/",
       "land": "NL",
       "poging": true,
-      "eigen_site": false,
-      "status": "technische_fout",
+      "eigen_site": true,
+      "status": "onbekend",
       "prijs": null,
-      "fouten": [
-        "Webshop top1toys.nl: <urlopen error [Errno 101] Network is unreachable>",
-        "Webshop top1toys.nl: <urlopen error [Errno 101] Network is unreachable>",
-        "Google: backoff active"
-      ],
       "quality_catalogue_observations": [],
       "zoekroute": "https://www.google.com/search?q=site%3Atop1toys.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "fouten": [
+        "Google: backoff active"
+      ],
       "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0,
       "webshop_id": "WEB-top1toys.nl",
@@ -5253,10 +5277,10 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:45.068081+00:00",
+      "checked_at": "2026-12-31T07:30:16.595797+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "top1toys.nl",
-      "quality_kpi_class": "E"
+      "quality_kpi_class": "D"
     },
     {
       "id": 129,
@@ -5283,7 +5307,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:26.122803+00:00",
+      "checked_at": "2026-12-31T07:30:16.825724+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "lobbes.nl",
       "quality_kpi_class": "D"
@@ -5312,7 +5336,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:20.975260+00:00",
+      "checked_at": "2026-12-31T07:30:12.235907+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "planethappy.nl",
       "quality_kpi_class": "E"
@@ -5342,7 +5366,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:25.639861+00:00",
+      "checked_at": "2026-12-31T07:30:18.330424+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "degrotespeelgoedwinkel.nl",
       "quality_kpi_class": "D"
@@ -5371,7 +5395,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:21.061818+00:00",
+      "checked_at": "2026-12-31T07:30:13.379709+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "bruna.nl",
       "quality_kpi_class": "E"
@@ -5401,7 +5425,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:23.375782+00:00",
+      "checked_at": "2026-12-31T07:30:15.617083+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "primera.nl",
       "quality_kpi_class": "D"
@@ -5430,7 +5454,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:23.224123+00:00",
+      "checked_at": "2026-12-31T07:30:16.420409+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "mediamarkt.nl",
       "quality_kpi_class": "D"
@@ -5460,7 +5484,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:25.243490+00:00",
+      "checked_at": "2026-12-31T07:30:18.362923+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "boekhandelbroekhuis.nl",
       "quality_kpi_class": "D"
@@ -5490,7 +5514,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:22.069250+00:00",
+      "checked_at": "2026-12-31T07:30:15.967699+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "craf10.nl",
       "quality_kpi_class": "D"
@@ -5510,7 +5534,7 @@
           "provider": "woo",
           "url": "https://dutchopenseries.com/wp-json/wc/store/v1/products?search=Into+the+Inkdark&per_page=20",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:46:27.777586+00:00",
+          "checked_at": "2026-12-31T07:30:17.094944+00:00",
           "items": 0,
           "limit": 20,
           "match": false
@@ -5531,7 +5555,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:30.571816+00:00",
+      "checked_at": "2026-12-31T07:30:21.237080+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "dutchopenseries.com",
       "quality_kpi_class": "D"
@@ -5551,7 +5575,7 @@
           "provider": "woo",
           "url": "https://koningbordspel.nl/wp-json/wc/store/v1/products?search=Into+the+Inkdark&per_page=20",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:45:46.072463+00:00",
+          "checked_at": "2026-12-31T07:29:38.249578+00:00",
           "items": 0,
           "limit": 20,
           "match": false
@@ -5580,7 +5604,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:51.748499+00:00",
+      "checked_at": "2026-12-31T07:29:43.212797+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "koningbordspel.nl",
       "quality_kpi_class": "D"
@@ -5618,7 +5642,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:12.737600+00:00",
+      "checked_at": "2026-12-31T07:28:58.699534+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "magusgames.nl",
       "quality_kpi_class": "D"
@@ -5647,7 +5671,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:23.224155+00:00",
+      "checked_at": "2026-12-31T07:30:15.617108+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "",
       "quality_kpi_class": "E"
@@ -5677,7 +5701,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:28.551489+00:00",
+      "checked_at": "2026-12-31T07:30:20.852357+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "moxspellen.nl",
       "quality_kpi_class": "D"
@@ -5706,7 +5730,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:23.375806+00:00",
+      "checked_at": "2026-12-31T07:30:15.967723+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "",
       "quality_kpi_class": "E"
@@ -5726,7 +5750,7 @@
           "provider": "woo",
           "url": "https://orksendorks.nl/wp-json/wc/store/v1/products?search=Into+the+Inkdark&per_page=20",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:45:27.240007+00:00",
+          "checked_at": "2026-12-31T07:29:15.038872+00:00",
           "items": 0,
           "limit": 20,
           "match": false
@@ -5764,7 +5788,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:33.301455+00:00",
+      "checked_at": "2026-12-31T07:29:20.257286+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "orksendorks.nl",
       "quality_kpi_class": "D"
@@ -5794,7 +5818,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:32.242928+00:00",
+      "checked_at": "2026-12-31T07:30:22.913416+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "paaprika.nl",
       "quality_kpi_class": "D"
@@ -5841,7 +5865,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:26.343489+00:00",
+      "checked_at": "2026-12-31T07:29:15.130420+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "paradisecardstcg.nl",
       "quality_kpi_class": "D"
@@ -5879,7 +5903,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:06.915232+00:00",
+      "checked_at": "2026-12-31T07:28:52.552248+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "playourgames.nl",
       "quality_kpi_class": "E"
@@ -5899,7 +5923,7 @@
           "provider": "woo",
           "url": "https://poke-maat.nl/wp-json/wc/store/v1/products?search=Into+the+Inkdark&per_page=20",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:45:49.769013+00:00",
+          "checked_at": "2026-12-31T07:29:38.645996+00:00",
           "items": 0,
           "limit": 20,
           "match": false
@@ -5928,7 +5952,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:55.550618+00:00",
+      "checked_at": "2026-12-31T07:29:42.950708+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "poke-maat.nl",
       "quality_kpi_class": "D"
@@ -5948,7 +5972,7 @@
           "provider": "shopify",
           "url": "https://pokefamily.nl/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:46:25.085111+00:00",
+          "checked_at": "2026-12-31T07:30:17.679069+00:00",
           "items": 6,
           "limit": 10,
           "match": false
@@ -5969,7 +5993,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:25.402955+00:00",
+      "checked_at": "2026-12-31T07:30:18.542674+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "pokefamily.nl",
       "quality_kpi_class": "D"
@@ -5980,17 +6004,24 @@
       "url": "https://www.purperendraak.nl/",
       "land": "NL",
       "poging": true,
-      "eigen_site": false,
-      "status": "technische_fout",
+      "eigen_site": true,
+      "status": "onbekend",
       "prijs": null,
-      "fouten": [
-        "Webshop purperendraak.nl: <urlopen error [Errno 101] Network is unreachable>",
-        "Webshop purperendraak.nl: <urlopen error [Errno 101] Network is unreachable>",
-        "Webshop purperendraak.nl: <urlopen error [Errno 101] Network is unreachable>",
-        "Google: backoff active"
+      "quality_catalogue_observations": [
+        {
+          "kind": "catalogue_query",
+          "provider": "woo",
+          "url": "https://purperendraak.nl/wp-json/wc/store/v1/products?search=Into+the+Inkdark&per_page=20",
+          "query": "Into the Inkdark",
+          "checked_at": "2026-12-31T07:29:41.242490+00:00",
+          "items": 0,
+          "limit": 20,
+          "match": false
+        }
       ],
-      "quality_catalogue_observations": [],
       "zoekroute": "https://www.google.com/search?q=site%3Apurperendraak.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
       "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0,
       "webshop_id": "WEB-purperendraak.nl",
@@ -6011,10 +6042,10 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:16.776671+00:00",
+      "checked_at": "2026-12-31T07:29:46.362216+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "purperendraak.nl",
-      "quality_kpi_class": "E"
+      "quality_kpi_class": "D"
     },
     {
       "id": 152,
@@ -6041,7 +6072,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:30.643295+00:00",
+      "checked_at": "2026-12-31T07:30:22.802244+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "renexx.nl",
       "quality_kpi_class": "D"
@@ -6061,7 +6092,7 @@
           "provider": "woo",
           "url": "https://shibetcg.com/wp-json/wc/store/v1/products?search=Into+the+Inkdark&per_page=20",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:45:06.844036+00:00",
+          "checked_at": "2026-12-31T07:29:04.223950+00:00",
           "items": 0,
           "limit": 20,
           "match": false
@@ -6099,7 +6130,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:18.158320+00:00",
+      "checked_at": "2026-12-31T07:29:27.117546+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "shibetcg.com",
       "quality_kpi_class": "D"
@@ -6119,7 +6150,7 @@
           "provider": "shopify",
           "url": "https://side7.nl/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:45:07.962563+00:00",
+          "checked_at": "2026-12-31T07:28:54.158711+00:00",
           "items": 2,
           "limit": 10,
           "match": false
@@ -6157,7 +6188,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:09.152386+00:00",
+      "checked_at": "2026-12-31T07:28:56.697945+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "side7.nl",
       "quality_kpi_class": "D"
@@ -6196,7 +6227,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:39.692299+00:00",
+      "checked_at": "2026-12-31T07:29:26.770892+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "speedytoys.nl",
       "quality_kpi_class": "D"
@@ -6226,7 +6257,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:32.483379+00:00",
+      "checked_at": "2026-12-31T07:30:24.303769+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "mijnspeeleiland.nl",
       "quality_kpi_class": "D"
@@ -6234,17 +6265,24 @@
     {
       "id": 157,
       "winkel": "Spel en Meer",
-      "url": "https://spelenmeer.nl/tradingcardgames-lorcana/",
+      "url": "https://spelenmeer.nl/",
       "land": "NL",
       "poging": true,
-      "eigen_site": false,
+      "eigen_site": true,
       "status": "onbekend",
       "prijs": null,
-      "fouten": [
-        "Webshop spelenmeer.nl: <urlopen error [Errno 111] Connection refused>",
-        "Webshop spelenmeer.nl: <urlopen error [Errno 111] Connection refused>"
+      "quality_catalogue_observations": [
+        {
+          "kind": "catalogue_query",
+          "provider": "woo",
+          "url": "https://spelenmeer.nl/wp-json/wc/store/v1/products?search=Into+the+Inkdark&per_page=20",
+          "query": "Into the Inkdark",
+          "checked_at": "2026-12-31T07:29:20.606864+00:00",
+          "items": 0,
+          "limit": 20,
+          "match": false
+        }
       ],
-      "quality_catalogue_observations": [],
       "zoekroute": "https://www.google.com/search?q=site%3Aspelenmeer.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
@@ -6278,10 +6316,10 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:26.442013+00:00",
+      "checked_at": "2026-12-31T07:29:30.302028+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "spelenmeer.nl",
-      "quality_kpi_class": "E"
+      "quality_kpi_class": "D"
     },
     {
       "id": 158,
@@ -6317,7 +6355,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:19.976018+00:00",
+      "checked_at": "2026-12-31T07:29:05.308666+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "spelkwartier.nl",
       "quality_kpi_class": "D"
@@ -6337,7 +6375,7 @@
           "provider": "woo",
           "url": "https://www.titangames.nl/wp-json/wc/store/v1/products?search=Into+the+Inkdark&per_page=20",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:46:33.617539+00:00",
+          "checked_at": "2026-12-31T07:30:26.482575+00:00",
           "items": 0,
           "limit": 20,
           "match": false
@@ -6358,7 +6396,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:47.521339+00:00",
+      "checked_at": "2026-12-31T07:30:36.754681+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "titangames.nl",
       "quality_kpi_class": "D"
@@ -6387,7 +6425,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:25.745315+00:00",
+      "checked_at": "2026-12-31T07:30:18.411340+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "tcgcenter.nl",
       "quality_kpi_class": "E"
@@ -6417,7 +6455,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:32.411632+00:00",
+      "checked_at": "2026-12-31T07:30:23.922997+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "tradingcardgenie.com",
       "quality_kpi_class": "D"
@@ -6437,7 +6475,7 @@
           "provider": "shopify",
           "url": "https://urbancardhouse.nl/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:46:26.621030+00:00",
+          "checked_at": "2026-12-31T07:30:18.922890+00:00",
           "items": 3,
           "limit": 10,
           "match": false
@@ -6458,7 +6496,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:26.869790+00:00",
+      "checked_at": "2026-12-31T07:30:19.255343+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "urbancardhouse.nl",
       "quality_kpi_class": "D"
@@ -6496,7 +6534,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:48.892331+00:00",
+      "checked_at": "2026-12-31T07:29:44.202361+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "valhallaboardgames.nl",
       "quality_kpi_class": "D"
@@ -6526,7 +6564,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:31.753619+00:00",
+      "checked_at": "2026-12-31T07:30:21.998776+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "vendettaspellencentrum.nl",
       "quality_kpi_class": "D"
@@ -6546,7 +6584,7 @@
           "provider": "woo",
           "url": "https://welpietoys.nl/wp-json/wc/store/v1/products?search=Into+the+Inkdark&per_page=20",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:45:31.505868+00:00",
+          "checked_at": "2026-12-31T07:29:17.870413+00:00",
           "items": 0,
           "limit": 20,
           "match": false
@@ -6584,7 +6622,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:38.188875+00:00",
+      "checked_at": "2026-12-31T07:29:22.670676+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "welpietoys.nl",
       "quality_kpi_class": "D"
@@ -6614,7 +6652,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:30.122746+00:00",
+      "checked_at": "2026-12-31T07:30:22.557360+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "yu-gi-wang.nl",
       "quality_kpi_class": "D"
@@ -6659,7 +6697,7 @@
       "technisch_gecorroboreerd": false,
       "onafhankelijk_bevestigd": false,
       "productstatus_bereik": "webshop",
-      "checked_at": "2026-12-31T02:45:19.487982+00:00",
+      "checked_at": "2026-12-31T07:29:06.701742+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "card-knights.de",
       "quality_kpi_class": "A"
@@ -6690,7 +6728,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:29.854979+00:00",
+      "checked_at": "2026-12-31T07:30:22.082405+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "goosegames.de",
       "quality_kpi_class": "E"
@@ -6717,7 +6755,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": "webshop",
-      "checked_at": "2026-12-31T02:45:02.409329+00:00",
+      "checked_at": "2026-12-31T07:28:47.869459+00:00",
       "comparator_bronnen": [
         "https://restockhero.eu/en/price-comparison/disney-lorcana/into-the-inkdark-collector-booster-box-922981"
       ],
@@ -6748,7 +6786,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:29.199839+00:00",
+      "checked_at": "2026-12-31T07:30:21.493169+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "spellen-direct.nl",
       "quality_kpi_class": "E"
@@ -6776,7 +6814,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": "webshop",
-      "checked_at": "2026-12-31T02:45:21.994261+00:00",
+      "checked_at": "2026-12-31T07:29:08.674674+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "tcggeek.nl",
       "quality_kpi_class": "A"
@@ -6796,7 +6834,7 @@
           "provider": "woo",
           "url": "https://spelschuur.nl/wp-json/wc/store/v1/products?search=Into+the+Inkdark&per_page=20",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:46:32.684547+00:00",
+          "checked_at": "2026-12-31T07:30:24.471143+00:00",
           "items": 0,
           "limit": 20,
           "match": false
@@ -6817,7 +6855,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:50.623568+00:00",
+      "checked_at": "2026-12-31T07:30:43.345909+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "spelschuur.nl",
       "quality_kpi_class": "D"
@@ -6837,7 +6875,7 @@
           "provider": "shopify",
           "url": "https://despelletjesvrienden.nl/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:46:30.774645+00:00",
+          "checked_at": "2026-12-31T07:30:23.298594+00:00",
           "items": 4,
           "limit": 10,
           "match": false
@@ -6858,7 +6896,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:31.714414+00:00",
+      "checked_at": "2026-12-31T07:30:24.354240+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "despelletjesvrienden.nl",
       "quality_kpi_class": "D"
@@ -6888,7 +6926,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:36.093450+00:00",
+      "checked_at": "2026-12-31T07:30:29.590076+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "game-shock.nl",
       "quality_kpi_class": "D"
@@ -6899,14 +6937,26 @@
       "url": "https://meeplesbordspellen.nl/",
       "land": "NL",
       "poging": true,
-      "eigen_site": true,
-      "status": "onbekend",
+      "eigen_site": false,
+      "status": "technische_fout",
       "prijs": null,
-      "quality_catalogue_observations": [],
-      "zoekroute": "https://www.google.com/search?q=site%3Ameeplesbordspellen.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "fouten": [
+        "Webshop meeplesbordspellen.nl: HTTP Error 502: Bad Gateway",
         "Google: backoff active"
       ],
+      "quality_catalogue_observations": [
+        {
+          "kind": "catalogue_query",
+          "provider": "woo",
+          "url": "https://meeplesbordspellen.nl/wp-json/wc/store/v1/products?search=Into+the+Inkdark&per_page=20",
+          "query": "Into the Inkdark",
+          "checked_at": "2026-12-31T07:30:24.033449+00:00",
+          "items": 0,
+          "limit": 20,
+          "match": false
+        }
+      ],
+      "zoekroute": "https://www.google.com/search?q=site%3Ameeplesbordspellen.nl+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0,
       "webshop_id": "WEB-meeplesbordspellen.nl",
@@ -6918,10 +6968,10 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:30.779666+00:00",
+      "checked_at": "2026-12-31T07:30:27.397383+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "meeplesbordspellen.nl",
-      "quality_kpi_class": "D"
+      "quality_kpi_class": "E"
     },
     {
       "id": 178,
@@ -6948,7 +6998,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:31.094013+00:00",
+      "checked_at": "2026-12-31T07:30:23.675999+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "cultofthenew.nl",
       "quality_kpi_class": "D"
@@ -6968,7 +7018,7 @@
           "provider": "shopify",
           "url": "https://ccgwinkel.nl/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:46:31.522993+00:00",
+          "checked_at": "2026-12-31T07:30:23.767236+00:00",
           "items": 0,
           "limit": 10,
           "match": false
@@ -6989,7 +7039,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:32.410504+00:00",
+      "checked_at": "2026-12-31T07:30:24.686186+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "ccgwinkel.nl",
       "quality_kpi_class": "D"
@@ -7018,7 +7068,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:19.681350+00:00",
+      "checked_at": "2026-12-31T07:29:06.989351+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "tabletopkingdom.nl",
       "quality_kpi_class": "D"
@@ -7047,7 +7097,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:19.681387+00:00",
+      "checked_at": "2026-12-31T07:29:06.989384+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "tabletopkingdom.nl",
       "quality_kpi_class": "D"
@@ -7081,7 +7131,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:37.718184+00:00",
+      "checked_at": "2026-12-31T07:29:28.982984+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "spellenhuis.nl",
       "quality_kpi_class": "E"
@@ -7089,19 +7139,28 @@
     {
       "id": 183,
       "winkel": "MP Trade - Maximus",
-      "url": "https://maximus.be/product-categorie/disney-lorcana/",
+      "url": "https://maximus.be/",
       "land": "BE",
       "poging": true,
-      "eigen_site": false,
-      "status": "technische_fout",
+      "eigen_site": true,
+      "status": "onbekend",
       "prijs": null,
+      "quality_catalogue_observations": [
+        {
+          "kind": "catalogue_query",
+          "provider": "woo",
+          "url": "https://maximus.be/wp-json/wc/store/v1/products?search=Into+the+Inkdark&per_page=20",
+          "query": "Into the Inkdark",
+          "checked_at": "2026-12-31T07:30:28.054542+00:00",
+          "items": 4,
+          "limit": 20,
+          "match": false
+        }
+      ],
+      "zoekroute": "https://www.google.com/search?q=site%3Amaximus.be+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "fouten": [
-        "Webshop maximus.be: Remote end closed connection without response",
-        "Webshop maximus.be: Remote end closed connection without response",
         "Google: backoff active"
       ],
-      "quality_catalogue_observations": [],
-      "zoekroute": "https://www.google.com/search?q=site%3Amaximus.be+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "fysieke_lgs_status": "ongeverifieerd",
       "betrouwbaarheid": 0,
       "webshop_id": "WEB-maximus.be",
@@ -7113,10 +7172,10 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:33.308836+00:00",
+      "checked_at": "2026-12-31T07:30:40.469926+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "maximus.be",
-      "quality_kpi_class": "E"
+      "quality_kpi_class": "D"
     },
     {
       "id": 184,
@@ -7144,7 +7203,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:31.763102+00:00",
+      "checked_at": "2026-12-31T07:30:23.997445+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "prizecards.nl",
       "quality_kpi_class": "E"
@@ -7173,7 +7232,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:31.753644+00:00",
+      "checked_at": "2026-12-31T07:30:23.997469+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "",
       "quality_kpi_class": "E"
@@ -7220,7 +7279,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:29.491197+00:00",
+      "checked_at": "2026-12-31T07:29:18.238813+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "boomsbd.com",
       "quality_kpi_class": "D"
@@ -7267,7 +7326,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:30.948382+00:00",
+      "checked_at": "2026-12-31T07:29:19.740519+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "brood-en-spelen.be",
       "quality_kpi_class": "D"
@@ -7297,7 +7356,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:33.618339+00:00",
+      "checked_at": "2026-12-31T07:30:26.466205+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "casedepart.be",
       "quality_kpi_class": "D"
@@ -7327,7 +7386,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:34.356378+00:00",
+      "checked_at": "2026-12-31T07:30:26.428168+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "codegeek.be",
       "quality_kpi_class": "D"
@@ -7374,7 +7433,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:25.759483+00:00",
+      "checked_at": "2026-12-31T07:29:12.585632+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "crachcardclub.be",
       "quality_kpi_class": "D"
@@ -7404,7 +7463,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:38.359353+00:00",
+      "checked_at": "2026-12-31T07:30:31.532106+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "gamegear.be",
       "quality_kpi_class": "D"
@@ -7443,7 +7502,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:50.417044+00:00",
+      "checked_at": "2026-12-31T07:29:42.294902+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "dedobbelkelder.be",
       "quality_kpi_class": "D"
@@ -7476,7 +7535,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:16.533607+00:00",
+      "checked_at": "2026-12-31T07:29:03.020371+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "bruxelles.ludotrotter.be",
       "quality_kpi_class": "E"
@@ -7505,7 +7564,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:32.410531+00:00",
+      "checked_at": "2026-12-31T07:30:24.354264+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "",
       "quality_kpi_class": "E"
@@ -7535,7 +7594,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:33.246879+00:00",
+      "checked_at": "2026-12-31T07:30:24.907909+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "gamestrotters.be",
       "quality_kpi_class": "D"
@@ -7573,7 +7632,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:48.585797+00:00",
+      "checked_at": "2026-12-31T07:29:40.628942+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "hasardludique.com",
       "quality_kpi_class": "D"
@@ -7620,7 +7679,7 @@
       "technisch_gecorroboreerd": false,
       "onafhankelijk_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:11.915654+00:00",
+      "checked_at": "2026-12-31T07:28:57.347381+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "hasardludique.com",
       "quality_kpi_class": "D"
@@ -7658,7 +7717,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:48.585848+00:00",
+      "checked_at": "2026-12-31T07:29:40.629009+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "hasardludique.com",
       "quality_kpi_class": "D"
@@ -7705,7 +7764,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:31.428636+00:00",
+      "checked_at": "2026-12-31T07:29:21.804731+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "fredsstripwinkel2.odoo.com",
       "quality_kpi_class": "D"
@@ -7725,7 +7784,7 @@
           "provider": "woo",
           "url": "https://hiroshop.be/wp-json/wc/store/v1/products?search=Into+the+Inkdark&per_page=20",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:45:32.583010+00:00",
+          "checked_at": "2026-12-31T07:29:17.782138+00:00",
           "items": 0,
           "limit": 20,
           "match": false
@@ -7755,7 +7814,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:39.085166+00:00",
+      "checked_at": "2026-12-31T07:29:21.862256+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "hiroshop.be",
       "quality_kpi_class": "D"
@@ -7775,7 +7834,7 @@
           "provider": "woo",
           "url": "https://koffie-spel.be/wp-json/wc/store/v1/products?search=Into+the+Inkdark&per_page=20",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:45:23.735243+00:00",
+          "checked_at": "2026-12-31T07:29:09.687975+00:00",
           "items": 0,
           "limit": 20,
           "match": false
@@ -7795,7 +7854,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:27.245883+00:00",
+      "checked_at": "2026-12-31T07:29:12.949360+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "koffie-spel.be",
       "quality_kpi_class": "D"
@@ -7824,7 +7883,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:32.411659+00:00",
+      "checked_at": "2026-12-31T07:30:24.686211+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "",
       "quality_kpi_class": "E"
@@ -7844,7 +7903,7 @@
           "provider": "shopify",
           "url": "https://la-guilde.be/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:45:46.728638+00:00",
+          "checked_at": "2026-12-31T07:29:40.176353+00:00",
           "items": 2,
           "limit": 10,
           "match": false
@@ -7873,7 +7932,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:47.260574+00:00",
+      "checked_at": "2026-12-31T07:29:41.825731+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "la-guilde.be",
       "quality_kpi_class": "D"
@@ -7911,7 +7970,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:58.854732+00:00",
+      "checked_at": "2026-12-31T07:29:51.166445+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "foxetcompagnie.com",
       "quality_kpi_class": "D"
@@ -7941,7 +8000,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:33.121498+00:00",
+      "checked_at": "2026-12-31T07:30:26.285843+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "latoupie.net",
       "quality_kpi_class": "D"
@@ -7979,7 +8038,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:55.801413+00:00",
+      "checked_at": "2026-12-31T07:29:45.461163+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "lenexus.be",
       "quality_kpi_class": "D"
@@ -7994,7 +8053,7 @@
       "status": "onbekend",
       "prijs": null,
       "fouten": [
-        "Webshop lesnouveauxdisciples.be: <urlopen error [Errno 111] Connection refused>"
+        "Webshop lesnouveauxdisciples.be: <urlopen error [Errno 104] Connection reset by peer>"
       ],
       "quality_catalogue_observations": [],
       "zoekroute": "https://www.google.com/search?q=site%3Alesnouveauxdisciples.be+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
@@ -8020,7 +8079,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:50.579673+00:00",
+      "checked_at": "2026-12-31T07:29:43.012994+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "lesnouveauxdisciples.be",
       "quality_kpi_class": "D"
@@ -8049,7 +8108,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:27.323549+00:00",
+      "checked_at": "2026-12-31T07:29:16.467918+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "shop.magicfranco.be",
       "quality_kpi_class": "E"
@@ -8069,7 +8128,7 @@
           "provider": "woo",
           "url": "https://goldenmeeple.be/wp-json/wc/store/v1/products?search=Into+the+Inkdark&per_page=20",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:45:39.863699+00:00",
+          "checked_at": "2026-12-31T07:29:32.110527+00:00",
           "items": 0,
           "limit": 20,
           "match": false
@@ -8089,7 +8148,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:45.543001+00:00",
+      "checked_at": "2026-12-31T07:29:36.555897+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "goldenmeeple.be",
       "quality_kpi_class": "D"
@@ -8126,7 +8185,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:48.983814+00:00",
+      "checked_at": "2026-12-31T07:29:40.753980+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "",
       "quality_kpi_class": "E"
@@ -8168,7 +8227,7 @@
       "technisch_gecorroboreerd": false,
       "onafhankelijk_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:16.533583+00:00",
+      "checked_at": "2026-12-31T07:29:03.020338+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "bruxelles.ludotrotter.be",
       "quality_kpi_class": "E"
@@ -8210,7 +8269,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:16.444435+00:00",
+      "checked_at": "2026-12-31T07:29:03.248724+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "jeux-de-societe.be",
       "quality_kpi_class": "E"
@@ -8243,7 +8302,7 @@
       "technisch_gecorroboreerd": false,
       "onafhankelijk_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:16.533601+00:00",
+      "checked_at": "2026-12-31T07:29:03.020361+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "bruxelles.ludotrotter.be",
       "quality_kpi_class": "E"
@@ -8285,7 +8344,7 @@
       "technisch_gecorroboreerd": false,
       "onafhankelijk_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:18.454389+00:00",
+      "checked_at": "2026-12-31T07:29:05.249371+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "namur.ludotrotter.be",
       "quality_kpi_class": "E"
@@ -8318,7 +8377,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:16.444454+00:00",
+      "checked_at": "2026-12-31T07:29:03.248744+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "jeux-de-societe.be",
       "quality_kpi_class": "E"
@@ -8356,7 +8415,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:27.323530+00:00",
+      "checked_at": "2026-12-31T07:29:16.467897+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "shop.magicfranco.be",
       "quality_kpi_class": "E"
@@ -8397,7 +8456,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:50.208648+00:00",
+      "checked_at": "2026-12-31T07:29:42.529437+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "monsieursapin.be",
       "quality_kpi_class": "E"
@@ -8435,7 +8494,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:32.272227+00:00",
+      "checked_at": "2026-12-31T07:29:21.363493+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "nerdgeek.eu",
       "quality_kpi_class": "D"
@@ -8473,7 +8532,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:18.620640+00:00",
+      "checked_at": "2026-12-31T07:29:05.656400+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "nexusgames.be",
       "quality_kpi_class": "D"
@@ -8510,7 +8569,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:50.331769+00:00",
+      "checked_at": "2026-12-31T07:29:41.888355+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "",
       "quality_kpi_class": "E"
@@ -8557,7 +8616,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:12.653850+00:00",
+      "checked_at": "2026-12-31T07:28:57.056075+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "oberonn.be",
       "quality_kpi_class": "D"
@@ -8581,7 +8640,7 @@
           "provider": "shopify",
           "url": "https://desprookjeswinkel.be/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:46:33.316695+00:00",
+          "checked_at": "2026-12-31T07:30:26.606666+00:00",
           "items": 1,
           "limit": 10,
           "match": false
@@ -8599,7 +8658,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:33.767280+00:00",
+      "checked_at": "2026-12-31T07:30:27.857847+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "desprookjeswinkel.be",
       "quality_kpi_class": "D"
@@ -8646,7 +8705,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:07.155352+00:00",
+      "checked_at": "2026-12-31T07:28:55.145717+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "web.outpost.be",
       "quality_kpi_class": "D"
@@ -8666,7 +8725,7 @@
           "provider": "woo",
           "url": "https://wildcards.be/wp-json/wc/store/v1/products?search=Into+the+Inkdark&per_page=20",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:45:15.746858+00:00",
+          "checked_at": "2026-12-31T07:29:01.119927+00:00",
           "items": 0,
           "limit": 20,
           "match": false
@@ -8686,7 +8745,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:18.884689+00:00",
+      "checked_at": "2026-12-31T07:29:05.591066+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "wildcards.be",
       "quality_kpi_class": "D"
@@ -8706,7 +8765,7 @@
           "provider": "shopify",
           "url": "https://mabasso.com/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:45:50.793340+00:00",
+          "checked_at": "2026-12-31T07:29:42.455934+00:00",
           "items": 0,
           "limit": 10,
           "match": false
@@ -8735,7 +8794,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:51.577430+00:00",
+      "checked_at": "2026-12-31T07:29:42.884416+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "mabasso.com",
       "quality_kpi_class": "D"
@@ -8782,7 +8841,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:07.155402+00:00",
+      "checked_at": "2026-12-31T07:28:55.145776+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "web.outpost.be",
       "quality_kpi_class": "D"
@@ -8828,7 +8887,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:07.727559+00:00",
+      "checked_at": "2026-12-31T07:28:54.163465+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "",
       "quality_kpi_class": "E"
@@ -8874,7 +8933,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": "webshop",
-      "checked_at": "2026-12-31T02:45:01.103033+00:00",
+      "checked_at": "2026-12-31T07:28:47.307447+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "toysplanets.be",
       "quality_kpi_class": "A"
@@ -8913,7 +8972,7 @@
       "technisch_gecorroboreerd": false,
       "onafhankelijk_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:13.441529+00:00",
+      "checked_at": "2026-12-31T07:28:59.523576+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "shop-funtainment.de",
       "quality_kpi_class": "D"
@@ -8952,7 +9011,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:10.652100+00:00",
+      "checked_at": "2026-12-31T07:28:56.574945+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "cardinvestor.de",
       "quality_kpi_class": "D"
@@ -8991,7 +9050,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:08.288794+00:00",
+      "checked_at": "2026-12-31T07:28:54.694355+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "spieletastisch.de",
       "quality_kpi_class": "D"
@@ -9038,7 +9097,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:08.393713+00:00",
+      "checked_at": "2026-12-31T07:28:54.907220+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "x-comics.de",
       "quality_kpi_class": "E"
@@ -9046,17 +9105,24 @@
     {
       "id": 248,
       "winkel": "Retro Game Collector",
-      "url": "https://retrogamecollector.be/product-category/trading-cards/lorcana/",
+      "url": "https://retrogamecollector.be/",
       "land": "BE",
       "poging": true,
-      "eigen_site": false,
+      "eigen_site": true,
       "status": "onbekend",
       "prijs": null,
-      "fouten": [
-        "Webshop retrogamecollector.be: Remote end closed connection without response",
-        "Webshop retrogamecollector.be: Remote end closed connection without response"
+      "quality_catalogue_observations": [
+        {
+          "kind": "catalogue_query",
+          "provider": "woo",
+          "url": "https://retrogamecollector.be/wp-json/wc/store/v1/products?search=Into+the+Inkdark&per_page=20",
+          "query": "Into the Inkdark",
+          "checked_at": "2026-12-31T07:29:21.111529+00:00",
+          "items": 0,
+          "limit": 20,
+          "match": false
+        }
       ],
-      "quality_catalogue_observations": [],
       "zoekroute": "https://www.google.com/search?q=site%3Aretrogamecollector.be+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
       "zoekresultaat_bereikt": true,
       "zoeksignaal": false,
@@ -9080,10 +9146,10 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:31.659767+00:00",
+      "checked_at": "2026-12-31T07:29:25.163558+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "retrogamecollector.be",
-      "quality_kpi_class": "E"
+      "quality_kpi_class": "D"
     },
     {
       "id": 249,
@@ -9118,7 +9184,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:33.802097+00:00",
+      "checked_at": "2026-12-31T07:29:23.353247+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "shop.magicvortex.be",
       "quality_kpi_class": "D"
@@ -9138,7 +9204,7 @@
           "provider": "shopify",
           "url": "https://panterland.be/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:45:21.846547+00:00",
+          "checked_at": "2026-12-31T07:29:08.946098+00:00",
           "items": 1,
           "limit": 10,
           "match": false
@@ -9176,7 +9242,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:22.689663+00:00",
+      "checked_at": "2026-12-31T07:29:10.003035+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "panterland.be",
       "quality_kpi_class": "D"
@@ -9215,7 +9281,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:32.584115+00:00",
+      "checked_at": "2026-12-31T07:29:24.852334+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "smartoys.be",
       "quality_kpi_class": "D"
@@ -9254,7 +9320,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:26.764038+00:00",
+      "checked_at": "2026-12-31T07:29:13.360650+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "trader-online.de",
       "quality_kpi_class": "D"
@@ -9301,7 +9367,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:33.931694+00:00",
+      "checked_at": "2026-12-31T07:29:23.736399+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "zauberland-spiele.de",
       "quality_kpi_class": "D"
@@ -9321,7 +9387,7 @@
           "provider": "shopify",
           "url": "https://arcanearea.com/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:45:32.166859+00:00",
+          "checked_at": "2026-12-31T07:29:22.047487+00:00",
           "items": 0,
           "limit": 10,
           "match": false
@@ -9351,7 +9417,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:32.502044+00:00",
+      "checked_at": "2026-12-31T07:29:22.444477+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "arcanearea.com",
       "quality_kpi_class": "D"
@@ -9371,7 +9437,7 @@
           "provider": "shopify",
           "url": "https://mocards.de/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:45:32.302147+00:00",
+          "checked_at": "2026-12-31T07:29:23.395852+00:00",
           "items": 1,
           "limit": 10,
           "match": false
@@ -9409,7 +9475,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:32.774068+00:00",
+      "checked_at": "2026-12-31T07:29:24.917738+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "mocards.de",
       "quality_kpi_class": "D"
@@ -9429,7 +9495,7 @@
           "provider": "woo",
           "url": "https://heroes-stash.de/wp-json/wc/store/v1/products?search=Into+the+Inkdark&per_page=20",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:45:36.382136+00:00",
+          "checked_at": "2026-12-31T07:29:27.037090+00:00",
           "items": 0,
           "limit": 20,
           "match": false
@@ -9459,7 +9525,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:40.051599+00:00",
+      "checked_at": "2026-12-31T07:29:30.555606+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "heroes-stash.de",
       "quality_kpi_class": "D"
@@ -9498,7 +9564,7 @@
       "technisch_gecorroboreerd": false,
       "onafhankelijk_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:39.947423+00:00",
+      "checked_at": "2026-12-31T07:29:29.412357+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "saltycards.de",
       "quality_kpi_class": "D"
@@ -9536,7 +9602,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:32.682293+00:00",
+      "checked_at": "2026-12-31T07:29:22.736275+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "",
       "quality_kpi_class": "E"
@@ -9556,7 +9622,7 @@
           "provider": "shopify",
           "url": "https://underpaidcollectibles.com/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:45:21.918512+00:00",
+          "checked_at": "2026-12-31T07:29:08.890351+00:00",
           "items": 0,
           "limit": 10,
           "match": false
@@ -9586,7 +9652,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:23.637422+00:00",
+      "checked_at": "2026-12-31T07:29:09.750301+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "underpaidcollectibles.com",
       "quality_kpi_class": "D"
@@ -9633,7 +9699,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:41.337612+00:00",
+      "checked_at": "2026-12-31T07:29:30.884659+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "games-cafe.de",
       "quality_kpi_class": "D"
@@ -9680,7 +9746,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:30.380978+00:00",
+      "checked_at": "2026-12-31T07:29:15.568147+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "heldenschmiede.eu",
       "quality_kpi_class": "D"
@@ -9727,7 +9793,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:39.512792+00:00",
+      "checked_at": "2026-12-31T07:29:28.887231+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "brettspieleck.de",
       "quality_kpi_class": "D"
@@ -9766,7 +9832,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:37.126635+00:00",
+      "checked_at": "2026-12-31T07:29:26.864061+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "allerleispielerei.de",
       "quality_kpi_class": "D"
@@ -9786,7 +9852,7 @@
           "provider": "woo",
           "url": "https://welpietoys.nl/wp-json/wc/store/v1/products?search=Into+the+Inkdark&per_page=20",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:45:31.505868+00:00",
+          "checked_at": "2026-12-31T07:29:17.870413+00:00",
           "items": 0,
           "limit": 20,
           "match": false
@@ -9815,7 +9881,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:38.188919+00:00",
+      "checked_at": "2026-12-31T07:29:22.670720+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "welpietoys.nl",
       "quality_kpi_class": "D"
@@ -9852,7 +9918,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:50.498639+00:00",
+      "checked_at": "2026-12-31T07:29:42.358230+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "",
       "quality_kpi_class": "E"
@@ -9899,7 +9965,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:55.465400+00:00",
+      "checked_at": "2026-12-31T07:29:47.356866+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "pawntheon.be",
       "quality_kpi_class": "D"
@@ -9937,7 +10003,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:54.090277+00:00",
+      "checked_at": "2026-12-31T07:29:48.043457+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "neverland-toys-trinkets.be",
       "quality_kpi_class": "D"
@@ -9975,7 +10041,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:51.244216+00:00",
+      "checked_at": "2026-12-31T07:29:43.106675+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "sodgames.be",
       "quality_kpi_class": "E"
@@ -10013,7 +10079,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:51.244250+00:00",
+      "checked_at": "2026-12-31T07:29:43.106706+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "sodgames.be",
       "quality_kpi_class": "E"
@@ -10051,7 +10117,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:53.149290+00:00",
+      "checked_at": "2026-12-31T07:29:44.797258+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "thewonderworld.be",
       "quality_kpi_class": "D"
@@ -10088,7 +10154,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:51.667631+00:00",
+      "checked_at": "2026-12-31T07:29:43.075684+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "",
       "quality_kpi_class": "E"
@@ -10126,7 +10192,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:51.244266+00:00",
+      "checked_at": "2026-12-31T07:29:43.106725+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "sodgames.be",
       "quality_kpi_class": "E"
@@ -10163,7 +10229,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": "webshop",
-      "checked_at": "2026-12-31T02:45:19.963217+00:00",
+      "checked_at": "2026-12-31T07:29:07.070033+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "web.outpost.be",
       "quality_kpi_class": "A"
@@ -10201,7 +10267,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:51.244281+00:00",
+      "checked_at": "2026-12-31T07:29:43.106742+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "sodgames.be",
       "quality_kpi_class": "E"
@@ -10239,7 +10305,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:55.213240+00:00",
+      "checked_at": "2026-12-31T07:29:46.467127+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "funtainment.de",
       "quality_kpi_class": "D"
@@ -10259,7 +10325,7 @@
           "provider": "woo",
           "url": "https://epic-card-store.de/wp-json/wc/store/v1/products?search=Into+the+Inkdark&per_page=20",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:45:56.081952+00:00",
+          "checked_at": "2026-12-31T07:29:47.239670+00:00",
           "items": 0,
           "limit": 20,
           "match": false
@@ -10288,7 +10354,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:04.262348+00:00",
+      "checked_at": "2026-12-31T07:29:55.152865+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "epic-card-store.de",
       "quality_kpi_class": "D"
@@ -10326,7 +10392,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:53.063743+00:00",
+      "checked_at": "2026-12-31T07:29:45.328535+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "cardgamestore.de",
       "quality_kpi_class": "D"
@@ -10364,7 +10430,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:53.874601+00:00",
+      "checked_at": "2026-12-31T07:29:45.754834+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "sidequest-store.de",
       "quality_kpi_class": "D"
@@ -10402,7 +10468,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:59.701514+00:00",
+      "checked_at": "2026-12-31T07:29:51.243301+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "brettspiel-paradies.de",
       "quality_kpi_class": "D"
@@ -10440,7 +10506,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:54.117659+00:00",
+      "checked_at": "2026-12-31T07:29:45.483174+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "fancytreasure.de",
       "quality_kpi_class": "E"
@@ -10477,7 +10543,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:53.955728+00:00",
+      "checked_at": "2026-12-31T07:29:45.395249+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "",
       "quality_kpi_class": "E"
@@ -10488,15 +10554,13 @@
       "url": "https://wizards-well.de/",
       "land": "DE",
       "poging": true,
-      "eigen_site": false,
-      "status": "technische_fout",
+      "eigen_site": true,
+      "status": "onbekend",
       "prijs": null,
-      "fouten": [
-        "Webshop wizards-well.de: <urlopen error [Errno 101] Network is unreachable>",
-        "Google: backoff active"
-      ],
       "quality_catalogue_observations": [],
       "zoekroute": "https://www.google.com/search?q=site%3Awizards-well.de+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
       "fysieke_lgs_status": "ja",
       "betrouwbaarheid": 0,
       "webshop_id": "WEB-wizards-well.de",
@@ -10517,10 +10581,10 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:11.237005+00:00",
+      "checked_at": "2026-12-31T07:29:47.493063+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "wizards-well.de",
-      "quality_kpi_class": "E"
+      "quality_kpi_class": "D"
     },
     {
       "id": 283,
@@ -10537,7 +10601,7 @@
           "provider": "shopify",
           "url": "https://cardbuddys.de/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:45:54.628356+00:00",
+          "checked_at": "2026-12-31T07:29:46.595694+00:00",
           "items": 3,
           "limit": 10,
           "match": false
@@ -10566,7 +10630,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:54.942158+00:00",
+      "checked_at": "2026-12-31T07:29:47.571921+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "cardbuddys.de",
       "quality_kpi_class": "D"
@@ -10603,7 +10667,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:54.200464+00:00",
+      "checked_at": "2026-12-31T07:29:45.534806+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "",
       "quality_kpi_class": "E"
@@ -10623,7 +10687,7 @@
           "provider": "shopify",
           "url": "https://yvolve.shop/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:45:54.898276+00:00",
+          "checked_at": "2026-12-31T07:29:46.517551+00:00",
           "items": 5,
           "limit": 10,
           "match": false
@@ -10652,7 +10716,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:56.484604+00:00",
+      "checked_at": "2026-12-31T07:29:47.420905+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "yvolve.shop",
       "quality_kpi_class": "D"
@@ -10693,7 +10757,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:56.938293+00:00",
+      "checked_at": "2026-12-31T07:29:48.343651+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "gate-to-the-games.de",
       "quality_kpi_class": "E"
@@ -10731,7 +10795,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:57.751668+00:00",
+      "checked_at": "2026-12-31T07:29:48.739763+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "jk-entertainment.de",
       "quality_kpi_class": "D"
@@ -10769,7 +10833,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:59.193448+00:00",
+      "checked_at": "2026-12-31T07:29:49.518068+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "gamersit.de",
       "quality_kpi_class": "D"
@@ -10807,7 +10871,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:01.967931+00:00",
+      "checked_at": "2026-12-31T07:29:54.094353+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "freispiel-freiburg.de",
       "quality_kpi_class": "D"
@@ -10827,7 +10891,7 @@
           "provider": "woo",
           "url": "https://spielkultur-oranienburg.de/wp-json/wc/store/v1/products?search=Into+the+Inkdark&per_page=20",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:45:56.246381+00:00",
+          "checked_at": "2026-12-31T07:29:48.131354+00:00",
           "items": 0,
           "limit": 20,
           "match": false
@@ -10856,7 +10920,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:57.396129+00:00",
+      "checked_at": "2026-12-31T07:29:49.734479+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "spielkultur-oranienburg.de",
       "quality_kpi_class": "D"
@@ -10894,7 +10958,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:01.511165+00:00",
+      "checked_at": "2026-12-31T07:29:54.020604+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "zum-waschbaeren.de",
       "quality_kpi_class": "D"
@@ -10932,7 +10996,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:01.163052+00:00",
+      "checked_at": "2026-12-31T07:29:51.889135+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "galadriel-spiele.de",
       "quality_kpi_class": "D"
@@ -10970,7 +11034,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:02.482397+00:00",
+      "checked_at": "2026-12-31T07:29:53.439688+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "cards-arts.com",
       "quality_kpi_class": "D"
@@ -11007,7 +11071,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:57.842239+00:00",
+      "checked_at": "2026-12-31T07:29:48.403296+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "",
       "quality_kpi_class": "E"
@@ -11027,7 +11091,7 @@
           "provider": "shopify",
           "url": "https://mulligantcg.com/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:45:58.213878+00:00",
+          "checked_at": "2026-12-31T07:29:49.045782+00:00",
           "items": 0,
           "limit": 10,
           "match": false
@@ -11056,7 +11120,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:58.588761+00:00",
+      "checked_at": "2026-12-31T07:29:49.458924+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "mulligantcg.com",
       "quality_kpi_class": "D"
@@ -11076,7 +11140,7 @@
           "provider": "shopify",
           "url": "https://yugi-oase.de/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:45:34.061022+00:00",
+          "checked_at": "2026-12-31T07:29:26.035320+00:00",
           "items": 0,
           "limit": 10,
           "match": false
@@ -11105,7 +11169,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:34.680666+00:00",
+      "checked_at": "2026-12-31T07:29:27.346028+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "yugi-oase.de",
       "quality_kpi_class": "D"
@@ -11125,7 +11189,7 @@
           "provider": "woo",
           "url": "https://comic-attack.de/wp-json/wc/store/v1/products?search=Into+the+Inkdark&per_page=20",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:46:02.277195+00:00",
+          "checked_at": "2026-12-31T07:29:52.984629+00:00",
           "items": 0,
           "limit": 20,
           "match": false
@@ -11155,7 +11219,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:10.621101+00:00",
+      "checked_at": "2026-12-31T07:30:00.838441+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "comic-attack.de",
       "quality_kpi_class": "D"
@@ -11193,7 +11257,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:03.044401+00:00",
+      "checked_at": "2026-12-31T07:29:53.372417+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "fantastische-welten-rostock.de",
       "quality_kpi_class": "D"
@@ -11234,7 +11298,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:59.889359+00:00",
+      "checked_at": "2026-12-31T07:29:50.665335+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "spielwiese.saarland",
       "quality_kpi_class": "E"
@@ -11271,7 +11335,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:45:59.277399+00:00",
+      "checked_at": "2026-12-31T07:29:49.797531+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "",
       "quality_kpi_class": "E"
@@ -11291,7 +11355,7 @@
           "provider": "shopify",
           "url": "https://eldoradotcg.de/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:45:59.702763+00:00",
+          "checked_at": "2026-12-31T07:29:50.540127+00:00",
           "items": 0,
           "limit": 10,
           "match": false
@@ -11320,7 +11384,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:00.073800+00:00",
+      "checked_at": "2026-12-31T07:29:51.309395+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "eldoradotcg.de",
       "quality_kpi_class": "D"
@@ -11358,7 +11422,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:07.430188+00:00",
+      "checked_at": "2026-12-31T07:29:58.654474+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "merlins-spiele.de",
       "quality_kpi_class": "D"
@@ -11374,8 +11438,9 @@
       "prijs": null,
       "quality_catalogue_observations": [],
       "zoekroute": "https://www.google.com/search?q=site%3Atradingcardcave.de+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
-      "zoekresultaat_bereikt": true,
-      "zoeksignaal": false,
+      "fouten": [
+        "Google: HTTP Error 429: Too Many Requests"
+      ],
       "fysieke_lgs_status": "ja",
       "betrouwbaarheid": 0,
       "webshop_id": "WEB-tradingcardcave.de",
@@ -11396,7 +11461,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:09.139521+00:00",
+      "checked_at": "2026-12-31T07:29:59.675991+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "tradingcardcave.de",
       "quality_kpi_class": "D"
@@ -11437,7 +11502,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:00.489403+00:00",
+      "checked_at": "2026-12-31T07:29:51.811944+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "6mkeqb-0q.myshopify.com",
       "quality_kpi_class": "E"
@@ -11474,7 +11539,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:00.571755+00:00",
+      "checked_at": "2026-12-31T07:29:51.372910+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "",
       "quality_kpi_class": "E"
@@ -11512,7 +11577,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:01.308818+00:00",
+      "checked_at": "2026-12-31T07:29:53.047100+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "heroesinn.de",
       "quality_kpi_class": "D"
@@ -11532,7 +11597,7 @@
           "provider": "shopify",
           "url": "https://cardaniacity.de/search/suggest.json?q=Into+the+Inkdark&resources%5Btype%5D=product&resources%5Blimit%5D=10",
           "query": "Into the Inkdark",
-          "checked_at": "2026-12-31T02:46:01.614684+00:00",
+          "checked_at": "2026-12-31T07:29:52.550170+00:00",
           "items": 0,
           "limit": 10,
           "match": false
@@ -11561,7 +11626,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:02.117613+00:00",
+      "checked_at": "2026-12-31T07:29:53.111338+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "cardaniacity.de",
       "quality_kpi_class": "D"
@@ -11575,12 +11640,10 @@
       "eigen_site": true,
       "status": "onbekend",
       "prijs": null,
-      "fouten": [
-        "Webshop tappzeit.de: The read operation timed out",
-        "Google: backoff active"
-      ],
       "quality_catalogue_observations": [],
       "zoekroute": "https://www.google.com/search?q=site%3Atappzeit.de+Lorcana+%28%28%22Into+the+Inkdark%22+OR+%22In+die+Dunkeltinte%22+OR+%22donkere+inkt%22+OR+%22encre+sombre%22%29+%28collector+OR+sammler%29+OR+%224005555051169%22+OR+%22RAV12005116%22+OR+%22RAVS1505116%22%29",
+      "zoekresultaat_bereikt": true,
+      "zoeksignaal": false,
       "fysieke_lgs_status": "ja",
       "betrouwbaarheid": 0,
       "webshop_id": "WEB-tappzeit.de",
@@ -11610,7 +11673,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:12.891869+00:00",
+      "checked_at": "2026-12-31T07:29:57.628324+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "tappzeit.de",
       "quality_kpi_class": "D"
@@ -11648,7 +11711,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:04.011670+00:00",
+      "checked_at": "2026-12-31T07:29:55.667249+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "thearena-in.de",
       "quality_kpi_class": "D"
@@ -11695,7 +11758,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:06.759403+00:00",
+      "checked_at": "2026-12-31T07:29:58.969049+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "comicplanet.de",
       "quality_kpi_class": "D"
@@ -11725,7 +11788,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:39.278507+00:00",
+      "checked_at": "2026-12-31T07:30:32.986092+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "lereservoir.lu",
       "quality_kpi_class": "D"
@@ -11756,7 +11819,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:35.085710+00:00",
+      "checked_at": "2026-12-31T07:30:29.019785+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "meeplemonastery.lu",
       "quality_kpi_class": "D"
@@ -11786,7 +11849,7 @@
       "onafhankelijk_bevestigd": false,
       "verzending_nederland_bevestigd": false,
       "productstatus_bereik": null,
-      "checked_at": "2026-12-31T02:46:35.666651+00:00",
+      "checked_at": "2026-12-31T07:30:28.979926+00:00",
       "comparator_bronnen": [],
       "quality_merchant_domain": "boekhandelbroekhuis.nl",
       "quality_kpi_class": "D"
@@ -11797,14 +11860,14 @@
     "total": {
       "planned": 285,
       "counts": {
-        "A": 9,
+        "A": 10,
         "B": 0,
         "C": 0,
-        "D": 195,
-        "E": 81,
+        "D": 206,
+        "E": 69,
         "U": 0
       },
-      "effective_lower_bound": 0.031578947368421054,
+      "effective_lower_bound": 0.03508771929824561,
       "complete_measurement": false,
       "catalogue_and_alternative_evidence_supported": true
     },
@@ -11814,8 +11877,8 @@
         "A": 3,
         "B": 0,
         "C": 0,
-        "D": 67,
-        "E": 25,
+        "D": 70,
+        "E": 22,
         "U": 0
       },
       "effective_lower_bound": 0.031578947368421054,
@@ -11829,8 +11892,8 @@
           "A": 2,
           "B": 0,
           "C": 0,
-          "D": 48,
-          "E": 32,
+          "D": 52,
+          "E": 28,
           "U": 0
         },
         "effective_lower_bound": 0.024390243902439025,
@@ -11840,14 +11903,14 @@
       "DE": {
         "planned": 73,
         "counts": {
-          "A": 5,
+          "A": 6,
           "B": 0,
           "C": 0,
-          "D": 49,
-          "E": 19,
+          "D": 50,
+          "E": 17,
           "U": 0
         },
-        "effective_lower_bound": 0.0684931506849315,
+        "effective_lower_bound": 0.0821917808219178,
         "complete_measurement": false,
         "catalogue_and_alternative_evidence_supported": true
       },
@@ -11871,8 +11934,8 @@
           "A": 2,
           "B": 0,
           "C": 0,
-          "D": 96,
-          "E": 30,
+          "D": 102,
+          "E": 24,
           "U": 0
         },
         "effective_lower_bound": 0.015625,
@@ -11896,9 +11959,9 @@
     "https://restockhero.eu/en/price-comparison/disney-lorcana/into-the-inkdark-collector-booster-box-922981": {
       "nl_shipping_policy_match": 2,
       "new_rendered_links": 0,
-      "unique_links": 94,
-      "unknown_or_indirect_domain": 89,
-      "rejected_same_comparator_domain": 74,
+      "unique_links": 93,
+      "unknown_or_indirect_domain": 88,
+      "rejected_same_comparator_domain": 73,
       "offer_resolution_attempt": 3,
       "rejected_external_domain": 15,
       "duplicate_or_budget": 3
@@ -11921,48 +11984,12 @@
   "kandidaat_winkeldatabase": [],
   "p1_verificaties": [
     {
-      "id": 43,
-      "winkel": "Spellcast",
-      "land": "NL",
-      "fysieke_lgs_adres": "Kanaalstraat 52A, 2161 JM Lisse",
-      "source_url": "https://www.spellcast.nl/pages/locatie",
-      "checked_at": "2026-12-31T02:46:50.628555+00:00",
-      "url": "https://www.spellcast.nl/pages/locatie",
-      "status": "adres_en_openingstijden",
-      "adres_aangetroffen": true,
-      "openingstijden_aangetroffen": true
-    },
-    {
-      "id": 48,
-      "winkel": "TCG Fanz",
-      "land": "NL",
-      "fysieke_lgs_adres": "Zijlweg 7, 5145 NR Waalwijk",
-      "source_url": "https://tcgfanz.nl/contact/",
-      "checked_at": "2026-12-31T02:46:50.628893+00:00",
-      "url": "https://tcgfanz.nl/contact/",
-      "status": "onbeslist",
-      "adres_aangetroffen": false,
-      "openingstijden_aangetroffen": true
-    },
-    {
-      "id": 52,
-      "winkel": "The Happy Halfling",
-      "land": "NL",
-      "fysieke_lgs_adres": "Winkelcentrum Woensel 11, 5625 AA Eindhoven",
-      "source_url": "https://thehappyhalfling.com/pages/contact",
-      "checked_at": "2026-12-31T02:46:50.629283+00:00",
-      "url": "https://thehappyhalfling.com/pages/contact",
-      "status": "onbeslist",
-      "adres_aangetroffen": true,
-      "openingstijden_aangetroffen": false
-    },
-    {
       "id": 68,
       "winkel": "flash-cards",
       "land": "BE",
       "fysieke_lgs_adres": "Sint-Lenaartseweg 38 C, 2320 Hoogstraten",
       "source_url": "https://flash-cards.be/",
-      "checked_at": "2026-12-31T02:46:50.629651+00:00",
+      "checked_at": "2026-12-31T07:30:43.351291+00:00",
       "status": "onbereikbaar",
       "error": 403
     },
@@ -11972,11 +11999,45 @@
       "land": "BE",
       "fysieke_lgs_adres": "Hofstraat 36, 9200 Dendermonde",
       "source_url": "https://webshop.gamevault.be/contactus",
-      "checked_at": "2026-12-31T02:46:50.630074+00:00",
+      "checked_at": "2026-12-31T07:30:43.351617+00:00",
       "url": "https://webshop.gamevault.be/contactus",
       "status": "onbeslist",
       "adres_aangetroffen": true,
       "openingstijden_aangetroffen": false
+    },
+    {
+      "id": 93,
+      "winkel": "Hiveworld + Spieldurst",
+      "land": "DE",
+      "fysieke_lgs_adres": "Hohe Straße 18, 50667 Köln",
+      "source_url": "https://www.hiveworld.de/shop-service/kontakt/",
+      "checked_at": "2026-12-31T07:30:43.351996+00:00",
+      "url": "https://www.hiveworld.de/shop-service/kontakt/",
+      "status": "adres_en_openingstijden",
+      "adres_aangetroffen": true,
+      "openingstijden_aangetroffen": true
+    },
+    {
+      "id": 141,
+      "winkel": "Magus Games",
+      "land": "NL",
+      "fysieke_lgs_adres": "Grotestraat 57, 6181 NT Meers (Elsloo)",
+      "source_url": "https://www.magusgames.nl/winkel/nl/contact-opnemen",
+      "checked_at": "2026-12-31T07:30:43.352334+00:00",
+      "url": "https://www.magusgames.nl/winkel/nl/contact-opnemen",
+      "status": "adres_en_openingstijden",
+      "adres_aangetroffen": true,
+      "openingstijden_aangetroffen": true
+    },
+    {
+      "id": 148,
+      "winkel": "PlayOurGames",
+      "land": "NL",
+      "fysieke_lgs_adres": "Mondriaanplein 12A, Uden",
+      "source_url": "https://www.playourgames.nl/merchandise/trading-cards/ops-tickets/26548-event-tcg-lorcana-illumineers-league?category=ops-tickets",
+      "checked_at": "2026-12-31T07:30:43.352652+00:00",
+      "status": "onbereikbaar",
+      "error": 403
     }
   ],
   "vercel_discovery_dekking": {
@@ -11984,7 +12045,7 @@
     "expected": 13,
     "reported": 13,
     "unexpected": 0,
-    "reached": 7,
-    "reached_source_hosts": 5
+    "reached": 6,
+    "reached_source_hosts": 4
   }
 }
